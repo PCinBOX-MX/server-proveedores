@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "npx kill-port 8001 && cross-env NODE_ENV=local ts-node src/server.ts"
+    "dev": "cross-env NODE_ENV=local ts-node src/server.ts",
+    "build": "npm run generate && npx tsc"
   },
   "keywords": [],
   "author": "",
