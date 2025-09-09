@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "cross-env NODE_ENV=local ts-node src/server.ts",
+    "dev": "cross-env NODE_ENV=local nodemon src/server.ts",
     "build": "npm run generate && npx tsc"
   },
   "keywords": [],
