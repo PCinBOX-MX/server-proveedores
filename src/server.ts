@@ -13,12 +13,19 @@ dotenvFlow.config();
 const app = express();
 const server = http.createServer(app);
 
-app.use(cors());
+app.use(
+  cors({
+    origin: ["https://pcinbox-client.vercel.app", "http://localhost:3000"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  })
+);
 app.use(express.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 const io = new Server(server, {
-  cors: { origin: "*" },
+  cors: {
+    origin: ["https://pcinbox-client.vercel.app", "http://localhost:3000"],
+  },
 });
 app.set("socketio", io);
 

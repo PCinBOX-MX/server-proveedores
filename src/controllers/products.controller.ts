@@ -33,6 +33,52 @@ export const getAllProduct = async (req: Request, res: Response) => {
   }
 };
 
+export const getProduct = async (req: Request, res: Response) => {
+  try {
+    const { idProduct } = req.query;
+
+    if (!idProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: "Parametro idProduct no encontrado",
+      });
+    }
+
+    const findProduct = await prisma.products.findFirst({
+      where: {
+        idProduct: Number(idProduct),
+      },
+      include: {
+        reviews: true,
+      },
+    });
+
+    return res.status(200).json({
+      ok: true,
+      message: "Data de producto",
+      data: {
+        data: {
+          createdAt: findProduct?.createdAt,
+          idProduct: Number(findProduct?.idProduct),
+          description: findProduct?.description,
+          name: findProduct?.name,
+          rating: findProduct?.rating,
+          reviews: findProduct?.reviews,
+          image_url: findProduct?.image_url,
+          price: findProduct?.price,
+          stock: findProduct?.stock,
+        },
+      },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
 export const newProduct = async (req: Request, res: Response) => {
   try {
     const {
