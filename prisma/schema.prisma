@@ -23,6 +23,7 @@ model addresses {
   phone2     String?   @db.VarChar(100)
   createdAt  DateTime? @default(now()) @db.DateTime(0)
   updatedAt  DateTime? @default(now()) @db.DateTime(0)
+  active     Int?      @default(1) @db.TinyInt
   users      users     @relation(fields: [userId], references: [idUser], onDelete: Cascade, onUpdate: NoAction, map: "addresses_ibfk_1")
 
   @@index([userId], map: "userId")
@@ -106,6 +107,7 @@ model products {
   providerId  BigInt
   createdAt   DateTime?    @default(now()) @db.DateTime(0)
   cart_items  cart_items[]
+  favorites   favorites[]
   categories  categories   @relation(fields: [categoryId], references: [idCategorie], onDelete: NoAction, onUpdate: NoAction, map: "fk_categorieId_products")
   providers   providers    @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_products")
   reviews     reviews[]
@@ -143,11 +145,15 @@ model users {
   email          String           @db.VarChar(100)
   password       String?          @db.VarChar(255)
   role           users_role       @default(customer)
+  customerId     String?          @db.VarChar(255)
   createdAT      DateTime?        @default(now()) @db.DateTime(0)
   addresses      addresses[]
   billing        billing[]
+  cards          cards[]
   carts          carts[]
   changepassword changepassword[]
+  favorites      favorites[]
+  order          order[]
   resetpassword  resetpassword[]
 }
 
@@ -158,9 +164,65 @@ model reviews {
   description  String?   @db.VarChar(255)
   date         DateTime? @db.DateTime(0)
   reviewerName String?   @db.VarChar(100)
+  userId       BigInt?
   products     products  @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "reviews_ibfk_1")
 
   @@index([productId], map: "productId")
+}
+
+model cards {
+  idRegisterCard  BigInt    @id @default(autoincrement())
+  userId          BigInt?
+  cardId          String?   @db.VarChar(255)
+  lastFourDigits  String?   @db.VarChar(4)
+  brand           String?   @db.VarChar(250)
+  expirationMonth Int?
+  expirationYear  Int?
+  createdAt       DateTime? @default(now()) @db.Timestamp(0)
+  users           users?    @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "cards_ibfk_1")
+
+  @@index([userId], map: "userId")
+}
+
+model favorites {
+  idFavorite  BigInt    @id @default(autoincrement())
+  userId      BigInt
+  productId   BigInt
+  favoritedAt DateTime? @default(now()) @db.DateTime(0)
+  active      Int?      @default(1) @db.TinyInt
+  users       users     @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "favorites_ibfk_1")
+  products    products  @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "favorites_ibfk_2")
+
+  @@index([productId], map: "productId")
+  @@index([userId], map: "userId")
+}
+
+model order {
+  idOrder               BigInt                 @id @default(autoincrement())
+  userId                BigInt
+  totalAmount           Decimal                @db.Decimal(10, 2)
+  stripePaymentIntentId String?                @db.VarChar(255)
+  status                order_status?
+  shipping_method       order_shipping_method?
+  pay_method            order_pay_method?
+  oxxo_reference        String?                @db.VarChar(255)
+  createdAt             DateTime?              @db.DateTime(0)
+  users                 users                  @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_order")
+  shipments             shipments[]
+
+  @@index([userId], map: "fk_userId_order_idx")
+}
+
+model shipments {
+  idShipment     BigInt    @id @default(autoincrement())
+  orderId        BigInt?
+  trackingNumber String?   @db.VarChar(255)
+  lastStatus     String?   @db.VarChar(255)
+  lastLocation   String?   @db.VarChar(255)
+  lastUpdated    DateTime? @db.DateTime(0)
+  order          order?    @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_id_shipments")
+
+  @@index([orderId], map: "fk_order_id_shipments_idx")
 }
 
 enum carts_status {
@@ -183,4 +245,25 @@ enum billing_methodPay {
 
 enum billing_country {
   M_xico @map("México")
+}
+
+enum order_status {
+  pending
+  payment_pending
+  paid
+  cancelled
+}
+
+enum order_shipping_method {
+  sucursal
+  paqueteexpress
+  dhl
+  estafeta
+}
+
+enum order_pay_method {
+  efectivo
+  tarjeta
+  oxxo
+  transferencia
 }
