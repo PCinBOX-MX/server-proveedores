@@ -1,14 +1,16 @@
 import express from "express";
 import cors from "cors";
-import dotenvFlow from "dotenv-flow";
+import dotenv from "dotenv";
 import { Server } from "socket.io";
 import http from "http";
 import bodyParser from "body-parser";
 import routesProducts from "./routes/products.route";
+import routesCategori from "./routes/categori.route";
+import routesMarca from "./routes/marca.route";
 import { asyncProducts } from "./controllers/products.controller";
 import { setupSocket } from "./socket/socket.handler";
 
-dotenvFlow.config();
+dotenv.config({ path: ".env.local" });
 
 const app = express();
 const server = http.createServer(app);
@@ -31,7 +33,9 @@ app.set("socketio", io);
 
 setupSocket(io);
 
-app.use("/api/v1/proveedores", routesProducts);
+app.use("/api/v1", routesProducts);
+app.use("/api/v1", routesCategori);
+app.use("/api/v1", routesMarca);
 
 setInterval(() => asyncProducts(), 30000);
 

@@ -4,18 +4,27 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "cross-env NODE_ENV=local nodemon src/server.ts",
-    "build": "npm run generate && npx tsc"
+    "generate:principal": "npx prisma generate --schema=prisma/schema.principal.prisma",
+    "generate:inventario": "npx prisma generate --schema=prisma/schema.inventario.prisma",
+    "dev": "npx kill-port 8001 && dotenv -e .env.local nodemon src/server.ts",
+    "build": "npm run generate && npx tsc",
+    "preinstall": "npm config set ignore-scripts false",
+    "migrate:dev": "npx dotenv -e .env.local -- npx prisma migrate dev --name migraciondev",
+    "start:dev": "dotenv -e .env.prod node dist/server.js",
+    "start": "node dist/server.js",
+    "migrate:start": "npx dotenv -e .env.prod -- npx prisma db push"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/cors": "^2.8.19",
+    "@types/dotenv-flow": "^3.3.3",
     "@types/express": "^5.0.3",
     "@types/nodemon": "^1.19.6",
     "@types/socket.io": "^3.0.1",
     "cross-env": "^10.0.0",
+    "dotenv-cli": "^10.0.0",
     "dotenv-flow": "^4.1.0",
     "nodemon": "^3.1.10",
     "prisma": "^6.15.0",
@@ -24,8 +33,12 @@
   },
   "dependencies": {
     "@prisma/client": "^6.15.0",
+    "@types/dotenv": "^6.1.1",
+    "axios": "^1.12.2",
     "body-parser": "^2.2.0",
+    "cheerio": "^1.1.2",
     "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "mysql2": "^3.14.4",
     "socket.io": "^4.8.1"

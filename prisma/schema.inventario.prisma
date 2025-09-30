@@ -1,0 +1,75 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../generated/prisma-inventario"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_INVENTARIO_URL")
+}
+
+model categori {
+  idCategori  BigInt     @id @default(autoincrement())
+  name        String?    @db.VarChar(255)
+  description String?    @db.VarChar(255)
+  products    products[]
+}
+
+model marca {
+  idMarca     BigInt     @id @default(autoincrement())
+  name        String?    @db.VarChar(255)
+  description String?    @db.VarChar(255)
+  products    products[]
+}
+
+model products {
+  idProduct   BigInt    @id @default(autoincrement())
+  name        String?   @db.VarChar(255)
+  description String?   @db.VarChar(255)
+  price       Decimal?  @db.Decimal(10, 2)
+  stock       Int?
+  sku         String?   @db.VarChar(100)
+  categoryId  BigInt?
+  marcaId     BigInt?
+  imageUrl    Json?
+  rating      Int?
+  createdAt   DateTime? @default(now()) @db.DateTime(0)
+  active      Int?      @default(1) @db.TinyInt
+  categori    categori? @relation(fields: [categoryId], references: [idCategori], onDelete: NoAction, onUpdate: NoAction, map: "fk_categoriaId_product")
+  marca       marca?    @relation(fields: [marcaId], references: [idMarca], onDelete: NoAction, onUpdate: NoAction, map: "fk_marcaId_product")
+  reviews     reviews[]
+
+  @@index([categoryId], map: "fk_categoriaId_product_idx")
+  @@index([marcaId], map: "fk_marcaId_product_idx")
+}
+
+model reviews {
+  idReview    BigInt    @id @default(autoincrement())
+  productId   BigInt?
+  rating      Int?
+  description String?   @db.VarChar(255)
+  date        DateTime? @default(now()) @db.DateTime(0)
+  reviewName  String?   @db.VarChar(255)
+  userId      BigInt?
+  products    products? @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "fk_productId_reviews")
+  user        user?     @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_reviews")
+
+  @@index([productId], map: "fk_productId_reviews")
+  @@index([userId], map: "fk_userId_reviews_idx")
+}
+
+model user {
+  idUser   BigInt    @id @default(autoincrement())
+  name     String?   @db.VarChar(255)
+  email    String?   @unique(map: "email_UNIQUE") @db.VarChar(255)
+  rol      user_rol?
+  password String?   @db.VarChar(255)
+  active   Int?      @default(1) @db.TinyInt
+  reviews  reviews[]
+}
+
+enum user_rol {
+  admin
+  user
+}
