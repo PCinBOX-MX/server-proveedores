@@ -1,12 +1,12 @@
 import mysql from "mysql2/promise";
-import dotenvFlow from "dotenv-flow";
+import dotenv from "dotenv";
 
 // const envFile = `.env.${process.env.NODE_ENV || "local"}`;
-dotenvFlow.config();
+dotenv.config({ path: ".env.local" });
 
-const connectionDb = async () => {
+const connectionDbInventario = async () => {
   try {
-    const pool = mysql.createPool(process.env.DATABASE_URL || "");
+    const pool = mysql.createPool(process.env.DATABASE_INVENTARIO_URL || "");
     const connection = await pool.getConnection();
 
     connection.release();
@@ -15,4 +15,17 @@ const connectionDb = async () => {
   }
 };
 
-connectionDb();
+connectionDbInventario();
+
+const connectionDbPrincial = async () => {
+  try {
+    const pool = mysql.createPool(process.env.DATABASE_PRINCIPAL_URL || "");
+    const connection = await pool.getConnection();
+
+    connection.release();
+  } catch (err) {
+    throw err;
+  }
+};
+
+connectionDbPrincial();

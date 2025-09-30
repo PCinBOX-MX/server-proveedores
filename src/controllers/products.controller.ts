@@ -1,15 +1,12 @@
 import { Request, Response } from "express";
-import { prisma } from "./../db/prismaClient";
-import path from "path";
-import fs from "fs/promises";
+import { prismaInventario } from "../db/prismaInventario";
+import { prismaPrincipal } from "../db/prismaPrincipal";
 import { processFrontEndData } from "./../services/webhook";
+import { getDisponibilidad } from "./../services/services";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
-    const product = await prisma.products.findMany({
-      where: {
-        providerId: 1,
-      },
+    const product = await prismaInventario.products.findMany({
       include: {
         reviews: true,
       },
@@ -17,11 +14,11 @@ export const getAllProduct = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       ok: true,
-      data: product.map((item: any) => ({
+      data: product.map((item) => ({
         ...item,
+        marcaId: Number(item.marcaId),
         idProduct: Number(item.idProduct.toString()),
-        categoryId: Number(item.categoryId.toString()),
-        providerId: Number(item.providerId.toString()),
+        categoryId: Number(item.categoryId!.toString()),
       })),
     });
   } catch (error: any) {
@@ -44,13 +41,13 @@ export const getProduct = async (req: Request, res: Response) => {
       });
     }
 
-    const findProduct = await prisma.products.findFirst({
+    const findProduct = await prismaInventario.products.findFirst({
       where: {
         idProduct: Number(idProduct),
       },
-      include: {
-        reviews: true,
-      },
+      // include: {
+      //   reviews: true,
+      // },
     });
 
     return res.status(200).json({
@@ -63,8 +60,8 @@ export const getProduct = async (req: Request, res: Response) => {
           description: findProduct?.description,
           name: findProduct?.name,
           rating: findProduct?.rating,
-          reviews: findProduct?.reviews,
-          image_url: findProduct?.image_url,
+          // reviews: findProduct?.reviews,
+          // image_url: findProduct?.image_url,
           price: findProduct?.price,
           stock: findProduct?.stock,
         },
@@ -85,45 +82,64 @@ export const newProduct = async (req: Request, res: Response) => {
       name,
       description,
       price,
-      stock,
+      sku,
       rating,
-      image_url,
+      imageUrl,
       categoryId,
-      providerId,
+      marcaId,
+      categoria1,
+      categoria2,
+      categoria3,
+      codigo,
     } = req.body;
 
-    const isExistProduct = await prisma.products.findFirst({
-      where: {
-        name: {
-          contains: name.toLowerCase(),
-        },
-      },
-      select: {
-        name: true,
-      },
-    });
-
-    if (isExistProduct) {
-      return res.status(202).json({
-        ok: true,
-        message: `Ya existe un producto registrado llamado ${isExistProduct.name}`,
+    if (
+      !name ||
+      !price ||
+      !imageUrl ||
+      !categoria1 ||
+      !categoria2 ||
+      !categoria3 ||
+      !codigo
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message: "Faltan campos por enviar en el body",
       });
     }
 
-    const insertProduct = await prisma.products.create({
+    const urlZegucom = `https://www.zegucom.com.mx/producto/${categoria1}/${categoria2}/${categoria3}/${codigo}`;
+
+    const stockZegucom = await getDisponibilidad(urlZegucom);
+
+    await prismaInventario.products.create({
       data: {
         name,
         description,
-        stock: Number(stock),
+        stock: stockZegucom ? stockZegucom : 0,
         price: Number(price),
         rating: Number(rating),
-        image_url,
+        imageUrl: imageUrl,
         categoryId,
-        providerId,
+        sku: sku,
+        marcaId,
       },
     });
 
-    processFrontEndData(insertProduct, "newProduct");
+    processFrontEndData(
+      {
+        name,
+        description,
+        stock: Number(stockZegucom ? stockZegucom : 0),
+        price: Number(price),
+        rating: Number(rating),
+        imageUrl: imageUrl,
+        categoryId,
+        sku: sku,
+        marcaId,
+      },
+      "newProduct"
+    );
 
     return res.status(200).json({
       ok: true,
@@ -140,172 +156,180 @@ export const newProduct = async (req: Request, res: Response) => {
 
 export const asyncProducts = async () => {
   try {
-    const filePath = path.join(__dirname, "..", "json", "products.json");
-    const file = await fs.readFile(filePath, "utf-8");
-    const data = JSON.parse(file);
+    const getProducts = await prismaInventario.products.findMany({
+      include: {
+        categori: true,
+        marca: true,
+      },
+    });
 
-    if (!data?.products || !Array.isArray(data.products)) {
+    if (!getProducts || !Array.isArray(getProducts)) {
       console.warn("No hay productos válidos en el archivo JSON.");
       return;
     }
-
     // Acumuladores para emitir al final
     const updatedProductIds: number[] = [];
     const newProductIds: number[] = [];
-
-    for (const product of data.products) {
+    for (const product of getProducts) {
       const {
-        title,
+        name,
         description,
         price,
         stock,
         rating,
-        images,
-        category,
-        reviews,
+        imageUrl,
+        marca,
+        categori,
+        sku,
       } = product;
-
       // 1. Buscar o crear categoría
-      let categoryRecord = await prisma.categories.findFirst({
+      let categoryRecord = await prismaPrincipal.categories.findFirst({
         where: {
-          name: category,
-          providerId: 1,
+          name: categori?.name!,
+          // providerId: 1,
         },
       });
-
       if (!categoryRecord) {
-        categoryRecord = await prisma.categories.create({
+        categoryRecord = await prismaPrincipal.categories.create({
           data: {
-            name: category,
-            providerId: 1,
+            name: categori?.name!,
+
+            // providerId: 1,
           },
         });
       }
 
-      // 2. Buscar si el producto ya existe
-      let productRecord = await prisma.products.findFirst({
+      let marcaRecord = await prismaPrincipal.marca.findFirst({
         where: {
-          name: title,
-          providerId: 1,
+          name: marca?.name!,
         },
       });
 
-      if (productRecord) {
-        // 3.1 Actualizar producto existente
-
-        //Buscar a la categoria que pertenece
-
-        let searchCategory = await prisma.categories.findFirst({
-          where: {
-            name: product.category,
+      if (!marcaRecord) {
+        marcaRecord = await prismaPrincipal.marca.create({
+          data: {
+            name: marca?.name!,
+            description: marca?.description!,
           },
         });
-
-        productRecord = await prisma.products.update({
+      }
+      // 2. Buscar si el producto ya existe
+      let productRecord = await prismaPrincipal.products.findFirst({
+        where: {
+          name: name!,
+          // providerId: 1,
+        },
+      });
+      if (productRecord) {
+        // 3.1 Actualizar producto existente
+        //Buscar a la categoria que pertenece
+        let searchCategory = await prismaPrincipal.categories.findFirst({
+          where: {
+            name: categori?.name!,
+          },
+        });
+        productRecord = await prismaPrincipal.products.update({
           where: {
             idProduct: productRecord.idProduct,
           },
           data: {
-            name: title,
+            name: name!,
             description,
-            price,
-            stock,
+            price: price!,
+            stock: stock!,
             rating,
-            image_url: images[0],
-            providerId: 1,
+            sku: sku!,
+            image_url: imageUrl!,
+            // providerId: 1,
             categoryId: Number(searchCategory?.idCategorie), //Si aparece 0 es porque no se encontro la categoria
           },
         });
-
         updatedProductIds.push(Number(productRecord.idProduct));
       } else {
         // 3.2 Crear producto nuevo
-
-        let searchCategory = await prisma.categories.findFirst({
+        let searchCategory = await prismaPrincipal.categories.findFirst({
           where: {
-            name: product.category,
+            name: categori?.name!,
           },
         });
-        productRecord = await prisma.products.create({
+        productRecord = await prismaPrincipal.products.create({
           data: {
-            name: title,
+            name: name!,
             description,
-            price,
-            stock,
+            price: price!,
+            stock: stock!,
             rating,
-            image_url: images[0],
+            sku: sku!,
+            image_url: imageUrl!,
             providerId: 1,
             categoryId: Number(searchCategory?.idCategorie),
           },
         });
-
         newProductIds.push(Number(productRecord.idProduct));
       }
-
       // 4. Reseñas: crear o actualizar según date + description + reviewerName
-      if (Array.isArray(reviews)) {
-        for (const review of reviews) {
-          const existingReview = await prisma.reviews.findFirst({
-            where: {
-              productId: productRecord.idProduct,
-              reviewerName: review.reviewerName,
-            },
-          });
-
-          if (!existingReview) {
-            await prisma.reviews.create({
-              data: {
-                productId: productRecord.idProduct,
-                date: review.date,
-                description: review.comment,
-                rating: review.rating,
-                reviewerName: review.reviewerName,
-              },
-            });
-          } else {
-            // Opcional: actualizar si el contenido cambió
-            const needsUpdate =
-              existingReview.rating !== review.rating ||
-              existingReview.description !== review.comment ||
-              existingReview.date!.toISOString() !==
-                new Date(review.date).toISOString();
-
-            if (needsUpdate) {
-              await prisma.reviews.update({
-                where: {
-                  idReview: existingReview.idReview,
-                },
-                data: {
-                  rating: review.rating,
-                  date: review.date,
-                  description: review.comment,
-                  reviewerName: review.reviewerName,
-                },
-              });
-            }
-          }
-        }
-      }
+      // if (Array.isArray(reviews)) {
+      //   for (const review of reviews) {
+      //     const existingReview = await prisma.reviews.findFirst({
+      //       where: {
+      //         productId: productRecord.idProduct,
+      //         reviewerName: review.reviewerName,
+      //       },
+      //     });
+      //     if (!existingReview) {
+      //       await prisma.reviews.create({
+      //         data: {
+      //           productId: productRecord.idProduct,
+      //           date: review.date,
+      //           description: review.comment,
+      //           rating: review.rating,
+      //           reviewerName: review.reviewerName,
+      //         },
+      //       });
+      //     } else {
+      //       // Opcional: actualizar si el contenido cambió
+      //       const needsUpdate =
+      //         existingReview.rating !== review.rating ||
+      //         existingReview.description !== review.comment ||
+      //         existingReview.date!.toISOString() !==
+      //           new Date(review.date).toISOString();
+      //       if (needsUpdate) {
+      //         await prisma.reviews.update({
+      //           where: {
+      //             idReview: existingReview.idReview,
+      //           },
+      //           data: {
+      //             rating: review.rating,
+      //             date: review.date,
+      //             description: review.comment,
+      //             reviewerName: review.reviewerName,
+      //           },
+      //         });
+      //       }
+      //     }
+      //   }
+      // }
     }
-
     // 🔁 Emitir solo una vez por tipo de operación
-
     if (updatedProductIds.length > 0) {
-      const updatedProducts = await prisma.products.findMany({
+      const updatedProducts = await prismaPrincipal.products.findMany({
         where: { idProduct: { in: updatedProductIds } },
-        include: { categories: true, reviews: true },
+        include: {
+          categories: true,
+          //  reviews: true
+        },
       });
-
       const normalized = normalizeProducts(updatedProducts);
       processFrontEndData(normalized, "updateAllProducts");
     }
-
     if (newProductIds.length > 0) {
-      const newProducts = await prisma.products.findMany({
+      const newProducts = await prismaPrincipal.products.findMany({
         where: { idProduct: { in: newProductIds } },
-        include: { categories: true, reviews: true },
+        include: {
+          categories: true,
+          //  reviews: true
+        },
       });
-
       const normalized = normalizeProducts(newProducts);
       processFrontEndData(normalized, "newAllProducts");
     }
@@ -314,12 +338,25 @@ export const asyncProducts = async () => {
   }
 };
 
-// 🔧 Función auxiliar para normalizar productos
-function normalizeProducts(products: any[]) {
-  return products.map((item) => ({
-    ...item,
-    idProduct: Number(item.idProduct),
-    providerId: Number(item.providerId),
-    categoryId: Number(item.categoryId),
-  }));
+function normalizeProducts(products: any[]): any[] {
+  return products.map((product) => normalizeBigInts(product));
+}
+
+function normalizeBigInts(obj: any): any {
+  if (Array.isArray(obj)) {
+    return obj.map(normalizeBigInts);
+  } else if (typeof obj === "object" && obj !== null) {
+    const newObj: any = {};
+    for (const key in obj) {
+      const value = obj[key];
+      if (typeof value === "bigint") {
+        newObj[key] = Number(value); // o value.toString() si prefieres string
+      } else {
+        newObj[key] = normalizeBigInts(value);
+      }
+    }
+    return newObj;
+  } else {
+    return obj;
+  }
 }
