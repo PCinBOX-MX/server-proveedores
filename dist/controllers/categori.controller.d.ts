@@ -1,0 +1,3 @@
+import { Request, Response } from "express";
+export declare const newCategori: (req: Request, res: Response) => Promise<Response<any, Record<string, any>>>;
+//# sourceMappingURL=categori.controller.d.ts.map

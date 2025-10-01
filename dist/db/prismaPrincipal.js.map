@@ -1,0 +1,1 @@
+{"version":3,"file":"prismaPrincipal.js","sourceRoot":"","sources":["../../src/db/prismaPrincipal.ts"],"names":[],"mappings":";;;AAAA,yEAA2F;AAE3F,MAAM,kBAAkB,GAAG,UAE1B,CAAC;AAEW,QAAA,eAAe,GAC1B,kBAAkB,CAAC,eAAe,IAAI,IAAI,+BAAqB,EAAE,CAAC;AAEpE,IAAI,OAAO,CAAC,GAAG,CAAC,QAAQ,KAAK,YAAY,EAAE,CAAC;IAC1C,kBAAkB,CAAC,eAAe,GAAG,uBAAe,CAAC;AACvD,CAAC"}

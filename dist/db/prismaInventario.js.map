@@ -1,0 +1,1 @@
+{"version":3,"file":"prismaInventario.js","sourceRoot":"","sources":["../../src/db/prismaInventario.ts"],"names":[],"mappings":";;;AAAA,2EAA6F;AAE7F,6CAA6C;AAC7C,MAAM,mBAAmB,GAAG,UAE3B,CAAC;AAEF,iCAAiC;AACpB,QAAA,gBAAgB,GAC3B,mBAAmB,CAAC,gBAAgB,IAAI,IAAI,gCAAsB,EAAE,CAAC;AAEvE,IAAI,OAAO,CAAC,GAAG,CAAC,QAAQ,KAAK,YAAY,EAAE,CAAC;IAC1C,mBAAmB,CAAC,gBAAgB,GAAG,wBAAgB,CAAC;AAC1D,CAAC"}
