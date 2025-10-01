@@ -19,7 +19,6 @@ export const getDisponibilidad = async (
     const match = disponibilidadTexto.match(/Disponibilidad:\s*(\d+)/);
     if (match && match[1]) {
       const disponibilidad = parseInt(match[1], 10);
-      console.log(`Disponibilidad: ${disponibilidad}`);
       return disponibilidad;
     } else {
       console.log("No se pudo encontrar la disponibilidad");
