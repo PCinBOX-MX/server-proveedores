@@ -10,7 +10,6 @@
     "build": "npm run generate && npx tsc",
     "preinstall": "npm config set ignore-scripts false",
     "migrate:dev": "npx dotenv -e .env.local -- npx prisma migrate dev --name migraciondev",
-    "start:dev": "dotenv -e .env.prod node dist/server.js",
     "start": "node dist/server.js",
     "migratePrincipal:start": "npx dotenv -e .env.prod -- npx prisma db push --schema=prisma/schema.principal.prisma",
     "migrateInventario:start": "npx dotenv -e .env.prod -- npx prisma db push --schema=prisma/schema.inventario.prisma"
