@@ -19,6 +19,7 @@ app.use(
   cors({
     origin: ["https://pcinbox-client.vercel.app", "http://localhost:3000"],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true,
   })
 );
 app.use(express.urlencoded({ extended: false }));
@@ -27,6 +28,7 @@ app.use(bodyParser.json());
 const io = new Server(server, {
   cors: {
     origin: ["https://pcinbox-client.vercel.app", "http://localhost:3000"],
+    credentials: true,
   },
 });
 app.set("socketio", io);
