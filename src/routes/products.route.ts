@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getAllProduct,
   getProduct,
-  newProduct,
+  //newProduct,
 } from "./../controllers/products.controller";
 
 import multer from "multer";
@@ -14,6 +14,6 @@ const router = Router();
 router.get("/getProduct", getProduct);
 
 router.get("/getAllProduct", getAllProduct);
-router.post("/newProduct", upload.array("files", 5), newProduct);
+// router.post("/newProduct", upload.array("files", 5), newProduct);
 
 export default router;
