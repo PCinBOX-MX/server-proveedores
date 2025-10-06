@@ -219,6 +219,7 @@ exports.Prisma.OrderScalarFieldEnum = {
 
 exports.Prisma.ProductsScalarFieldEnum = {
   idProduct: 'idProduct',
+  idProductExt: 'idProductExt',
   name: 'name',
   description: 'description',
   price: 'price',
@@ -306,6 +307,17 @@ exports.Prisma.MarcaScalarFieldEnum = {
   marcacol: 'marcacol'
 };
 
+exports.Prisma.SalesScalarFieldEnum = {
+  idSale: 'idSale',
+  orderId: 'orderId',
+  productId: 'productId',
+  userId: 'userId',
+  quantity: 'quantity',
+  total: 'total',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -377,6 +389,7 @@ exports.Prisma.QueryMode = {
 };
 
 exports.Prisma.productsOrderByRelevanceFieldEnum = {
+  idProductExt: 'idProductExt',
   name: 'name',
   description: 'description',
   sku: 'sku'
@@ -488,6 +501,13 @@ exports.users_role = exports.$Enums.users_role = {
   admin: 'admin'
 };
 
+exports.sales_status = exports.$Enums.sales_status = {
+  paid: 'paid',
+  pending: 'pending',
+  failed: 'failed',
+  cancelled: 'cancelled'
+};
+
 exports.Prisma.ModelName = {
   addresses: 'addresses',
   billing: 'billing',
@@ -506,7 +526,8 @@ exports.Prisma.ModelName = {
   shipments: 'shipments',
   transfers: 'transfers',
   users: 'users',
-  marca: 'marca'
+  marca: 'marca',
+  sales: 'sales'
 };
 
 /**

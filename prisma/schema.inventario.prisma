@@ -34,6 +34,7 @@ model products {
   marcaId     BigInt?
   imageUrl    Json?
   rating      Int?
+  urlLocation String?   @db.VarChar(255)
   createdAt   DateTime? @default(now()) @db.DateTime(0)
   active      Int?      @default(1) @db.TinyInt
   categori    categori? @relation(fields: [categoryId], references: [idCategori], onDelete: NoAction, onUpdate: NoAction, map: "fk_categoriaId_product")

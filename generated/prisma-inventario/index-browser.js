@@ -143,6 +143,7 @@ exports.Prisma.ProductsScalarFieldEnum = {
   marcaId: 'marcaId',
   imageUrl: 'imageUrl',
   rating: 'rating',
+  urlLocation: 'urlLocation',
   createdAt: 'createdAt',
   active: 'active'
 };
@@ -205,7 +206,8 @@ exports.Prisma.QueryMode = {
 exports.Prisma.productsOrderByRelevanceFieldEnum = {
   name: 'name',
   description: 'description',
-  sku: 'sku'
+  sku: 'sku',
+  urlLocation: 'urlLocation'
 };
 
 exports.Prisma.reviewsOrderByRelevanceFieldEnum = {

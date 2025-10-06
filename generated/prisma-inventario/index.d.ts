@@ -3296,6 +3296,7 @@ export namespace Prisma {
     categoryId: bigint | null
     marcaId: bigint | null
     rating: number | null
+    urlLocation: string | null
     createdAt: Date | null
     active: number | null
   }
@@ -3310,6 +3311,7 @@ export namespace Prisma {
     categoryId: bigint | null
     marcaId: bigint | null
     rating: number | null
+    urlLocation: string | null
     createdAt: Date | null
     active: number | null
   }
@@ -3325,6 +3327,7 @@ export namespace Prisma {
     marcaId: number
     imageUrl: number
     rating: number
+    urlLocation: number
     createdAt: number
     active: number
     _all: number
@@ -3361,6 +3364,7 @@ export namespace Prisma {
     categoryId?: true
     marcaId?: true
     rating?: true
+    urlLocation?: true
     createdAt?: true
     active?: true
   }
@@ -3375,6 +3379,7 @@ export namespace Prisma {
     categoryId?: true
     marcaId?: true
     rating?: true
+    urlLocation?: true
     createdAt?: true
     active?: true
   }
@@ -3390,6 +3395,7 @@ export namespace Prisma {
     marcaId?: true
     imageUrl?: true
     rating?: true
+    urlLocation?: true
     createdAt?: true
     active?: true
     _all?: true
@@ -3492,6 +3498,7 @@ export namespace Prisma {
     marcaId: bigint | null
     imageUrl: JsonValue | null
     rating: number | null
+    urlLocation: string | null
     createdAt: Date | null
     active: number | null
     _count: ProductsCountAggregateOutputType | null
@@ -3526,6 +3533,7 @@ export namespace Prisma {
     marcaId?: boolean
     imageUrl?: boolean
     rating?: boolean
+    urlLocation?: boolean
     createdAt?: boolean
     active?: boolean
     categori?: boolean | products$categoriArgs<ExtArgs>
@@ -3547,11 +3555,12 @@ export namespace Prisma {
     marcaId?: boolean
     imageUrl?: boolean
     rating?: boolean
+    urlLocation?: boolean
     createdAt?: boolean
     active?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "name" | "description" | "price" | "stock" | "sku" | "categoryId" | "marcaId" | "imageUrl" | "rating" | "createdAt" | "active", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "name" | "description" | "price" | "stock" | "sku" | "categoryId" | "marcaId" | "imageUrl" | "rating" | "urlLocation" | "createdAt" | "active", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     categori?: boolean | products$categoriArgs<ExtArgs>
     marca?: boolean | products$marcaArgs<ExtArgs>
@@ -3577,6 +3586,7 @@ export namespace Prisma {
       marcaId: bigint | null
       imageUrl: Prisma.JsonValue | null
       rating: number | null
+      urlLocation: string | null
       createdAt: Date | null
       active: number | null
     }, ExtArgs["result"]["products"]>
@@ -3961,6 +3971,7 @@ export namespace Prisma {
     readonly marcaId: FieldRef<"products", 'BigInt'>
     readonly imageUrl: FieldRef<"products", 'Json'>
     readonly rating: FieldRef<"products", 'Int'>
+    readonly urlLocation: FieldRef<"products", 'String'>
     readonly createdAt: FieldRef<"products", 'DateTime'>
     readonly active: FieldRef<"products", 'Int'>
   }
@@ -6472,6 +6483,7 @@ export namespace Prisma {
     marcaId: 'marcaId',
     imageUrl: 'imageUrl',
     rating: 'rating',
+    urlLocation: 'urlLocation',
     createdAt: 'createdAt',
     active: 'active'
   };
@@ -6564,7 +6576,8 @@ export namespace Prisma {
   export const productsOrderByRelevanceFieldEnum: {
     name: 'name',
     description: 'description',
-    sku: 'sku'
+    sku: 'sku',
+    urlLocation: 'urlLocation'
   };
 
   export type productsOrderByRelevanceFieldEnum = (typeof productsOrderByRelevanceFieldEnum)[keyof typeof productsOrderByRelevanceFieldEnum]
@@ -6768,6 +6781,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     imageUrl?: JsonNullableFilter<"products">
     rating?: IntNullableFilter<"products"> | number | null
+    urlLocation?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     categori?: XOR<CategoriNullableScalarRelationFilter, categoriWhereInput> | null
@@ -6786,6 +6800,7 @@ export namespace Prisma {
     marcaId?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
     rating?: SortOrderInput | SortOrder
+    urlLocation?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     categori?: categoriOrderByWithRelationInput
@@ -6808,6 +6823,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     imageUrl?: JsonNullableFilter<"products">
     rating?: IntNullableFilter<"products"> | number | null
+    urlLocation?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     categori?: XOR<CategoriNullableScalarRelationFilter, categoriWhereInput> | null
@@ -6826,6 +6842,7 @@ export namespace Prisma {
     marcaId?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
     rating?: SortOrderInput | SortOrder
+    urlLocation?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     _count?: productsCountOrderByAggregateInput
@@ -6849,6 +6866,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableWithAggregatesFilter<"products"> | bigint | number | null
     imageUrl?: JsonNullableWithAggregatesFilter<"products">
     rating?: IntNullableWithAggregatesFilter<"products"> | number | null
+    urlLocation?: StringNullableWithAggregatesFilter<"products"> | string | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
     active?: IntNullableWithAggregatesFilter<"products"> | number | null
   }
@@ -7088,6 +7106,7 @@ export namespace Prisma {
     sku?: string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     categori?: categoriCreateNestedOneWithoutProductsInput
@@ -7106,6 +7125,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -7120,6 +7140,7 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     categori?: categoriUpdateOneWithoutProductsNestedInput
@@ -7138,6 +7159,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -7154,6 +7176,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -7167,6 +7190,7 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -7182,6 +7206,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -7564,6 +7589,7 @@ export namespace Prisma {
     marcaId?: SortOrder
     imageUrl?: SortOrder
     rating?: SortOrder
+    urlLocation?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -7588,6 +7614,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     marcaId?: SortOrder
     rating?: SortOrder
+    urlLocation?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -7602,6 +7629,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     marcaId?: SortOrder
     rating?: SortOrder
+    urlLocation?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -8348,6 +8376,7 @@ export namespace Prisma {
     sku?: string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     marca?: marcaCreateNestedOneWithoutProductsInput
@@ -8364,6 +8393,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -8409,6 +8439,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     imageUrl?: JsonNullableFilter<"products">
     rating?: IntNullableFilter<"products"> | number | null
+    urlLocation?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
   }
@@ -8422,6 +8453,7 @@ export namespace Prisma {
     sku?: string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     categori?: categoriCreateNestedOneWithoutProductsInput
@@ -8438,6 +8470,7 @@ export namespace Prisma {
     categoryId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -8615,6 +8648,7 @@ export namespace Prisma {
     sku?: string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
     categori?: categoriCreateNestedOneWithoutProductsInput
@@ -8632,6 +8666,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -8684,6 +8719,7 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     categori?: categoriUpdateOneWithoutProductsNestedInput
@@ -8701,6 +8737,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -8788,6 +8825,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -8801,6 +8839,7 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     marca?: marcaUpdateOneWithoutProductsNestedInput
@@ -8817,6 +8856,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -8832,6 +8872,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -8846,6 +8887,7 @@ export namespace Prisma {
     categoryId?: bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: number | null
+    urlLocation?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -8859,6 +8901,7 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     categori?: categoriUpdateOneWithoutProductsNestedInput
@@ -8875,6 +8918,7 @@ export namespace Prisma {
     categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -8890,6 +8934,7 @@ export namespace Prisma {
     categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     imageUrl?: NullableJsonNullValueInput | InputJsonValue
     rating?: NullableIntFieldUpdateOperationsInput | number | null
+    urlLocation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }

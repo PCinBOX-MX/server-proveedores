@@ -7,7 +7,7 @@ import bodyParser from "body-parser";
 import routesProducts from "./routes/products.route";
 import routesCategori from "./routes/categori.route";
 import routesMarca from "./routes/marca.route";
-// import { asyncProducts } from "./controllers/products.controller";
+import { asyncProducts } from "./controllers/products.controller";
 import { setupSocket } from "./socket/socket.handler";
 
 dotenv.config({ path: ".env.prod" });
@@ -39,7 +39,7 @@ app.use("/api/v1", routesProducts);
 app.use("/api/v1", routesCategori);
 app.use("/api/v1", routesMarca);
 
-// setInterval(() => asyncProducts(), 30000);
+setInterval(() => asyncProducts(), 30000);
 
 server.listen(process.env.PORT, () => {
   console.log(`Server de proveedor1 running in the port ${process.env.PORT}`);
