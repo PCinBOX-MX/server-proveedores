@@ -1,2 +1,2 @@
-export declare const getDisponibilidad: (url: string) => Promise<number | null | undefined>;
+export {};
 //# sourceMappingURL=services.d.ts.map
