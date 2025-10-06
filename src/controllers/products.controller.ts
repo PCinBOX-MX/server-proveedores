@@ -3,6 +3,7 @@ import { prismaInventario } from "../db/prismaInventario";
 import { prismaPrincipal } from "../db/prismaPrincipal";
 import { processFrontEndData } from "./../services/webhook";
 import { getDisponibilidad } from "./../services/services";
+import imageKit from "./../services/imagekit.service";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
@@ -38,31 +39,25 @@ export const newProduct = async (req: Request, res: Response) => {
       price,
       sku,
       rating,
-      imageUrl,
       categoryId,
       marcaId,
-      categoria1,
-      categoria2,
-      categoria3,
-      codigo,
+      urlLocation,
     } = req.body;
 
-    if (
-      !name ||
-      !price ||
-      !imageUrl ||
-      !categoria1 ||
-      !categoria2 ||
-      !categoria3 ||
-      !codigo
-    ) {
+    if (!name || !price || !urlLocation) {
       return res.status(400).json({
         ok: false,
         message: "Faltan campos por enviar en el body",
       });
     }
 
-    const urlZegucom = `https://www.zegucom.com.mx/producto/${categoria1}/${categoria2}/${categoria3}/${codigo}`;
+    const files = req.files as Express.Multer.File[];
+
+    if (!files || files.length === 0) {
+      return res.status(400).json({ message: "No se enviaron imágenes." });
+    }
+
+    const urlZegucom = `https://www.zegucom.com.mx/producto/${urlLocation}`;
 
     const stockZegucom = await getDisponibilidad(urlZegucom);
 
@@ -73,54 +68,93 @@ export const newProduct = async (req: Request, res: Response) => {
       });
     }
 
-    await prismaInventario.products.create({
+    const slcProductInventario = await prismaInventario.products.findFirst({
+      where: {
+        urlLocation: urlLocation,
+      },
+    });
+
+    if (slcProductInventario) {
+      return res.status(400).json({
+        ok: false,
+        message: `El producto ${name} ya está registrado`,
+      });
+    }
+
+    const normalizedFolder = urlLocation.replace(/^\/+|\/+$/g, "");
+
+    // Subir todas las imágenes a ImageKit dentro de esa carpeta
+    const uploadPromises = files.map((file, index) => {
+      const fileName = `${file.originalname}`;
+
+      return imageKit.upload({
+        file: file.buffer, // buffer del archivo
+        fileName: fileName,
+        folder: normalizedFolder, // folder como "categoria1/categoria2"
+        useUniqueFileName: true,
+      });
+    });
+
+    const uploadResults = await Promise.all(uploadPromises);
+
+    const imageUrls = uploadResults.map((result) => result.url);
+
+    const createProductInventario = await prismaInventario.products.create({
       data: {
         name,
         description,
         stock: stockZegucom!,
         price: Number(price),
         rating: Number(rating),
-        imageUrl: imageUrl,
+        imageUrl: imageUrls,
         categoryId,
         sku: sku,
         marcaId,
+        urlLocation,
       },
     });
 
-    await prismaPrincipal.products.create({
-      data: {
-        name,
-        description,
-        stock: stockZegucom ? stockZegucom : 0,
-        price: Number(price),
-        rating: Number(rating),
-        image_url: imageUrl,
-        categoryId,
-        sku,
-        providerId: 1,
-      },
-    });
+    if (createProductInventario) {
+      await prismaPrincipal.products.create({
+        data: {
+          name,
+          description,
+          stock: stockZegucom ? stockZegucom : 0,
+          price: Number(price),
+          rating: Number(rating),
+          image_url: imageUrls,
+          categoryId,
+          sku,
+          idProductExt:
+            typeof createProductInventario.idProduct == "bigint" ||
+            typeof createProductInventario.idProduct == "number"
+              ? createProductInventario.idProduct.toString()
+              : createProductInventario.idProduct,
+          providerId: 1,
+        },
+      });
 
-    const product = await prismaInventario.products.findMany({
-      include: {
-        reviews: true,
-      },
-    });
+      const product = await prismaInventario.products.findMany({
+        include: {
+          reviews: true,
+        },
+      });
 
-    processFrontEndData(
-      product.map((item) => ({
-        ...item,
-        marcaId: Number(item.marcaId),
-        idProduct: Number(item.idProduct.toString()),
-        categoryId: Number(item.categoryId!.toString()),
-      })),
-      "newProduct"
-    );
+      processFrontEndData(
+        product.map((item) => ({
+          ...item,
+          marcaId: Number(item.marcaId),
+          idProduct: Number(item.idProduct.toString()),
+          categoryId: Number(item.categoryId!.toString()),
+        })),
+        "newProduct"
+      );
 
-    return res.status(200).json({
-      ok: true,
-      message: "Producto registrado",
-    });
+      return res.status(200).json({
+        ok: true,
+        message: "Producto registrado",
+      });
+    }
   } catch (error: any) {
     return res.status(500).json({
       ok: true,
@@ -130,209 +164,109 @@ export const newProduct = async (req: Request, res: Response) => {
   }
 };
 
-// export const asyncProducts = async () => {
-//   try {
-//     const getProducts = await prismaInventario.products.findMany({
-//       include: {
-//         categori: true,
-//         marca: true,
-//       },
-//     });
+export const asyncProducts = async () => {
+  try {
+    const slcProducts = await prismaInventario.products.findMany();
 
-//     if (!getProducts || !Array.isArray(getProducts)) {
-//       console.warn("No hay productos válidos en el archivo JSON.");
-//       return;
-//     }
-//     // Acumuladores para emitir al final
-//     const updatedProductIds: number[] = [];
-//     const newProductIds: number[] = [];
-//     for (const product of getProducts) {
-//       const {
-//         name,
-//         description,
-//         price,
-//         stock,
-//         rating,
-//         imageUrl,
-//         marca,
-//         categori,
-//         sku,
-//       } = product;
-//       // 1. Buscar o crear categoría
-//       let categoryRecord = await prismaPrincipal.categories.findFirst({
-//         where: {
-//           name: categori?.name!,
-//           // providerId: 1,
-//         },
-//       });
-//       if (!categoryRecord) {
-//         categoryRecord = await prismaPrincipal.categories.create({
-//           data: {
-//             name: categori?.name!,
+    if (!slcProducts) {
+      console.log("No hay productos disponibles en el inventario");
+      return;
+    }
 
-//             // providerId: 1,
-//           },
-//         });
-//       }
+    for (let product of slcProducts) {
+      const urlZegucom = `https://www.zegucom.com.mx/producto/${product.urlLocation}`;
 
-//       let marcaRecord = await prismaPrincipal.marca.findFirst({
-//         where: {
-//           name: marca?.name!,
-//         },
-//       });
+      const stockZegucom = await getDisponibilidad(urlZegucom);
 
-//       if (!marcaRecord) {
-//         marcaRecord = await prismaPrincipal.marca.create({
-//           data: {
-//             name: marca?.name!,
-//             description: marca?.description!,
-//           },
-//         });
-//       }
-//       // 2. Buscar si el producto ya existe
-//       let productRecord = await prismaPrincipal.products.findFirst({
-//         where: {
-//           name: name!,
-//           // providerId: 1,
-//         },
-//       });
-//       if (productRecord) {
-//         // 3.1 Actualizar producto existente
-//         //Buscar a la categoria que pertenece
-//         let searchCategory = await prismaPrincipal.categories.findFirst({
-//           where: {
-//             name: categori?.name!,
-//           },
-//         });
-//         productRecord = await prismaPrincipal.products.update({
-//           where: {
-//             idProduct: productRecord.idProduct,
-//           },
-//           data: {
-//             name: name!,
-//             description,
-//             price: price!,
-//             stock: stock!,
-//             rating,
-//             sku: sku!,
-//             image_url: imageUrl!,
-//             // providerId: 1,
-//             categoryId: Number(searchCategory?.idCategorie), //Si aparece 0 es porque no se encontro la categoria
-//           },
-//         });
-//         updatedProductIds.push(Number(productRecord.idProduct));
-//       } else {
-//         // 3.2 Crear producto nuevo
-//         let searchCategory = await prismaPrincipal.categories.findFirst({
-//           where: {
-//             name: categori?.name!,
-//           },
-//         });
-//         productRecord = await prismaPrincipal.products.create({
-//           data: {
-//             name: name!,
-//             description,
-//             price: price!,
-//             stock: stock!,
-//             rating,
-//             sku: sku!,
-//             image_url: imageUrl!,
-//             providerId: 1,
-//             categoryId: Number(searchCategory?.idCategorie),
-//           },
-//         });
-//         newProductIds.push(Number(productRecord.idProduct));
-//       }
-//       // 4. Reseñas: crear o actualizar según date + description + reviewerName
-//       // if (Array.isArray(reviews)) {
-//       //   for (const review of reviews) {
-//       //     const existingReview = await prisma.reviews.findFirst({
-//       //       where: {
-//       //         productId: productRecord.idProduct,
-//       //         reviewerName: review.reviewerName,
-//       //       },
-//       //     });
-//       //     if (!existingReview) {
-//       //       await prisma.reviews.create({
-//       //         data: {
-//       //           productId: productRecord.idProduct,
-//       //           date: review.date,
-//       //           description: review.comment,
-//       //           rating: review.rating,
-//       //           reviewerName: review.reviewerName,
-//       //         },
-//       //       });
-//       //     } else {
-//       //       // Opcional: actualizar si el contenido cambió
-//       //       const needsUpdate =
-//       //         existingReview.rating !== review.rating ||
-//       //         existingReview.description !== review.comment ||
-//       //         existingReview.date!.toISOString() !==
-//       //           new Date(review.date).toISOString();
-//       //       if (needsUpdate) {
-//       //         await prisma.reviews.update({
-//       //           where: {
-//       //             idReview: existingReview.idReview,
-//       //           },
-//       //           data: {
-//       //             rating: review.rating,
-//       //             date: review.date,
-//       //             description: review.comment,
-//       //             reviewerName: review.reviewerName,
-//       //           },
-//       //         });
-//       //       }
-//       //     }
-//       //   }
-//       // }
-//     }
-//     // 🔁 Emitir solo una vez por tipo de operación
-//     if (updatedProductIds.length > 0) {
-//       const updatedProducts = await prismaPrincipal.products.findMany({
-//         where: { idProduct: { in: updatedProductIds } },
-//         include: {
-//           categories: true,
-//           //  reviews: true
-//         },
-//       });
-//       const normalized = normalizeProducts(updatedProducts);
-//       processFrontEndData(normalized, "updateAllProducts");
-//     }
-//     if (newProductIds.length > 0) {
-//       const newProducts = await prismaPrincipal.products.findMany({
-//         where: { idProduct: { in: newProductIds } },
-//         include: {
-//           categories: true,
-//           //  reviews: true
-//         },
-//       });
-//       const normalized = normalizeProducts(newProducts);
-//       processFrontEndData(normalized, "newAllProducts");
-//     }
-//   } catch (error) {
-//     console.error("❌ Error al procesar productos:", error);
-//   }
-// };
+      if (stockZegucom == null || stockZegucom == undefined) {
+        console.log("Producto no localizado en la url de Zegucom");
+        return;
+      }
 
-// function normalizeProducts(products: any[]): any[] {
-//   return products.map((product) => normalizeBigInts(product));
-// }
+      const isEqualsStockProduct = await prismaInventario.products.findFirst({
+        where: {
+          idProduct: product.idProduct,
+        },
+      });
 
-// function normalizeBigInts(obj: any): any {
-//   if (Array.isArray(obj)) {
-//     return obj.map(normalizeBigInts);
-//   } else if (typeof obj === "object" && obj !== null) {
-//     const newObj: any = {};
-//     for (const key in obj) {
-//       const value = obj[key];
-//       if (typeof value === "bigint") {
-//         newObj[key] = Number(value); // o value.toString() si prefieres string
-//       } else {
-//         newObj[key] = normalizeBigInts(value);
-//       }
-//     }
-//     return newObj;
-//   } else {
-//     return obj;
-//   }
-// }
+      if (isEqualsStockProduct?.stock == stockZegucom) {
+        console.log(
+          "Tienen el mismo stock zegucom e inventario pcinbox el producto " +
+            product.name
+        );
+        return;
+      }
+
+      await prismaInventario.products.update({
+        data: {
+          stock: stockZegucom,
+        },
+        where: {
+          idProduct: product.idProduct,
+        },
+      });
+
+      const getAllProduct = await prismaInventario.products.findMany({
+        include: {
+          reviews: true,
+        },
+      });
+
+      processFrontEndData(
+        getAllProduct.map((item) => ({
+          ...item,
+          marcaId: Number(item.marcaId),
+          idProduct: Number(item.idProduct.toString()),
+          categoryId: Number(item.categoryId!.toString()),
+        })),
+        "newProduct"
+      );
+    }
+  } catch (error: any) {}
+};
+
+export const getProduct = async (req: Request, res: Response) => {
+  try {
+    const { idProduct } = req.query;
+
+    if (!idProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: "Parametro idProduct no encontrado",
+      });
+    }
+
+    const findProduct = await prismaInventario.products.findFirst({
+      where: {
+        idProduct: Number(idProduct),
+      },
+      include: {
+        reviews: true,
+      },
+    });
+
+    return res.status(200).json({
+      ok: true,
+      message: "Data de producto",
+      data: {
+        data: {
+          createdAt: findProduct?.createdAt,
+          idProduct: Number(findProduct?.idProduct),
+          description: findProduct?.description,
+          name: findProduct?.name,
+          rating: findProduct?.rating,
+          reviews: findProduct?.reviews,
+          imageUrl: findProduct?.imageUrl,
+          price: findProduct?.price,
+          stock: findProduct?.stock,
+        },
+      },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
