@@ -7,7 +7,7 @@ import imageKit from "./../services/imagekit.service";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
-    const product = await prismaInventario.products.findMany({
+    const product = await prismaPrincipal.products.findMany({
       include: {
         reviews: true,
       },
@@ -15,12 +15,23 @@ export const getAllProduct = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       ok: true,
-      data: product.map((item) => ({
-        ...item,
-        marcaId: Number(item.marcaId),
-        idProduct: Number(item.idProduct.toString()),
-        categoryId: Number(item.categoryId!.toString()),
-      })),
+      data: product.map(
+        (item) =>
+          ({
+            ...item,
+            // marcaId: Number(item.marcaId),
+            imageUrl: item.image_url,
+            providerId: Number(item.providerId),
+            idProduct: Number(item.idProduct.toString()),
+            categoryId: Number(item.categoryId!.toString()),
+            reviews: item.reviews.map((review) => ({
+              ...review,
+              idReview: Number(review.idReview),
+              userId: Number(review.userId),
+              productId: Number(review.productId),
+            })),
+          } as any)
+      ),
     });
   } catch (error: any) {
     return res.status(500).json({
@@ -175,7 +186,7 @@ export const getProduct = async (req: Request, res: Response) => {
       });
     }
 
-    const findProduct = await prismaInventario.products.findFirst({
+    const findProduct = await prismaPrincipal.products.findFirst({
       where: {
         idProduct: Number(idProduct),
       },
@@ -194,8 +205,13 @@ export const getProduct = async (req: Request, res: Response) => {
           description: findProduct?.description,
           name: findProduct?.name,
           rating: findProduct?.rating,
-          reviews: findProduct?.reviews,
-          imageUrl: findProduct?.imageUrl,
+          reviews: findProduct?.reviews.map((review) => ({
+            ...review,
+            productId: Number(review.productId),
+            idReview: Number(review.idReview),
+            userId: Number(review.productId),
+          })),
+          imageUrl: findProduct?.image_url,
           price: findProduct?.price,
           stock: findProduct?.stock,
         },
