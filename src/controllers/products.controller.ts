@@ -2,7 +2,6 @@ import { Request, Response } from "express";
 import { prismaInventario } from "../db/prismaInventario";
 import { prismaPrincipal } from "../db/prismaPrincipal";
 import { processFrontEndData } from "./../services/webhook";
-// import { getDisponibilidad } from "./../services/services";
 import imageKit from "./../services/imagekit.service";
 
 export const getAllProduct = async (req: Request, res: Response) => {
@@ -177,7 +176,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
 
 export const getProduct = async (req: Request, res: Response) => {
   try {
-    const { idProduct } = req.query;
+    const { idProduct } = req.params;
 
     if (!idProduct) {
       return res.status(400).json({
