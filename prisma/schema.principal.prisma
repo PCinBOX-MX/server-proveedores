@@ -5,26 +5,27 @@ generator client {
 
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_URL")
+  url      = env("DATABASE_PRINCIPAL_URL")
 }
 
 model addresses {
-  idAddress  BigInt    @id @default(autoincrement())
+  idAddress  BigInt      @id @default(autoincrement())
   userId     BigInt
-  street     String?   @db.VarChar(255)
-  noExt      String    @db.VarChar(10)
-  noInt      String?   @db.VarChar(10)
-  cologne    String?   @db.VarChar(100)
-  city       String?   @db.VarChar(100)
-  state      String?   @db.VarChar(100)
-  country    String?   @db.VarChar(100)
-  postalCode String?   @db.VarChar(10)
-  phone1     String?   @db.VarChar(100)
-  phone2     String?   @db.VarChar(100)
-  createdAt  DateTime? @default(now()) @db.DateTime(0)
-  updatedAt  DateTime? @default(now()) @db.DateTime(0)
-  active     Int?      @default(1) @db.TinyInt
-  users      users     @relation(fields: [userId], references: [idUser], onDelete: Cascade, onUpdate: NoAction, map: "addresses_ibfk_1")
+  street     String?     @db.VarChar(255)
+  noExt      String      @db.VarChar(10)
+  noInt      String?     @db.VarChar(10)
+  cologne    String?     @db.VarChar(100)
+  city       String?     @db.VarChar(100)
+  state      String?     @db.VarChar(100)
+  country    String?     @db.VarChar(100)
+  postalCode String?     @db.VarChar(10)
+  phone1     String?     @db.VarChar(100)
+  phone2     String?     @db.VarChar(100)
+  createdAt  DateTime?   @default(now()) @db.DateTime(0)
+  updatedAt  DateTime?   @default(now()) @db.DateTime(0)
+  active     Int?        @default(1) @db.TinyInt
+  users      users       @relation(fields: [userId], references: [idUser], onDelete: Cascade, onUpdate: NoAction, map: "addresses_ibfk_1")
+  shipments  shipments[]
 
   @@index([userId], map: "userId")
 }
@@ -207,11 +208,13 @@ model order {
   totalAmount           Decimal                @db.Decimal(10, 2)
   stripePaymentIntentId String?                @db.VarChar(255)
   status                order_status?
+  paidAtOxxo            Int?
   shipping_method       order_shipping_method?
   pay_method            order_pay_method?
   oxxo_reference        String?                @db.VarChar(255)
   gatewayPaymentId      String?                @db.VarChar(255)
   createdAt             DateTime?              @db.DateTime(0)
+  updatedAt             DateTime?              @db.DateTime(0)
   users                 users                  @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_order")
   refunds               refunds[]
   sales                 sales[]
@@ -221,15 +224,20 @@ model order {
 }
 
 model shipments {
-  idShipment     BigInt    @id @default(autoincrement())
+  idShipment     BigInt            @id @default(autoincrement())
   orderId        BigInt?
-  trackingNumber String?   @db.VarChar(255)
-  lastStatus     String?   @db.VarChar(255)
-  lastLocation   String?   @db.VarChar(255)
-  lastUpdated    DateTime? @db.DateTime(0)
-  order          order?    @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_id_shipments")
+  addressId      BigInt
+  trackingNumber String?           @db.VarChar(255)
+  lastStatus     String?           @db.VarChar(255)
+  lastLocation   String?           @db.VarChar(255)
+  lastUpdated    DateTime?         @db.DateTime(0)
+  status         shipments_status?
+  createdAt      DateTime?         @db.DateTime(0)
+  order          order?            @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_id_shipments")
+  addresses      addresses         @relation(fields: [addressId], references: [idAddress], onDelete: NoAction, onUpdate: NoAction, map: "fn_addressId_shipments")
 
   @@index([orderId], map: "fk_order_id_shipments_idx")
+  @@index([addressId], map: "db_address_id_shipments_idx")
 }
 
 model refunds {
@@ -303,13 +311,6 @@ enum billing_country {
   M_xico @map("México")
 }
 
-enum order_shipping_method {
-  sucursal
-  paqueteexpress
-  dhl
-  estafeta
-}
-
 enum transfers_status {
   initiated
   pending
@@ -347,4 +348,19 @@ enum order_pay_method {
   tarjeta_de_debito
   transferencia_bancaria
   tarjeta_sucursal
+}
+
+enum order_shipping_method {
+  sucursal
+  paqueteexpress
+  dhl
+  estafeta
+  envioLeon
+}
+
+enum shipments_status {
+  entregado
+  cancelado
+  enviado
+  procesando
 }
