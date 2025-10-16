@@ -41,138 +41,100 @@ export const getAllProduct = async (req: Request, res: Response) => {
   }
 };
 
-// export const newProduct = async (req: Request, res: Response) => {
-//   try {
-//     const {
-//       name,
-//       description,
-//       price,
-//       sku,
-//       rating,
-//       categoryId,
-//       marcaId,
-//       urlLocation,
-//     } = req.body;
+export const newProduct = async (req: Request, res: Response) => {
+  try {
+    const {
+      name,
+      description,
+      price,
+      sku,
+      rating,
+      categoryId,
+      marcaId,
+      providerId,
+      urlLocation,
+      stock,
+      id,
+    } = req.body;
 
-//     if (!name || !price || !urlLocation) {
-//       return res.status(400).json({
-//         ok: false,
-//         message: "Faltan campos por enviar en el body",
-//       });
-//     }
+    if (!name || !price || !urlLocation) {
+      return res.status(400).json({
+        ok: false,
+        message: "Faltan campos por enviar en el body",
+      });
+    }
 
-//     const files = req.files as Express.Multer.File[];
+    const files = req.files as Express.Multer.File[];
 
-//     if (!files || files.length === 0) {
-//       return res.status(400).json({ message: "No se enviaron imágenes." });
-//     }
+    if (!files || files.length === 0) {
+      return res.status(400).json({ message: "No se enviaron imágenes." });
+    }
 
-//     const urlZegucom = `https://www.zegucom.com.mx/producto/${urlLocation}`;
+    //Verificar si ya existe el producto
+    const isExistProduct = await prismaPrincipal.products.findFirst({
+      where: {
+        idProductExt: id,
+      },
+    });
 
-//    // const stockZegucom = await getDisponibilidad(urlZegucom);
+    if (isExistProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: "Ya existe el producto " + name + " en el sistema",
+      });
+    }
 
-//     if (stockZegucom == null || stockZegucom == undefined) {
-//       return res.status(400).json({
-//         ok: false,
-//         message: "Producto no localizado en la url de Zegucom",
-//       });
-//     }
+    //Verificar si ya existe la categoria
+    const isExisteCategory = await prismaPrincipal.categories.findFirst({
+      where: {
+        idCategorie: categoryId, //Debe cambiarse al idCategorieExt,
+        providerId: providerId,
+      },
+    });
 
-//     const slcProductInventario = await prismaInventario.products.findFirst({
-//       where: {
-//         urlLocation: urlLocation,
-//       },
-//     });
+    if (!isExisteCategory) {
+      //en caso de que no exista insertar la categoria
+    }
 
-//     if (slcProductInventario) {
-//       return res.status(400).json({
-//         ok: false,
-//         message: `El producto ${name} ya está registrado`,
-//       });
-//     }
+    //Verificar si existe la marca
+    const isExisteMarca = await prismaPrincipal.marca.findFirst({
+      where: {
+        idMarca: marcaId, //Debe cambiarse al idMarcaExt.
+        //Agregar columna de providerId en la tabla marca
+      },
+    });
 
-//     const normalizedFolder = urlLocation.replace(/^\/+|\/+$/g, "");
+    if (isExistProduct) {
+      //En caso de que no exista se debe de insertar
+    }
 
-//     // Subir todas las imágenes a ImageKit dentro de esa carpeta
-//     const uploadPromises = files.map((file, index) => {
-//       const fileName = `${file.originalname}`;
+    await prismaPrincipal.products.create({
+      data: {
+        name,
+        price,
+        stock,
+        categoryId,
+        //  image_url: files,
+        idProductExt: id,
+        rating,
+        sku,
+        description,
+        image_url: [],
+        providerId,
+      },
+    });
 
-//       return imageKit.upload({
-//         file: file.buffer, // buffer del archivo
-//         fileName: fileName,
-//         folder: normalizedFolder, // folder como "categoria1/categoria2"
-//         useUniqueFileName: true,
-//       });
-//     });
+    //Mandar socket global con el evento newProduct
 
-//     const uploadResults = await Promise.all(uploadPromises);
-
-//     const imageUrls = uploadResults.map((result) => result.url);
-
-//     const createProductInventario = await prismaInventario.products.create({
-//       data: {
-//         name,
-//         description,
-//         stock: stockZegucom!,
-//         price: Number(price),
-//         rating: Number(rating),
-//         imageUrl: imageUrls,
-//         categoryId,
-//         sku: sku,
-//         marcaId,
-//         urlLocation,
-//       },
-//     });
-
-//     if (createProductInventario) {
-//       await prismaPrincipal.products.create({
-//         data: {
-//           name,
-//           description,
-//           stock: stockZegucom ? stockZegucom : 0,
-//           price: Number(price),
-//           rating: Number(rating),
-//           image_url: imageUrls,
-//           categoryId,
-//           sku,
-//           idProductExt:
-//             typeof createProductInventario.idProduct == "bigint" ||
-//             typeof createProductInventario.idProduct == "number"
-//               ? createProductInventario.idProduct.toString()
-//               : createProductInventario.idProduct,
-//           providerId: 1,
-//         },
-//       });
-
-//       const product = await prismaInventario.products.findMany({
-//         include: {
-//           reviews: true,
-//         },
-//       });
-
-//       processFrontEndData(
-//         product.map((item) => ({
-//           ...item,
-//           marcaId: Number(item.marcaId),
-//           idProduct: Number(item.idProduct.toString()),
-//           categoryId: Number(item.categoryId!.toString()),
-//         })),
-//         "newProduct"
-//       );
-
-//       return res.status(200).json({
-//         ok: true,
-//         message: "Producto registrado",
-//       });
-//     }
-//   } catch (error: any) {
-//     return res.status(500).json({
-//       ok: true,
-//       message: "Error interno del servidor",
-//       error: error.message,
-//     });
-//   }
-// };
+    //Responder con res.json(200)
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: true,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
 
 export const getProduct = async (req: Request, res: Response) => {
   try {
