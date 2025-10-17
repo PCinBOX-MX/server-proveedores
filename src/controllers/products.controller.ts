@@ -52,12 +52,12 @@ export const newProduct = async (req: Request, res: Response) => {
       categoryId,
       marcaId,
       providerId,
-      urlLocation,
+      // urlLocation,
       stock,
       id,
     } = req.body;
 
-    if (!name || !price || !urlLocation) {
+    if (!name || !price) {
       return res.status(400).json({
         ok: false,
         message: "Faltan campos por enviar en el body",
@@ -70,50 +70,50 @@ export const newProduct = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
-    //Verificar si ya existe el producto
-    const isExistProduct = await prismaPrincipal.products.findFirst({
-      where: {
-        idProductExt: id,
-      },
-    });
+    // //Verificar si ya existe el producto
+    // const isExistProduct = await prismaPrincipal.products.findFirst({
+    //   where: {
+    //     idProductExt: id,
+    //   },
+    // });
 
-    if (isExistProduct) {
-      return res.status(400).json({
-        ok: false,
-        message: "Ya existe el producto " + name + " en el sistema",
-      });
-    }
+    // if (isExistProduct) {
+    //   return res.status(400).json({
+    //     ok: false,
+    //     message: "Ya existe el producto " + name + " en el sistema",
+    //   });
+    // }
 
-    //Verificar si ya existe la categoria
-    const isExisteCategory = await prismaPrincipal.categories.findFirst({
-      where: {
-        idCategorie: categoryId, //Debe cambiarse al idCategorieExt,
-        providerId: providerId,
-      },
-    });
+    // //Verificar si ya existe la categoria
+    // const isExisteCategory = await prismaPrincipal.categories.findFirst({
+    //   where: {
+    //     idCategorie: categoryId, //Debe cambiarse al idCategorieExt,
+    //     providerId: providerId,
+    //   },
+    // });
 
-    if (!isExisteCategory) {
-      //en caso de que no exista insertar la categoria
-    }
+    // if (!isExisteCategory) {
+    //   //en caso de que no exista insertar la categoria
+    // }
 
-    //Verificar si existe la marca
-    const isExisteMarca = await prismaPrincipal.marca.findFirst({
-      where: {
-        idMarca: marcaId, //Debe cambiarse al idMarcaExt.
-        //Agregar columna de providerId en la tabla marca
-      },
-    });
+    // //Verificar si existe la marca
+    // const isExisteMarca = await prismaPrincipal.marca.findFirst({
+    //   where: {
+    //     idMarca: marcaId, //Debe cambiarse al idMarcaExt.
+    //     //Agregar columna de providerId en la tabla marca
+    //   },
+    // });
 
-    if (isExistProduct) {
-      //En caso de que no exista se debe de insertar
-    }
+    // if (isExistProduct) {
+    //   //En caso de que no exista se debe de insertar
+    // }
 
     await prismaPrincipal.products.create({
       data: {
         name,
         price,
-        stock,
-        categoryId,
+        stock: Number(stock),
+        categoryId: Number(categoryId),
         //  image_url: files,
         idProductExt: id,
         rating,

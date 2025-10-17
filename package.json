@@ -9,6 +9,7 @@
     "db:principal": "npx prisma db pull --schema=prisma/schema.principal.prisma",
     "db:inventario": "npx prisma db pull --schema=prisma/schema.inventario.prisma",
     "dev": "npx kill-port 8001 && dotenv -e .env.local nodemon src/server.ts",
+    "dev:prod": "npx kill-port 8001 && dotenv -e .env.prod nodemon src/server.ts",
     "build:principal": "npx prisma generate --schema=prisma/schema.principal.prisma && npx tsc",
     "build:inventario": "npx prisma generate --schema=prisma/schema.inventario.prisma && npx tsc",
     "preinstall": "npm config set ignore-scripts false",
