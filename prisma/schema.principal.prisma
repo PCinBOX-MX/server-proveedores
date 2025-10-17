@@ -226,7 +226,7 @@ model order {
 model shipments {
   idShipment     BigInt            @id @default(autoincrement())
   orderId        BigInt?
-  addressId      BigInt
+  addressId      BigInt?
   trackingNumber String?           @db.VarChar(255)
   lastStatus     String?           @db.VarChar(255)
   lastLocation   String?           @db.VarChar(255)
@@ -234,7 +234,7 @@ model shipments {
   status         shipments_status?
   createdAt      DateTime?         @db.DateTime(0)
   order          order?            @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_id_shipments")
-  addresses      addresses         @relation(fields: [addressId], references: [idAddress], onDelete: NoAction, onUpdate: NoAction, map: "fn_addressId_shipments")
+  addresses      addresses?        @relation(fields: [addressId], references: [idAddress], onDelete: NoAction, onUpdate: NoAction, map: "fn_addressId_shipments")
 
   @@index([orderId], map: "fk_order_id_shipments_idx")
   @@index([addressId], map: "db_address_id_shipments_idx")
