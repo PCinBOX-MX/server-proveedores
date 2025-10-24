@@ -1,5 +1,6 @@
 generator client {
   provider      = "prisma-client-js"
+  output        = "../generated/prisma-principal"
   binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
@@ -173,6 +174,7 @@ model reviews {
   idReview     BigInt    @id @default(autoincrement())
   productId    BigInt
   rating       Float?
+  title        String?   @db.VarChar(255)
   description  String?   @db.VarChar(255)
   date         DateTime? @db.DateTime(0)
   reviewerName String?   @db.VarChar(100)
@@ -341,15 +343,6 @@ enum sales_status {
   cancelled
 }
 
-enum order_pay_method {
-  oxxo
-  efectivo_sucursal
-  tarjeta_de_credito
-  tarjeta_de_debito
-  transferencia_bancaria
-  tarjeta_sucursal
-}
-
 enum order_shipping_method {
   sucursal
   paqueteexpress
@@ -363,4 +356,14 @@ enum shipments_status {
   cancelado
   enviado
   procesando
+}
+
+enum order_pay_method {
+  oxxo
+  efectivo_sucursal
+  tarjeta_de_credito
+  tarjeta_de_debito
+  transferencia_bancaria
+  tarjeta_sucursal
+  mercadopago
 }

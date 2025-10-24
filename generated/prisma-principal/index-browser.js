@@ -204,19 +204,6 @@ exports.Prisma.FavoritesScalarFieldEnum = {
   active: 'active'
 };
 
-exports.Prisma.OrderScalarFieldEnum = {
-  idOrder: 'idOrder',
-  userId: 'userId',
-  totalAmount: 'totalAmount',
-  stripePaymentIntentId: 'stripePaymentIntentId',
-  status: 'status',
-  shipping_method: 'shipping_method',
-  pay_method: 'pay_method',
-  oxxo_reference: 'oxxo_reference',
-  gatewayPaymentId: 'gatewayPaymentId',
-  createdAt: 'createdAt'
-};
-
 exports.Prisma.ProductsScalarFieldEnum = {
   idProduct: 'idProduct',
   idProductExt: 'idProductExt',
@@ -240,17 +227,6 @@ exports.Prisma.ProvidersScalarFieldEnum = {
   address: 'address'
 };
 
-exports.Prisma.RefundsScalarFieldEnum = {
-  idRefund: 'idRefund',
-  orderId: 'orderId',
-  amount: 'amount',
-  reason: 'reason',
-  status: 'status',
-  gatewayRefundId: 'gatewayRefundId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
 exports.Prisma.ResetpasswordScalarFieldEnum = {
   idResetPassword: 'idResetPassword',
   idUser: 'idUser',
@@ -264,29 +240,11 @@ exports.Prisma.ReviewsScalarFieldEnum = {
   idReview: 'idReview',
   productId: 'productId',
   rating: 'rating',
+  title: 'title',
   description: 'description',
   date: 'date',
   reviewerName: 'reviewerName',
   userId: 'userId'
-};
-
-exports.Prisma.ShipmentsScalarFieldEnum = {
-  idShipment: 'idShipment',
-  orderId: 'orderId',
-  trackingNumber: 'trackingNumber',
-  lastStatus: 'lastStatus',
-  lastLocation: 'lastLocation',
-  lastUpdated: 'lastUpdated'
-};
-
-exports.Prisma.TransfersScalarFieldEnum = {
-  idTransfer: 'idTransfer',
-  amount: 'amount',
-  currency: 'currency',
-  status: 'status',
-  gatewayTransferId: 'gatewayTransferId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.UsersScalarFieldEnum = {
@@ -298,6 +256,54 @@ exports.Prisma.UsersScalarFieldEnum = {
   role: 'role',
   customerId: 'customerId',
   createdAT: 'createdAT'
+};
+
+exports.Prisma.OrderScalarFieldEnum = {
+  idOrder: 'idOrder',
+  userId: 'userId',
+  totalAmount: 'totalAmount',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  status: 'status',
+  paidAtOxxo: 'paidAtOxxo',
+  shipping_method: 'shipping_method',
+  pay_method: 'pay_method',
+  oxxo_reference: 'oxxo_reference',
+  gatewayPaymentId: 'gatewayPaymentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ShipmentsScalarFieldEnum = {
+  idShipment: 'idShipment',
+  orderId: 'orderId',
+  addressId: 'addressId',
+  trackingNumber: 'trackingNumber',
+  lastStatus: 'lastStatus',
+  lastLocation: 'lastLocation',
+  lastUpdated: 'lastUpdated',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.RefundsScalarFieldEnum = {
+  idRefund: 'idRefund',
+  orderId: 'orderId',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  gatewayRefundId: 'gatewayRefundId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TransfersScalarFieldEnum = {
+  idTransfer: 'idTransfer',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  gatewayTransferId: 'gatewayTransferId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.MarcaScalarFieldEnum = {
@@ -371,12 +377,6 @@ exports.Prisma.categoriesOrderByRelevanceFieldEnum = {
   name: 'name'
 };
 
-exports.Prisma.orderOrderByRelevanceFieldEnum = {
-  stripePaymentIntentId: 'stripePaymentIntentId',
-  oxxo_reference: 'oxxo_reference',
-  gatewayPaymentId: 'gatewayPaymentId'
-};
-
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
@@ -402,30 +402,15 @@ exports.Prisma.providersOrderByRelevanceFieldEnum = {
   address: 'address'
 };
 
-exports.Prisma.refundsOrderByRelevanceFieldEnum = {
-  reason: 'reason',
-  gatewayRefundId: 'gatewayRefundId'
-};
-
 exports.Prisma.resetpasswordOrderByRelevanceFieldEnum = {
   refreshToken: 'refreshToken',
   expiryToken: 'expiryToken'
 };
 
 exports.Prisma.reviewsOrderByRelevanceFieldEnum = {
+  title: 'title',
   description: 'description',
   reviewerName: 'reviewerName'
-};
-
-exports.Prisma.shipmentsOrderByRelevanceFieldEnum = {
-  trackingNumber: 'trackingNumber',
-  lastStatus: 'lastStatus',
-  lastLocation: 'lastLocation'
-};
-
-exports.Prisma.transfersOrderByRelevanceFieldEnum = {
-  currency: 'currency',
-  gatewayTransferId: 'gatewayTransferId'
 };
 
 exports.Prisma.usersOrderByRelevanceFieldEnum = {
@@ -434,6 +419,28 @@ exports.Prisma.usersOrderByRelevanceFieldEnum = {
   email: 'email',
   password: 'password',
   customerId: 'customerId'
+};
+
+exports.Prisma.orderOrderByRelevanceFieldEnum = {
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  oxxo_reference: 'oxxo_reference',
+  gatewayPaymentId: 'gatewayPaymentId'
+};
+
+exports.Prisma.shipmentsOrderByRelevanceFieldEnum = {
+  trackingNumber: 'trackingNumber',
+  lastStatus: 'lastStatus',
+  lastLocation: 'lastLocation'
+};
+
+exports.Prisma.refundsOrderByRelevanceFieldEnum = {
+  reason: 'reason',
+  gatewayRefundId: 'gatewayRefundId'
+};
+
+exports.Prisma.transfersOrderByRelevanceFieldEnum = {
+  currency: 'currency',
+  gatewayTransferId: 'gatewayTransferId'
 };
 
 exports.Prisma.marcaOrderByRelevanceFieldEnum = {
@@ -457,6 +464,12 @@ exports.carts_status = exports.$Enums.carts_status = {
   completed: 'completed'
 };
 
+exports.users_role = exports.$Enums.users_role = {
+  customer: 'customer',
+  provider: 'provider',
+  admin: 'admin'
+};
+
 exports.order_status = exports.$Enums.order_status = {
   paid: 'paid',
   pending: 'pending',
@@ -471,7 +484,8 @@ exports.order_shipping_method = exports.$Enums.order_shipping_method = {
   sucursal: 'sucursal',
   paqueteexpress: 'paqueteexpress',
   dhl: 'dhl',
-  estafeta: 'estafeta'
+  estafeta: 'estafeta',
+  envioLeon: 'envioLeon'
 };
 
 exports.order_pay_method = exports.$Enums.order_pay_method = {
@@ -479,7 +493,16 @@ exports.order_pay_method = exports.$Enums.order_pay_method = {
   efectivo_sucursal: 'efectivo_sucursal',
   tarjeta_de_credito: 'tarjeta_de_credito',
   tarjeta_de_debito: 'tarjeta_de_debito',
-  transferencia_bancaria: 'transferencia_bancaria'
+  transferencia_bancaria: 'transferencia_bancaria',
+  tarjeta_sucursal: 'tarjeta_sucursal',
+  mercadopago: 'mercadopago'
+};
+
+exports.shipments_status = exports.$Enums.shipments_status = {
+  entregado: 'entregado',
+  cancelado: 'cancelado',
+  enviado: 'enviado',
+  procesando: 'procesando'
 };
 
 exports.refunds_status = exports.$Enums.refunds_status = {
@@ -493,12 +516,6 @@ exports.transfers_status = exports.$Enums.transfers_status = {
   pending: 'pending',
   succeeded: 'succeeded',
   failed: 'failed'
-};
-
-exports.users_role = exports.$Enums.users_role = {
-  customer: 'customer',
-  provider: 'provider',
-  admin: 'admin'
 };
 
 exports.sales_status = exports.$Enums.sales_status = {
@@ -517,15 +534,15 @@ exports.Prisma.ModelName = {
   categories: 'categories',
   changepassword: 'changepassword',
   favorites: 'favorites',
-  order: 'order',
   products: 'products',
   providers: 'providers',
-  refunds: 'refunds',
   resetpassword: 'resetpassword',
   reviews: 'reviews',
-  shipments: 'shipments',
-  transfers: 'transfers',
   users: 'users',
+  order: 'order',
+  shipments: 'shipments',
+  refunds: 'refunds',
+  transfers: 'transfers',
   marca: 'marca',
   sales: 'sales'
 };

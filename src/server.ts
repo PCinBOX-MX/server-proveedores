@@ -58,5 +58,5 @@ app.use("/api/v1", [
 // setInterval(() => asyncProducts(), 30000);
 
 server.listen(process.env.PORT, () => {
-  console.log(`Server de proveedor1 running in the port ${process.env.PORT}`);
+  console.log(`Server de proveedor running in the port ${process.env.PORT}`);
 });

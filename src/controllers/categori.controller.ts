@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import { prismaInventario } from "../db/prismaInventario";
+import { prismaPrincipal } from "../db/prismaPrincipal";
+
 import { processFrontEndData } from "./../services/webhook";
 
 export const newCategori = async (req: Request, res: Response) => {
@@ -42,6 +44,30 @@ export const newCategori = async (req: Request, res: Response) => {
         data: allCategori.map((ca: any) => ({
           ...ca,
           idCategori: Number(ca.idCategori),
+        })),
+      },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
+export const getAllCategoriPrincipal = async (req: Request, res: Response) => {
+  try {
+    const recordCategori = await prismaPrincipal.categories.findMany();
+
+    return res.status(200).json({
+      ok: true,
+      message: "OK!",
+      data: {
+        data: recordCategori.map((categori) => ({
+          ...categori,
+          idCategorie: Number(categori.idCategorie),
+          providerId: Number(categori.providerId),
         })),
       },
     });
