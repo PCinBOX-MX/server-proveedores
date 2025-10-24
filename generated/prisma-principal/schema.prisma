@@ -10,22 +10,23 @@ datasource db {
 }
 
 model addresses {
-  idAddress  BigInt    @id @default(autoincrement())
+  idAddress  BigInt      @id @default(autoincrement())
   userId     BigInt
-  street     String?   @db.VarChar(255)
-  noExt      String    @db.VarChar(10)
-  noInt      String?   @db.VarChar(10)
-  cologne    String?   @db.VarChar(100)
-  city       String?   @db.VarChar(100)
-  state      String?   @db.VarChar(100)
-  country    String?   @db.VarChar(100)
-  postalCode String?   @db.VarChar(10)
-  phone1     String?   @db.VarChar(100)
-  phone2     String?   @db.VarChar(100)
-  createdAt  DateTime? @default(now()) @db.DateTime(0)
-  updatedAt  DateTime? @default(now()) @db.DateTime(0)
-  active     Int?      @default(1) @db.TinyInt
-  users      users     @relation(fields: [userId], references: [idUser], onDelete: Cascade, onUpdate: NoAction, map: "addresses_ibfk_1")
+  street     String?     @db.VarChar(255)
+  noExt      String      @db.VarChar(10)
+  noInt      String?     @db.VarChar(10)
+  cologne    String?     @db.VarChar(100)
+  city       String?     @db.VarChar(100)
+  state      String?     @db.VarChar(100)
+  country    String?     @db.VarChar(100)
+  postalCode String?     @db.VarChar(10)
+  phone1     String?     @db.VarChar(100)
+  phone2     String?     @db.VarChar(100)
+  createdAt  DateTime?   @default(now()) @db.DateTime(0)
+  updatedAt  DateTime?   @default(now()) @db.DateTime(0)
+  active     Int?        @default(1) @db.TinyInt
+  users      users       @relation(fields: [userId], references: [idUser], onDelete: Cascade, onUpdate: NoAction, map: "addresses_ibfk_1")
+  shipments  shipments[]
 
   @@index([userId], map: "userId")
 }
@@ -123,25 +124,6 @@ model favorites {
   @@index([userId], map: "userId")
 }
 
-model order {
-  idOrder               BigInt                 @id @default(autoincrement())
-  userId                BigInt
-  totalAmount           Decimal                @db.Decimal(10, 2)
-  stripePaymentIntentId String?                @db.VarChar(255)
-  status                order_status?
-  shipping_method       order_shipping_method?
-  pay_method            order_pay_method?
-  oxxo_reference        String?                @db.VarChar(255)
-  gatewayPaymentId      String?                @db.VarChar(255)
-  createdAt             DateTime?              @db.DateTime(0)
-  users                 users                  @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_order")
-  refunds               refunds[]
-  sales                 sales[]
-  shipments             shipments[]
-
-  @@index([userId], map: "fk_userId_order_idx")
-}
-
 model products {
   idProduct    BigInt       @id @default(autoincrement())
   idProductExt String?      @db.VarChar(255)
@@ -176,20 +158,6 @@ model providers {
   products     products[]
 }
 
-model refunds {
-  idRefund        BigInt          @id @default(autoincrement())
-  orderId         BigInt?
-  amount          Int?
-  reason          String?         @db.VarChar(255)
-  status          refunds_status?
-  gatewayRefundId String?         @db.VarChar(255)
-  createdAt       DateTime?       @default(now()) @db.DateTime(0)
-  updatedAt       DateTime?       @db.DateTime(0)
-  order           order?          @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "refunds_ibfk_1")
-
-  @@index([orderId], map: "orderId")
-}
-
 model resetpassword {
   idResetPassword BigInt    @id @default(autoincrement())
   idUser          BigInt
@@ -206,6 +174,7 @@ model reviews {
   idReview     BigInt    @id @default(autoincrement())
   productId    BigInt
   rating       Float?
+  title        String?   @db.VarChar(255)
   description  String?   @db.VarChar(255)
   date         DateTime? @db.DateTime(0)
   reviewerName String?   @db.VarChar(100)
@@ -213,28 +182,6 @@ model reviews {
   products     products  @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "reviews_ibfk_1")
 
   @@index([productId], map: "productId")
-}
-
-model shipments {
-  idShipment     BigInt    @id @default(autoincrement())
-  orderId        BigInt?
-  trackingNumber String?   @db.VarChar(255)
-  lastStatus     String?   @db.VarChar(255)
-  lastLocation   String?   @db.VarChar(255)
-  lastUpdated    DateTime? @db.DateTime(0)
-  order          order?    @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_id_shipments")
-
-  @@index([orderId], map: "fk_order_id_shipments_idx")
-}
-
-model transfers {
-  idTransfer        BigInt            @id @default(autoincrement())
-  amount            Int?
-  currency          String?           @db.VarChar(50)
-  status            transfers_status?
-  gatewayTransferId String?           @db.VarChar(255)
-  createdAt         DateTime?         @default(now()) @db.DateTime(0)
-  updatedAt         DateTime?         @db.DateTime(0)
 }
 
 model users {
@@ -255,6 +202,68 @@ model users {
   order          order[]
   resetpassword  resetpassword[]
   sales          sales[]
+}
+
+model order {
+  idOrder               BigInt                 @id @default(autoincrement())
+  userId                BigInt
+  totalAmount           Decimal                @db.Decimal(10, 2)
+  stripePaymentIntentId String?                @db.VarChar(255)
+  status                order_status?
+  paidAtOxxo            Int?
+  shipping_method       order_shipping_method?
+  pay_method            order_pay_method?
+  oxxo_reference        String?                @db.VarChar(255)
+  gatewayPaymentId      String?                @db.VarChar(255)
+  createdAt             DateTime?              @db.DateTime(0)
+  updatedAt             DateTime?              @db.DateTime(0)
+  users                 users                  @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_order")
+  refunds               refunds[]
+  sales                 sales[]
+  shipments             shipments[]
+
+  @@index([userId], map: "fk_userId_order_idx")
+}
+
+model shipments {
+  idShipment     BigInt            @id @default(autoincrement())
+  orderId        BigInt?
+  addressId      BigInt?
+  trackingNumber String?           @db.VarChar(255)
+  lastStatus     String?           @db.VarChar(255)
+  lastLocation   String?           @db.VarChar(255)
+  lastUpdated    DateTime?         @db.DateTime(0)
+  status         shipments_status?
+  createdAt      DateTime?         @db.DateTime(0)
+  order          order?            @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_order_id_shipments")
+  addresses      addresses?        @relation(fields: [addressId], references: [idAddress], onDelete: NoAction, onUpdate: NoAction, map: "fn_addressId_shipments")
+
+  @@index([orderId], map: "fk_order_id_shipments_idx")
+  @@index([addressId], map: "db_address_id_shipments_idx")
+}
+
+model refunds {
+  idRefund        BigInt          @id @default(autoincrement())
+  orderId         BigInt?
+  amount          Int?
+  reason          String?         @db.VarChar(255)
+  status          refunds_status?
+  gatewayRefundId String?         @db.VarChar(255)
+  createdAt       DateTime?       @default(now()) @db.DateTime(0)
+  updatedAt       DateTime?       @db.DateTime(0)
+  order           order?          @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "refunds_ibfk_1")
+
+  @@index([orderId], map: "orderId")
+}
+
+model transfers {
+  idTransfer        BigInt            @id @default(autoincrement())
+  amount            Int?
+  currency          String?           @db.VarChar(50)
+  status            transfers_status?
+  gatewayTransferId String?           @db.VarChar(255)
+  createdAt         DateTime?         @default(now()) @db.DateTime(0)
+  updatedAt         DateTime?         @db.DateTime(0)
 }
 
 model marca {
@@ -287,36 +296,6 @@ enum carts_status {
   completed
 }
 
-enum transfers_status {
-  initiated
-  pending
-  succeeded
-  failed
-}
-
-enum order_status {
-  paid
-  pending
-  payment_pending
-  cancelled
-  rejected
-  refunded
-  charged_back
-}
-
-enum refunds_status {
-  succeeded
-  pending
-  failed
-}
-
-enum order_shipping_method {
-  sucursal
-  paqueteexpress
-  dhl
-  estafeta
-}
-
 enum users_role {
   customer
   provider
@@ -330,16 +309,31 @@ enum billing_methodPay {
   Transferencia_Bancaria @map("Transferencia Bancaria")
 }
 
-enum order_pay_method {
-  oxxo
-  efectivo_sucursal
-  tarjeta_de_credito
-  tarjeta_de_debito
-  transferencia_bancaria
-}
-
 enum billing_country {
   M_xico @map("México")
+}
+
+enum transfers_status {
+  initiated
+  pending
+  succeeded
+  failed
+}
+
+enum refunds_status {
+  succeeded
+  pending
+  failed
+}
+
+enum order_status {
+  paid
+  pending
+  payment_pending
+  cancelled
+  rejected
+  refunded
+  charged_back
 }
 
 enum sales_status {
@@ -347,4 +341,29 @@ enum sales_status {
   pending
   failed
   cancelled
+}
+
+enum order_shipping_method {
+  sucursal
+  paqueteexpress
+  dhl
+  estafeta
+  envioLeon
+}
+
+enum shipments_status {
+  entregado
+  cancelado
+  enviado
+  procesando
+}
+
+enum order_pay_method {
+  oxxo
+  efectivo_sucursal
+  tarjeta_de_credito
+  tarjeta_de_debito
+  transferencia_bancaria
+  tarjeta_sucursal
+  mercadopago
 }

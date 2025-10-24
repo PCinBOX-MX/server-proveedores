@@ -54,11 +54,6 @@ export type changepassword = $Result.DefaultSelection<Prisma.$changepasswordPayl
  */
 export type favorites = $Result.DefaultSelection<Prisma.$favoritesPayload>
 /**
- * Model order
- * 
- */
-export type order = $Result.DefaultSelection<Prisma.$orderPayload>
-/**
  * Model products
  * 
  */
@@ -68,11 +63,6 @@ export type products = $Result.DefaultSelection<Prisma.$productsPayload>
  * 
  */
 export type providers = $Result.DefaultSelection<Prisma.$providersPayload>
-/**
- * Model refunds
- * 
- */
-export type refunds = $Result.DefaultSelection<Prisma.$refundsPayload>
 /**
  * Model resetpassword
  * 
@@ -84,20 +74,30 @@ export type resetpassword = $Result.DefaultSelection<Prisma.$resetpasswordPayloa
  */
 export type reviews = $Result.DefaultSelection<Prisma.$reviewsPayload>
 /**
+ * Model users
+ * 
+ */
+export type users = $Result.DefaultSelection<Prisma.$usersPayload>
+/**
+ * Model order
+ * 
+ */
+export type order = $Result.DefaultSelection<Prisma.$orderPayload>
+/**
  * Model shipments
  * 
  */
 export type shipments = $Result.DefaultSelection<Prisma.$shipmentsPayload>
 /**
+ * Model refunds
+ * 
+ */
+export type refunds = $Result.DefaultSelection<Prisma.$refundsPayload>
+/**
  * Model transfers
  * 
  */
 export type transfers = $Result.DefaultSelection<Prisma.$transfersPayload>
-/**
- * Model users
- * 
- */
-export type users = $Result.DefaultSelection<Prisma.$usersPayload>
 /**
  * Model marca
  * 
@@ -121,48 +121,6 @@ export namespace $Enums {
 export type carts_status = (typeof carts_status)[keyof typeof carts_status]
 
 
-export const transfers_status: {
-  initiated: 'initiated',
-  pending: 'pending',
-  succeeded: 'succeeded',
-  failed: 'failed'
-};
-
-export type transfers_status = (typeof transfers_status)[keyof typeof transfers_status]
-
-
-export const order_status: {
-  paid: 'paid',
-  pending: 'pending',
-  payment_pending: 'payment_pending',
-  cancelled: 'cancelled',
-  rejected: 'rejected',
-  refunded: 'refunded',
-  charged_back: 'charged_back'
-};
-
-export type order_status = (typeof order_status)[keyof typeof order_status]
-
-
-export const refunds_status: {
-  succeeded: 'succeeded',
-  pending: 'pending',
-  failed: 'failed'
-};
-
-export type refunds_status = (typeof refunds_status)[keyof typeof refunds_status]
-
-
-export const order_shipping_method: {
-  sucursal: 'sucursal',
-  paqueteexpress: 'paqueteexpress',
-  dhl: 'dhl',
-  estafeta: 'estafeta'
-};
-
-export type order_shipping_method = (typeof order_shipping_method)[keyof typeof order_shipping_method]
-
-
 export const users_role: {
   customer: 'customer',
   provider: 'provider',
@@ -182,22 +140,43 @@ export const billing_methodPay: {
 export type billing_methodPay = (typeof billing_methodPay)[keyof typeof billing_methodPay]
 
 
-export const order_pay_method: {
-  oxxo: 'oxxo',
-  efectivo_sucursal: 'efectivo_sucursal',
-  tarjeta_de_credito: 'tarjeta_de_credito',
-  tarjeta_de_debito: 'tarjeta_de_debito',
-  transferencia_bancaria: 'transferencia_bancaria'
-};
-
-export type order_pay_method = (typeof order_pay_method)[keyof typeof order_pay_method]
-
-
 export const billing_country: {
   M_xico: 'M_xico'
 };
 
 export type billing_country = (typeof billing_country)[keyof typeof billing_country]
+
+
+export const transfers_status: {
+  initiated: 'initiated',
+  pending: 'pending',
+  succeeded: 'succeeded',
+  failed: 'failed'
+};
+
+export type transfers_status = (typeof transfers_status)[keyof typeof transfers_status]
+
+
+export const refunds_status: {
+  succeeded: 'succeeded',
+  pending: 'pending',
+  failed: 'failed'
+};
+
+export type refunds_status = (typeof refunds_status)[keyof typeof refunds_status]
+
+
+export const order_status: {
+  paid: 'paid',
+  pending: 'pending',
+  payment_pending: 'payment_pending',
+  cancelled: 'cancelled',
+  rejected: 'rejected',
+  refunded: 'refunded',
+  charged_back: 'charged_back'
+};
+
+export type order_status = (typeof order_status)[keyof typeof order_status]
 
 
 export const sales_status: {
@@ -209,27 +188,45 @@ export const sales_status: {
 
 export type sales_status = (typeof sales_status)[keyof typeof sales_status]
 
+
+export const order_shipping_method: {
+  sucursal: 'sucursal',
+  paqueteexpress: 'paqueteexpress',
+  dhl: 'dhl',
+  estafeta: 'estafeta',
+  envioLeon: 'envioLeon'
+};
+
+export type order_shipping_method = (typeof order_shipping_method)[keyof typeof order_shipping_method]
+
+
+export const shipments_status: {
+  entregado: 'entregado',
+  cancelado: 'cancelado',
+  enviado: 'enviado',
+  procesando: 'procesando'
+};
+
+export type shipments_status = (typeof shipments_status)[keyof typeof shipments_status]
+
+
+export const order_pay_method: {
+  oxxo: 'oxxo',
+  efectivo_sucursal: 'efectivo_sucursal',
+  tarjeta_de_credito: 'tarjeta_de_credito',
+  tarjeta_de_debito: 'tarjeta_de_debito',
+  transferencia_bancaria: 'transferencia_bancaria',
+  tarjeta_sucursal: 'tarjeta_sucursal',
+  mercadopago: 'mercadopago'
+};
+
+export type order_pay_method = (typeof order_pay_method)[keyof typeof order_pay_method]
+
 }
 
 export type carts_status = $Enums.carts_status
 
 export const carts_status: typeof $Enums.carts_status
-
-export type transfers_status = $Enums.transfers_status
-
-export const transfers_status: typeof $Enums.transfers_status
-
-export type order_status = $Enums.order_status
-
-export const order_status: typeof $Enums.order_status
-
-export type refunds_status = $Enums.refunds_status
-
-export const refunds_status: typeof $Enums.refunds_status
-
-export type order_shipping_method = $Enums.order_shipping_method
-
-export const order_shipping_method: typeof $Enums.order_shipping_method
 
 export type users_role = $Enums.users_role
 
@@ -239,17 +236,37 @@ export type billing_methodPay = $Enums.billing_methodPay
 
 export const billing_methodPay: typeof $Enums.billing_methodPay
 
-export type order_pay_method = $Enums.order_pay_method
-
-export const order_pay_method: typeof $Enums.order_pay_method
-
 export type billing_country = $Enums.billing_country
 
 export const billing_country: typeof $Enums.billing_country
 
+export type transfers_status = $Enums.transfers_status
+
+export const transfers_status: typeof $Enums.transfers_status
+
+export type refunds_status = $Enums.refunds_status
+
+export const refunds_status: typeof $Enums.refunds_status
+
+export type order_status = $Enums.order_status
+
+export const order_status: typeof $Enums.order_status
+
 export type sales_status = $Enums.sales_status
 
 export const sales_status: typeof $Enums.sales_status
+
+export type order_shipping_method = $Enums.order_shipping_method
+
+export const order_shipping_method: typeof $Enums.order_shipping_method
+
+export type shipments_status = $Enums.shipments_status
+
+export const shipments_status: typeof $Enums.shipments_status
+
+export type order_pay_method = $Enums.order_pay_method
+
+export const order_pay_method: typeof $Enums.order_pay_method
 
 /**
  * ##  Prisma Client ʲˢ
@@ -450,16 +467,6 @@ export class PrismaClient<
   get favorites(): Prisma.favoritesDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.order`: Exposes CRUD operations for the **order** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Orders
-    * const orders = await prisma.order.findMany()
-    * ```
-    */
-  get order(): Prisma.orderDelegate<ExtArgs, ClientOptions>;
-
-  /**
    * `prisma.products`: Exposes CRUD operations for the **products** model.
     * Example usage:
     * ```ts
@@ -478,16 +485,6 @@ export class PrismaClient<
     * ```
     */
   get providers(): Prisma.providersDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.refunds`: Exposes CRUD operations for the **refunds** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Refunds
-    * const refunds = await prisma.refunds.findMany()
-    * ```
-    */
-  get refunds(): Prisma.refundsDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.resetpassword`: Exposes CRUD operations for the **resetpassword** model.
@@ -510,6 +507,26 @@ export class PrismaClient<
   get reviews(): Prisma.reviewsDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.users`: Exposes CRUD operations for the **users** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Users
+    * const users = await prisma.users.findMany()
+    * ```
+    */
+  get users(): Prisma.usersDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.order`: Exposes CRUD operations for the **order** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Orders
+    * const orders = await prisma.order.findMany()
+    * ```
+    */
+  get order(): Prisma.orderDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.shipments`: Exposes CRUD operations for the **shipments** model.
     * Example usage:
     * ```ts
@@ -520,6 +537,16 @@ export class PrismaClient<
   get shipments(): Prisma.shipmentsDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.refunds`: Exposes CRUD operations for the **refunds** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Refunds
+    * const refunds = await prisma.refunds.findMany()
+    * ```
+    */
+  get refunds(): Prisma.refundsDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.transfers`: Exposes CRUD operations for the **transfers** model.
     * Example usage:
     * ```ts
@@ -528,16 +555,6 @@ export class PrismaClient<
     * ```
     */
   get transfers(): Prisma.transfersDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.users`: Exposes CRUD operations for the **users** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Users
-    * const users = await prisma.users.findMany()
-    * ```
-    */
-  get users(): Prisma.usersDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.marca`: Exposes CRUD operations for the **marca** model.
@@ -1006,15 +1023,15 @@ export namespace Prisma {
     categories: 'categories',
     changepassword: 'changepassword',
     favorites: 'favorites',
-    order: 'order',
     products: 'products',
     providers: 'providers',
-    refunds: 'refunds',
     resetpassword: 'resetpassword',
     reviews: 'reviews',
-    shipments: 'shipments',
-    transfers: 'transfers',
     users: 'users',
+    order: 'order',
+    shipments: 'shipments',
+    refunds: 'refunds',
+    transfers: 'transfers',
     marca: 'marca',
     sales: 'sales'
   };
@@ -1035,7 +1052,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "addresses" | "billing" | "cards" | "cart_items" | "carts" | "categories" | "changepassword" | "favorites" | "order" | "products" | "providers" | "refunds" | "resetpassword" | "reviews" | "shipments" | "transfers" | "users" | "marca" | "sales"
+      modelProps: "addresses" | "billing" | "cards" | "cart_items" | "carts" | "categories" | "changepassword" | "favorites" | "products" | "providers" | "resetpassword" | "reviews" | "users" | "order" | "shipments" | "refunds" | "transfers" | "marca" | "sales"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1567,72 +1584,6 @@ export namespace Prisma {
           }
         }
       }
-      order: {
-        payload: Prisma.$orderPayload<ExtArgs>
-        fields: Prisma.orderFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.orderFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.orderFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>
-          }
-          findFirst: {
-            args: Prisma.orderFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.orderFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>
-          }
-          findMany: {
-            args: Prisma.orderFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>[]
-          }
-          create: {
-            args: Prisma.orderCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>
-          }
-          createMany: {
-            args: Prisma.orderCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          delete: {
-            args: Prisma.orderDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>
-          }
-          update: {
-            args: Prisma.orderUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>
-          }
-          deleteMany: {
-            args: Prisma.orderDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.orderUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.orderUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$orderPayload>
-          }
-          aggregate: {
-            args: Prisma.OrderAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateOrder>
-          }
-          groupBy: {
-            args: Prisma.orderGroupByArgs<ExtArgs>
-            result: $Utils.Optional<OrderGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.orderCountArgs<ExtArgs>
-            result: $Utils.Optional<OrderCountAggregateOutputType> | number
-          }
-        }
-      }
       products: {
         payload: Prisma.$productsPayload<ExtArgs>
         fields: Prisma.productsFieldRefs
@@ -1762,72 +1713,6 @@ export namespace Prisma {
           count: {
             args: Prisma.providersCountArgs<ExtArgs>
             result: $Utils.Optional<ProvidersCountAggregateOutputType> | number
-          }
-        }
-      }
-      refunds: {
-        payload: Prisma.$refundsPayload<ExtArgs>
-        fields: Prisma.refundsFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.refundsFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.refundsFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
-          }
-          findFirst: {
-            args: Prisma.refundsFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.refundsFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
-          }
-          findMany: {
-            args: Prisma.refundsFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>[]
-          }
-          create: {
-            args: Prisma.refundsCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
-          }
-          createMany: {
-            args: Prisma.refundsCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          delete: {
-            args: Prisma.refundsDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
-          }
-          update: {
-            args: Prisma.refundsUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
-          }
-          deleteMany: {
-            args: Prisma.refundsDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.refundsUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.refundsUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
-          }
-          aggregate: {
-            args: Prisma.RefundsAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateRefunds>
-          }
-          groupBy: {
-            args: Prisma.refundsGroupByArgs<ExtArgs>
-            result: $Utils.Optional<RefundsGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.refundsCountArgs<ExtArgs>
-            result: $Utils.Optional<RefundsCountAggregateOutputType> | number
           }
         }
       }
@@ -1963,6 +1848,138 @@ export namespace Prisma {
           }
         }
       }
+      users: {
+        payload: Prisma.$usersPayload<ExtArgs>
+        fields: Prisma.usersFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.usersFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.usersFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>
+          }
+          findFirst: {
+            args: Prisma.usersFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.usersFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>
+          }
+          findMany: {
+            args: Prisma.usersFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>[]
+          }
+          create: {
+            args: Prisma.usersCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>
+          }
+          createMany: {
+            args: Prisma.usersCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.usersDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>
+          }
+          update: {
+            args: Prisma.usersUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>
+          }
+          deleteMany: {
+            args: Prisma.usersDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.usersUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.usersUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$usersPayload>
+          }
+          aggregate: {
+            args: Prisma.UsersAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUsers>
+          }
+          groupBy: {
+            args: Prisma.usersGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UsersGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.usersCountArgs<ExtArgs>
+            result: $Utils.Optional<UsersCountAggregateOutputType> | number
+          }
+        }
+      }
+      order: {
+        payload: Prisma.$orderPayload<ExtArgs>
+        fields: Prisma.orderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.orderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.orderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>
+          }
+          findFirst: {
+            args: Prisma.orderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.orderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>
+          }
+          findMany: {
+            args: Prisma.orderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>[]
+          }
+          create: {
+            args: Prisma.orderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>
+          }
+          createMany: {
+            args: Prisma.orderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.orderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>
+          }
+          update: {
+            args: Prisma.orderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>
+          }
+          deleteMany: {
+            args: Prisma.orderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.orderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.orderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$orderPayload>
+          }
+          aggregate: {
+            args: Prisma.OrderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrder>
+          }
+          groupBy: {
+            args: Prisma.orderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.orderCountArgs<ExtArgs>
+            result: $Utils.Optional<OrderCountAggregateOutputType> | number
+          }
+        }
+      }
       shipments: {
         payload: Prisma.$shipmentsPayload<ExtArgs>
         fields: Prisma.shipmentsFieldRefs
@@ -2029,6 +2046,72 @@ export namespace Prisma {
           }
         }
       }
+      refunds: {
+        payload: Prisma.$refundsPayload<ExtArgs>
+        fields: Prisma.refundsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.refundsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.refundsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
+          }
+          findFirst: {
+            args: Prisma.refundsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.refundsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
+          }
+          findMany: {
+            args: Prisma.refundsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>[]
+          }
+          create: {
+            args: Prisma.refundsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
+          }
+          createMany: {
+            args: Prisma.refundsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.refundsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
+          }
+          update: {
+            args: Prisma.refundsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
+          }
+          deleteMany: {
+            args: Prisma.refundsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.refundsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.refundsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$refundsPayload>
+          }
+          aggregate: {
+            args: Prisma.RefundsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRefunds>
+          }
+          groupBy: {
+            args: Prisma.refundsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RefundsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.refundsCountArgs<ExtArgs>
+            result: $Utils.Optional<RefundsCountAggregateOutputType> | number
+          }
+        }
+      }
       transfers: {
         payload: Prisma.$transfersPayload<ExtArgs>
         fields: Prisma.transfersFieldRefs
@@ -2092,72 +2175,6 @@ export namespace Prisma {
           count: {
             args: Prisma.transfersCountArgs<ExtArgs>
             result: $Utils.Optional<TransfersCountAggregateOutputType> | number
-          }
-        }
-      }
-      users: {
-        payload: Prisma.$usersPayload<ExtArgs>
-        fields: Prisma.usersFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.usersFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.usersFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>
-          }
-          findFirst: {
-            args: Prisma.usersFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.usersFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>
-          }
-          findMany: {
-            args: Prisma.usersFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>[]
-          }
-          create: {
-            args: Prisma.usersCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>
-          }
-          createMany: {
-            args: Prisma.usersCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          delete: {
-            args: Prisma.usersDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>
-          }
-          update: {
-            args: Prisma.usersUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>
-          }
-          deleteMany: {
-            args: Prisma.usersDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.usersUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.usersUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$usersPayload>
-          }
-          aggregate: {
-            args: Prisma.UsersAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateUsers>
-          }
-          groupBy: {
-            args: Prisma.usersGroupByArgs<ExtArgs>
-            result: $Utils.Optional<UsersGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.usersCountArgs<ExtArgs>
-            result: $Utils.Optional<UsersCountAggregateOutputType> | number
           }
         }
       }
@@ -2393,15 +2410,15 @@ export namespace Prisma {
     categories?: categoriesOmit
     changepassword?: changepasswordOmit
     favorites?: favoritesOmit
-    order?: orderOmit
     products?: productsOmit
     providers?: providersOmit
-    refunds?: refundsOmit
     resetpassword?: resetpasswordOmit
     reviews?: reviewsOmit
-    shipments?: shipmentsOmit
-    transfers?: transfersOmit
     users?: usersOmit
+    order?: orderOmit
+    shipments?: shipmentsOmit
+    refunds?: refundsOmit
+    transfers?: transfersOmit
     marca?: marcaOmit
     sales?: salesOmit
   }
@@ -2480,6 +2497,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type AddressesCountOutputType
+   */
+
+  export type AddressesCountOutputType = {
+    shipments: number
+  }
+
+  export type AddressesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    shipments?: boolean | AddressesCountOutputTypeCountShipmentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AddressesCountOutputType without action
+   */
+  export type AddressesCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AddressesCountOutputType
+     */
+    select?: AddressesCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AddressesCountOutputType without action
+   */
+  export type AddressesCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: shipmentsWhereInput
+  }
+
+
+  /**
    * Count Type CartsCountOutputType
    */
 
@@ -2538,55 +2586,6 @@ export namespace Prisma {
    */
   export type CategoriesCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: productsWhereInput
-  }
-
-
-  /**
-   * Count Type OrderCountOutputType
-   */
-
-  export type OrderCountOutputType = {
-    refunds: number
-    sales: number
-    shipments: number
-  }
-
-  export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    refunds?: boolean | OrderCountOutputTypeCountRefundsArgs
-    sales?: boolean | OrderCountOutputTypeCountSalesArgs
-    shipments?: boolean | OrderCountOutputTypeCountShipmentsArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * OrderCountOutputType without action
-   */
-  export type OrderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrderCountOutputType
-     */
-    select?: OrderCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * OrderCountOutputType without action
-   */
-  export type OrderCountOutputTypeCountRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: refundsWhereInput
-  }
-
-  /**
-   * OrderCountOutputType without action
-   */
-  export type OrderCountOutputTypeCountSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: salesWhereInput
-  }
-
-  /**
-   * OrderCountOutputType without action
-   */
-  export type OrderCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: shipmentsWhereInput
   }
 
 
@@ -2788,6 +2787,55 @@ export namespace Prisma {
    */
   export type UsersCountOutputTypeCountSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: salesWhereInput
+  }
+
+
+  /**
+   * Count Type OrderCountOutputType
+   */
+
+  export type OrderCountOutputType = {
+    refunds: number
+    sales: number
+    shipments: number
+  }
+
+  export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    refunds?: boolean | OrderCountOutputTypeCountRefundsArgs
+    sales?: boolean | OrderCountOutputTypeCountSalesArgs
+    shipments?: boolean | OrderCountOutputTypeCountShipmentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrderCountOutputType
+     */
+    select?: OrderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: refundsWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: salesWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: shipmentsWhereInput
   }
 
 
@@ -3082,6 +3130,8 @@ export namespace Prisma {
     updatedAt?: boolean
     active?: boolean
     users?: boolean | usersDefaultArgs<ExtArgs>
+    shipments?: boolean | addresses$shipmentsArgs<ExtArgs>
+    _count?: boolean | AddressesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["addresses"]>
 
 
@@ -3107,12 +3157,15 @@ export namespace Prisma {
   export type addressesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idAddress" | "userId" | "street" | "noExt" | "noInt" | "cologne" | "city" | "state" | "country" | "postalCode" | "phone1" | "phone2" | "createdAt" | "updatedAt" | "active", ExtArgs["result"]["addresses"]>
   export type addressesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | usersDefaultArgs<ExtArgs>
+    shipments?: boolean | addresses$shipmentsArgs<ExtArgs>
+    _count?: boolean | AddressesCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $addressesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "addresses"
     objects: {
       users: Prisma.$usersPayload<ExtArgs>
+      shipments: Prisma.$shipmentsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       idAddress: bigint
@@ -3471,6 +3524,7 @@ export namespace Prisma {
   export interface Prisma__addressesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     users<T extends usersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, usersDefaultArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    shipments<T extends addresses$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, addresses$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3855,6 +3909,30 @@ export namespace Prisma {
      * Limit how many addresses to delete.
      */
     limit?: number
+  }
+
+  /**
+   * addresses.shipments
+   */
+  export type addresses$shipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    where?: shipmentsWhereInput
+    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
+    cursor?: shipmentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
   }
 
   /**
@@ -10890,1118 +10968,6 @@ export namespace Prisma {
 
 
   /**
-   * Model order
-   */
-
-  export type AggregateOrder = {
-    _count: OrderCountAggregateOutputType | null
-    _avg: OrderAvgAggregateOutputType | null
-    _sum: OrderSumAggregateOutputType | null
-    _min: OrderMinAggregateOutputType | null
-    _max: OrderMaxAggregateOutputType | null
-  }
-
-  export type OrderAvgAggregateOutputType = {
-    idOrder: number | null
-    userId: number | null
-    totalAmount: Decimal | null
-  }
-
-  export type OrderSumAggregateOutputType = {
-    idOrder: bigint | null
-    userId: bigint | null
-    totalAmount: Decimal | null
-  }
-
-  export type OrderMinAggregateOutputType = {
-    idOrder: bigint | null
-    userId: bigint | null
-    totalAmount: Decimal | null
-    stripePaymentIntentId: string | null
-    status: $Enums.order_status | null
-    shipping_method: $Enums.order_shipping_method | null
-    pay_method: $Enums.order_pay_method | null
-    oxxo_reference: string | null
-    gatewayPaymentId: string | null
-    createdAt: Date | null
-  }
-
-  export type OrderMaxAggregateOutputType = {
-    idOrder: bigint | null
-    userId: bigint | null
-    totalAmount: Decimal | null
-    stripePaymentIntentId: string | null
-    status: $Enums.order_status | null
-    shipping_method: $Enums.order_shipping_method | null
-    pay_method: $Enums.order_pay_method | null
-    oxxo_reference: string | null
-    gatewayPaymentId: string | null
-    createdAt: Date | null
-  }
-
-  export type OrderCountAggregateOutputType = {
-    idOrder: number
-    userId: number
-    totalAmount: number
-    stripePaymentIntentId: number
-    status: number
-    shipping_method: number
-    pay_method: number
-    oxxo_reference: number
-    gatewayPaymentId: number
-    createdAt: number
-    _all: number
-  }
-
-
-  export type OrderAvgAggregateInputType = {
-    idOrder?: true
-    userId?: true
-    totalAmount?: true
-  }
-
-  export type OrderSumAggregateInputType = {
-    idOrder?: true
-    userId?: true
-    totalAmount?: true
-  }
-
-  export type OrderMinAggregateInputType = {
-    idOrder?: true
-    userId?: true
-    totalAmount?: true
-    stripePaymentIntentId?: true
-    status?: true
-    shipping_method?: true
-    pay_method?: true
-    oxxo_reference?: true
-    gatewayPaymentId?: true
-    createdAt?: true
-  }
-
-  export type OrderMaxAggregateInputType = {
-    idOrder?: true
-    userId?: true
-    totalAmount?: true
-    stripePaymentIntentId?: true
-    status?: true
-    shipping_method?: true
-    pay_method?: true
-    oxxo_reference?: true
-    gatewayPaymentId?: true
-    createdAt?: true
-  }
-
-  export type OrderCountAggregateInputType = {
-    idOrder?: true
-    userId?: true
-    totalAmount?: true
-    stripePaymentIntentId?: true
-    status?: true
-    shipping_method?: true
-    pay_method?: true
-    oxxo_reference?: true
-    gatewayPaymentId?: true
-    createdAt?: true
-    _all?: true
-  }
-
-  export type OrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which order to aggregate.
-     */
-    where?: orderWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of orders to fetch.
-     */
-    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: orderWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` orders from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` orders.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned orders
-    **/
-    _count?: true | OrderCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: OrderAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: OrderSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: OrderMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: OrderMaxAggregateInputType
-  }
-
-  export type GetOrderAggregateType<T extends OrderAggregateArgs> = {
-        [P in keyof T & keyof AggregateOrder]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateOrder[P]>
-      : GetScalarType<T[P], AggregateOrder[P]>
-  }
-
-
-
-
-  export type orderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: orderWhereInput
-    orderBy?: orderOrderByWithAggregationInput | orderOrderByWithAggregationInput[]
-    by: OrderScalarFieldEnum[] | OrderScalarFieldEnum
-    having?: orderScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: OrderCountAggregateInputType | true
-    _avg?: OrderAvgAggregateInputType
-    _sum?: OrderSumAggregateInputType
-    _min?: OrderMinAggregateInputType
-    _max?: OrderMaxAggregateInputType
-  }
-
-  export type OrderGroupByOutputType = {
-    idOrder: bigint
-    userId: bigint
-    totalAmount: Decimal
-    stripePaymentIntentId: string | null
-    status: $Enums.order_status | null
-    shipping_method: $Enums.order_shipping_method | null
-    pay_method: $Enums.order_pay_method | null
-    oxxo_reference: string | null
-    gatewayPaymentId: string | null
-    createdAt: Date | null
-    _count: OrderCountAggregateOutputType | null
-    _avg: OrderAvgAggregateOutputType | null
-    _sum: OrderSumAggregateOutputType | null
-    _min: OrderMinAggregateOutputType | null
-    _max: OrderMaxAggregateOutputType | null
-  }
-
-  type GetOrderGroupByPayload<T extends orderGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<OrderGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof OrderGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], OrderGroupByOutputType[P]>
-            : GetScalarType<T[P], OrderGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type orderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    idOrder?: boolean
-    userId?: boolean
-    totalAmount?: boolean
-    stripePaymentIntentId?: boolean
-    status?: boolean
-    shipping_method?: boolean
-    pay_method?: boolean
-    oxxo_reference?: boolean
-    gatewayPaymentId?: boolean
-    createdAt?: boolean
-    users?: boolean | usersDefaultArgs<ExtArgs>
-    refunds?: boolean | order$refundsArgs<ExtArgs>
-    sales?: boolean | order$salesArgs<ExtArgs>
-    shipments?: boolean | order$shipmentsArgs<ExtArgs>
-    _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["order"]>
-
-
-
-  export type orderSelectScalar = {
-    idOrder?: boolean
-    userId?: boolean
-    totalAmount?: boolean
-    stripePaymentIntentId?: boolean
-    status?: boolean
-    shipping_method?: boolean
-    pay_method?: boolean
-    oxxo_reference?: boolean
-    gatewayPaymentId?: boolean
-    createdAt?: boolean
-  }
-
-  export type orderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idOrder" | "userId" | "totalAmount" | "stripePaymentIntentId" | "status" | "shipping_method" | "pay_method" | "oxxo_reference" | "gatewayPaymentId" | "createdAt", ExtArgs["result"]["order"]>
-  export type orderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    users?: boolean | usersDefaultArgs<ExtArgs>
-    refunds?: boolean | order$refundsArgs<ExtArgs>
-    sales?: boolean | order$salesArgs<ExtArgs>
-    shipments?: boolean | order$shipmentsArgs<ExtArgs>
-    _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
-  }
-
-  export type $orderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "order"
-    objects: {
-      users: Prisma.$usersPayload<ExtArgs>
-      refunds: Prisma.$refundsPayload<ExtArgs>[]
-      sales: Prisma.$salesPayload<ExtArgs>[]
-      shipments: Prisma.$shipmentsPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      idOrder: bigint
-      userId: bigint
-      totalAmount: Prisma.Decimal
-      stripePaymentIntentId: string | null
-      status: $Enums.order_status | null
-      shipping_method: $Enums.order_shipping_method | null
-      pay_method: $Enums.order_pay_method | null
-      oxxo_reference: string | null
-      gatewayPaymentId: string | null
-      createdAt: Date | null
-    }, ExtArgs["result"]["order"]>
-    composites: {}
-  }
-
-  type orderGetPayload<S extends boolean | null | undefined | orderDefaultArgs> = $Result.GetResult<Prisma.$orderPayload, S>
-
-  type orderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<orderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: OrderCountAggregateInputType | true
-    }
-
-  export interface orderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['order'], meta: { name: 'order' } }
-    /**
-     * Find zero or one Order that matches the filter.
-     * @param {orderFindUniqueArgs} args - Arguments to find a Order
-     * @example
-     * // Get one Order
-     * const order = await prisma.order.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends orderFindUniqueArgs>(args: SelectSubset<T, orderFindUniqueArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Order that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {orderFindUniqueOrThrowArgs} args - Arguments to find a Order
-     * @example
-     * // Get one Order
-     * const order = await prisma.order.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends orderFindUniqueOrThrowArgs>(args: SelectSubset<T, orderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Order that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {orderFindFirstArgs} args - Arguments to find a Order
-     * @example
-     * // Get one Order
-     * const order = await prisma.order.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends orderFindFirstArgs>(args?: SelectSubset<T, orderFindFirstArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Order that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {orderFindFirstOrThrowArgs} args - Arguments to find a Order
-     * @example
-     * // Get one Order
-     * const order = await prisma.order.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends orderFindFirstOrThrowArgs>(args?: SelectSubset<T, orderFindFirstOrThrowArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Orders that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {orderFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Orders
-     * const orders = await prisma.order.findMany()
-     * 
-     * // Get first 10 Orders
-     * const orders = await prisma.order.findMany({ take: 10 })
-     * 
-     * // Only select the `idOrder`
-     * const orderWithIdOrderOnly = await prisma.order.findMany({ select: { idOrder: true } })
-     * 
-     */
-    findMany<T extends orderFindManyArgs>(args?: SelectSubset<T, orderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Order.
-     * @param {orderCreateArgs} args - Arguments to create a Order.
-     * @example
-     * // Create one Order
-     * const Order = await prisma.order.create({
-     *   data: {
-     *     // ... data to create a Order
-     *   }
-     * })
-     * 
-     */
-    create<T extends orderCreateArgs>(args: SelectSubset<T, orderCreateArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Orders.
-     * @param {orderCreateManyArgs} args - Arguments to create many Orders.
-     * @example
-     * // Create many Orders
-     * const order = await prisma.order.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends orderCreateManyArgs>(args?: SelectSubset<T, orderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Delete a Order.
-     * @param {orderDeleteArgs} args - Arguments to delete one Order.
-     * @example
-     * // Delete one Order
-     * const Order = await prisma.order.delete({
-     *   where: {
-     *     // ... filter to delete one Order
-     *   }
-     * })
-     * 
-     */
-    delete<T extends orderDeleteArgs>(args: SelectSubset<T, orderDeleteArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Order.
-     * @param {orderUpdateArgs} args - Arguments to update one Order.
-     * @example
-     * // Update one Order
-     * const order = await prisma.order.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends orderUpdateArgs>(args: SelectSubset<T, orderUpdateArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Orders.
-     * @param {orderDeleteManyArgs} args - Arguments to filter Orders to delete.
-     * @example
-     * // Delete a few Orders
-     * const { count } = await prisma.order.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends orderDeleteManyArgs>(args?: SelectSubset<T, orderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Orders.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {orderUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Orders
-     * const order = await prisma.order.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends orderUpdateManyArgs>(args: SelectSubset<T, orderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one Order.
-     * @param {orderUpsertArgs} args - Arguments to update or create a Order.
-     * @example
-     * // Update or create a Order
-     * const order = await prisma.order.upsert({
-     *   create: {
-     *     // ... data to create a Order
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Order we want to update
-     *   }
-     * })
-     */
-    upsert<T extends orderUpsertArgs>(args: SelectSubset<T, orderUpsertArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Orders.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {orderCountArgs} args - Arguments to filter Orders to count.
-     * @example
-     * // Count the number of Orders
-     * const count = await prisma.order.count({
-     *   where: {
-     *     // ... the filter for the Orders we want to count
-     *   }
-     * })
-    **/
-    count<T extends orderCountArgs>(
-      args?: Subset<T, orderCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], OrderCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Order.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends OrderAggregateArgs>(args: Subset<T, OrderAggregateArgs>): Prisma.PrismaPromise<GetOrderAggregateType<T>>
-
-    /**
-     * Group by Order.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {orderGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends orderGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: orderGroupByArgs['orderBy'] }
-        : { orderBy?: orderGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, orderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the order model
-   */
-  readonly fields: orderFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for order.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__orderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    users<T extends usersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, usersDefaultArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    refunds<T extends order$refundsArgs<ExtArgs> = {}>(args?: Subset<T, order$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    sales<T extends order$salesArgs<ExtArgs> = {}>(args?: Subset<T, order$salesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$salesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    shipments<T extends order$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, order$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the order model
-   */
-  interface orderFieldRefs {
-    readonly idOrder: FieldRef<"order", 'BigInt'>
-    readonly userId: FieldRef<"order", 'BigInt'>
-    readonly totalAmount: FieldRef<"order", 'Decimal'>
-    readonly stripePaymentIntentId: FieldRef<"order", 'String'>
-    readonly status: FieldRef<"order", 'order_status'>
-    readonly shipping_method: FieldRef<"order", 'order_shipping_method'>
-    readonly pay_method: FieldRef<"order", 'order_pay_method'>
-    readonly oxxo_reference: FieldRef<"order", 'String'>
-    readonly gatewayPaymentId: FieldRef<"order", 'String'>
-    readonly createdAt: FieldRef<"order", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * order findUnique
-   */
-  export type orderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * Filter, which order to fetch.
-     */
-    where: orderWhereUniqueInput
-  }
-
-  /**
-   * order findUniqueOrThrow
-   */
-  export type orderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * Filter, which order to fetch.
-     */
-    where: orderWhereUniqueInput
-  }
-
-  /**
-   * order findFirst
-   */
-  export type orderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * Filter, which order to fetch.
-     */
-    where?: orderWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of orders to fetch.
-     */
-    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for orders.
-     */
-    cursor?: orderWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` orders from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` orders.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of orders.
-     */
-    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
-  }
-
-  /**
-   * order findFirstOrThrow
-   */
-  export type orderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * Filter, which order to fetch.
-     */
-    where?: orderWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of orders to fetch.
-     */
-    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for orders.
-     */
-    cursor?: orderWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` orders from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` orders.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of orders.
-     */
-    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
-  }
-
-  /**
-   * order findMany
-   */
-  export type orderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * Filter, which orders to fetch.
-     */
-    where?: orderWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of orders to fetch.
-     */
-    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing orders.
-     */
-    cursor?: orderWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` orders from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` orders.
-     */
-    skip?: number
-    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
-  }
-
-  /**
-   * order create
-   */
-  export type orderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * The data needed to create a order.
-     */
-    data: XOR<orderCreateInput, orderUncheckedCreateInput>
-  }
-
-  /**
-   * order createMany
-   */
-  export type orderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many orders.
-     */
-    data: orderCreateManyInput | orderCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * order update
-   */
-  export type orderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * The data needed to update a order.
-     */
-    data: XOR<orderUpdateInput, orderUncheckedUpdateInput>
-    /**
-     * Choose, which order to update.
-     */
-    where: orderWhereUniqueInput
-  }
-
-  /**
-   * order updateMany
-   */
-  export type orderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update orders.
-     */
-    data: XOR<orderUpdateManyMutationInput, orderUncheckedUpdateManyInput>
-    /**
-     * Filter which orders to update
-     */
-    where?: orderWhereInput
-    /**
-     * Limit how many orders to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * order upsert
-   */
-  export type orderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * The filter to search for the order to update in case it exists.
-     */
-    where: orderWhereUniqueInput
-    /**
-     * In case the order found by the `where` argument doesn't exist, create a new order with this data.
-     */
-    create: XOR<orderCreateInput, orderUncheckedCreateInput>
-    /**
-     * In case the order was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<orderUpdateInput, orderUncheckedUpdateInput>
-  }
-
-  /**
-   * order delete
-   */
-  export type orderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    /**
-     * Filter which order to delete.
-     */
-    where: orderWhereUniqueInput
-  }
-
-  /**
-   * order deleteMany
-   */
-  export type orderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which orders to delete
-     */
-    where?: orderWhereInput
-    /**
-     * Limit how many orders to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * order.refunds
-   */
-  export type order$refundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    where?: refundsWhereInput
-    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
-    cursor?: refundsWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
-  }
-
-  /**
-   * order.sales
-   */
-  export type order$salesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the sales
-     */
-    select?: salesSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the sales
-     */
-    omit?: salesOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: salesInclude<ExtArgs> | null
-    where?: salesWhereInput
-    orderBy?: salesOrderByWithRelationInput | salesOrderByWithRelationInput[]
-    cursor?: salesWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: SalesScalarFieldEnum | SalesScalarFieldEnum[]
-  }
-
-  /**
-   * order.shipments
-   */
-  export type order$shipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    where?: shipmentsWhereInput
-    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
-    cursor?: shipmentsWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
-  }
-
-  /**
-   * order without action
-   */
-  export type orderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model products
    */
 
@@ -14193,1029 +13159,6 @@ export namespace Prisma {
 
 
   /**
-   * Model refunds
-   */
-
-  export type AggregateRefunds = {
-    _count: RefundsCountAggregateOutputType | null
-    _avg: RefundsAvgAggregateOutputType | null
-    _sum: RefundsSumAggregateOutputType | null
-    _min: RefundsMinAggregateOutputType | null
-    _max: RefundsMaxAggregateOutputType | null
-  }
-
-  export type RefundsAvgAggregateOutputType = {
-    idRefund: number | null
-    orderId: number | null
-    amount: number | null
-  }
-
-  export type RefundsSumAggregateOutputType = {
-    idRefund: bigint | null
-    orderId: bigint | null
-    amount: number | null
-  }
-
-  export type RefundsMinAggregateOutputType = {
-    idRefund: bigint | null
-    orderId: bigint | null
-    amount: number | null
-    reason: string | null
-    status: $Enums.refunds_status | null
-    gatewayRefundId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type RefundsMaxAggregateOutputType = {
-    idRefund: bigint | null
-    orderId: bigint | null
-    amount: number | null
-    reason: string | null
-    status: $Enums.refunds_status | null
-    gatewayRefundId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type RefundsCountAggregateOutputType = {
-    idRefund: number
-    orderId: number
-    amount: number
-    reason: number
-    status: number
-    gatewayRefundId: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type RefundsAvgAggregateInputType = {
-    idRefund?: true
-    orderId?: true
-    amount?: true
-  }
-
-  export type RefundsSumAggregateInputType = {
-    idRefund?: true
-    orderId?: true
-    amount?: true
-  }
-
-  export type RefundsMinAggregateInputType = {
-    idRefund?: true
-    orderId?: true
-    amount?: true
-    reason?: true
-    status?: true
-    gatewayRefundId?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type RefundsMaxAggregateInputType = {
-    idRefund?: true
-    orderId?: true
-    amount?: true
-    reason?: true
-    status?: true
-    gatewayRefundId?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type RefundsCountAggregateInputType = {
-    idRefund?: true
-    orderId?: true
-    amount?: true
-    reason?: true
-    status?: true
-    gatewayRefundId?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type RefundsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which refunds to aggregate.
-     */
-    where?: refundsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of refunds to fetch.
-     */
-    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: refundsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` refunds from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` refunds.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned refunds
-    **/
-    _count?: true | RefundsCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: RefundsAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: RefundsSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: RefundsMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: RefundsMaxAggregateInputType
-  }
-
-  export type GetRefundsAggregateType<T extends RefundsAggregateArgs> = {
-        [P in keyof T & keyof AggregateRefunds]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateRefunds[P]>
-      : GetScalarType<T[P], AggregateRefunds[P]>
-  }
-
-
-
-
-  export type refundsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: refundsWhereInput
-    orderBy?: refundsOrderByWithAggregationInput | refundsOrderByWithAggregationInput[]
-    by: RefundsScalarFieldEnum[] | RefundsScalarFieldEnum
-    having?: refundsScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: RefundsCountAggregateInputType | true
-    _avg?: RefundsAvgAggregateInputType
-    _sum?: RefundsSumAggregateInputType
-    _min?: RefundsMinAggregateInputType
-    _max?: RefundsMaxAggregateInputType
-  }
-
-  export type RefundsGroupByOutputType = {
-    idRefund: bigint
-    orderId: bigint | null
-    amount: number | null
-    reason: string | null
-    status: $Enums.refunds_status | null
-    gatewayRefundId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    _count: RefundsCountAggregateOutputType | null
-    _avg: RefundsAvgAggregateOutputType | null
-    _sum: RefundsSumAggregateOutputType | null
-    _min: RefundsMinAggregateOutputType | null
-    _max: RefundsMaxAggregateOutputType | null
-  }
-
-  type GetRefundsGroupByPayload<T extends refundsGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<RefundsGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof RefundsGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], RefundsGroupByOutputType[P]>
-            : GetScalarType<T[P], RefundsGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type refundsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    idRefund?: boolean
-    orderId?: boolean
-    amount?: boolean
-    reason?: boolean
-    status?: boolean
-    gatewayRefundId?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    order?: boolean | refunds$orderArgs<ExtArgs>
-  }, ExtArgs["result"]["refunds"]>
-
-
-
-  export type refundsSelectScalar = {
-    idRefund?: boolean
-    orderId?: boolean
-    amount?: boolean
-    reason?: boolean
-    status?: boolean
-    gatewayRefundId?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type refundsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idRefund" | "orderId" | "amount" | "reason" | "status" | "gatewayRefundId" | "createdAt" | "updatedAt", ExtArgs["result"]["refunds"]>
-  export type refundsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    order?: boolean | refunds$orderArgs<ExtArgs>
-  }
-
-  export type $refundsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "refunds"
-    objects: {
-      order: Prisma.$orderPayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      idRefund: bigint
-      orderId: bigint | null
-      amount: number | null
-      reason: string | null
-      status: $Enums.refunds_status | null
-      gatewayRefundId: string | null
-      createdAt: Date | null
-      updatedAt: Date | null
-    }, ExtArgs["result"]["refunds"]>
-    composites: {}
-  }
-
-  type refundsGetPayload<S extends boolean | null | undefined | refundsDefaultArgs> = $Result.GetResult<Prisma.$refundsPayload, S>
-
-  type refundsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<refundsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: RefundsCountAggregateInputType | true
-    }
-
-  export interface refundsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['refunds'], meta: { name: 'refunds' } }
-    /**
-     * Find zero or one Refunds that matches the filter.
-     * @param {refundsFindUniqueArgs} args - Arguments to find a Refunds
-     * @example
-     * // Get one Refunds
-     * const refunds = await prisma.refunds.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends refundsFindUniqueArgs>(args: SelectSubset<T, refundsFindUniqueArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Refunds that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {refundsFindUniqueOrThrowArgs} args - Arguments to find a Refunds
-     * @example
-     * // Get one Refunds
-     * const refunds = await prisma.refunds.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends refundsFindUniqueOrThrowArgs>(args: SelectSubset<T, refundsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Refunds that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {refundsFindFirstArgs} args - Arguments to find a Refunds
-     * @example
-     * // Get one Refunds
-     * const refunds = await prisma.refunds.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends refundsFindFirstArgs>(args?: SelectSubset<T, refundsFindFirstArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Refunds that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {refundsFindFirstOrThrowArgs} args - Arguments to find a Refunds
-     * @example
-     * // Get one Refunds
-     * const refunds = await prisma.refunds.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends refundsFindFirstOrThrowArgs>(args?: SelectSubset<T, refundsFindFirstOrThrowArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Refunds that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {refundsFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Refunds
-     * const refunds = await prisma.refunds.findMany()
-     * 
-     * // Get first 10 Refunds
-     * const refunds = await prisma.refunds.findMany({ take: 10 })
-     * 
-     * // Only select the `idRefund`
-     * const refundsWithIdRefundOnly = await prisma.refunds.findMany({ select: { idRefund: true } })
-     * 
-     */
-    findMany<T extends refundsFindManyArgs>(args?: SelectSubset<T, refundsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Refunds.
-     * @param {refundsCreateArgs} args - Arguments to create a Refunds.
-     * @example
-     * // Create one Refunds
-     * const Refunds = await prisma.refunds.create({
-     *   data: {
-     *     // ... data to create a Refunds
-     *   }
-     * })
-     * 
-     */
-    create<T extends refundsCreateArgs>(args: SelectSubset<T, refundsCreateArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Refunds.
-     * @param {refundsCreateManyArgs} args - Arguments to create many Refunds.
-     * @example
-     * // Create many Refunds
-     * const refunds = await prisma.refunds.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends refundsCreateManyArgs>(args?: SelectSubset<T, refundsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Delete a Refunds.
-     * @param {refundsDeleteArgs} args - Arguments to delete one Refunds.
-     * @example
-     * // Delete one Refunds
-     * const Refunds = await prisma.refunds.delete({
-     *   where: {
-     *     // ... filter to delete one Refunds
-     *   }
-     * })
-     * 
-     */
-    delete<T extends refundsDeleteArgs>(args: SelectSubset<T, refundsDeleteArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Refunds.
-     * @param {refundsUpdateArgs} args - Arguments to update one Refunds.
-     * @example
-     * // Update one Refunds
-     * const refunds = await prisma.refunds.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends refundsUpdateArgs>(args: SelectSubset<T, refundsUpdateArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Refunds.
-     * @param {refundsDeleteManyArgs} args - Arguments to filter Refunds to delete.
-     * @example
-     * // Delete a few Refunds
-     * const { count } = await prisma.refunds.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends refundsDeleteManyArgs>(args?: SelectSubset<T, refundsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Refunds.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {refundsUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Refunds
-     * const refunds = await prisma.refunds.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends refundsUpdateManyArgs>(args: SelectSubset<T, refundsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one Refunds.
-     * @param {refundsUpsertArgs} args - Arguments to update or create a Refunds.
-     * @example
-     * // Update or create a Refunds
-     * const refunds = await prisma.refunds.upsert({
-     *   create: {
-     *     // ... data to create a Refunds
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Refunds we want to update
-     *   }
-     * })
-     */
-    upsert<T extends refundsUpsertArgs>(args: SelectSubset<T, refundsUpsertArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Refunds.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {refundsCountArgs} args - Arguments to filter Refunds to count.
-     * @example
-     * // Count the number of Refunds
-     * const count = await prisma.refunds.count({
-     *   where: {
-     *     // ... the filter for the Refunds we want to count
-     *   }
-     * })
-    **/
-    count<T extends refundsCountArgs>(
-      args?: Subset<T, refundsCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], RefundsCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Refunds.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {RefundsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends RefundsAggregateArgs>(args: Subset<T, RefundsAggregateArgs>): Prisma.PrismaPromise<GetRefundsAggregateType<T>>
-
-    /**
-     * Group by Refunds.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {refundsGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends refundsGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: refundsGroupByArgs['orderBy'] }
-        : { orderBy?: refundsGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, refundsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRefundsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the refunds model
-   */
-  readonly fields: refundsFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for refunds.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__refundsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    order<T extends refunds$orderArgs<ExtArgs> = {}>(args?: Subset<T, refunds$orderArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the refunds model
-   */
-  interface refundsFieldRefs {
-    readonly idRefund: FieldRef<"refunds", 'BigInt'>
-    readonly orderId: FieldRef<"refunds", 'BigInt'>
-    readonly amount: FieldRef<"refunds", 'Int'>
-    readonly reason: FieldRef<"refunds", 'String'>
-    readonly status: FieldRef<"refunds", 'refunds_status'>
-    readonly gatewayRefundId: FieldRef<"refunds", 'String'>
-    readonly createdAt: FieldRef<"refunds", 'DateTime'>
-    readonly updatedAt: FieldRef<"refunds", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * refunds findUnique
-   */
-  export type refundsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * Filter, which refunds to fetch.
-     */
-    where: refundsWhereUniqueInput
-  }
-
-  /**
-   * refunds findUniqueOrThrow
-   */
-  export type refundsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * Filter, which refunds to fetch.
-     */
-    where: refundsWhereUniqueInput
-  }
-
-  /**
-   * refunds findFirst
-   */
-  export type refundsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * Filter, which refunds to fetch.
-     */
-    where?: refundsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of refunds to fetch.
-     */
-    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for refunds.
-     */
-    cursor?: refundsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` refunds from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` refunds.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of refunds.
-     */
-    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
-  }
-
-  /**
-   * refunds findFirstOrThrow
-   */
-  export type refundsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * Filter, which refunds to fetch.
-     */
-    where?: refundsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of refunds to fetch.
-     */
-    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for refunds.
-     */
-    cursor?: refundsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` refunds from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` refunds.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of refunds.
-     */
-    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
-  }
-
-  /**
-   * refunds findMany
-   */
-  export type refundsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * Filter, which refunds to fetch.
-     */
-    where?: refundsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of refunds to fetch.
-     */
-    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing refunds.
-     */
-    cursor?: refundsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` refunds from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` refunds.
-     */
-    skip?: number
-    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
-  }
-
-  /**
-   * refunds create
-   */
-  export type refundsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * The data needed to create a refunds.
-     */
-    data?: XOR<refundsCreateInput, refundsUncheckedCreateInput>
-  }
-
-  /**
-   * refunds createMany
-   */
-  export type refundsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many refunds.
-     */
-    data: refundsCreateManyInput | refundsCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * refunds update
-   */
-  export type refundsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * The data needed to update a refunds.
-     */
-    data: XOR<refundsUpdateInput, refundsUncheckedUpdateInput>
-    /**
-     * Choose, which refunds to update.
-     */
-    where: refundsWhereUniqueInput
-  }
-
-  /**
-   * refunds updateMany
-   */
-  export type refundsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update refunds.
-     */
-    data: XOR<refundsUpdateManyMutationInput, refundsUncheckedUpdateManyInput>
-    /**
-     * Filter which refunds to update
-     */
-    where?: refundsWhereInput
-    /**
-     * Limit how many refunds to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * refunds upsert
-   */
-  export type refundsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * The filter to search for the refunds to update in case it exists.
-     */
-    where: refundsWhereUniqueInput
-    /**
-     * In case the refunds found by the `where` argument doesn't exist, create a new refunds with this data.
-     */
-    create: XOR<refundsCreateInput, refundsUncheckedCreateInput>
-    /**
-     * In case the refunds was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<refundsUpdateInput, refundsUncheckedUpdateInput>
-  }
-
-  /**
-   * refunds delete
-   */
-  export type refundsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-    /**
-     * Filter which refunds to delete.
-     */
-    where: refundsWhereUniqueInput
-  }
-
-  /**
-   * refunds deleteMany
-   */
-  export type refundsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which refunds to delete
-     */
-    where?: refundsWhereInput
-    /**
-     * Limit how many refunds to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * refunds.order
-   */
-  export type refunds$orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    where?: orderWhereInput
-  }
-
-  /**
-   * refunds without action
-   */
-  export type refundsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the refunds
-     */
-    select?: refundsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the refunds
-     */
-    omit?: refundsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: refundsInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model resetpassword
    */
 
@@ -16223,6 +14166,7 @@ export namespace Prisma {
     idReview: bigint | null
     productId: bigint | null
     rating: number | null
+    title: string | null
     description: string | null
     date: Date | null
     reviewerName: string | null
@@ -16233,6 +14177,7 @@ export namespace Prisma {
     idReview: bigint | null
     productId: bigint | null
     rating: number | null
+    title: string | null
     description: string | null
     date: Date | null
     reviewerName: string | null
@@ -16243,6 +14188,7 @@ export namespace Prisma {
     idReview: number
     productId: number
     rating: number
+    title: number
     description: number
     date: number
     reviewerName: number
@@ -16269,6 +14215,7 @@ export namespace Prisma {
     idReview?: true
     productId?: true
     rating?: true
+    title?: true
     description?: true
     date?: true
     reviewerName?: true
@@ -16279,6 +14226,7 @@ export namespace Prisma {
     idReview?: true
     productId?: true
     rating?: true
+    title?: true
     description?: true
     date?: true
     reviewerName?: true
@@ -16289,6 +14237,7 @@ export namespace Prisma {
     idReview?: true
     productId?: true
     rating?: true
+    title?: true
     description?: true
     date?: true
     reviewerName?: true
@@ -16386,6 +14335,7 @@ export namespace Prisma {
     idReview: bigint
     productId: bigint
     rating: number | null
+    title: string | null
     description: string | null
     date: Date | null
     reviewerName: string | null
@@ -16415,6 +14365,7 @@ export namespace Prisma {
     idReview?: boolean
     productId?: boolean
     rating?: boolean
+    title?: boolean
     description?: boolean
     date?: boolean
     reviewerName?: boolean
@@ -16428,13 +14379,14 @@ export namespace Prisma {
     idReview?: boolean
     productId?: boolean
     rating?: boolean
+    title?: boolean
     description?: boolean
     date?: boolean
     reviewerName?: boolean
     userId?: boolean
   }
 
-  export type reviewsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idReview" | "productId" | "rating" | "description" | "date" | "reviewerName" | "userId", ExtArgs["result"]["reviews"]>
+  export type reviewsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idReview" | "productId" | "rating" | "title" | "description" | "date" | "reviewerName" | "userId", ExtArgs["result"]["reviews"]>
   export type reviewsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | productsDefaultArgs<ExtArgs>
   }
@@ -16448,6 +14400,7 @@ export namespace Prisma {
       idReview: bigint
       productId: bigint
       rating: number | null
+      title: string | null
       description: string | null
       date: Date | null
       reviewerName: string | null
@@ -16825,6 +14778,7 @@ export namespace Prisma {
     readonly idReview: FieldRef<"reviews", 'BigInt'>
     readonly productId: FieldRef<"reviews", 'BigInt'>
     readonly rating: FieldRef<"reviews", 'Float'>
+    readonly title: FieldRef<"reviews", 'String'>
     readonly description: FieldRef<"reviews", 'String'>
     readonly date: FieldRef<"reviews", 'DateTime'>
     readonly reviewerName: FieldRef<"reviews", 'String'>
@@ -17187,1945 +15141,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: reviewsInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model shipments
-   */
-
-  export type AggregateShipments = {
-    _count: ShipmentsCountAggregateOutputType | null
-    _avg: ShipmentsAvgAggregateOutputType | null
-    _sum: ShipmentsSumAggregateOutputType | null
-    _min: ShipmentsMinAggregateOutputType | null
-    _max: ShipmentsMaxAggregateOutputType | null
-  }
-
-  export type ShipmentsAvgAggregateOutputType = {
-    idShipment: number | null
-    orderId: number | null
-  }
-
-  export type ShipmentsSumAggregateOutputType = {
-    idShipment: bigint | null
-    orderId: bigint | null
-  }
-
-  export type ShipmentsMinAggregateOutputType = {
-    idShipment: bigint | null
-    orderId: bigint | null
-    trackingNumber: string | null
-    lastStatus: string | null
-    lastLocation: string | null
-    lastUpdated: Date | null
-  }
-
-  export type ShipmentsMaxAggregateOutputType = {
-    idShipment: bigint | null
-    orderId: bigint | null
-    trackingNumber: string | null
-    lastStatus: string | null
-    lastLocation: string | null
-    lastUpdated: Date | null
-  }
-
-  export type ShipmentsCountAggregateOutputType = {
-    idShipment: number
-    orderId: number
-    trackingNumber: number
-    lastStatus: number
-    lastLocation: number
-    lastUpdated: number
-    _all: number
-  }
-
-
-  export type ShipmentsAvgAggregateInputType = {
-    idShipment?: true
-    orderId?: true
-  }
-
-  export type ShipmentsSumAggregateInputType = {
-    idShipment?: true
-    orderId?: true
-  }
-
-  export type ShipmentsMinAggregateInputType = {
-    idShipment?: true
-    orderId?: true
-    trackingNumber?: true
-    lastStatus?: true
-    lastLocation?: true
-    lastUpdated?: true
-  }
-
-  export type ShipmentsMaxAggregateInputType = {
-    idShipment?: true
-    orderId?: true
-    trackingNumber?: true
-    lastStatus?: true
-    lastLocation?: true
-    lastUpdated?: true
-  }
-
-  export type ShipmentsCountAggregateInputType = {
-    idShipment?: true
-    orderId?: true
-    trackingNumber?: true
-    lastStatus?: true
-    lastLocation?: true
-    lastUpdated?: true
-    _all?: true
-  }
-
-  export type ShipmentsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which shipments to aggregate.
-     */
-    where?: shipmentsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of shipments to fetch.
-     */
-    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: shipmentsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` shipments from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` shipments.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned shipments
-    **/
-    _count?: true | ShipmentsCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: ShipmentsAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: ShipmentsSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: ShipmentsMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: ShipmentsMaxAggregateInputType
-  }
-
-  export type GetShipmentsAggregateType<T extends ShipmentsAggregateArgs> = {
-        [P in keyof T & keyof AggregateShipments]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateShipments[P]>
-      : GetScalarType<T[P], AggregateShipments[P]>
-  }
-
-
-
-
-  export type shipmentsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: shipmentsWhereInput
-    orderBy?: shipmentsOrderByWithAggregationInput | shipmentsOrderByWithAggregationInput[]
-    by: ShipmentsScalarFieldEnum[] | ShipmentsScalarFieldEnum
-    having?: shipmentsScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: ShipmentsCountAggregateInputType | true
-    _avg?: ShipmentsAvgAggregateInputType
-    _sum?: ShipmentsSumAggregateInputType
-    _min?: ShipmentsMinAggregateInputType
-    _max?: ShipmentsMaxAggregateInputType
-  }
-
-  export type ShipmentsGroupByOutputType = {
-    idShipment: bigint
-    orderId: bigint | null
-    trackingNumber: string | null
-    lastStatus: string | null
-    lastLocation: string | null
-    lastUpdated: Date | null
-    _count: ShipmentsCountAggregateOutputType | null
-    _avg: ShipmentsAvgAggregateOutputType | null
-    _sum: ShipmentsSumAggregateOutputType | null
-    _min: ShipmentsMinAggregateOutputType | null
-    _max: ShipmentsMaxAggregateOutputType | null
-  }
-
-  type GetShipmentsGroupByPayload<T extends shipmentsGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<ShipmentsGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof ShipmentsGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], ShipmentsGroupByOutputType[P]>
-            : GetScalarType<T[P], ShipmentsGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type shipmentsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    idShipment?: boolean
-    orderId?: boolean
-    trackingNumber?: boolean
-    lastStatus?: boolean
-    lastLocation?: boolean
-    lastUpdated?: boolean
-    order?: boolean | shipments$orderArgs<ExtArgs>
-  }, ExtArgs["result"]["shipments"]>
-
-
-
-  export type shipmentsSelectScalar = {
-    idShipment?: boolean
-    orderId?: boolean
-    trackingNumber?: boolean
-    lastStatus?: boolean
-    lastLocation?: boolean
-    lastUpdated?: boolean
-  }
-
-  export type shipmentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idShipment" | "orderId" | "trackingNumber" | "lastStatus" | "lastLocation" | "lastUpdated", ExtArgs["result"]["shipments"]>
-  export type shipmentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    order?: boolean | shipments$orderArgs<ExtArgs>
-  }
-
-  export type $shipmentsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "shipments"
-    objects: {
-      order: Prisma.$orderPayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      idShipment: bigint
-      orderId: bigint | null
-      trackingNumber: string | null
-      lastStatus: string | null
-      lastLocation: string | null
-      lastUpdated: Date | null
-    }, ExtArgs["result"]["shipments"]>
-    composites: {}
-  }
-
-  type shipmentsGetPayload<S extends boolean | null | undefined | shipmentsDefaultArgs> = $Result.GetResult<Prisma.$shipmentsPayload, S>
-
-  type shipmentsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<shipmentsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: ShipmentsCountAggregateInputType | true
-    }
-
-  export interface shipmentsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['shipments'], meta: { name: 'shipments' } }
-    /**
-     * Find zero or one Shipments that matches the filter.
-     * @param {shipmentsFindUniqueArgs} args - Arguments to find a Shipments
-     * @example
-     * // Get one Shipments
-     * const shipments = await prisma.shipments.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends shipmentsFindUniqueArgs>(args: SelectSubset<T, shipmentsFindUniqueArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Shipments that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {shipmentsFindUniqueOrThrowArgs} args - Arguments to find a Shipments
-     * @example
-     * // Get one Shipments
-     * const shipments = await prisma.shipments.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends shipmentsFindUniqueOrThrowArgs>(args: SelectSubset<T, shipmentsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Shipments that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {shipmentsFindFirstArgs} args - Arguments to find a Shipments
-     * @example
-     * // Get one Shipments
-     * const shipments = await prisma.shipments.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends shipmentsFindFirstArgs>(args?: SelectSubset<T, shipmentsFindFirstArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Shipments that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {shipmentsFindFirstOrThrowArgs} args - Arguments to find a Shipments
-     * @example
-     * // Get one Shipments
-     * const shipments = await prisma.shipments.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends shipmentsFindFirstOrThrowArgs>(args?: SelectSubset<T, shipmentsFindFirstOrThrowArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Shipments that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {shipmentsFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Shipments
-     * const shipments = await prisma.shipments.findMany()
-     * 
-     * // Get first 10 Shipments
-     * const shipments = await prisma.shipments.findMany({ take: 10 })
-     * 
-     * // Only select the `idShipment`
-     * const shipmentsWithIdShipmentOnly = await prisma.shipments.findMany({ select: { idShipment: true } })
-     * 
-     */
-    findMany<T extends shipmentsFindManyArgs>(args?: SelectSubset<T, shipmentsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Shipments.
-     * @param {shipmentsCreateArgs} args - Arguments to create a Shipments.
-     * @example
-     * // Create one Shipments
-     * const Shipments = await prisma.shipments.create({
-     *   data: {
-     *     // ... data to create a Shipments
-     *   }
-     * })
-     * 
-     */
-    create<T extends shipmentsCreateArgs>(args: SelectSubset<T, shipmentsCreateArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Shipments.
-     * @param {shipmentsCreateManyArgs} args - Arguments to create many Shipments.
-     * @example
-     * // Create many Shipments
-     * const shipments = await prisma.shipments.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends shipmentsCreateManyArgs>(args?: SelectSubset<T, shipmentsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Delete a Shipments.
-     * @param {shipmentsDeleteArgs} args - Arguments to delete one Shipments.
-     * @example
-     * // Delete one Shipments
-     * const Shipments = await prisma.shipments.delete({
-     *   where: {
-     *     // ... filter to delete one Shipments
-     *   }
-     * })
-     * 
-     */
-    delete<T extends shipmentsDeleteArgs>(args: SelectSubset<T, shipmentsDeleteArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Shipments.
-     * @param {shipmentsUpdateArgs} args - Arguments to update one Shipments.
-     * @example
-     * // Update one Shipments
-     * const shipments = await prisma.shipments.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends shipmentsUpdateArgs>(args: SelectSubset<T, shipmentsUpdateArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Shipments.
-     * @param {shipmentsDeleteManyArgs} args - Arguments to filter Shipments to delete.
-     * @example
-     * // Delete a few Shipments
-     * const { count } = await prisma.shipments.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends shipmentsDeleteManyArgs>(args?: SelectSubset<T, shipmentsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Shipments.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {shipmentsUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Shipments
-     * const shipments = await prisma.shipments.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends shipmentsUpdateManyArgs>(args: SelectSubset<T, shipmentsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one Shipments.
-     * @param {shipmentsUpsertArgs} args - Arguments to update or create a Shipments.
-     * @example
-     * // Update or create a Shipments
-     * const shipments = await prisma.shipments.upsert({
-     *   create: {
-     *     // ... data to create a Shipments
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Shipments we want to update
-     *   }
-     * })
-     */
-    upsert<T extends shipmentsUpsertArgs>(args: SelectSubset<T, shipmentsUpsertArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Shipments.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {shipmentsCountArgs} args - Arguments to filter Shipments to count.
-     * @example
-     * // Count the number of Shipments
-     * const count = await prisma.shipments.count({
-     *   where: {
-     *     // ... the filter for the Shipments we want to count
-     *   }
-     * })
-    **/
-    count<T extends shipmentsCountArgs>(
-      args?: Subset<T, shipmentsCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], ShipmentsCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Shipments.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ShipmentsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends ShipmentsAggregateArgs>(args: Subset<T, ShipmentsAggregateArgs>): Prisma.PrismaPromise<GetShipmentsAggregateType<T>>
-
-    /**
-     * Group by Shipments.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {shipmentsGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends shipmentsGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: shipmentsGroupByArgs['orderBy'] }
-        : { orderBy?: shipmentsGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, shipmentsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShipmentsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the shipments model
-   */
-  readonly fields: shipmentsFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for shipments.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__shipmentsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    order<T extends shipments$orderArgs<ExtArgs> = {}>(args?: Subset<T, shipments$orderArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the shipments model
-   */
-  interface shipmentsFieldRefs {
-    readonly idShipment: FieldRef<"shipments", 'BigInt'>
-    readonly orderId: FieldRef<"shipments", 'BigInt'>
-    readonly trackingNumber: FieldRef<"shipments", 'String'>
-    readonly lastStatus: FieldRef<"shipments", 'String'>
-    readonly lastLocation: FieldRef<"shipments", 'String'>
-    readonly lastUpdated: FieldRef<"shipments", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * shipments findUnique
-   */
-  export type shipmentsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * Filter, which shipments to fetch.
-     */
-    where: shipmentsWhereUniqueInput
-  }
-
-  /**
-   * shipments findUniqueOrThrow
-   */
-  export type shipmentsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * Filter, which shipments to fetch.
-     */
-    where: shipmentsWhereUniqueInput
-  }
-
-  /**
-   * shipments findFirst
-   */
-  export type shipmentsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * Filter, which shipments to fetch.
-     */
-    where?: shipmentsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of shipments to fetch.
-     */
-    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for shipments.
-     */
-    cursor?: shipmentsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` shipments from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` shipments.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of shipments.
-     */
-    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
-  }
-
-  /**
-   * shipments findFirstOrThrow
-   */
-  export type shipmentsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * Filter, which shipments to fetch.
-     */
-    where?: shipmentsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of shipments to fetch.
-     */
-    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for shipments.
-     */
-    cursor?: shipmentsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` shipments from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` shipments.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of shipments.
-     */
-    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
-  }
-
-  /**
-   * shipments findMany
-   */
-  export type shipmentsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * Filter, which shipments to fetch.
-     */
-    where?: shipmentsWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of shipments to fetch.
-     */
-    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing shipments.
-     */
-    cursor?: shipmentsWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` shipments from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` shipments.
-     */
-    skip?: number
-    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
-  }
-
-  /**
-   * shipments create
-   */
-  export type shipmentsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * The data needed to create a shipments.
-     */
-    data?: XOR<shipmentsCreateInput, shipmentsUncheckedCreateInput>
-  }
-
-  /**
-   * shipments createMany
-   */
-  export type shipmentsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many shipments.
-     */
-    data: shipmentsCreateManyInput | shipmentsCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * shipments update
-   */
-  export type shipmentsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * The data needed to update a shipments.
-     */
-    data: XOR<shipmentsUpdateInput, shipmentsUncheckedUpdateInput>
-    /**
-     * Choose, which shipments to update.
-     */
-    where: shipmentsWhereUniqueInput
-  }
-
-  /**
-   * shipments updateMany
-   */
-  export type shipmentsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update shipments.
-     */
-    data: XOR<shipmentsUpdateManyMutationInput, shipmentsUncheckedUpdateManyInput>
-    /**
-     * Filter which shipments to update
-     */
-    where?: shipmentsWhereInput
-    /**
-     * Limit how many shipments to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * shipments upsert
-   */
-  export type shipmentsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * The filter to search for the shipments to update in case it exists.
-     */
-    where: shipmentsWhereUniqueInput
-    /**
-     * In case the shipments found by the `where` argument doesn't exist, create a new shipments with this data.
-     */
-    create: XOR<shipmentsCreateInput, shipmentsUncheckedCreateInput>
-    /**
-     * In case the shipments was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<shipmentsUpdateInput, shipmentsUncheckedUpdateInput>
-  }
-
-  /**
-   * shipments delete
-   */
-  export type shipmentsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-    /**
-     * Filter which shipments to delete.
-     */
-    where: shipmentsWhereUniqueInput
-  }
-
-  /**
-   * shipments deleteMany
-   */
-  export type shipmentsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which shipments to delete
-     */
-    where?: shipmentsWhereInput
-    /**
-     * Limit how many shipments to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * shipments.order
-   */
-  export type shipments$orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the order
-     */
-    select?: orderSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the order
-     */
-    omit?: orderOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: orderInclude<ExtArgs> | null
-    where?: orderWhereInput
-  }
-
-  /**
-   * shipments without action
-   */
-  export type shipmentsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the shipments
-     */
-    select?: shipmentsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the shipments
-     */
-    omit?: shipmentsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: shipmentsInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model transfers
-   */
-
-  export type AggregateTransfers = {
-    _count: TransfersCountAggregateOutputType | null
-    _avg: TransfersAvgAggregateOutputType | null
-    _sum: TransfersSumAggregateOutputType | null
-    _min: TransfersMinAggregateOutputType | null
-    _max: TransfersMaxAggregateOutputType | null
-  }
-
-  export type TransfersAvgAggregateOutputType = {
-    idTransfer: number | null
-    amount: number | null
-  }
-
-  export type TransfersSumAggregateOutputType = {
-    idTransfer: bigint | null
-    amount: number | null
-  }
-
-  export type TransfersMinAggregateOutputType = {
-    idTransfer: bigint | null
-    amount: number | null
-    currency: string | null
-    status: $Enums.transfers_status | null
-    gatewayTransferId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type TransfersMaxAggregateOutputType = {
-    idTransfer: bigint | null
-    amount: number | null
-    currency: string | null
-    status: $Enums.transfers_status | null
-    gatewayTransferId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type TransfersCountAggregateOutputType = {
-    idTransfer: number
-    amount: number
-    currency: number
-    status: number
-    gatewayTransferId: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type TransfersAvgAggregateInputType = {
-    idTransfer?: true
-    amount?: true
-  }
-
-  export type TransfersSumAggregateInputType = {
-    idTransfer?: true
-    amount?: true
-  }
-
-  export type TransfersMinAggregateInputType = {
-    idTransfer?: true
-    amount?: true
-    currency?: true
-    status?: true
-    gatewayTransferId?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type TransfersMaxAggregateInputType = {
-    idTransfer?: true
-    amount?: true
-    currency?: true
-    status?: true
-    gatewayTransferId?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type TransfersCountAggregateInputType = {
-    idTransfer?: true
-    amount?: true
-    currency?: true
-    status?: true
-    gatewayTransferId?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type TransfersAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which transfers to aggregate.
-     */
-    where?: transfersWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of transfers to fetch.
-     */
-    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: transfersWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` transfers from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` transfers.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned transfers
-    **/
-    _count?: true | TransfersCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: TransfersAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: TransfersSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: TransfersMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: TransfersMaxAggregateInputType
-  }
-
-  export type GetTransfersAggregateType<T extends TransfersAggregateArgs> = {
-        [P in keyof T & keyof AggregateTransfers]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateTransfers[P]>
-      : GetScalarType<T[P], AggregateTransfers[P]>
-  }
-
-
-
-
-  export type transfersGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: transfersWhereInput
-    orderBy?: transfersOrderByWithAggregationInput | transfersOrderByWithAggregationInput[]
-    by: TransfersScalarFieldEnum[] | TransfersScalarFieldEnum
-    having?: transfersScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: TransfersCountAggregateInputType | true
-    _avg?: TransfersAvgAggregateInputType
-    _sum?: TransfersSumAggregateInputType
-    _min?: TransfersMinAggregateInputType
-    _max?: TransfersMaxAggregateInputType
-  }
-
-  export type TransfersGroupByOutputType = {
-    idTransfer: bigint
-    amount: number | null
-    currency: string | null
-    status: $Enums.transfers_status | null
-    gatewayTransferId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    _count: TransfersCountAggregateOutputType | null
-    _avg: TransfersAvgAggregateOutputType | null
-    _sum: TransfersSumAggregateOutputType | null
-    _min: TransfersMinAggregateOutputType | null
-    _max: TransfersMaxAggregateOutputType | null
-  }
-
-  type GetTransfersGroupByPayload<T extends transfersGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<TransfersGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof TransfersGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], TransfersGroupByOutputType[P]>
-            : GetScalarType<T[P], TransfersGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type transfersSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    idTransfer?: boolean
-    amount?: boolean
-    currency?: boolean
-    status?: boolean
-    gatewayTransferId?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["transfers"]>
-
-
-
-  export type transfersSelectScalar = {
-    idTransfer?: boolean
-    amount?: boolean
-    currency?: boolean
-    status?: boolean
-    gatewayTransferId?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type transfersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idTransfer" | "amount" | "currency" | "status" | "gatewayTransferId" | "createdAt" | "updatedAt", ExtArgs["result"]["transfers"]>
-
-  export type $transfersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "transfers"
-    objects: {}
-    scalars: $Extensions.GetPayloadResult<{
-      idTransfer: bigint
-      amount: number | null
-      currency: string | null
-      status: $Enums.transfers_status | null
-      gatewayTransferId: string | null
-      createdAt: Date | null
-      updatedAt: Date | null
-    }, ExtArgs["result"]["transfers"]>
-    composites: {}
-  }
-
-  type transfersGetPayload<S extends boolean | null | undefined | transfersDefaultArgs> = $Result.GetResult<Prisma.$transfersPayload, S>
-
-  type transfersCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<transfersFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: TransfersCountAggregateInputType | true
-    }
-
-  export interface transfersDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['transfers'], meta: { name: 'transfers' } }
-    /**
-     * Find zero or one Transfers that matches the filter.
-     * @param {transfersFindUniqueArgs} args - Arguments to find a Transfers
-     * @example
-     * // Get one Transfers
-     * const transfers = await prisma.transfers.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends transfersFindUniqueArgs>(args: SelectSubset<T, transfersFindUniqueArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Transfers that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {transfersFindUniqueOrThrowArgs} args - Arguments to find a Transfers
-     * @example
-     * // Get one Transfers
-     * const transfers = await prisma.transfers.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends transfersFindUniqueOrThrowArgs>(args: SelectSubset<T, transfersFindUniqueOrThrowArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Transfers that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {transfersFindFirstArgs} args - Arguments to find a Transfers
-     * @example
-     * // Get one Transfers
-     * const transfers = await prisma.transfers.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends transfersFindFirstArgs>(args?: SelectSubset<T, transfersFindFirstArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Transfers that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {transfersFindFirstOrThrowArgs} args - Arguments to find a Transfers
-     * @example
-     * // Get one Transfers
-     * const transfers = await prisma.transfers.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends transfersFindFirstOrThrowArgs>(args?: SelectSubset<T, transfersFindFirstOrThrowArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Transfers that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {transfersFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Transfers
-     * const transfers = await prisma.transfers.findMany()
-     * 
-     * // Get first 10 Transfers
-     * const transfers = await prisma.transfers.findMany({ take: 10 })
-     * 
-     * // Only select the `idTransfer`
-     * const transfersWithIdTransferOnly = await prisma.transfers.findMany({ select: { idTransfer: true } })
-     * 
-     */
-    findMany<T extends transfersFindManyArgs>(args?: SelectSubset<T, transfersFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Transfers.
-     * @param {transfersCreateArgs} args - Arguments to create a Transfers.
-     * @example
-     * // Create one Transfers
-     * const Transfers = await prisma.transfers.create({
-     *   data: {
-     *     // ... data to create a Transfers
-     *   }
-     * })
-     * 
-     */
-    create<T extends transfersCreateArgs>(args: SelectSubset<T, transfersCreateArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Transfers.
-     * @param {transfersCreateManyArgs} args - Arguments to create many Transfers.
-     * @example
-     * // Create many Transfers
-     * const transfers = await prisma.transfers.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends transfersCreateManyArgs>(args?: SelectSubset<T, transfersCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Delete a Transfers.
-     * @param {transfersDeleteArgs} args - Arguments to delete one Transfers.
-     * @example
-     * // Delete one Transfers
-     * const Transfers = await prisma.transfers.delete({
-     *   where: {
-     *     // ... filter to delete one Transfers
-     *   }
-     * })
-     * 
-     */
-    delete<T extends transfersDeleteArgs>(args: SelectSubset<T, transfersDeleteArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Transfers.
-     * @param {transfersUpdateArgs} args - Arguments to update one Transfers.
-     * @example
-     * // Update one Transfers
-     * const transfers = await prisma.transfers.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends transfersUpdateArgs>(args: SelectSubset<T, transfersUpdateArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Transfers.
-     * @param {transfersDeleteManyArgs} args - Arguments to filter Transfers to delete.
-     * @example
-     * // Delete a few Transfers
-     * const { count } = await prisma.transfers.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends transfersDeleteManyArgs>(args?: SelectSubset<T, transfersDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Transfers.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {transfersUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Transfers
-     * const transfers = await prisma.transfers.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends transfersUpdateManyArgs>(args: SelectSubset<T, transfersUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one Transfers.
-     * @param {transfersUpsertArgs} args - Arguments to update or create a Transfers.
-     * @example
-     * // Update or create a Transfers
-     * const transfers = await prisma.transfers.upsert({
-     *   create: {
-     *     // ... data to create a Transfers
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Transfers we want to update
-     *   }
-     * })
-     */
-    upsert<T extends transfersUpsertArgs>(args: SelectSubset<T, transfersUpsertArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Transfers.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {transfersCountArgs} args - Arguments to filter Transfers to count.
-     * @example
-     * // Count the number of Transfers
-     * const count = await prisma.transfers.count({
-     *   where: {
-     *     // ... the filter for the Transfers we want to count
-     *   }
-     * })
-    **/
-    count<T extends transfersCountArgs>(
-      args?: Subset<T, transfersCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], TransfersCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Transfers.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TransfersAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends TransfersAggregateArgs>(args: Subset<T, TransfersAggregateArgs>): Prisma.PrismaPromise<GetTransfersAggregateType<T>>
-
-    /**
-     * Group by Transfers.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {transfersGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends transfersGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: transfersGroupByArgs['orderBy'] }
-        : { orderBy?: transfersGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, transfersGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTransfersGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the transfers model
-   */
-  readonly fields: transfersFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for transfers.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__transfersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the transfers model
-   */
-  interface transfersFieldRefs {
-    readonly idTransfer: FieldRef<"transfers", 'BigInt'>
-    readonly amount: FieldRef<"transfers", 'Int'>
-    readonly currency: FieldRef<"transfers", 'String'>
-    readonly status: FieldRef<"transfers", 'transfers_status'>
-    readonly gatewayTransferId: FieldRef<"transfers", 'String'>
-    readonly createdAt: FieldRef<"transfers", 'DateTime'>
-    readonly updatedAt: FieldRef<"transfers", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * transfers findUnique
-   */
-  export type transfersFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * Filter, which transfers to fetch.
-     */
-    where: transfersWhereUniqueInput
-  }
-
-  /**
-   * transfers findUniqueOrThrow
-   */
-  export type transfersFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * Filter, which transfers to fetch.
-     */
-    where: transfersWhereUniqueInput
-  }
-
-  /**
-   * transfers findFirst
-   */
-  export type transfersFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * Filter, which transfers to fetch.
-     */
-    where?: transfersWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of transfers to fetch.
-     */
-    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for transfers.
-     */
-    cursor?: transfersWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` transfers from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` transfers.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of transfers.
-     */
-    distinct?: TransfersScalarFieldEnum | TransfersScalarFieldEnum[]
-  }
-
-  /**
-   * transfers findFirstOrThrow
-   */
-  export type transfersFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * Filter, which transfers to fetch.
-     */
-    where?: transfersWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of transfers to fetch.
-     */
-    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for transfers.
-     */
-    cursor?: transfersWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` transfers from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` transfers.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of transfers.
-     */
-    distinct?: TransfersScalarFieldEnum | TransfersScalarFieldEnum[]
-  }
-
-  /**
-   * transfers findMany
-   */
-  export type transfersFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * Filter, which transfers to fetch.
-     */
-    where?: transfersWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of transfers to fetch.
-     */
-    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing transfers.
-     */
-    cursor?: transfersWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` transfers from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` transfers.
-     */
-    skip?: number
-    distinct?: TransfersScalarFieldEnum | TransfersScalarFieldEnum[]
-  }
-
-  /**
-   * transfers create
-   */
-  export type transfersCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * The data needed to create a transfers.
-     */
-    data?: XOR<transfersCreateInput, transfersUncheckedCreateInput>
-  }
-
-  /**
-   * transfers createMany
-   */
-  export type transfersCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many transfers.
-     */
-    data: transfersCreateManyInput | transfersCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * transfers update
-   */
-  export type transfersUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * The data needed to update a transfers.
-     */
-    data: XOR<transfersUpdateInput, transfersUncheckedUpdateInput>
-    /**
-     * Choose, which transfers to update.
-     */
-    where: transfersWhereUniqueInput
-  }
-
-  /**
-   * transfers updateMany
-   */
-  export type transfersUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update transfers.
-     */
-    data: XOR<transfersUpdateManyMutationInput, transfersUncheckedUpdateManyInput>
-    /**
-     * Filter which transfers to update
-     */
-    where?: transfersWhereInput
-    /**
-     * Limit how many transfers to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * transfers upsert
-   */
-  export type transfersUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * The filter to search for the transfers to update in case it exists.
-     */
-    where: transfersWhereUniqueInput
-    /**
-     * In case the transfers found by the `where` argument doesn't exist, create a new transfers with this data.
-     */
-    create: XOR<transfersCreateInput, transfersUncheckedCreateInput>
-    /**
-     * In case the transfers was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<transfersUpdateInput, transfersUncheckedUpdateInput>
-  }
-
-  /**
-   * transfers delete
-   */
-  export type transfersDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
-    /**
-     * Filter which transfers to delete.
-     */
-    where: transfersWhereUniqueInput
-  }
-
-  /**
-   * transfers deleteMany
-   */
-  export type transfersDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which transfers to delete
-     */
-    where?: transfersWhereInput
-    /**
-     * Limit how many transfers to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * transfers without action
-   */
-  export type transfersDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the transfers
-     */
-    select?: transfersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the transfers
-     */
-    omit?: transfersOmit<ExtArgs> | null
   }
 
 
@@ -20372,6 +16387,4166 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: usersInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model order
+   */
+
+  export type AggregateOrder = {
+    _count: OrderCountAggregateOutputType | null
+    _avg: OrderAvgAggregateOutputType | null
+    _sum: OrderSumAggregateOutputType | null
+    _min: OrderMinAggregateOutputType | null
+    _max: OrderMaxAggregateOutputType | null
+  }
+
+  export type OrderAvgAggregateOutputType = {
+    idOrder: number | null
+    userId: number | null
+    totalAmount: Decimal | null
+    paidAtOxxo: number | null
+  }
+
+  export type OrderSumAggregateOutputType = {
+    idOrder: bigint | null
+    userId: bigint | null
+    totalAmount: Decimal | null
+    paidAtOxxo: number | null
+  }
+
+  export type OrderMinAggregateOutputType = {
+    idOrder: bigint | null
+    userId: bigint | null
+    totalAmount: Decimal | null
+    stripePaymentIntentId: string | null
+    status: $Enums.order_status | null
+    paidAtOxxo: number | null
+    shipping_method: $Enums.order_shipping_method | null
+    pay_method: $Enums.order_pay_method | null
+    oxxo_reference: string | null
+    gatewayPaymentId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrderMaxAggregateOutputType = {
+    idOrder: bigint | null
+    userId: bigint | null
+    totalAmount: Decimal | null
+    stripePaymentIntentId: string | null
+    status: $Enums.order_status | null
+    paidAtOxxo: number | null
+    shipping_method: $Enums.order_shipping_method | null
+    pay_method: $Enums.order_pay_method | null
+    oxxo_reference: string | null
+    gatewayPaymentId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrderCountAggregateOutputType = {
+    idOrder: number
+    userId: number
+    totalAmount: number
+    stripePaymentIntentId: number
+    status: number
+    paidAtOxxo: number
+    shipping_method: number
+    pay_method: number
+    oxxo_reference: number
+    gatewayPaymentId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OrderAvgAggregateInputType = {
+    idOrder?: true
+    userId?: true
+    totalAmount?: true
+    paidAtOxxo?: true
+  }
+
+  export type OrderSumAggregateInputType = {
+    idOrder?: true
+    userId?: true
+    totalAmount?: true
+    paidAtOxxo?: true
+  }
+
+  export type OrderMinAggregateInputType = {
+    idOrder?: true
+    userId?: true
+    totalAmount?: true
+    stripePaymentIntentId?: true
+    status?: true
+    paidAtOxxo?: true
+    shipping_method?: true
+    pay_method?: true
+    oxxo_reference?: true
+    gatewayPaymentId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrderMaxAggregateInputType = {
+    idOrder?: true
+    userId?: true
+    totalAmount?: true
+    stripePaymentIntentId?: true
+    status?: true
+    paidAtOxxo?: true
+    shipping_method?: true
+    pay_method?: true
+    oxxo_reference?: true
+    gatewayPaymentId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrderCountAggregateInputType = {
+    idOrder?: true
+    userId?: true
+    totalAmount?: true
+    stripePaymentIntentId?: true
+    status?: true
+    paidAtOxxo?: true
+    shipping_method?: true
+    pay_method?: true
+    oxxo_reference?: true
+    gatewayPaymentId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which order to aggregate.
+     */
+    where?: orderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of orders to fetch.
+     */
+    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: orderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` orders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` orders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned orders
+    **/
+    _count?: true | OrderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OrderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OrderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrderMaxAggregateInputType
+  }
+
+  export type GetOrderAggregateType<T extends OrderAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrder[P]>
+      : GetScalarType<T[P], AggregateOrder[P]>
+  }
+
+
+
+
+  export type orderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: orderWhereInput
+    orderBy?: orderOrderByWithAggregationInput | orderOrderByWithAggregationInput[]
+    by: OrderScalarFieldEnum[] | OrderScalarFieldEnum
+    having?: orderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrderCountAggregateInputType | true
+    _avg?: OrderAvgAggregateInputType
+    _sum?: OrderSumAggregateInputType
+    _min?: OrderMinAggregateInputType
+    _max?: OrderMaxAggregateInputType
+  }
+
+  export type OrderGroupByOutputType = {
+    idOrder: bigint
+    userId: bigint
+    totalAmount: Decimal
+    stripePaymentIntentId: string | null
+    status: $Enums.order_status | null
+    paidAtOxxo: number | null
+    shipping_method: $Enums.order_shipping_method | null
+    pay_method: $Enums.order_pay_method | null
+    oxxo_reference: string | null
+    gatewayPaymentId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    _count: OrderCountAggregateOutputType | null
+    _avg: OrderAvgAggregateOutputType | null
+    _sum: OrderSumAggregateOutputType | null
+    _min: OrderMinAggregateOutputType | null
+    _max: OrderMaxAggregateOutputType | null
+  }
+
+  type GetOrderGroupByPayload<T extends orderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrderGroupByOutputType[P]>
+            : GetScalarType<T[P], OrderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type orderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idOrder?: boolean
+    userId?: boolean
+    totalAmount?: boolean
+    stripePaymentIntentId?: boolean
+    status?: boolean
+    paidAtOxxo?: boolean
+    shipping_method?: boolean
+    pay_method?: boolean
+    oxxo_reference?: boolean
+    gatewayPaymentId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    users?: boolean | usersDefaultArgs<ExtArgs>
+    refunds?: boolean | order$refundsArgs<ExtArgs>
+    sales?: boolean | order$salesArgs<ExtArgs>
+    shipments?: boolean | order$shipmentsArgs<ExtArgs>
+    _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["order"]>
+
+
+
+  export type orderSelectScalar = {
+    idOrder?: boolean
+    userId?: boolean
+    totalAmount?: boolean
+    stripePaymentIntentId?: boolean
+    status?: boolean
+    paidAtOxxo?: boolean
+    shipping_method?: boolean
+    pay_method?: boolean
+    oxxo_reference?: boolean
+    gatewayPaymentId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type orderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idOrder" | "userId" | "totalAmount" | "stripePaymentIntentId" | "status" | "paidAtOxxo" | "shipping_method" | "pay_method" | "oxxo_reference" | "gatewayPaymentId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+  export type orderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | usersDefaultArgs<ExtArgs>
+    refunds?: boolean | order$refundsArgs<ExtArgs>
+    sales?: boolean | order$salesArgs<ExtArgs>
+    shipments?: boolean | order$shipmentsArgs<ExtArgs>
+    _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $orderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "order"
+    objects: {
+      users: Prisma.$usersPayload<ExtArgs>
+      refunds: Prisma.$refundsPayload<ExtArgs>[]
+      sales: Prisma.$salesPayload<ExtArgs>[]
+      shipments: Prisma.$shipmentsPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idOrder: bigint
+      userId: bigint
+      totalAmount: Prisma.Decimal
+      stripePaymentIntentId: string | null
+      status: $Enums.order_status | null
+      paidAtOxxo: number | null
+      shipping_method: $Enums.order_shipping_method | null
+      pay_method: $Enums.order_pay_method | null
+      oxxo_reference: string | null
+      gatewayPaymentId: string | null
+      createdAt: Date | null
+      updatedAt: Date | null
+    }, ExtArgs["result"]["order"]>
+    composites: {}
+  }
+
+  type orderGetPayload<S extends boolean | null | undefined | orderDefaultArgs> = $Result.GetResult<Prisma.$orderPayload, S>
+
+  type orderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<orderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrderCountAggregateInputType | true
+    }
+
+  export interface orderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['order'], meta: { name: 'order' } }
+    /**
+     * Find zero or one Order that matches the filter.
+     * @param {orderFindUniqueArgs} args - Arguments to find a Order
+     * @example
+     * // Get one Order
+     * const order = await prisma.order.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends orderFindUniqueArgs>(args: SelectSubset<T, orderFindUniqueArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Order that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {orderFindUniqueOrThrowArgs} args - Arguments to find a Order
+     * @example
+     * // Get one Order
+     * const order = await prisma.order.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends orderFindUniqueOrThrowArgs>(args: SelectSubset<T, orderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Order that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {orderFindFirstArgs} args - Arguments to find a Order
+     * @example
+     * // Get one Order
+     * const order = await prisma.order.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends orderFindFirstArgs>(args?: SelectSubset<T, orderFindFirstArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Order that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {orderFindFirstOrThrowArgs} args - Arguments to find a Order
+     * @example
+     * // Get one Order
+     * const order = await prisma.order.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends orderFindFirstOrThrowArgs>(args?: SelectSubset<T, orderFindFirstOrThrowArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Orders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {orderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Orders
+     * const orders = await prisma.order.findMany()
+     * 
+     * // Get first 10 Orders
+     * const orders = await prisma.order.findMany({ take: 10 })
+     * 
+     * // Only select the `idOrder`
+     * const orderWithIdOrderOnly = await prisma.order.findMany({ select: { idOrder: true } })
+     * 
+     */
+    findMany<T extends orderFindManyArgs>(args?: SelectSubset<T, orderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Order.
+     * @param {orderCreateArgs} args - Arguments to create a Order.
+     * @example
+     * // Create one Order
+     * const Order = await prisma.order.create({
+     *   data: {
+     *     // ... data to create a Order
+     *   }
+     * })
+     * 
+     */
+    create<T extends orderCreateArgs>(args: SelectSubset<T, orderCreateArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Orders.
+     * @param {orderCreateManyArgs} args - Arguments to create many Orders.
+     * @example
+     * // Create many Orders
+     * const order = await prisma.order.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends orderCreateManyArgs>(args?: SelectSubset<T, orderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Order.
+     * @param {orderDeleteArgs} args - Arguments to delete one Order.
+     * @example
+     * // Delete one Order
+     * const Order = await prisma.order.delete({
+     *   where: {
+     *     // ... filter to delete one Order
+     *   }
+     * })
+     * 
+     */
+    delete<T extends orderDeleteArgs>(args: SelectSubset<T, orderDeleteArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Order.
+     * @param {orderUpdateArgs} args - Arguments to update one Order.
+     * @example
+     * // Update one Order
+     * const order = await prisma.order.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends orderUpdateArgs>(args: SelectSubset<T, orderUpdateArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Orders.
+     * @param {orderDeleteManyArgs} args - Arguments to filter Orders to delete.
+     * @example
+     * // Delete a few Orders
+     * const { count } = await prisma.order.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends orderDeleteManyArgs>(args?: SelectSubset<T, orderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Orders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {orderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Orders
+     * const order = await prisma.order.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends orderUpdateManyArgs>(args: SelectSubset<T, orderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Order.
+     * @param {orderUpsertArgs} args - Arguments to update or create a Order.
+     * @example
+     * // Update or create a Order
+     * const order = await prisma.order.upsert({
+     *   create: {
+     *     // ... data to create a Order
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Order we want to update
+     *   }
+     * })
+     */
+    upsert<T extends orderUpsertArgs>(args: SelectSubset<T, orderUpsertArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Orders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {orderCountArgs} args - Arguments to filter Orders to count.
+     * @example
+     * // Count the number of Orders
+     * const count = await prisma.order.count({
+     *   where: {
+     *     // ... the filter for the Orders we want to count
+     *   }
+     * })
+    **/
+    count<T extends orderCountArgs>(
+      args?: Subset<T, orderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Order.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrderAggregateArgs>(args: Subset<T, OrderAggregateArgs>): Prisma.PrismaPromise<GetOrderAggregateType<T>>
+
+    /**
+     * Group by Order.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {orderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends orderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: orderGroupByArgs['orderBy'] }
+        : { orderBy?: orderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, orderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the order model
+   */
+  readonly fields: orderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for order.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__orderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    users<T extends usersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, usersDefaultArgs<ExtArgs>>): Prisma__usersClient<$Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    refunds<T extends order$refundsArgs<ExtArgs> = {}>(args?: Subset<T, order$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sales<T extends order$salesArgs<ExtArgs> = {}>(args?: Subset<T, order$salesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$salesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    shipments<T extends order$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, order$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the order model
+   */
+  interface orderFieldRefs {
+    readonly idOrder: FieldRef<"order", 'BigInt'>
+    readonly userId: FieldRef<"order", 'BigInt'>
+    readonly totalAmount: FieldRef<"order", 'Decimal'>
+    readonly stripePaymentIntentId: FieldRef<"order", 'String'>
+    readonly status: FieldRef<"order", 'order_status'>
+    readonly paidAtOxxo: FieldRef<"order", 'Int'>
+    readonly shipping_method: FieldRef<"order", 'order_shipping_method'>
+    readonly pay_method: FieldRef<"order", 'order_pay_method'>
+    readonly oxxo_reference: FieldRef<"order", 'String'>
+    readonly gatewayPaymentId: FieldRef<"order", 'String'>
+    readonly createdAt: FieldRef<"order", 'DateTime'>
+    readonly updatedAt: FieldRef<"order", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * order findUnique
+   */
+  export type orderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * Filter, which order to fetch.
+     */
+    where: orderWhereUniqueInput
+  }
+
+  /**
+   * order findUniqueOrThrow
+   */
+  export type orderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * Filter, which order to fetch.
+     */
+    where: orderWhereUniqueInput
+  }
+
+  /**
+   * order findFirst
+   */
+  export type orderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * Filter, which order to fetch.
+     */
+    where?: orderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of orders to fetch.
+     */
+    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for orders.
+     */
+    cursor?: orderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` orders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` orders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of orders.
+     */
+    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * order findFirstOrThrow
+   */
+  export type orderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * Filter, which order to fetch.
+     */
+    where?: orderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of orders to fetch.
+     */
+    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for orders.
+     */
+    cursor?: orderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` orders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` orders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of orders.
+     */
+    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * order findMany
+   */
+  export type orderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * Filter, which orders to fetch.
+     */
+    where?: orderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of orders to fetch.
+     */
+    orderBy?: orderOrderByWithRelationInput | orderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing orders.
+     */
+    cursor?: orderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` orders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` orders.
+     */
+    skip?: number
+    distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * order create
+   */
+  export type orderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a order.
+     */
+    data: XOR<orderCreateInput, orderUncheckedCreateInput>
+  }
+
+  /**
+   * order createMany
+   */
+  export type orderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many orders.
+     */
+    data: orderCreateManyInput | orderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * order update
+   */
+  export type orderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a order.
+     */
+    data: XOR<orderUpdateInput, orderUncheckedUpdateInput>
+    /**
+     * Choose, which order to update.
+     */
+    where: orderWhereUniqueInput
+  }
+
+  /**
+   * order updateMany
+   */
+  export type orderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update orders.
+     */
+    data: XOR<orderUpdateManyMutationInput, orderUncheckedUpdateManyInput>
+    /**
+     * Filter which orders to update
+     */
+    where?: orderWhereInput
+    /**
+     * Limit how many orders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * order upsert
+   */
+  export type orderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the order to update in case it exists.
+     */
+    where: orderWhereUniqueInput
+    /**
+     * In case the order found by the `where` argument doesn't exist, create a new order with this data.
+     */
+    create: XOR<orderCreateInput, orderUncheckedCreateInput>
+    /**
+     * In case the order was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<orderUpdateInput, orderUncheckedUpdateInput>
+  }
+
+  /**
+   * order delete
+   */
+  export type orderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    /**
+     * Filter which order to delete.
+     */
+    where: orderWhereUniqueInput
+  }
+
+  /**
+   * order deleteMany
+   */
+  export type orderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which orders to delete
+     */
+    where?: orderWhereInput
+    /**
+     * Limit how many orders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * order.refunds
+   */
+  export type order$refundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    where?: refundsWhereInput
+    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
+    cursor?: refundsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
+  }
+
+  /**
+   * order.sales
+   */
+  export type order$salesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the sales
+     */
+    select?: salesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the sales
+     */
+    omit?: salesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: salesInclude<ExtArgs> | null
+    where?: salesWhereInput
+    orderBy?: salesOrderByWithRelationInput | salesOrderByWithRelationInput[]
+    cursor?: salesWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesScalarFieldEnum | SalesScalarFieldEnum[]
+  }
+
+  /**
+   * order.shipments
+   */
+  export type order$shipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    where?: shipmentsWhereInput
+    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
+    cursor?: shipmentsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
+  }
+
+  /**
+   * order without action
+   */
+  export type orderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model shipments
+   */
+
+  export type AggregateShipments = {
+    _count: ShipmentsCountAggregateOutputType | null
+    _avg: ShipmentsAvgAggregateOutputType | null
+    _sum: ShipmentsSumAggregateOutputType | null
+    _min: ShipmentsMinAggregateOutputType | null
+    _max: ShipmentsMaxAggregateOutputType | null
+  }
+
+  export type ShipmentsAvgAggregateOutputType = {
+    idShipment: number | null
+    orderId: number | null
+    addressId: number | null
+  }
+
+  export type ShipmentsSumAggregateOutputType = {
+    idShipment: bigint | null
+    orderId: bigint | null
+    addressId: bigint | null
+  }
+
+  export type ShipmentsMinAggregateOutputType = {
+    idShipment: bigint | null
+    orderId: bigint | null
+    addressId: bigint | null
+    trackingNumber: string | null
+    lastStatus: string | null
+    lastLocation: string | null
+    lastUpdated: Date | null
+    status: $Enums.shipments_status | null
+    createdAt: Date | null
+  }
+
+  export type ShipmentsMaxAggregateOutputType = {
+    idShipment: bigint | null
+    orderId: bigint | null
+    addressId: bigint | null
+    trackingNumber: string | null
+    lastStatus: string | null
+    lastLocation: string | null
+    lastUpdated: Date | null
+    status: $Enums.shipments_status | null
+    createdAt: Date | null
+  }
+
+  export type ShipmentsCountAggregateOutputType = {
+    idShipment: number
+    orderId: number
+    addressId: number
+    trackingNumber: number
+    lastStatus: number
+    lastLocation: number
+    lastUpdated: number
+    status: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ShipmentsAvgAggregateInputType = {
+    idShipment?: true
+    orderId?: true
+    addressId?: true
+  }
+
+  export type ShipmentsSumAggregateInputType = {
+    idShipment?: true
+    orderId?: true
+    addressId?: true
+  }
+
+  export type ShipmentsMinAggregateInputType = {
+    idShipment?: true
+    orderId?: true
+    addressId?: true
+    trackingNumber?: true
+    lastStatus?: true
+    lastLocation?: true
+    lastUpdated?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type ShipmentsMaxAggregateInputType = {
+    idShipment?: true
+    orderId?: true
+    addressId?: true
+    trackingNumber?: true
+    lastStatus?: true
+    lastLocation?: true
+    lastUpdated?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type ShipmentsCountAggregateInputType = {
+    idShipment?: true
+    orderId?: true
+    addressId?: true
+    trackingNumber?: true
+    lastStatus?: true
+    lastLocation?: true
+    lastUpdated?: true
+    status?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ShipmentsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which shipments to aggregate.
+     */
+    where?: shipmentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of shipments to fetch.
+     */
+    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: shipmentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` shipments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` shipments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned shipments
+    **/
+    _count?: true | ShipmentsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ShipmentsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ShipmentsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ShipmentsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ShipmentsMaxAggregateInputType
+  }
+
+  export type GetShipmentsAggregateType<T extends ShipmentsAggregateArgs> = {
+        [P in keyof T & keyof AggregateShipments]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateShipments[P]>
+      : GetScalarType<T[P], AggregateShipments[P]>
+  }
+
+
+
+
+  export type shipmentsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: shipmentsWhereInput
+    orderBy?: shipmentsOrderByWithAggregationInput | shipmentsOrderByWithAggregationInput[]
+    by: ShipmentsScalarFieldEnum[] | ShipmentsScalarFieldEnum
+    having?: shipmentsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ShipmentsCountAggregateInputType | true
+    _avg?: ShipmentsAvgAggregateInputType
+    _sum?: ShipmentsSumAggregateInputType
+    _min?: ShipmentsMinAggregateInputType
+    _max?: ShipmentsMaxAggregateInputType
+  }
+
+  export type ShipmentsGroupByOutputType = {
+    idShipment: bigint
+    orderId: bigint | null
+    addressId: bigint | null
+    trackingNumber: string | null
+    lastStatus: string | null
+    lastLocation: string | null
+    lastUpdated: Date | null
+    status: $Enums.shipments_status | null
+    createdAt: Date | null
+    _count: ShipmentsCountAggregateOutputType | null
+    _avg: ShipmentsAvgAggregateOutputType | null
+    _sum: ShipmentsSumAggregateOutputType | null
+    _min: ShipmentsMinAggregateOutputType | null
+    _max: ShipmentsMaxAggregateOutputType | null
+  }
+
+  type GetShipmentsGroupByPayload<T extends shipmentsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ShipmentsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ShipmentsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ShipmentsGroupByOutputType[P]>
+            : GetScalarType<T[P], ShipmentsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type shipmentsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idShipment?: boolean
+    orderId?: boolean
+    addressId?: boolean
+    trackingNumber?: boolean
+    lastStatus?: boolean
+    lastLocation?: boolean
+    lastUpdated?: boolean
+    status?: boolean
+    createdAt?: boolean
+    order?: boolean | shipments$orderArgs<ExtArgs>
+    addresses?: boolean | shipments$addressesArgs<ExtArgs>
+  }, ExtArgs["result"]["shipments"]>
+
+
+
+  export type shipmentsSelectScalar = {
+    idShipment?: boolean
+    orderId?: boolean
+    addressId?: boolean
+    trackingNumber?: boolean
+    lastStatus?: boolean
+    lastLocation?: boolean
+    lastUpdated?: boolean
+    status?: boolean
+    createdAt?: boolean
+  }
+
+  export type shipmentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idShipment" | "orderId" | "addressId" | "trackingNumber" | "lastStatus" | "lastLocation" | "lastUpdated" | "status" | "createdAt", ExtArgs["result"]["shipments"]>
+  export type shipmentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | shipments$orderArgs<ExtArgs>
+    addresses?: boolean | shipments$addressesArgs<ExtArgs>
+  }
+
+  export type $shipmentsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "shipments"
+    objects: {
+      order: Prisma.$orderPayload<ExtArgs> | null
+      addresses: Prisma.$addressesPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idShipment: bigint
+      orderId: bigint | null
+      addressId: bigint | null
+      trackingNumber: string | null
+      lastStatus: string | null
+      lastLocation: string | null
+      lastUpdated: Date | null
+      status: $Enums.shipments_status | null
+      createdAt: Date | null
+    }, ExtArgs["result"]["shipments"]>
+    composites: {}
+  }
+
+  type shipmentsGetPayload<S extends boolean | null | undefined | shipmentsDefaultArgs> = $Result.GetResult<Prisma.$shipmentsPayload, S>
+
+  type shipmentsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<shipmentsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ShipmentsCountAggregateInputType | true
+    }
+
+  export interface shipmentsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['shipments'], meta: { name: 'shipments' } }
+    /**
+     * Find zero or one Shipments that matches the filter.
+     * @param {shipmentsFindUniqueArgs} args - Arguments to find a Shipments
+     * @example
+     * // Get one Shipments
+     * const shipments = await prisma.shipments.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends shipmentsFindUniqueArgs>(args: SelectSubset<T, shipmentsFindUniqueArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Shipments that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {shipmentsFindUniqueOrThrowArgs} args - Arguments to find a Shipments
+     * @example
+     * // Get one Shipments
+     * const shipments = await prisma.shipments.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends shipmentsFindUniqueOrThrowArgs>(args: SelectSubset<T, shipmentsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Shipments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {shipmentsFindFirstArgs} args - Arguments to find a Shipments
+     * @example
+     * // Get one Shipments
+     * const shipments = await prisma.shipments.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends shipmentsFindFirstArgs>(args?: SelectSubset<T, shipmentsFindFirstArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Shipments that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {shipmentsFindFirstOrThrowArgs} args - Arguments to find a Shipments
+     * @example
+     * // Get one Shipments
+     * const shipments = await prisma.shipments.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends shipmentsFindFirstOrThrowArgs>(args?: SelectSubset<T, shipmentsFindFirstOrThrowArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Shipments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {shipmentsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Shipments
+     * const shipments = await prisma.shipments.findMany()
+     * 
+     * // Get first 10 Shipments
+     * const shipments = await prisma.shipments.findMany({ take: 10 })
+     * 
+     * // Only select the `idShipment`
+     * const shipmentsWithIdShipmentOnly = await prisma.shipments.findMany({ select: { idShipment: true } })
+     * 
+     */
+    findMany<T extends shipmentsFindManyArgs>(args?: SelectSubset<T, shipmentsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Shipments.
+     * @param {shipmentsCreateArgs} args - Arguments to create a Shipments.
+     * @example
+     * // Create one Shipments
+     * const Shipments = await prisma.shipments.create({
+     *   data: {
+     *     // ... data to create a Shipments
+     *   }
+     * })
+     * 
+     */
+    create<T extends shipmentsCreateArgs>(args: SelectSubset<T, shipmentsCreateArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Shipments.
+     * @param {shipmentsCreateManyArgs} args - Arguments to create many Shipments.
+     * @example
+     * // Create many Shipments
+     * const shipments = await prisma.shipments.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends shipmentsCreateManyArgs>(args?: SelectSubset<T, shipmentsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Shipments.
+     * @param {shipmentsDeleteArgs} args - Arguments to delete one Shipments.
+     * @example
+     * // Delete one Shipments
+     * const Shipments = await prisma.shipments.delete({
+     *   where: {
+     *     // ... filter to delete one Shipments
+     *   }
+     * })
+     * 
+     */
+    delete<T extends shipmentsDeleteArgs>(args: SelectSubset<T, shipmentsDeleteArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Shipments.
+     * @param {shipmentsUpdateArgs} args - Arguments to update one Shipments.
+     * @example
+     * // Update one Shipments
+     * const shipments = await prisma.shipments.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends shipmentsUpdateArgs>(args: SelectSubset<T, shipmentsUpdateArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Shipments.
+     * @param {shipmentsDeleteManyArgs} args - Arguments to filter Shipments to delete.
+     * @example
+     * // Delete a few Shipments
+     * const { count } = await prisma.shipments.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends shipmentsDeleteManyArgs>(args?: SelectSubset<T, shipmentsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Shipments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {shipmentsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Shipments
+     * const shipments = await prisma.shipments.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends shipmentsUpdateManyArgs>(args: SelectSubset<T, shipmentsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Shipments.
+     * @param {shipmentsUpsertArgs} args - Arguments to update or create a Shipments.
+     * @example
+     * // Update or create a Shipments
+     * const shipments = await prisma.shipments.upsert({
+     *   create: {
+     *     // ... data to create a Shipments
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Shipments we want to update
+     *   }
+     * })
+     */
+    upsert<T extends shipmentsUpsertArgs>(args: SelectSubset<T, shipmentsUpsertArgs<ExtArgs>>): Prisma__shipmentsClient<$Result.GetResult<Prisma.$shipmentsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Shipments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {shipmentsCountArgs} args - Arguments to filter Shipments to count.
+     * @example
+     * // Count the number of Shipments
+     * const count = await prisma.shipments.count({
+     *   where: {
+     *     // ... the filter for the Shipments we want to count
+     *   }
+     * })
+    **/
+    count<T extends shipmentsCountArgs>(
+      args?: Subset<T, shipmentsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ShipmentsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Shipments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ShipmentsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ShipmentsAggregateArgs>(args: Subset<T, ShipmentsAggregateArgs>): Prisma.PrismaPromise<GetShipmentsAggregateType<T>>
+
+    /**
+     * Group by Shipments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {shipmentsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends shipmentsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: shipmentsGroupByArgs['orderBy'] }
+        : { orderBy?: shipmentsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, shipmentsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetShipmentsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the shipments model
+   */
+  readonly fields: shipmentsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for shipments.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__shipmentsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends shipments$orderArgs<ExtArgs> = {}>(args?: Subset<T, shipments$orderArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    addresses<T extends shipments$addressesArgs<ExtArgs> = {}>(args?: Subset<T, shipments$addressesArgs<ExtArgs>>): Prisma__addressesClient<$Result.GetResult<Prisma.$addressesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the shipments model
+   */
+  interface shipmentsFieldRefs {
+    readonly idShipment: FieldRef<"shipments", 'BigInt'>
+    readonly orderId: FieldRef<"shipments", 'BigInt'>
+    readonly addressId: FieldRef<"shipments", 'BigInt'>
+    readonly trackingNumber: FieldRef<"shipments", 'String'>
+    readonly lastStatus: FieldRef<"shipments", 'String'>
+    readonly lastLocation: FieldRef<"shipments", 'String'>
+    readonly lastUpdated: FieldRef<"shipments", 'DateTime'>
+    readonly status: FieldRef<"shipments", 'shipments_status'>
+    readonly createdAt: FieldRef<"shipments", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * shipments findUnique
+   */
+  export type shipmentsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * Filter, which shipments to fetch.
+     */
+    where: shipmentsWhereUniqueInput
+  }
+
+  /**
+   * shipments findUniqueOrThrow
+   */
+  export type shipmentsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * Filter, which shipments to fetch.
+     */
+    where: shipmentsWhereUniqueInput
+  }
+
+  /**
+   * shipments findFirst
+   */
+  export type shipmentsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * Filter, which shipments to fetch.
+     */
+    where?: shipmentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of shipments to fetch.
+     */
+    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for shipments.
+     */
+    cursor?: shipmentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` shipments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` shipments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of shipments.
+     */
+    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
+  }
+
+  /**
+   * shipments findFirstOrThrow
+   */
+  export type shipmentsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * Filter, which shipments to fetch.
+     */
+    where?: shipmentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of shipments to fetch.
+     */
+    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for shipments.
+     */
+    cursor?: shipmentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` shipments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` shipments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of shipments.
+     */
+    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
+  }
+
+  /**
+   * shipments findMany
+   */
+  export type shipmentsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * Filter, which shipments to fetch.
+     */
+    where?: shipmentsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of shipments to fetch.
+     */
+    orderBy?: shipmentsOrderByWithRelationInput | shipmentsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing shipments.
+     */
+    cursor?: shipmentsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` shipments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` shipments.
+     */
+    skip?: number
+    distinct?: ShipmentsScalarFieldEnum | ShipmentsScalarFieldEnum[]
+  }
+
+  /**
+   * shipments create
+   */
+  export type shipmentsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a shipments.
+     */
+    data?: XOR<shipmentsCreateInput, shipmentsUncheckedCreateInput>
+  }
+
+  /**
+   * shipments createMany
+   */
+  export type shipmentsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many shipments.
+     */
+    data: shipmentsCreateManyInput | shipmentsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * shipments update
+   */
+  export type shipmentsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a shipments.
+     */
+    data: XOR<shipmentsUpdateInput, shipmentsUncheckedUpdateInput>
+    /**
+     * Choose, which shipments to update.
+     */
+    where: shipmentsWhereUniqueInput
+  }
+
+  /**
+   * shipments updateMany
+   */
+  export type shipmentsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update shipments.
+     */
+    data: XOR<shipmentsUpdateManyMutationInput, shipmentsUncheckedUpdateManyInput>
+    /**
+     * Filter which shipments to update
+     */
+    where?: shipmentsWhereInput
+    /**
+     * Limit how many shipments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * shipments upsert
+   */
+  export type shipmentsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the shipments to update in case it exists.
+     */
+    where: shipmentsWhereUniqueInput
+    /**
+     * In case the shipments found by the `where` argument doesn't exist, create a new shipments with this data.
+     */
+    create: XOR<shipmentsCreateInput, shipmentsUncheckedCreateInput>
+    /**
+     * In case the shipments was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<shipmentsUpdateInput, shipmentsUncheckedUpdateInput>
+  }
+
+  /**
+   * shipments delete
+   */
+  export type shipmentsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+    /**
+     * Filter which shipments to delete.
+     */
+    where: shipmentsWhereUniqueInput
+  }
+
+  /**
+   * shipments deleteMany
+   */
+  export type shipmentsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which shipments to delete
+     */
+    where?: shipmentsWhereInput
+    /**
+     * Limit how many shipments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * shipments.order
+   */
+  export type shipments$orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    where?: orderWhereInput
+  }
+
+  /**
+   * shipments.addresses
+   */
+  export type shipments$addressesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the addresses
+     */
+    select?: addressesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the addresses
+     */
+    omit?: addressesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: addressesInclude<ExtArgs> | null
+    where?: addressesWhereInput
+  }
+
+  /**
+   * shipments without action
+   */
+  export type shipmentsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the shipments
+     */
+    select?: shipmentsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the shipments
+     */
+    omit?: shipmentsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: shipmentsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model refunds
+   */
+
+  export type AggregateRefunds = {
+    _count: RefundsCountAggregateOutputType | null
+    _avg: RefundsAvgAggregateOutputType | null
+    _sum: RefundsSumAggregateOutputType | null
+    _min: RefundsMinAggregateOutputType | null
+    _max: RefundsMaxAggregateOutputType | null
+  }
+
+  export type RefundsAvgAggregateOutputType = {
+    idRefund: number | null
+    orderId: number | null
+    amount: number | null
+  }
+
+  export type RefundsSumAggregateOutputType = {
+    idRefund: bigint | null
+    orderId: bigint | null
+    amount: number | null
+  }
+
+  export type RefundsMinAggregateOutputType = {
+    idRefund: bigint | null
+    orderId: bigint | null
+    amount: number | null
+    reason: string | null
+    status: $Enums.refunds_status | null
+    gatewayRefundId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RefundsMaxAggregateOutputType = {
+    idRefund: bigint | null
+    orderId: bigint | null
+    amount: number | null
+    reason: string | null
+    status: $Enums.refunds_status | null
+    gatewayRefundId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RefundsCountAggregateOutputType = {
+    idRefund: number
+    orderId: number
+    amount: number
+    reason: number
+    status: number
+    gatewayRefundId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RefundsAvgAggregateInputType = {
+    idRefund?: true
+    orderId?: true
+    amount?: true
+  }
+
+  export type RefundsSumAggregateInputType = {
+    idRefund?: true
+    orderId?: true
+    amount?: true
+  }
+
+  export type RefundsMinAggregateInputType = {
+    idRefund?: true
+    orderId?: true
+    amount?: true
+    reason?: true
+    status?: true
+    gatewayRefundId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RefundsMaxAggregateInputType = {
+    idRefund?: true
+    orderId?: true
+    amount?: true
+    reason?: true
+    status?: true
+    gatewayRefundId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RefundsCountAggregateInputType = {
+    idRefund?: true
+    orderId?: true
+    amount?: true
+    reason?: true
+    status?: true
+    gatewayRefundId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RefundsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which refunds to aggregate.
+     */
+    where?: refundsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of refunds to fetch.
+     */
+    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: refundsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` refunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned refunds
+    **/
+    _count?: true | RefundsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RefundsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RefundsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RefundsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RefundsMaxAggregateInputType
+  }
+
+  export type GetRefundsAggregateType<T extends RefundsAggregateArgs> = {
+        [P in keyof T & keyof AggregateRefunds]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRefunds[P]>
+      : GetScalarType<T[P], AggregateRefunds[P]>
+  }
+
+
+
+
+  export type refundsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: refundsWhereInput
+    orderBy?: refundsOrderByWithAggregationInput | refundsOrderByWithAggregationInput[]
+    by: RefundsScalarFieldEnum[] | RefundsScalarFieldEnum
+    having?: refundsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RefundsCountAggregateInputType | true
+    _avg?: RefundsAvgAggregateInputType
+    _sum?: RefundsSumAggregateInputType
+    _min?: RefundsMinAggregateInputType
+    _max?: RefundsMaxAggregateInputType
+  }
+
+  export type RefundsGroupByOutputType = {
+    idRefund: bigint
+    orderId: bigint | null
+    amount: number | null
+    reason: string | null
+    status: $Enums.refunds_status | null
+    gatewayRefundId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    _count: RefundsCountAggregateOutputType | null
+    _avg: RefundsAvgAggregateOutputType | null
+    _sum: RefundsSumAggregateOutputType | null
+    _min: RefundsMinAggregateOutputType | null
+    _max: RefundsMaxAggregateOutputType | null
+  }
+
+  type GetRefundsGroupByPayload<T extends refundsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RefundsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RefundsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RefundsGroupByOutputType[P]>
+            : GetScalarType<T[P], RefundsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type refundsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idRefund?: boolean
+    orderId?: boolean
+    amount?: boolean
+    reason?: boolean
+    status?: boolean
+    gatewayRefundId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    order?: boolean | refunds$orderArgs<ExtArgs>
+  }, ExtArgs["result"]["refunds"]>
+
+
+
+  export type refundsSelectScalar = {
+    idRefund?: boolean
+    orderId?: boolean
+    amount?: boolean
+    reason?: boolean
+    status?: boolean
+    gatewayRefundId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type refundsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idRefund" | "orderId" | "amount" | "reason" | "status" | "gatewayRefundId" | "createdAt" | "updatedAt", ExtArgs["result"]["refunds"]>
+  export type refundsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | refunds$orderArgs<ExtArgs>
+  }
+
+  export type $refundsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "refunds"
+    objects: {
+      order: Prisma.$orderPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idRefund: bigint
+      orderId: bigint | null
+      amount: number | null
+      reason: string | null
+      status: $Enums.refunds_status | null
+      gatewayRefundId: string | null
+      createdAt: Date | null
+      updatedAt: Date | null
+    }, ExtArgs["result"]["refunds"]>
+    composites: {}
+  }
+
+  type refundsGetPayload<S extends boolean | null | undefined | refundsDefaultArgs> = $Result.GetResult<Prisma.$refundsPayload, S>
+
+  type refundsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<refundsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RefundsCountAggregateInputType | true
+    }
+
+  export interface refundsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['refunds'], meta: { name: 'refunds' } }
+    /**
+     * Find zero or one Refunds that matches the filter.
+     * @param {refundsFindUniqueArgs} args - Arguments to find a Refunds
+     * @example
+     * // Get one Refunds
+     * const refunds = await prisma.refunds.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends refundsFindUniqueArgs>(args: SelectSubset<T, refundsFindUniqueArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Refunds that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {refundsFindUniqueOrThrowArgs} args - Arguments to find a Refunds
+     * @example
+     * // Get one Refunds
+     * const refunds = await prisma.refunds.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends refundsFindUniqueOrThrowArgs>(args: SelectSubset<T, refundsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Refunds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {refundsFindFirstArgs} args - Arguments to find a Refunds
+     * @example
+     * // Get one Refunds
+     * const refunds = await prisma.refunds.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends refundsFindFirstArgs>(args?: SelectSubset<T, refundsFindFirstArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Refunds that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {refundsFindFirstOrThrowArgs} args - Arguments to find a Refunds
+     * @example
+     * // Get one Refunds
+     * const refunds = await prisma.refunds.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends refundsFindFirstOrThrowArgs>(args?: SelectSubset<T, refundsFindFirstOrThrowArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Refunds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {refundsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Refunds
+     * const refunds = await prisma.refunds.findMany()
+     * 
+     * // Get first 10 Refunds
+     * const refunds = await prisma.refunds.findMany({ take: 10 })
+     * 
+     * // Only select the `idRefund`
+     * const refundsWithIdRefundOnly = await prisma.refunds.findMany({ select: { idRefund: true } })
+     * 
+     */
+    findMany<T extends refundsFindManyArgs>(args?: SelectSubset<T, refundsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Refunds.
+     * @param {refundsCreateArgs} args - Arguments to create a Refunds.
+     * @example
+     * // Create one Refunds
+     * const Refunds = await prisma.refunds.create({
+     *   data: {
+     *     // ... data to create a Refunds
+     *   }
+     * })
+     * 
+     */
+    create<T extends refundsCreateArgs>(args: SelectSubset<T, refundsCreateArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Refunds.
+     * @param {refundsCreateManyArgs} args - Arguments to create many Refunds.
+     * @example
+     * // Create many Refunds
+     * const refunds = await prisma.refunds.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends refundsCreateManyArgs>(args?: SelectSubset<T, refundsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Refunds.
+     * @param {refundsDeleteArgs} args - Arguments to delete one Refunds.
+     * @example
+     * // Delete one Refunds
+     * const Refunds = await prisma.refunds.delete({
+     *   where: {
+     *     // ... filter to delete one Refunds
+     *   }
+     * })
+     * 
+     */
+    delete<T extends refundsDeleteArgs>(args: SelectSubset<T, refundsDeleteArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Refunds.
+     * @param {refundsUpdateArgs} args - Arguments to update one Refunds.
+     * @example
+     * // Update one Refunds
+     * const refunds = await prisma.refunds.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends refundsUpdateArgs>(args: SelectSubset<T, refundsUpdateArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Refunds.
+     * @param {refundsDeleteManyArgs} args - Arguments to filter Refunds to delete.
+     * @example
+     * // Delete a few Refunds
+     * const { count } = await prisma.refunds.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends refundsDeleteManyArgs>(args?: SelectSubset<T, refundsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Refunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {refundsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Refunds
+     * const refunds = await prisma.refunds.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends refundsUpdateManyArgs>(args: SelectSubset<T, refundsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Refunds.
+     * @param {refundsUpsertArgs} args - Arguments to update or create a Refunds.
+     * @example
+     * // Update or create a Refunds
+     * const refunds = await prisma.refunds.upsert({
+     *   create: {
+     *     // ... data to create a Refunds
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Refunds we want to update
+     *   }
+     * })
+     */
+    upsert<T extends refundsUpsertArgs>(args: SelectSubset<T, refundsUpsertArgs<ExtArgs>>): Prisma__refundsClient<$Result.GetResult<Prisma.$refundsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Refunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {refundsCountArgs} args - Arguments to filter Refunds to count.
+     * @example
+     * // Count the number of Refunds
+     * const count = await prisma.refunds.count({
+     *   where: {
+     *     // ... the filter for the Refunds we want to count
+     *   }
+     * })
+    **/
+    count<T extends refundsCountArgs>(
+      args?: Subset<T, refundsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RefundsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Refunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefundsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RefundsAggregateArgs>(args: Subset<T, RefundsAggregateArgs>): Prisma.PrismaPromise<GetRefundsAggregateType<T>>
+
+    /**
+     * Group by Refunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {refundsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends refundsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: refundsGroupByArgs['orderBy'] }
+        : { orderBy?: refundsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, refundsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRefundsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the refunds model
+   */
+  readonly fields: refundsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for refunds.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__refundsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends refunds$orderArgs<ExtArgs> = {}>(args?: Subset<T, refunds$orderArgs<ExtArgs>>): Prisma__orderClient<$Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the refunds model
+   */
+  interface refundsFieldRefs {
+    readonly idRefund: FieldRef<"refunds", 'BigInt'>
+    readonly orderId: FieldRef<"refunds", 'BigInt'>
+    readonly amount: FieldRef<"refunds", 'Int'>
+    readonly reason: FieldRef<"refunds", 'String'>
+    readonly status: FieldRef<"refunds", 'refunds_status'>
+    readonly gatewayRefundId: FieldRef<"refunds", 'String'>
+    readonly createdAt: FieldRef<"refunds", 'DateTime'>
+    readonly updatedAt: FieldRef<"refunds", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * refunds findUnique
+   */
+  export type refundsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * Filter, which refunds to fetch.
+     */
+    where: refundsWhereUniqueInput
+  }
+
+  /**
+   * refunds findUniqueOrThrow
+   */
+  export type refundsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * Filter, which refunds to fetch.
+     */
+    where: refundsWhereUniqueInput
+  }
+
+  /**
+   * refunds findFirst
+   */
+  export type refundsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * Filter, which refunds to fetch.
+     */
+    where?: refundsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of refunds to fetch.
+     */
+    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for refunds.
+     */
+    cursor?: refundsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` refunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of refunds.
+     */
+    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
+  }
+
+  /**
+   * refunds findFirstOrThrow
+   */
+  export type refundsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * Filter, which refunds to fetch.
+     */
+    where?: refundsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of refunds to fetch.
+     */
+    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for refunds.
+     */
+    cursor?: refundsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` refunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of refunds.
+     */
+    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
+  }
+
+  /**
+   * refunds findMany
+   */
+  export type refundsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * Filter, which refunds to fetch.
+     */
+    where?: refundsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of refunds to fetch.
+     */
+    orderBy?: refundsOrderByWithRelationInput | refundsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing refunds.
+     */
+    cursor?: refundsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` refunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` refunds.
+     */
+    skip?: number
+    distinct?: RefundsScalarFieldEnum | RefundsScalarFieldEnum[]
+  }
+
+  /**
+   * refunds create
+   */
+  export type refundsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a refunds.
+     */
+    data?: XOR<refundsCreateInput, refundsUncheckedCreateInput>
+  }
+
+  /**
+   * refunds createMany
+   */
+  export type refundsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many refunds.
+     */
+    data: refundsCreateManyInput | refundsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * refunds update
+   */
+  export type refundsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a refunds.
+     */
+    data: XOR<refundsUpdateInput, refundsUncheckedUpdateInput>
+    /**
+     * Choose, which refunds to update.
+     */
+    where: refundsWhereUniqueInput
+  }
+
+  /**
+   * refunds updateMany
+   */
+  export type refundsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update refunds.
+     */
+    data: XOR<refundsUpdateManyMutationInput, refundsUncheckedUpdateManyInput>
+    /**
+     * Filter which refunds to update
+     */
+    where?: refundsWhereInput
+    /**
+     * Limit how many refunds to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * refunds upsert
+   */
+  export type refundsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the refunds to update in case it exists.
+     */
+    where: refundsWhereUniqueInput
+    /**
+     * In case the refunds found by the `where` argument doesn't exist, create a new refunds with this data.
+     */
+    create: XOR<refundsCreateInput, refundsUncheckedCreateInput>
+    /**
+     * In case the refunds was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<refundsUpdateInput, refundsUncheckedUpdateInput>
+  }
+
+  /**
+   * refunds delete
+   */
+  export type refundsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+    /**
+     * Filter which refunds to delete.
+     */
+    where: refundsWhereUniqueInput
+  }
+
+  /**
+   * refunds deleteMany
+   */
+  export type refundsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which refunds to delete
+     */
+    where?: refundsWhereInput
+    /**
+     * Limit how many refunds to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * refunds.order
+   */
+  export type refunds$orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the order
+     */
+    select?: orderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the order
+     */
+    omit?: orderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: orderInclude<ExtArgs> | null
+    where?: orderWhereInput
+  }
+
+  /**
+   * refunds without action
+   */
+  export type refundsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the refunds
+     */
+    select?: refundsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the refunds
+     */
+    omit?: refundsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: refundsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model transfers
+   */
+
+  export type AggregateTransfers = {
+    _count: TransfersCountAggregateOutputType | null
+    _avg: TransfersAvgAggregateOutputType | null
+    _sum: TransfersSumAggregateOutputType | null
+    _min: TransfersMinAggregateOutputType | null
+    _max: TransfersMaxAggregateOutputType | null
+  }
+
+  export type TransfersAvgAggregateOutputType = {
+    idTransfer: number | null
+    amount: number | null
+  }
+
+  export type TransfersSumAggregateOutputType = {
+    idTransfer: bigint | null
+    amount: number | null
+  }
+
+  export type TransfersMinAggregateOutputType = {
+    idTransfer: bigint | null
+    amount: number | null
+    currency: string | null
+    status: $Enums.transfers_status | null
+    gatewayTransferId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TransfersMaxAggregateOutputType = {
+    idTransfer: bigint | null
+    amount: number | null
+    currency: string | null
+    status: $Enums.transfers_status | null
+    gatewayTransferId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TransfersCountAggregateOutputType = {
+    idTransfer: number
+    amount: number
+    currency: number
+    status: number
+    gatewayTransferId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TransfersAvgAggregateInputType = {
+    idTransfer?: true
+    amount?: true
+  }
+
+  export type TransfersSumAggregateInputType = {
+    idTransfer?: true
+    amount?: true
+  }
+
+  export type TransfersMinAggregateInputType = {
+    idTransfer?: true
+    amount?: true
+    currency?: true
+    status?: true
+    gatewayTransferId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TransfersMaxAggregateInputType = {
+    idTransfer?: true
+    amount?: true
+    currency?: true
+    status?: true
+    gatewayTransferId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TransfersCountAggregateInputType = {
+    idTransfer?: true
+    amount?: true
+    currency?: true
+    status?: true
+    gatewayTransferId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TransfersAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which transfers to aggregate.
+     */
+    where?: transfersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of transfers to fetch.
+     */
+    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: transfersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` transfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` transfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned transfers
+    **/
+    _count?: true | TransfersCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TransfersAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TransfersSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TransfersMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TransfersMaxAggregateInputType
+  }
+
+  export type GetTransfersAggregateType<T extends TransfersAggregateArgs> = {
+        [P in keyof T & keyof AggregateTransfers]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTransfers[P]>
+      : GetScalarType<T[P], AggregateTransfers[P]>
+  }
+
+
+
+
+  export type transfersGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: transfersWhereInput
+    orderBy?: transfersOrderByWithAggregationInput | transfersOrderByWithAggregationInput[]
+    by: TransfersScalarFieldEnum[] | TransfersScalarFieldEnum
+    having?: transfersScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TransfersCountAggregateInputType | true
+    _avg?: TransfersAvgAggregateInputType
+    _sum?: TransfersSumAggregateInputType
+    _min?: TransfersMinAggregateInputType
+    _max?: TransfersMaxAggregateInputType
+  }
+
+  export type TransfersGroupByOutputType = {
+    idTransfer: bigint
+    amount: number | null
+    currency: string | null
+    status: $Enums.transfers_status | null
+    gatewayTransferId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    _count: TransfersCountAggregateOutputType | null
+    _avg: TransfersAvgAggregateOutputType | null
+    _sum: TransfersSumAggregateOutputType | null
+    _min: TransfersMinAggregateOutputType | null
+    _max: TransfersMaxAggregateOutputType | null
+  }
+
+  type GetTransfersGroupByPayload<T extends transfersGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TransfersGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TransfersGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TransfersGroupByOutputType[P]>
+            : GetScalarType<T[P], TransfersGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type transfersSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idTransfer?: boolean
+    amount?: boolean
+    currency?: boolean
+    status?: boolean
+    gatewayTransferId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["transfers"]>
+
+
+
+  export type transfersSelectScalar = {
+    idTransfer?: boolean
+    amount?: boolean
+    currency?: boolean
+    status?: boolean
+    gatewayTransferId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type transfersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idTransfer" | "amount" | "currency" | "status" | "gatewayTransferId" | "createdAt" | "updatedAt", ExtArgs["result"]["transfers"]>
+
+  export type $transfersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "transfers"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      idTransfer: bigint
+      amount: number | null
+      currency: string | null
+      status: $Enums.transfers_status | null
+      gatewayTransferId: string | null
+      createdAt: Date | null
+      updatedAt: Date | null
+    }, ExtArgs["result"]["transfers"]>
+    composites: {}
+  }
+
+  type transfersGetPayload<S extends boolean | null | undefined | transfersDefaultArgs> = $Result.GetResult<Prisma.$transfersPayload, S>
+
+  type transfersCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<transfersFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TransfersCountAggregateInputType | true
+    }
+
+  export interface transfersDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['transfers'], meta: { name: 'transfers' } }
+    /**
+     * Find zero or one Transfers that matches the filter.
+     * @param {transfersFindUniqueArgs} args - Arguments to find a Transfers
+     * @example
+     * // Get one Transfers
+     * const transfers = await prisma.transfers.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends transfersFindUniqueArgs>(args: SelectSubset<T, transfersFindUniqueArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Transfers that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {transfersFindUniqueOrThrowArgs} args - Arguments to find a Transfers
+     * @example
+     * // Get one Transfers
+     * const transfers = await prisma.transfers.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends transfersFindUniqueOrThrowArgs>(args: SelectSubset<T, transfersFindUniqueOrThrowArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Transfers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {transfersFindFirstArgs} args - Arguments to find a Transfers
+     * @example
+     * // Get one Transfers
+     * const transfers = await prisma.transfers.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends transfersFindFirstArgs>(args?: SelectSubset<T, transfersFindFirstArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Transfers that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {transfersFindFirstOrThrowArgs} args - Arguments to find a Transfers
+     * @example
+     * // Get one Transfers
+     * const transfers = await prisma.transfers.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends transfersFindFirstOrThrowArgs>(args?: SelectSubset<T, transfersFindFirstOrThrowArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Transfers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {transfersFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Transfers
+     * const transfers = await prisma.transfers.findMany()
+     * 
+     * // Get first 10 Transfers
+     * const transfers = await prisma.transfers.findMany({ take: 10 })
+     * 
+     * // Only select the `idTransfer`
+     * const transfersWithIdTransferOnly = await prisma.transfers.findMany({ select: { idTransfer: true } })
+     * 
+     */
+    findMany<T extends transfersFindManyArgs>(args?: SelectSubset<T, transfersFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Transfers.
+     * @param {transfersCreateArgs} args - Arguments to create a Transfers.
+     * @example
+     * // Create one Transfers
+     * const Transfers = await prisma.transfers.create({
+     *   data: {
+     *     // ... data to create a Transfers
+     *   }
+     * })
+     * 
+     */
+    create<T extends transfersCreateArgs>(args: SelectSubset<T, transfersCreateArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Transfers.
+     * @param {transfersCreateManyArgs} args - Arguments to create many Transfers.
+     * @example
+     * // Create many Transfers
+     * const transfers = await prisma.transfers.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends transfersCreateManyArgs>(args?: SelectSubset<T, transfersCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Transfers.
+     * @param {transfersDeleteArgs} args - Arguments to delete one Transfers.
+     * @example
+     * // Delete one Transfers
+     * const Transfers = await prisma.transfers.delete({
+     *   where: {
+     *     // ... filter to delete one Transfers
+     *   }
+     * })
+     * 
+     */
+    delete<T extends transfersDeleteArgs>(args: SelectSubset<T, transfersDeleteArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Transfers.
+     * @param {transfersUpdateArgs} args - Arguments to update one Transfers.
+     * @example
+     * // Update one Transfers
+     * const transfers = await prisma.transfers.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends transfersUpdateArgs>(args: SelectSubset<T, transfersUpdateArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Transfers.
+     * @param {transfersDeleteManyArgs} args - Arguments to filter Transfers to delete.
+     * @example
+     * // Delete a few Transfers
+     * const { count } = await prisma.transfers.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends transfersDeleteManyArgs>(args?: SelectSubset<T, transfersDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Transfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {transfersUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Transfers
+     * const transfers = await prisma.transfers.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends transfersUpdateManyArgs>(args: SelectSubset<T, transfersUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Transfers.
+     * @param {transfersUpsertArgs} args - Arguments to update or create a Transfers.
+     * @example
+     * // Update or create a Transfers
+     * const transfers = await prisma.transfers.upsert({
+     *   create: {
+     *     // ... data to create a Transfers
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Transfers we want to update
+     *   }
+     * })
+     */
+    upsert<T extends transfersUpsertArgs>(args: SelectSubset<T, transfersUpsertArgs<ExtArgs>>): Prisma__transfersClient<$Result.GetResult<Prisma.$transfersPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Transfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {transfersCountArgs} args - Arguments to filter Transfers to count.
+     * @example
+     * // Count the number of Transfers
+     * const count = await prisma.transfers.count({
+     *   where: {
+     *     // ... the filter for the Transfers we want to count
+     *   }
+     * })
+    **/
+    count<T extends transfersCountArgs>(
+      args?: Subset<T, transfersCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TransfersCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Transfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransfersAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TransfersAggregateArgs>(args: Subset<T, TransfersAggregateArgs>): Prisma.PrismaPromise<GetTransfersAggregateType<T>>
+
+    /**
+     * Group by Transfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {transfersGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends transfersGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: transfersGroupByArgs['orderBy'] }
+        : { orderBy?: transfersGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, transfersGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTransfersGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the transfers model
+   */
+  readonly fields: transfersFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for transfers.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__transfersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the transfers model
+   */
+  interface transfersFieldRefs {
+    readonly idTransfer: FieldRef<"transfers", 'BigInt'>
+    readonly amount: FieldRef<"transfers", 'Int'>
+    readonly currency: FieldRef<"transfers", 'String'>
+    readonly status: FieldRef<"transfers", 'transfers_status'>
+    readonly gatewayTransferId: FieldRef<"transfers", 'String'>
+    readonly createdAt: FieldRef<"transfers", 'DateTime'>
+    readonly updatedAt: FieldRef<"transfers", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * transfers findUnique
+   */
+  export type transfersFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * Filter, which transfers to fetch.
+     */
+    where: transfersWhereUniqueInput
+  }
+
+  /**
+   * transfers findUniqueOrThrow
+   */
+  export type transfersFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * Filter, which transfers to fetch.
+     */
+    where: transfersWhereUniqueInput
+  }
+
+  /**
+   * transfers findFirst
+   */
+  export type transfersFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * Filter, which transfers to fetch.
+     */
+    where?: transfersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of transfers to fetch.
+     */
+    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for transfers.
+     */
+    cursor?: transfersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` transfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` transfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of transfers.
+     */
+    distinct?: TransfersScalarFieldEnum | TransfersScalarFieldEnum[]
+  }
+
+  /**
+   * transfers findFirstOrThrow
+   */
+  export type transfersFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * Filter, which transfers to fetch.
+     */
+    where?: transfersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of transfers to fetch.
+     */
+    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for transfers.
+     */
+    cursor?: transfersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` transfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` transfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of transfers.
+     */
+    distinct?: TransfersScalarFieldEnum | TransfersScalarFieldEnum[]
+  }
+
+  /**
+   * transfers findMany
+   */
+  export type transfersFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * Filter, which transfers to fetch.
+     */
+    where?: transfersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of transfers to fetch.
+     */
+    orderBy?: transfersOrderByWithRelationInput | transfersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing transfers.
+     */
+    cursor?: transfersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` transfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` transfers.
+     */
+    skip?: number
+    distinct?: TransfersScalarFieldEnum | TransfersScalarFieldEnum[]
+  }
+
+  /**
+   * transfers create
+   */
+  export type transfersCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * The data needed to create a transfers.
+     */
+    data?: XOR<transfersCreateInput, transfersUncheckedCreateInput>
+  }
+
+  /**
+   * transfers createMany
+   */
+  export type transfersCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many transfers.
+     */
+    data: transfersCreateManyInput | transfersCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * transfers update
+   */
+  export type transfersUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * The data needed to update a transfers.
+     */
+    data: XOR<transfersUpdateInput, transfersUncheckedUpdateInput>
+    /**
+     * Choose, which transfers to update.
+     */
+    where: transfersWhereUniqueInput
+  }
+
+  /**
+   * transfers updateMany
+   */
+  export type transfersUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update transfers.
+     */
+    data: XOR<transfersUpdateManyMutationInput, transfersUncheckedUpdateManyInput>
+    /**
+     * Filter which transfers to update
+     */
+    where?: transfersWhereInput
+    /**
+     * Limit how many transfers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * transfers upsert
+   */
+  export type transfersUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * The filter to search for the transfers to update in case it exists.
+     */
+    where: transfersWhereUniqueInput
+    /**
+     * In case the transfers found by the `where` argument doesn't exist, create a new transfers with this data.
+     */
+    create: XOR<transfersCreateInput, transfersUncheckedCreateInput>
+    /**
+     * In case the transfers was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<transfersUpdateInput, transfersUncheckedUpdateInput>
+  }
+
+  /**
+   * transfers delete
+   */
+  export type transfersDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
+    /**
+     * Filter which transfers to delete.
+     */
+    where: transfersWhereUniqueInput
+  }
+
+  /**
+   * transfers deleteMany
+   */
+  export type transfersDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which transfers to delete
+     */
+    where?: transfersWhereInput
+    /**
+     * Limit how many transfers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * transfers without action
+   */
+  export type transfersDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the transfers
+     */
+    select?: transfersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the transfers
+     */
+    omit?: transfersOmit<ExtArgs> | null
   }
 
 
@@ -22426,22 +22601,6 @@ export namespace Prisma {
   export type FavoritesScalarFieldEnum = (typeof FavoritesScalarFieldEnum)[keyof typeof FavoritesScalarFieldEnum]
 
 
-  export const OrderScalarFieldEnum: {
-    idOrder: 'idOrder',
-    userId: 'userId',
-    totalAmount: 'totalAmount',
-    stripePaymentIntentId: 'stripePaymentIntentId',
-    status: 'status',
-    shipping_method: 'shipping_method',
-    pay_method: 'pay_method',
-    oxxo_reference: 'oxxo_reference',
-    gatewayPaymentId: 'gatewayPaymentId',
-    createdAt: 'createdAt'
-  };
-
-  export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
-
-
   export const ProductsScalarFieldEnum: {
     idProduct: 'idProduct',
     idProductExt: 'idProductExt',
@@ -22471,20 +22630,6 @@ export namespace Prisma {
   export type ProvidersScalarFieldEnum = (typeof ProvidersScalarFieldEnum)[keyof typeof ProvidersScalarFieldEnum]
 
 
-  export const RefundsScalarFieldEnum: {
-    idRefund: 'idRefund',
-    orderId: 'orderId',
-    amount: 'amount',
-    reason: 'reason',
-    status: 'status',
-    gatewayRefundId: 'gatewayRefundId',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type RefundsScalarFieldEnum = (typeof RefundsScalarFieldEnum)[keyof typeof RefundsScalarFieldEnum]
-
-
   export const ResetpasswordScalarFieldEnum: {
     idResetPassword: 'idResetPassword',
     idUser: 'idUser',
@@ -22501,6 +22646,7 @@ export namespace Prisma {
     idReview: 'idReview',
     productId: 'productId',
     rating: 'rating',
+    title: 'title',
     description: 'description',
     date: 'date',
     reviewerName: 'reviewerName',
@@ -22508,31 +22654,6 @@ export namespace Prisma {
   };
 
   export type ReviewsScalarFieldEnum = (typeof ReviewsScalarFieldEnum)[keyof typeof ReviewsScalarFieldEnum]
-
-
-  export const ShipmentsScalarFieldEnum: {
-    idShipment: 'idShipment',
-    orderId: 'orderId',
-    trackingNumber: 'trackingNumber',
-    lastStatus: 'lastStatus',
-    lastLocation: 'lastLocation',
-    lastUpdated: 'lastUpdated'
-  };
-
-  export type ShipmentsScalarFieldEnum = (typeof ShipmentsScalarFieldEnum)[keyof typeof ShipmentsScalarFieldEnum]
-
-
-  export const TransfersScalarFieldEnum: {
-    idTransfer: 'idTransfer',
-    amount: 'amount',
-    currency: 'currency',
-    status: 'status',
-    gatewayTransferId: 'gatewayTransferId',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type TransfersScalarFieldEnum = (typeof TransfersScalarFieldEnum)[keyof typeof TransfersScalarFieldEnum]
 
 
   export const UsersScalarFieldEnum: {
@@ -22547,6 +22668,66 @@ export namespace Prisma {
   };
 
   export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+  export const OrderScalarFieldEnum: {
+    idOrder: 'idOrder',
+    userId: 'userId',
+    totalAmount: 'totalAmount',
+    stripePaymentIntentId: 'stripePaymentIntentId',
+    status: 'status',
+    paidAtOxxo: 'paidAtOxxo',
+    shipping_method: 'shipping_method',
+    pay_method: 'pay_method',
+    oxxo_reference: 'oxxo_reference',
+    gatewayPaymentId: 'gatewayPaymentId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+  export const ShipmentsScalarFieldEnum: {
+    idShipment: 'idShipment',
+    orderId: 'orderId',
+    addressId: 'addressId',
+    trackingNumber: 'trackingNumber',
+    lastStatus: 'lastStatus',
+    lastLocation: 'lastLocation',
+    lastUpdated: 'lastUpdated',
+    status: 'status',
+    createdAt: 'createdAt'
+  };
+
+  export type ShipmentsScalarFieldEnum = (typeof ShipmentsScalarFieldEnum)[keyof typeof ShipmentsScalarFieldEnum]
+
+
+  export const RefundsScalarFieldEnum: {
+    idRefund: 'idRefund',
+    orderId: 'orderId',
+    amount: 'amount',
+    reason: 'reason',
+    status: 'status',
+    gatewayRefundId: 'gatewayRefundId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RefundsScalarFieldEnum = (typeof RefundsScalarFieldEnum)[keyof typeof RefundsScalarFieldEnum]
+
+
+  export const TransfersScalarFieldEnum: {
+    idTransfer: 'idTransfer',
+    amount: 'amount',
+    currency: 'currency',
+    status: 'status',
+    gatewayTransferId: 'gatewayTransferId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TransfersScalarFieldEnum = (typeof TransfersScalarFieldEnum)[keyof typeof TransfersScalarFieldEnum]
 
 
   export const MarcaScalarFieldEnum: {
@@ -22647,15 +22828,6 @@ export namespace Prisma {
   export type categoriesOrderByRelevanceFieldEnum = (typeof categoriesOrderByRelevanceFieldEnum)[keyof typeof categoriesOrderByRelevanceFieldEnum]
 
 
-  export const orderOrderByRelevanceFieldEnum: {
-    stripePaymentIntentId: 'stripePaymentIntentId',
-    oxxo_reference: 'oxxo_reference',
-    gatewayPaymentId: 'gatewayPaymentId'
-  };
-
-  export type orderOrderByRelevanceFieldEnum = (typeof orderOrderByRelevanceFieldEnum)[keyof typeof orderOrderByRelevanceFieldEnum]
-
-
   export const JsonNullValueFilter: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull,
@@ -22693,14 +22865,6 @@ export namespace Prisma {
   export type providersOrderByRelevanceFieldEnum = (typeof providersOrderByRelevanceFieldEnum)[keyof typeof providersOrderByRelevanceFieldEnum]
 
 
-  export const refundsOrderByRelevanceFieldEnum: {
-    reason: 'reason',
-    gatewayRefundId: 'gatewayRefundId'
-  };
-
-  export type refundsOrderByRelevanceFieldEnum = (typeof refundsOrderByRelevanceFieldEnum)[keyof typeof refundsOrderByRelevanceFieldEnum]
-
-
   export const resetpasswordOrderByRelevanceFieldEnum: {
     refreshToken: 'refreshToken',
     expiryToken: 'expiryToken'
@@ -22710,28 +22874,12 @@ export namespace Prisma {
 
 
   export const reviewsOrderByRelevanceFieldEnum: {
+    title: 'title',
     description: 'description',
     reviewerName: 'reviewerName'
   };
 
   export type reviewsOrderByRelevanceFieldEnum = (typeof reviewsOrderByRelevanceFieldEnum)[keyof typeof reviewsOrderByRelevanceFieldEnum]
-
-
-  export const shipmentsOrderByRelevanceFieldEnum: {
-    trackingNumber: 'trackingNumber',
-    lastStatus: 'lastStatus',
-    lastLocation: 'lastLocation'
-  };
-
-  export type shipmentsOrderByRelevanceFieldEnum = (typeof shipmentsOrderByRelevanceFieldEnum)[keyof typeof shipmentsOrderByRelevanceFieldEnum]
-
-
-  export const transfersOrderByRelevanceFieldEnum: {
-    currency: 'currency',
-    gatewayTransferId: 'gatewayTransferId'
-  };
-
-  export type transfersOrderByRelevanceFieldEnum = (typeof transfersOrderByRelevanceFieldEnum)[keyof typeof transfersOrderByRelevanceFieldEnum]
 
 
   export const usersOrderByRelevanceFieldEnum: {
@@ -22743,6 +22891,40 @@ export namespace Prisma {
   };
 
   export type usersOrderByRelevanceFieldEnum = (typeof usersOrderByRelevanceFieldEnum)[keyof typeof usersOrderByRelevanceFieldEnum]
+
+
+  export const orderOrderByRelevanceFieldEnum: {
+    stripePaymentIntentId: 'stripePaymentIntentId',
+    oxxo_reference: 'oxxo_reference',
+    gatewayPaymentId: 'gatewayPaymentId'
+  };
+
+  export type orderOrderByRelevanceFieldEnum = (typeof orderOrderByRelevanceFieldEnum)[keyof typeof orderOrderByRelevanceFieldEnum]
+
+
+  export const shipmentsOrderByRelevanceFieldEnum: {
+    trackingNumber: 'trackingNumber',
+    lastStatus: 'lastStatus',
+    lastLocation: 'lastLocation'
+  };
+
+  export type shipmentsOrderByRelevanceFieldEnum = (typeof shipmentsOrderByRelevanceFieldEnum)[keyof typeof shipmentsOrderByRelevanceFieldEnum]
+
+
+  export const refundsOrderByRelevanceFieldEnum: {
+    reason: 'reason',
+    gatewayRefundId: 'gatewayRefundId'
+  };
+
+  export type refundsOrderByRelevanceFieldEnum = (typeof refundsOrderByRelevanceFieldEnum)[keyof typeof refundsOrderByRelevanceFieldEnum]
+
+
+  export const transfersOrderByRelevanceFieldEnum: {
+    currency: 'currency',
+    gatewayTransferId: 'gatewayTransferId'
+  };
+
+  export type transfersOrderByRelevanceFieldEnum = (typeof transfersOrderByRelevanceFieldEnum)[keyof typeof transfersOrderByRelevanceFieldEnum]
 
 
   export const marcaOrderByRelevanceFieldEnum: {
@@ -22816,27 +22998,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'order_status'
-   */
-  export type Enumorder_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_status'>
-    
-
-
-  /**
-   * Reference to a field of type 'order_shipping_method'
-   */
-  export type Enumorder_shipping_methodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_shipping_method'>
-    
-
-
-  /**
-   * Reference to a field of type 'order_pay_method'
-   */
-  export type Enumorder_pay_methodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_pay_method'>
-    
-
-
-  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -22858,13 +23019,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'refunds_status'
-   */
-  export type Enumrefunds_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'refunds_status'>
-    
-
-
-  /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -22872,16 +23026,51 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'transfers_status'
+   * Reference to a field of type 'users_role'
    */
-  export type Enumtransfers_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'transfers_status'>
+  export type Enumusers_roleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'users_role'>
     
 
 
   /**
-   * Reference to a field of type 'users_role'
+   * Reference to a field of type 'order_status'
    */
-  export type Enumusers_roleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'users_role'>
+  export type Enumorder_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_status'>
+    
+
+
+  /**
+   * Reference to a field of type 'order_shipping_method'
+   */
+  export type Enumorder_shipping_methodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_shipping_method'>
+    
+
+
+  /**
+   * Reference to a field of type 'order_pay_method'
+   */
+  export type Enumorder_pay_methodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_pay_method'>
+    
+
+
+  /**
+   * Reference to a field of type 'shipments_status'
+   */
+  export type Enumshipments_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'shipments_status'>
+    
+
+
+  /**
+   * Reference to a field of type 'refunds_status'
+   */
+  export type Enumrefunds_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'refunds_status'>
+    
+
+
+  /**
+   * Reference to a field of type 'transfers_status'
+   */
+  export type Enumtransfers_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'transfers_status'>
     
 
 
@@ -22915,6 +23104,7 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"addresses"> | Date | string | null
     active?: IntNullableFilter<"addresses"> | number | null
     users?: XOR<UsersScalarRelationFilter, usersWhereInput>
+    shipments?: ShipmentsListRelationFilter
   }
 
   export type addressesOrderByWithRelationInput = {
@@ -22934,6 +23124,7 @@ export namespace Prisma {
     updatedAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     users?: usersOrderByWithRelationInput
+    shipments?: shipmentsOrderByRelationAggregateInput
     _relevance?: addressesOrderByRelevanceInput
   }
 
@@ -22957,6 +23148,7 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"addresses"> | Date | string | null
     active?: IntNullableFilter<"addresses"> | number | null
     users?: XOR<UsersScalarRelationFilter, usersWhereInput>
+    shipments?: ShipmentsListRelationFilter
   }, "idAddress">
 
   export type addressesOrderByWithAggregationInput = {
@@ -23467,98 +23659,6 @@ export namespace Prisma {
     active?: IntNullableWithAggregatesFilter<"favorites"> | number | null
   }
 
-  export type orderWhereInput = {
-    AND?: orderWhereInput | orderWhereInput[]
-    OR?: orderWhereInput[]
-    NOT?: orderWhereInput | orderWhereInput[]
-    idOrder?: BigIntFilter<"order"> | bigint | number
-    userId?: BigIntFilter<"order"> | bigint | number
-    totalAmount?: DecimalFilter<"order"> | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: StringNullableFilter<"order"> | string | null
-    status?: Enumorder_statusNullableFilter<"order"> | $Enums.order_status | null
-    shipping_method?: Enumorder_shipping_methodNullableFilter<"order"> | $Enums.order_shipping_method | null
-    pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
-    oxxo_reference?: StringNullableFilter<"order"> | string | null
-    gatewayPaymentId?: StringNullableFilter<"order"> | string | null
-    createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
-    users?: XOR<UsersScalarRelationFilter, usersWhereInput>
-    refunds?: RefundsListRelationFilter
-    sales?: SalesListRelationFilter
-    shipments?: ShipmentsListRelationFilter
-  }
-
-  export type orderOrderByWithRelationInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-    stripePaymentIntentId?: SortOrderInput | SortOrder
-    status?: SortOrderInput | SortOrder
-    shipping_method?: SortOrderInput | SortOrder
-    pay_method?: SortOrderInput | SortOrder
-    oxxo_reference?: SortOrderInput | SortOrder
-    gatewayPaymentId?: SortOrderInput | SortOrder
-    createdAt?: SortOrderInput | SortOrder
-    users?: usersOrderByWithRelationInput
-    refunds?: refundsOrderByRelationAggregateInput
-    sales?: salesOrderByRelationAggregateInput
-    shipments?: shipmentsOrderByRelationAggregateInput
-    _relevance?: orderOrderByRelevanceInput
-  }
-
-  export type orderWhereUniqueInput = Prisma.AtLeast<{
-    idOrder?: bigint | number
-    AND?: orderWhereInput | orderWhereInput[]
-    OR?: orderWhereInput[]
-    NOT?: orderWhereInput | orderWhereInput[]
-    userId?: BigIntFilter<"order"> | bigint | number
-    totalAmount?: DecimalFilter<"order"> | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: StringNullableFilter<"order"> | string | null
-    status?: Enumorder_statusNullableFilter<"order"> | $Enums.order_status | null
-    shipping_method?: Enumorder_shipping_methodNullableFilter<"order"> | $Enums.order_shipping_method | null
-    pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
-    oxxo_reference?: StringNullableFilter<"order"> | string | null
-    gatewayPaymentId?: StringNullableFilter<"order"> | string | null
-    createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
-    users?: XOR<UsersScalarRelationFilter, usersWhereInput>
-    refunds?: RefundsListRelationFilter
-    sales?: SalesListRelationFilter
-    shipments?: ShipmentsListRelationFilter
-  }, "idOrder">
-
-  export type orderOrderByWithAggregationInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-    stripePaymentIntentId?: SortOrderInput | SortOrder
-    status?: SortOrderInput | SortOrder
-    shipping_method?: SortOrderInput | SortOrder
-    pay_method?: SortOrderInput | SortOrder
-    oxxo_reference?: SortOrderInput | SortOrder
-    gatewayPaymentId?: SortOrderInput | SortOrder
-    createdAt?: SortOrderInput | SortOrder
-    _count?: orderCountOrderByAggregateInput
-    _avg?: orderAvgOrderByAggregateInput
-    _max?: orderMaxOrderByAggregateInput
-    _min?: orderMinOrderByAggregateInput
-    _sum?: orderSumOrderByAggregateInput
-  }
-
-  export type orderScalarWhereWithAggregatesInput = {
-    AND?: orderScalarWhereWithAggregatesInput | orderScalarWhereWithAggregatesInput[]
-    OR?: orderScalarWhereWithAggregatesInput[]
-    NOT?: orderScalarWhereWithAggregatesInput | orderScalarWhereWithAggregatesInput[]
-    idOrder?: BigIntWithAggregatesFilter<"order"> | bigint | number
-    userId?: BigIntWithAggregatesFilter<"order"> | bigint | number
-    totalAmount?: DecimalWithAggregatesFilter<"order"> | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: StringNullableWithAggregatesFilter<"order"> | string | null
-    status?: Enumorder_statusNullableWithAggregatesFilter<"order"> | $Enums.order_status | null
-    shipping_method?: Enumorder_shipping_methodNullableWithAggregatesFilter<"order"> | $Enums.order_shipping_method | null
-    pay_method?: Enumorder_pay_methodNullableWithAggregatesFilter<"order"> | $Enums.order_pay_method | null
-    oxxo_reference?: StringNullableWithAggregatesFilter<"order"> | string | null
-    gatewayPaymentId?: StringNullableWithAggregatesFilter<"order"> | string | null
-    createdAt?: DateTimeNullableWithAggregatesFilter<"order"> | Date | string | null
-  }
-
   export type productsWhereInput = {
     AND?: productsWhereInput | productsWhereInput[]
     OR?: productsWhereInput[]
@@ -23728,79 +23828,6 @@ export namespace Prisma {
     address?: StringNullableWithAggregatesFilter<"providers"> | string | null
   }
 
-  export type refundsWhereInput = {
-    AND?: refundsWhereInput | refundsWhereInput[]
-    OR?: refundsWhereInput[]
-    NOT?: refundsWhereInput | refundsWhereInput[]
-    idRefund?: BigIntFilter<"refunds"> | bigint | number
-    orderId?: BigIntNullableFilter<"refunds"> | bigint | number | null
-    amount?: IntNullableFilter<"refunds"> | number | null
-    reason?: StringNullableFilter<"refunds"> | string | null
-    status?: Enumrefunds_statusNullableFilter<"refunds"> | $Enums.refunds_status | null
-    gatewayRefundId?: StringNullableFilter<"refunds"> | string | null
-    createdAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
-    updatedAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
-    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
-  }
-
-  export type refundsOrderByWithRelationInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrderInput | SortOrder
-    amount?: SortOrderInput | SortOrder
-    reason?: SortOrderInput | SortOrder
-    status?: SortOrderInput | SortOrder
-    gatewayRefundId?: SortOrderInput | SortOrder
-    createdAt?: SortOrderInput | SortOrder
-    updatedAt?: SortOrderInput | SortOrder
-    order?: orderOrderByWithRelationInput
-    _relevance?: refundsOrderByRelevanceInput
-  }
-
-  export type refundsWhereUniqueInput = Prisma.AtLeast<{
-    idRefund?: bigint | number
-    AND?: refundsWhereInput | refundsWhereInput[]
-    OR?: refundsWhereInput[]
-    NOT?: refundsWhereInput | refundsWhereInput[]
-    orderId?: BigIntNullableFilter<"refunds"> | bigint | number | null
-    amount?: IntNullableFilter<"refunds"> | number | null
-    reason?: StringNullableFilter<"refunds"> | string | null
-    status?: Enumrefunds_statusNullableFilter<"refunds"> | $Enums.refunds_status | null
-    gatewayRefundId?: StringNullableFilter<"refunds"> | string | null
-    createdAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
-    updatedAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
-    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
-  }, "idRefund">
-
-  export type refundsOrderByWithAggregationInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrderInput | SortOrder
-    amount?: SortOrderInput | SortOrder
-    reason?: SortOrderInput | SortOrder
-    status?: SortOrderInput | SortOrder
-    gatewayRefundId?: SortOrderInput | SortOrder
-    createdAt?: SortOrderInput | SortOrder
-    updatedAt?: SortOrderInput | SortOrder
-    _count?: refundsCountOrderByAggregateInput
-    _avg?: refundsAvgOrderByAggregateInput
-    _max?: refundsMaxOrderByAggregateInput
-    _min?: refundsMinOrderByAggregateInput
-    _sum?: refundsSumOrderByAggregateInput
-  }
-
-  export type refundsScalarWhereWithAggregatesInput = {
-    AND?: refundsScalarWhereWithAggregatesInput | refundsScalarWhereWithAggregatesInput[]
-    OR?: refundsScalarWhereWithAggregatesInput[]
-    NOT?: refundsScalarWhereWithAggregatesInput | refundsScalarWhereWithAggregatesInput[]
-    idRefund?: BigIntWithAggregatesFilter<"refunds"> | bigint | number
-    orderId?: BigIntNullableWithAggregatesFilter<"refunds"> | bigint | number | null
-    amount?: IntNullableWithAggregatesFilter<"refunds"> | number | null
-    reason?: StringNullableWithAggregatesFilter<"refunds"> | string | null
-    status?: Enumrefunds_statusNullableWithAggregatesFilter<"refunds"> | $Enums.refunds_status | null
-    gatewayRefundId?: StringNullableWithAggregatesFilter<"refunds"> | string | null
-    createdAt?: DateTimeNullableWithAggregatesFilter<"refunds"> | Date | string | null
-    updatedAt?: DateTimeNullableWithAggregatesFilter<"refunds"> | Date | string | null
-  }
-
   export type resetpasswordWhereInput = {
     AND?: resetpasswordWhereInput | resetpasswordWhereInput[]
     OR?: resetpasswordWhereInput[]
@@ -23871,6 +23898,7 @@ export namespace Prisma {
     idReview?: BigIntFilter<"reviews"> | bigint | number
     productId?: BigIntFilter<"reviews"> | bigint | number
     rating?: FloatNullableFilter<"reviews"> | number | null
+    title?: StringNullableFilter<"reviews"> | string | null
     description?: StringNullableFilter<"reviews"> | string | null
     date?: DateTimeNullableFilter<"reviews"> | Date | string | null
     reviewerName?: StringNullableFilter<"reviews"> | string | null
@@ -23882,6 +23910,7 @@ export namespace Prisma {
     idReview?: SortOrder
     productId?: SortOrder
     rating?: SortOrderInput | SortOrder
+    title?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     date?: SortOrderInput | SortOrder
     reviewerName?: SortOrderInput | SortOrder
@@ -23897,6 +23926,7 @@ export namespace Prisma {
     NOT?: reviewsWhereInput | reviewsWhereInput[]
     productId?: BigIntFilter<"reviews"> | bigint | number
     rating?: FloatNullableFilter<"reviews"> | number | null
+    title?: StringNullableFilter<"reviews"> | string | null
     description?: StringNullableFilter<"reviews"> | string | null
     date?: DateTimeNullableFilter<"reviews"> | Date | string | null
     reviewerName?: StringNullableFilter<"reviews"> | string | null
@@ -23908,6 +23938,7 @@ export namespace Prisma {
     idReview?: SortOrder
     productId?: SortOrder
     rating?: SortOrderInput | SortOrder
+    title?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     date?: SortOrderInput | SortOrder
     reviewerName?: SortOrderInput | SortOrder
@@ -23926,138 +23957,11 @@ export namespace Prisma {
     idReview?: BigIntWithAggregatesFilter<"reviews"> | bigint | number
     productId?: BigIntWithAggregatesFilter<"reviews"> | bigint | number
     rating?: FloatNullableWithAggregatesFilter<"reviews"> | number | null
+    title?: StringNullableWithAggregatesFilter<"reviews"> | string | null
     description?: StringNullableWithAggregatesFilter<"reviews"> | string | null
     date?: DateTimeNullableWithAggregatesFilter<"reviews"> | Date | string | null
     reviewerName?: StringNullableWithAggregatesFilter<"reviews"> | string | null
     userId?: BigIntNullableWithAggregatesFilter<"reviews"> | bigint | number | null
-  }
-
-  export type shipmentsWhereInput = {
-    AND?: shipmentsWhereInput | shipmentsWhereInput[]
-    OR?: shipmentsWhereInput[]
-    NOT?: shipmentsWhereInput | shipmentsWhereInput[]
-    idShipment?: BigIntFilter<"shipments"> | bigint | number
-    orderId?: BigIntNullableFilter<"shipments"> | bigint | number | null
-    trackingNumber?: StringNullableFilter<"shipments"> | string | null
-    lastStatus?: StringNullableFilter<"shipments"> | string | null
-    lastLocation?: StringNullableFilter<"shipments"> | string | null
-    lastUpdated?: DateTimeNullableFilter<"shipments"> | Date | string | null
-    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
-  }
-
-  export type shipmentsOrderByWithRelationInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrderInput | SortOrder
-    trackingNumber?: SortOrderInput | SortOrder
-    lastStatus?: SortOrderInput | SortOrder
-    lastLocation?: SortOrderInput | SortOrder
-    lastUpdated?: SortOrderInput | SortOrder
-    order?: orderOrderByWithRelationInput
-    _relevance?: shipmentsOrderByRelevanceInput
-  }
-
-  export type shipmentsWhereUniqueInput = Prisma.AtLeast<{
-    idShipment?: bigint | number
-    AND?: shipmentsWhereInput | shipmentsWhereInput[]
-    OR?: shipmentsWhereInput[]
-    NOT?: shipmentsWhereInput | shipmentsWhereInput[]
-    orderId?: BigIntNullableFilter<"shipments"> | bigint | number | null
-    trackingNumber?: StringNullableFilter<"shipments"> | string | null
-    lastStatus?: StringNullableFilter<"shipments"> | string | null
-    lastLocation?: StringNullableFilter<"shipments"> | string | null
-    lastUpdated?: DateTimeNullableFilter<"shipments"> | Date | string | null
-    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
-  }, "idShipment">
-
-  export type shipmentsOrderByWithAggregationInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrderInput | SortOrder
-    trackingNumber?: SortOrderInput | SortOrder
-    lastStatus?: SortOrderInput | SortOrder
-    lastLocation?: SortOrderInput | SortOrder
-    lastUpdated?: SortOrderInput | SortOrder
-    _count?: shipmentsCountOrderByAggregateInput
-    _avg?: shipmentsAvgOrderByAggregateInput
-    _max?: shipmentsMaxOrderByAggregateInput
-    _min?: shipmentsMinOrderByAggregateInput
-    _sum?: shipmentsSumOrderByAggregateInput
-  }
-
-  export type shipmentsScalarWhereWithAggregatesInput = {
-    AND?: shipmentsScalarWhereWithAggregatesInput | shipmentsScalarWhereWithAggregatesInput[]
-    OR?: shipmentsScalarWhereWithAggregatesInput[]
-    NOT?: shipmentsScalarWhereWithAggregatesInput | shipmentsScalarWhereWithAggregatesInput[]
-    idShipment?: BigIntWithAggregatesFilter<"shipments"> | bigint | number
-    orderId?: BigIntNullableWithAggregatesFilter<"shipments"> | bigint | number | null
-    trackingNumber?: StringNullableWithAggregatesFilter<"shipments"> | string | null
-    lastStatus?: StringNullableWithAggregatesFilter<"shipments"> | string | null
-    lastLocation?: StringNullableWithAggregatesFilter<"shipments"> | string | null
-    lastUpdated?: DateTimeNullableWithAggregatesFilter<"shipments"> | Date | string | null
-  }
-
-  export type transfersWhereInput = {
-    AND?: transfersWhereInput | transfersWhereInput[]
-    OR?: transfersWhereInput[]
-    NOT?: transfersWhereInput | transfersWhereInput[]
-    idTransfer?: BigIntFilter<"transfers"> | bigint | number
-    amount?: IntNullableFilter<"transfers"> | number | null
-    currency?: StringNullableFilter<"transfers"> | string | null
-    status?: Enumtransfers_statusNullableFilter<"transfers"> | $Enums.transfers_status | null
-    gatewayTransferId?: StringNullableFilter<"transfers"> | string | null
-    createdAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
-    updatedAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
-  }
-
-  export type transfersOrderByWithRelationInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrderInput | SortOrder
-    currency?: SortOrderInput | SortOrder
-    status?: SortOrderInput | SortOrder
-    gatewayTransferId?: SortOrderInput | SortOrder
-    createdAt?: SortOrderInput | SortOrder
-    updatedAt?: SortOrderInput | SortOrder
-    _relevance?: transfersOrderByRelevanceInput
-  }
-
-  export type transfersWhereUniqueInput = Prisma.AtLeast<{
-    idTransfer?: bigint | number
-    AND?: transfersWhereInput | transfersWhereInput[]
-    OR?: transfersWhereInput[]
-    NOT?: transfersWhereInput | transfersWhereInput[]
-    amount?: IntNullableFilter<"transfers"> | number | null
-    currency?: StringNullableFilter<"transfers"> | string | null
-    status?: Enumtransfers_statusNullableFilter<"transfers"> | $Enums.transfers_status | null
-    gatewayTransferId?: StringNullableFilter<"transfers"> | string | null
-    createdAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
-    updatedAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
-  }, "idTransfer">
-
-  export type transfersOrderByWithAggregationInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrderInput | SortOrder
-    currency?: SortOrderInput | SortOrder
-    status?: SortOrderInput | SortOrder
-    gatewayTransferId?: SortOrderInput | SortOrder
-    createdAt?: SortOrderInput | SortOrder
-    updatedAt?: SortOrderInput | SortOrder
-    _count?: transfersCountOrderByAggregateInput
-    _avg?: transfersAvgOrderByAggregateInput
-    _max?: transfersMaxOrderByAggregateInput
-    _min?: transfersMinOrderByAggregateInput
-    _sum?: transfersSumOrderByAggregateInput
-  }
-
-  export type transfersScalarWhereWithAggregatesInput = {
-    AND?: transfersScalarWhereWithAggregatesInput | transfersScalarWhereWithAggregatesInput[]
-    OR?: transfersScalarWhereWithAggregatesInput[]
-    NOT?: transfersScalarWhereWithAggregatesInput | transfersScalarWhereWithAggregatesInput[]
-    idTransfer?: BigIntWithAggregatesFilter<"transfers"> | bigint | number
-    amount?: IntNullableWithAggregatesFilter<"transfers"> | number | null
-    currency?: StringNullableWithAggregatesFilter<"transfers"> | string | null
-    status?: Enumtransfers_statusNullableWithAggregatesFilter<"transfers"> | $Enums.transfers_status | null
-    gatewayTransferId?: StringNullableWithAggregatesFilter<"transfers"> | string | null
-    createdAt?: DateTimeNullableWithAggregatesFilter<"transfers"> | Date | string | null
-    updatedAt?: DateTimeNullableWithAggregatesFilter<"transfers"> | Date | string | null
   }
 
   export type usersWhereInput = {
@@ -24155,6 +24059,327 @@ export namespace Prisma {
     role?: Enumusers_roleWithAggregatesFilter<"users"> | $Enums.users_role
     customerId?: StringNullableWithAggregatesFilter<"users"> | string | null
     createdAT?: DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  }
+
+  export type orderWhereInput = {
+    AND?: orderWhereInput | orderWhereInput[]
+    OR?: orderWhereInput[]
+    NOT?: orderWhereInput | orderWhereInput[]
+    idOrder?: BigIntFilter<"order"> | bigint | number
+    userId?: BigIntFilter<"order"> | bigint | number
+    totalAmount?: DecimalFilter<"order"> | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: StringNullableFilter<"order"> | string | null
+    status?: Enumorder_statusNullableFilter<"order"> | $Enums.order_status | null
+    paidAtOxxo?: IntNullableFilter<"order"> | number | null
+    shipping_method?: Enumorder_shipping_methodNullableFilter<"order"> | $Enums.order_shipping_method | null
+    pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
+    oxxo_reference?: StringNullableFilter<"order"> | string | null
+    gatewayPaymentId?: StringNullableFilter<"order"> | string | null
+    createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
+    users?: XOR<UsersScalarRelationFilter, usersWhereInput>
+    refunds?: RefundsListRelationFilter
+    sales?: SalesListRelationFilter
+    shipments?: ShipmentsListRelationFilter
+  }
+
+  export type orderOrderByWithRelationInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    stripePaymentIntentId?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    paidAtOxxo?: SortOrderInput | SortOrder
+    shipping_method?: SortOrderInput | SortOrder
+    pay_method?: SortOrderInput | SortOrder
+    oxxo_reference?: SortOrderInput | SortOrder
+    gatewayPaymentId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrderInput | SortOrder
+    users?: usersOrderByWithRelationInput
+    refunds?: refundsOrderByRelationAggregateInput
+    sales?: salesOrderByRelationAggregateInput
+    shipments?: shipmentsOrderByRelationAggregateInput
+    _relevance?: orderOrderByRelevanceInput
+  }
+
+  export type orderWhereUniqueInput = Prisma.AtLeast<{
+    idOrder?: bigint | number
+    AND?: orderWhereInput | orderWhereInput[]
+    OR?: orderWhereInput[]
+    NOT?: orderWhereInput | orderWhereInput[]
+    userId?: BigIntFilter<"order"> | bigint | number
+    totalAmount?: DecimalFilter<"order"> | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: StringNullableFilter<"order"> | string | null
+    status?: Enumorder_statusNullableFilter<"order"> | $Enums.order_status | null
+    paidAtOxxo?: IntNullableFilter<"order"> | number | null
+    shipping_method?: Enumorder_shipping_methodNullableFilter<"order"> | $Enums.order_shipping_method | null
+    pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
+    oxxo_reference?: StringNullableFilter<"order"> | string | null
+    gatewayPaymentId?: StringNullableFilter<"order"> | string | null
+    createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
+    users?: XOR<UsersScalarRelationFilter, usersWhereInput>
+    refunds?: RefundsListRelationFilter
+    sales?: SalesListRelationFilter
+    shipments?: ShipmentsListRelationFilter
+  }, "idOrder">
+
+  export type orderOrderByWithAggregationInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    stripePaymentIntentId?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    paidAtOxxo?: SortOrderInput | SortOrder
+    shipping_method?: SortOrderInput | SortOrder
+    pay_method?: SortOrderInput | SortOrder
+    oxxo_reference?: SortOrderInput | SortOrder
+    gatewayPaymentId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrderInput | SortOrder
+    _count?: orderCountOrderByAggregateInput
+    _avg?: orderAvgOrderByAggregateInput
+    _max?: orderMaxOrderByAggregateInput
+    _min?: orderMinOrderByAggregateInput
+    _sum?: orderSumOrderByAggregateInput
+  }
+
+  export type orderScalarWhereWithAggregatesInput = {
+    AND?: orderScalarWhereWithAggregatesInput | orderScalarWhereWithAggregatesInput[]
+    OR?: orderScalarWhereWithAggregatesInput[]
+    NOT?: orderScalarWhereWithAggregatesInput | orderScalarWhereWithAggregatesInput[]
+    idOrder?: BigIntWithAggregatesFilter<"order"> | bigint | number
+    userId?: BigIntWithAggregatesFilter<"order"> | bigint | number
+    totalAmount?: DecimalWithAggregatesFilter<"order"> | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: StringNullableWithAggregatesFilter<"order"> | string | null
+    status?: Enumorder_statusNullableWithAggregatesFilter<"order"> | $Enums.order_status | null
+    paidAtOxxo?: IntNullableWithAggregatesFilter<"order"> | number | null
+    shipping_method?: Enumorder_shipping_methodNullableWithAggregatesFilter<"order"> | $Enums.order_shipping_method | null
+    pay_method?: Enumorder_pay_methodNullableWithAggregatesFilter<"order"> | $Enums.order_pay_method | null
+    oxxo_reference?: StringNullableWithAggregatesFilter<"order"> | string | null
+    gatewayPaymentId?: StringNullableWithAggregatesFilter<"order"> | string | null
+    createdAt?: DateTimeNullableWithAggregatesFilter<"order"> | Date | string | null
+    updatedAt?: DateTimeNullableWithAggregatesFilter<"order"> | Date | string | null
+  }
+
+  export type shipmentsWhereInput = {
+    AND?: shipmentsWhereInput | shipmentsWhereInput[]
+    OR?: shipmentsWhereInput[]
+    NOT?: shipmentsWhereInput | shipmentsWhereInput[]
+    idShipment?: BigIntFilter<"shipments"> | bigint | number
+    orderId?: BigIntNullableFilter<"shipments"> | bigint | number | null
+    addressId?: BigIntNullableFilter<"shipments"> | bigint | number | null
+    trackingNumber?: StringNullableFilter<"shipments"> | string | null
+    lastStatus?: StringNullableFilter<"shipments"> | string | null
+    lastLocation?: StringNullableFilter<"shipments"> | string | null
+    lastUpdated?: DateTimeNullableFilter<"shipments"> | Date | string | null
+    status?: Enumshipments_statusNullableFilter<"shipments"> | $Enums.shipments_status | null
+    createdAt?: DateTimeNullableFilter<"shipments"> | Date | string | null
+    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
+    addresses?: XOR<AddressesNullableScalarRelationFilter, addressesWhereInput> | null
+  }
+
+  export type shipmentsOrderByWithRelationInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    addressId?: SortOrderInput | SortOrder
+    trackingNumber?: SortOrderInput | SortOrder
+    lastStatus?: SortOrderInput | SortOrder
+    lastLocation?: SortOrderInput | SortOrder
+    lastUpdated?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    order?: orderOrderByWithRelationInput
+    addresses?: addressesOrderByWithRelationInput
+    _relevance?: shipmentsOrderByRelevanceInput
+  }
+
+  export type shipmentsWhereUniqueInput = Prisma.AtLeast<{
+    idShipment?: bigint | number
+    AND?: shipmentsWhereInput | shipmentsWhereInput[]
+    OR?: shipmentsWhereInput[]
+    NOT?: shipmentsWhereInput | shipmentsWhereInput[]
+    orderId?: BigIntNullableFilter<"shipments"> | bigint | number | null
+    addressId?: BigIntNullableFilter<"shipments"> | bigint | number | null
+    trackingNumber?: StringNullableFilter<"shipments"> | string | null
+    lastStatus?: StringNullableFilter<"shipments"> | string | null
+    lastLocation?: StringNullableFilter<"shipments"> | string | null
+    lastUpdated?: DateTimeNullableFilter<"shipments"> | Date | string | null
+    status?: Enumshipments_statusNullableFilter<"shipments"> | $Enums.shipments_status | null
+    createdAt?: DateTimeNullableFilter<"shipments"> | Date | string | null
+    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
+    addresses?: XOR<AddressesNullableScalarRelationFilter, addressesWhereInput> | null
+  }, "idShipment">
+
+  export type shipmentsOrderByWithAggregationInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    addressId?: SortOrderInput | SortOrder
+    trackingNumber?: SortOrderInput | SortOrder
+    lastStatus?: SortOrderInput | SortOrder
+    lastLocation?: SortOrderInput | SortOrder
+    lastUpdated?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    _count?: shipmentsCountOrderByAggregateInput
+    _avg?: shipmentsAvgOrderByAggregateInput
+    _max?: shipmentsMaxOrderByAggregateInput
+    _min?: shipmentsMinOrderByAggregateInput
+    _sum?: shipmentsSumOrderByAggregateInput
+  }
+
+  export type shipmentsScalarWhereWithAggregatesInput = {
+    AND?: shipmentsScalarWhereWithAggregatesInput | shipmentsScalarWhereWithAggregatesInput[]
+    OR?: shipmentsScalarWhereWithAggregatesInput[]
+    NOT?: shipmentsScalarWhereWithAggregatesInput | shipmentsScalarWhereWithAggregatesInput[]
+    idShipment?: BigIntWithAggregatesFilter<"shipments"> | bigint | number
+    orderId?: BigIntNullableWithAggregatesFilter<"shipments"> | bigint | number | null
+    addressId?: BigIntNullableWithAggregatesFilter<"shipments"> | bigint | number | null
+    trackingNumber?: StringNullableWithAggregatesFilter<"shipments"> | string | null
+    lastStatus?: StringNullableWithAggregatesFilter<"shipments"> | string | null
+    lastLocation?: StringNullableWithAggregatesFilter<"shipments"> | string | null
+    lastUpdated?: DateTimeNullableWithAggregatesFilter<"shipments"> | Date | string | null
+    status?: Enumshipments_statusNullableWithAggregatesFilter<"shipments"> | $Enums.shipments_status | null
+    createdAt?: DateTimeNullableWithAggregatesFilter<"shipments"> | Date | string | null
+  }
+
+  export type refundsWhereInput = {
+    AND?: refundsWhereInput | refundsWhereInput[]
+    OR?: refundsWhereInput[]
+    NOT?: refundsWhereInput | refundsWhereInput[]
+    idRefund?: BigIntFilter<"refunds"> | bigint | number
+    orderId?: BigIntNullableFilter<"refunds"> | bigint | number | null
+    amount?: IntNullableFilter<"refunds"> | number | null
+    reason?: StringNullableFilter<"refunds"> | string | null
+    status?: Enumrefunds_statusNullableFilter<"refunds"> | $Enums.refunds_status | null
+    gatewayRefundId?: StringNullableFilter<"refunds"> | string | null
+    createdAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
+    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
+  }
+
+  export type refundsOrderByWithRelationInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    amount?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    gatewayRefundId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrderInput | SortOrder
+    order?: orderOrderByWithRelationInput
+    _relevance?: refundsOrderByRelevanceInput
+  }
+
+  export type refundsWhereUniqueInput = Prisma.AtLeast<{
+    idRefund?: bigint | number
+    AND?: refundsWhereInput | refundsWhereInput[]
+    OR?: refundsWhereInput[]
+    NOT?: refundsWhereInput | refundsWhereInput[]
+    orderId?: BigIntNullableFilter<"refunds"> | bigint | number | null
+    amount?: IntNullableFilter<"refunds"> | number | null
+    reason?: StringNullableFilter<"refunds"> | string | null
+    status?: Enumrefunds_statusNullableFilter<"refunds"> | $Enums.refunds_status | null
+    gatewayRefundId?: StringNullableFilter<"refunds"> | string | null
+    createdAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
+    order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
+  }, "idRefund">
+
+  export type refundsOrderByWithAggregationInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    amount?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    gatewayRefundId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrderInput | SortOrder
+    _count?: refundsCountOrderByAggregateInput
+    _avg?: refundsAvgOrderByAggregateInput
+    _max?: refundsMaxOrderByAggregateInput
+    _min?: refundsMinOrderByAggregateInput
+    _sum?: refundsSumOrderByAggregateInput
+  }
+
+  export type refundsScalarWhereWithAggregatesInput = {
+    AND?: refundsScalarWhereWithAggregatesInput | refundsScalarWhereWithAggregatesInput[]
+    OR?: refundsScalarWhereWithAggregatesInput[]
+    NOT?: refundsScalarWhereWithAggregatesInput | refundsScalarWhereWithAggregatesInput[]
+    idRefund?: BigIntWithAggregatesFilter<"refunds"> | bigint | number
+    orderId?: BigIntNullableWithAggregatesFilter<"refunds"> | bigint | number | null
+    amount?: IntNullableWithAggregatesFilter<"refunds"> | number | null
+    reason?: StringNullableWithAggregatesFilter<"refunds"> | string | null
+    status?: Enumrefunds_statusNullableWithAggregatesFilter<"refunds"> | $Enums.refunds_status | null
+    gatewayRefundId?: StringNullableWithAggregatesFilter<"refunds"> | string | null
+    createdAt?: DateTimeNullableWithAggregatesFilter<"refunds"> | Date | string | null
+    updatedAt?: DateTimeNullableWithAggregatesFilter<"refunds"> | Date | string | null
+  }
+
+  export type transfersWhereInput = {
+    AND?: transfersWhereInput | transfersWhereInput[]
+    OR?: transfersWhereInput[]
+    NOT?: transfersWhereInput | transfersWhereInput[]
+    idTransfer?: BigIntFilter<"transfers"> | bigint | number
+    amount?: IntNullableFilter<"transfers"> | number | null
+    currency?: StringNullableFilter<"transfers"> | string | null
+    status?: Enumtransfers_statusNullableFilter<"transfers"> | $Enums.transfers_status | null
+    gatewayTransferId?: StringNullableFilter<"transfers"> | string | null
+    createdAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
+  }
+
+  export type transfersOrderByWithRelationInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrderInput | SortOrder
+    currency?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    gatewayTransferId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrderInput | SortOrder
+    _relevance?: transfersOrderByRelevanceInput
+  }
+
+  export type transfersWhereUniqueInput = Prisma.AtLeast<{
+    idTransfer?: bigint | number
+    AND?: transfersWhereInput | transfersWhereInput[]
+    OR?: transfersWhereInput[]
+    NOT?: transfersWhereInput | transfersWhereInput[]
+    amount?: IntNullableFilter<"transfers"> | number | null
+    currency?: StringNullableFilter<"transfers"> | string | null
+    status?: Enumtransfers_statusNullableFilter<"transfers"> | $Enums.transfers_status | null
+    gatewayTransferId?: StringNullableFilter<"transfers"> | string | null
+    createdAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"transfers"> | Date | string | null
+  }, "idTransfer">
+
+  export type transfersOrderByWithAggregationInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrderInput | SortOrder
+    currency?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    gatewayTransferId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrderInput | SortOrder
+    _count?: transfersCountOrderByAggregateInput
+    _avg?: transfersAvgOrderByAggregateInput
+    _max?: transfersMaxOrderByAggregateInput
+    _min?: transfersMinOrderByAggregateInput
+    _sum?: transfersSumOrderByAggregateInput
+  }
+
+  export type transfersScalarWhereWithAggregatesInput = {
+    AND?: transfersScalarWhereWithAggregatesInput | transfersScalarWhereWithAggregatesInput[]
+    OR?: transfersScalarWhereWithAggregatesInput[]
+    NOT?: transfersScalarWhereWithAggregatesInput | transfersScalarWhereWithAggregatesInput[]
+    idTransfer?: BigIntWithAggregatesFilter<"transfers"> | bigint | number
+    amount?: IntNullableWithAggregatesFilter<"transfers"> | number | null
+    currency?: StringNullableWithAggregatesFilter<"transfers"> | string | null
+    status?: Enumtransfers_statusNullableWithAggregatesFilter<"transfers"> | $Enums.transfers_status | null
+    gatewayTransferId?: StringNullableWithAggregatesFilter<"transfers"> | string | null
+    createdAt?: DateTimeNullableWithAggregatesFilter<"transfers"> | Date | string | null
+    updatedAt?: DateTimeNullableWithAggregatesFilter<"transfers"> | Date | string | null
   }
 
   export type marcaWhereInput = {
@@ -24301,6 +24526,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     active?: number | null
     users: usersCreateNestedOneWithoutAddressesInput
+    shipments?: shipmentsCreateNestedManyWithoutAddressesInput
   }
 
   export type addressesUncheckedCreateInput = {
@@ -24319,6 +24545,7 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     active?: number | null
+    shipments?: shipmentsUncheckedCreateNestedManyWithoutAddressesInput
   }
 
   export type addressesUpdateInput = {
@@ -24337,6 +24564,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     users?: usersUpdateOneRequiredWithoutAddressesNestedInput
+    shipments?: shipmentsUpdateManyWithoutAddressesNestedInput
   }
 
   export type addressesUncheckedUpdateInput = {
@@ -24355,6 +24583,7 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    shipments?: shipmentsUncheckedUpdateManyWithoutAddressesNestedInput
   }
 
   export type addressesCreateManyInput = {
@@ -24871,108 +25100,6 @@ export namespace Prisma {
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type orderCreateInput = {
-    idOrder?: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-    users: usersCreateNestedOneWithoutOrderInput
-    refunds?: refundsCreateNestedManyWithoutOrderInput
-    sales?: salesCreateNestedManyWithoutOrderInput
-    shipments?: shipmentsCreateNestedManyWithoutOrderInput
-  }
-
-  export type orderUncheckedCreateInput = {
-    idOrder?: bigint | number
-    userId: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-    refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
-    sales?: salesUncheckedCreateNestedManyWithoutOrderInput
-    shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
-  }
-
-  export type orderUpdateInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    users?: usersUpdateOneRequiredWithoutOrderNestedInput
-    refunds?: refundsUpdateManyWithoutOrderNestedInput
-    sales?: salesUpdateManyWithoutOrderNestedInput
-    shipments?: shipmentsUpdateManyWithoutOrderNestedInput
-  }
-
-  export type orderUncheckedUpdateInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    userId?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
-    sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
-    shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
-  }
-
-  export type orderCreateManyInput = {
-    idOrder?: bigint | number
-    userId: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-  }
-
-  export type orderUpdateManyMutationInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type orderUncheckedUpdateManyInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    userId?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
   export type productsCreateInput = {
     idProduct?: bigint | number
     idProductExt?: string | null
@@ -25156,82 +25283,6 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type refundsCreateInput = {
-    idRefund?: bigint | number
-    amount?: number | null
-    reason?: string | null
-    status?: $Enums.refunds_status | null
-    gatewayRefundId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-    order?: orderCreateNestedOneWithoutRefundsInput
-  }
-
-  export type refundsUncheckedCreateInput = {
-    idRefund?: bigint | number
-    orderId?: bigint | number | null
-    amount?: number | null
-    reason?: string | null
-    status?: $Enums.refunds_status | null
-    gatewayRefundId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type refundsUpdateInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    order?: orderUpdateOneWithoutRefundsNestedInput
-  }
-
-  export type refundsUncheckedUpdateInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type refundsCreateManyInput = {
-    idRefund?: bigint | number
-    orderId?: bigint | number | null
-    amount?: number | null
-    reason?: string | null
-    status?: $Enums.refunds_status | null
-    gatewayRefundId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type refundsUpdateManyMutationInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type refundsUncheckedUpdateManyInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
   export type resetpasswordCreateInput = {
     idResetPassword?: bigint | number
     refreshToken: string
@@ -25297,6 +25348,7 @@ export namespace Prisma {
   export type reviewsCreateInput = {
     idReview?: bigint | number
     rating?: number | null
+    title?: string | null
     description?: string | null
     date?: Date | string | null
     reviewerName?: string | null
@@ -25308,6 +25360,7 @@ export namespace Prisma {
     idReview?: bigint | number
     productId: bigint | number
     rating?: number | null
+    title?: string | null
     description?: string | null
     date?: Date | string | null
     reviewerName?: string | null
@@ -25317,6 +25370,7 @@ export namespace Prisma {
   export type reviewsUpdateInput = {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25328,6 +25382,7 @@ export namespace Prisma {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25338,6 +25393,7 @@ export namespace Prisma {
     idReview?: bigint | number
     productId: bigint | number
     rating?: number | null
+    title?: string | null
     description?: string | null
     date?: Date | string | null
     reviewerName?: string | null
@@ -25347,6 +25403,7 @@ export namespace Prisma {
   export type reviewsUpdateManyMutationInput = {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25357,142 +25414,11 @@ export namespace Prisma {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  }
-
-  export type shipmentsCreateInput = {
-    idShipment?: bigint | number
-    trackingNumber?: string | null
-    lastStatus?: string | null
-    lastLocation?: string | null
-    lastUpdated?: Date | string | null
-    order?: orderCreateNestedOneWithoutShipmentsInput
-  }
-
-  export type shipmentsUncheckedCreateInput = {
-    idShipment?: bigint | number
-    orderId?: bigint | number | null
-    trackingNumber?: string | null
-    lastStatus?: string | null
-    lastLocation?: string | null
-    lastUpdated?: Date | string | null
-  }
-
-  export type shipmentsUpdateInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    order?: orderUpdateOneWithoutShipmentsNestedInput
-  }
-
-  export type shipmentsUncheckedUpdateInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type shipmentsCreateManyInput = {
-    idShipment?: bigint | number
-    orderId?: bigint | number | null
-    trackingNumber?: string | null
-    lastStatus?: string | null
-    lastLocation?: string | null
-    lastUpdated?: Date | string | null
-  }
-
-  export type shipmentsUpdateManyMutationInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type shipmentsUncheckedUpdateManyInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type transfersCreateInput = {
-    idTransfer?: bigint | number
-    amount?: number | null
-    currency?: string | null
-    status?: $Enums.transfers_status | null
-    gatewayTransferId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type transfersUncheckedCreateInput = {
-    idTransfer?: bigint | number
-    amount?: number | null
-    currency?: string | null
-    status?: $Enums.transfers_status | null
-    gatewayTransferId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type transfersUpdateInput = {
-    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    currency?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
-    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type transfersUncheckedUpdateInput = {
-    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    currency?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
-    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type transfersCreateManyInput = {
-    idTransfer?: bigint | number
-    amount?: number | null
-    currency?: string | null
-    status?: $Enums.transfers_status | null
-    gatewayTransferId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type transfersUpdateManyMutationInput = {
-    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    currency?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
-    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type transfersUncheckedUpdateManyInput = {
-    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    currency?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
-    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type usersCreateInput = {
@@ -25606,6 +25532,350 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type orderCreateInput = {
+    idOrder?: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    users: usersCreateNestedOneWithoutOrderInput
+    refunds?: refundsCreateNestedManyWithoutOrderInput
+    sales?: salesCreateNestedManyWithoutOrderInput
+    shipments?: shipmentsCreateNestedManyWithoutOrderInput
+  }
+
+  export type orderUncheckedCreateInput = {
+    idOrder?: bigint | number
+    userId: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
+    sales?: salesUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type orderUpdateInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    users?: usersUpdateOneRequiredWithoutOrderNestedInput
+    refunds?: refundsUpdateManyWithoutOrderNestedInput
+    sales?: salesUpdateManyWithoutOrderNestedInput
+    shipments?: shipmentsUpdateManyWithoutOrderNestedInput
+  }
+
+  export type orderUncheckedUpdateInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
+    sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type orderCreateManyInput = {
+    idOrder?: bigint | number
+    userId: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type orderUpdateManyMutationInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type orderUncheckedUpdateManyInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type shipmentsCreateInput = {
+    idShipment?: bigint | number
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+    order?: orderCreateNestedOneWithoutShipmentsInput
+    addresses?: addressesCreateNestedOneWithoutShipmentsInput
+  }
+
+  export type shipmentsUncheckedCreateInput = {
+    idShipment?: bigint | number
+    orderId?: bigint | number | null
+    addressId?: bigint | number | null
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type shipmentsUpdateInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: orderUpdateOneWithoutShipmentsNestedInput
+    addresses?: addressesUpdateOneWithoutShipmentsNestedInput
+  }
+
+  export type shipmentsUncheckedUpdateInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    addressId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type shipmentsCreateManyInput = {
+    idShipment?: bigint | number
+    orderId?: bigint | number | null
+    addressId?: bigint | number | null
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type shipmentsUpdateManyMutationInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type shipmentsUncheckedUpdateManyInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    addressId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refundsCreateInput = {
+    idRefund?: bigint | number
+    amount?: number | null
+    reason?: string | null
+    status?: $Enums.refunds_status | null
+    gatewayRefundId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    order?: orderCreateNestedOneWithoutRefundsInput
+  }
+
+  export type refundsUncheckedCreateInput = {
+    idRefund?: bigint | number
+    orderId?: bigint | number | null
+    amount?: number | null
+    reason?: string | null
+    status?: $Enums.refunds_status | null
+    gatewayRefundId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type refundsUpdateInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: orderUpdateOneWithoutRefundsNestedInput
+  }
+
+  export type refundsUncheckedUpdateInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refundsCreateManyInput = {
+    idRefund?: bigint | number
+    orderId?: bigint | number | null
+    amount?: number | null
+    reason?: string | null
+    status?: $Enums.refunds_status | null
+    gatewayRefundId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type refundsUpdateManyMutationInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refundsUncheckedUpdateManyInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type transfersCreateInput = {
+    idTransfer?: bigint | number
+    amount?: number | null
+    currency?: string | null
+    status?: $Enums.transfers_status | null
+    gatewayTransferId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type transfersUncheckedCreateInput = {
+    idTransfer?: bigint | number
+    amount?: number | null
+    currency?: string | null
+    status?: $Enums.transfers_status | null
+    gatewayTransferId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type transfersUpdateInput = {
+    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
+    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type transfersUncheckedUpdateInput = {
+    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
+    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type transfersCreateManyInput = {
+    idTransfer?: bigint | number
+    amount?: number | null
+    currency?: string | null
+    status?: $Enums.transfers_status | null
+    gatewayTransferId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type transfersUpdateManyMutationInput = {
+    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
+    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type transfersUncheckedUpdateManyInput = {
+    idTransfer?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumtransfers_statusFieldUpdateOperationsInput | $Enums.transfers_status | null
+    gatewayTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type marcaCreateInput = {
@@ -25799,9 +26069,19 @@ export namespace Prisma {
     isNot?: usersWhereInput
   }
 
+  export type ShipmentsListRelationFilter = {
+    every?: shipmentsWhereInput
+    some?: shipmentsWhereInput
+    none?: shipmentsWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type shipmentsOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type addressesOrderByRelevanceInput = {
@@ -26387,160 +26667,6 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
-  export type Enumorder_statusNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_status[] | null
-    notIn?: $Enums.order_status[] | null
-    not?: NestedEnumorder_statusNullableFilter<$PrismaModel> | $Enums.order_status | null
-  }
-
-  export type Enumorder_shipping_methodNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_shipping_method[] | null
-    notIn?: $Enums.order_shipping_method[] | null
-    not?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel> | $Enums.order_shipping_method | null
-  }
-
-  export type Enumorder_pay_methodNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_pay_method[] | null
-    notIn?: $Enums.order_pay_method[] | null
-    not?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel> | $Enums.order_pay_method | null
-  }
-
-  export type RefundsListRelationFilter = {
-    every?: refundsWhereInput
-    some?: refundsWhereInput
-    none?: refundsWhereInput
-  }
-
-  export type SalesListRelationFilter = {
-    every?: salesWhereInput
-    some?: salesWhereInput
-    none?: salesWhereInput
-  }
-
-  export type ShipmentsListRelationFilter = {
-    every?: shipmentsWhereInput
-    some?: shipmentsWhereInput
-    none?: shipmentsWhereInput
-  }
-
-  export type refundsOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type salesOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type shipmentsOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type orderOrderByRelevanceInput = {
-    fields: orderOrderByRelevanceFieldEnum | orderOrderByRelevanceFieldEnum[]
-    sort: SortOrder
-    search: string
-  }
-
-  export type orderCountOrderByAggregateInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-    stripePaymentIntentId?: SortOrder
-    status?: SortOrder
-    shipping_method?: SortOrder
-    pay_method?: SortOrder
-    oxxo_reference?: SortOrder
-    gatewayPaymentId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type orderAvgOrderByAggregateInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-  }
-
-  export type orderMaxOrderByAggregateInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-    stripePaymentIntentId?: SortOrder
-    status?: SortOrder
-    shipping_method?: SortOrder
-    pay_method?: SortOrder
-    oxxo_reference?: SortOrder
-    gatewayPaymentId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type orderMinOrderByAggregateInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-    stripePaymentIntentId?: SortOrder
-    status?: SortOrder
-    shipping_method?: SortOrder
-    pay_method?: SortOrder
-    oxxo_reference?: SortOrder
-    gatewayPaymentId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type orderSumOrderByAggregateInput = {
-    idOrder?: SortOrder
-    userId?: SortOrder
-    totalAmount?: SortOrder
-  }
-
-  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[]
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[]
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedDecimalFilter<$PrismaModel>
-    _sum?: NestedDecimalFilter<$PrismaModel>
-    _min?: NestedDecimalFilter<$PrismaModel>
-    _max?: NestedDecimalFilter<$PrismaModel>
-  }
-
-  export type Enumorder_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_status[] | null
-    notIn?: $Enums.order_status[] | null
-    not?: NestedEnumorder_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_status | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumorder_statusNullableFilter<$PrismaModel>
-    _max?: NestedEnumorder_statusNullableFilter<$PrismaModel>
-  }
-
-  export type Enumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_shipping_method[] | null
-    notIn?: $Enums.order_shipping_method[] | null
-    not?: NestedEnumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_shipping_method | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
-    _max?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
-  }
-
-  export type Enumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_pay_method[] | null
-    notIn?: $Enums.order_pay_method[] | null
-    not?: NestedEnumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_pay_method | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
-    _max?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
-  }
-
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -26608,11 +26734,21 @@ export namespace Prisma {
     none?: reviewsWhereInput
   }
 
+  export type SalesListRelationFilter = {
+    every?: salesWhereInput
+    some?: salesWhereInput
+    none?: salesWhereInput
+  }
+
   export type favoritesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type reviewsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type salesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -26681,6 +26817,22 @@ export namespace Prisma {
     rating?: SortOrder
     categoryId?: SortOrder
     providerId?: SortOrder
+  }
+
+  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[]
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[]
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -26789,79 +26941,6 @@ export namespace Prisma {
     idProvider?: SortOrder
   }
 
-  export type Enumrefunds_statusNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.refunds_status[] | null
-    notIn?: $Enums.refunds_status[] | null
-    not?: NestedEnumrefunds_statusNullableFilter<$PrismaModel> | $Enums.refunds_status | null
-  }
-
-  export type OrderNullableScalarRelationFilter = {
-    is?: orderWhereInput | null
-    isNot?: orderWhereInput | null
-  }
-
-  export type refundsOrderByRelevanceInput = {
-    fields: refundsOrderByRelevanceFieldEnum | refundsOrderByRelevanceFieldEnum[]
-    sort: SortOrder
-    search: string
-  }
-
-  export type refundsCountOrderByAggregateInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrder
-    amount?: SortOrder
-    reason?: SortOrder
-    status?: SortOrder
-    gatewayRefundId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type refundsAvgOrderByAggregateInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrder
-    amount?: SortOrder
-  }
-
-  export type refundsMaxOrderByAggregateInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrder
-    amount?: SortOrder
-    reason?: SortOrder
-    status?: SortOrder
-    gatewayRefundId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type refundsMinOrderByAggregateInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrder
-    amount?: SortOrder
-    reason?: SortOrder
-    status?: SortOrder
-    gatewayRefundId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type refundsSumOrderByAggregateInput = {
-    idRefund?: SortOrder
-    orderId?: SortOrder
-    amount?: SortOrder
-  }
-
-  export type Enumrefunds_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.refunds_status[] | null
-    notIn?: $Enums.refunds_status[] | null
-    not?: NestedEnumrefunds_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.refunds_status | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
-    _max?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
-  }
-
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -26928,6 +27007,7 @@ export namespace Prisma {
     idReview?: SortOrder
     productId?: SortOrder
     rating?: SortOrder
+    title?: SortOrder
     description?: SortOrder
     date?: SortOrder
     reviewerName?: SortOrder
@@ -26945,6 +27025,7 @@ export namespace Prisma {
     idReview?: SortOrder
     productId?: SortOrder
     rating?: SortOrder
+    title?: SortOrder
     description?: SortOrder
     date?: SortOrder
     reviewerName?: SortOrder
@@ -26955,6 +27036,7 @@ export namespace Prisma {
     idReview?: SortOrder
     productId?: SortOrder
     rating?: SortOrder
+    title?: SortOrder
     description?: SortOrder
     date?: SortOrder
     reviewerName?: SortOrder
@@ -26966,112 +27048,6 @@ export namespace Prisma {
     productId?: SortOrder
     rating?: SortOrder
     userId?: SortOrder
-  }
-
-  export type shipmentsOrderByRelevanceInput = {
-    fields: shipmentsOrderByRelevanceFieldEnum | shipmentsOrderByRelevanceFieldEnum[]
-    sort: SortOrder
-    search: string
-  }
-
-  export type shipmentsCountOrderByAggregateInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrder
-    trackingNumber?: SortOrder
-    lastStatus?: SortOrder
-    lastLocation?: SortOrder
-    lastUpdated?: SortOrder
-  }
-
-  export type shipmentsAvgOrderByAggregateInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrder
-  }
-
-  export type shipmentsMaxOrderByAggregateInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrder
-    trackingNumber?: SortOrder
-    lastStatus?: SortOrder
-    lastLocation?: SortOrder
-    lastUpdated?: SortOrder
-  }
-
-  export type shipmentsMinOrderByAggregateInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrder
-    trackingNumber?: SortOrder
-    lastStatus?: SortOrder
-    lastLocation?: SortOrder
-    lastUpdated?: SortOrder
-  }
-
-  export type shipmentsSumOrderByAggregateInput = {
-    idShipment?: SortOrder
-    orderId?: SortOrder
-  }
-
-  export type Enumtransfers_statusNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.transfers_status[] | null
-    notIn?: $Enums.transfers_status[] | null
-    not?: NestedEnumtransfers_statusNullableFilter<$PrismaModel> | $Enums.transfers_status | null
-  }
-
-  export type transfersOrderByRelevanceInput = {
-    fields: transfersOrderByRelevanceFieldEnum | transfersOrderByRelevanceFieldEnum[]
-    sort: SortOrder
-    search: string
-  }
-
-  export type transfersCountOrderByAggregateInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrder
-    currency?: SortOrder
-    status?: SortOrder
-    gatewayTransferId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type transfersAvgOrderByAggregateInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrder
-  }
-
-  export type transfersMaxOrderByAggregateInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrder
-    currency?: SortOrder
-    status?: SortOrder
-    gatewayTransferId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type transfersMinOrderByAggregateInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrder
-    currency?: SortOrder
-    status?: SortOrder
-    gatewayTransferId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type transfersSumOrderByAggregateInput = {
-    idTransfer?: SortOrder
-    amount?: SortOrder
-  }
-
-  export type Enumtransfers_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.transfers_status[] | null
-    notIn?: $Enums.transfers_status[] | null
-    not?: NestedEnumtransfers_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.transfers_status | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
-    _max?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
   }
 
   export type Enumusers_roleFilter<$PrismaModel = never> = {
@@ -27206,6 +27182,344 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumusers_roleFilter<$PrismaModel>
     _max?: NestedEnumusers_roleFilter<$PrismaModel>
+  }
+
+  export type Enumorder_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_status[] | null
+    notIn?: $Enums.order_status[] | null
+    not?: NestedEnumorder_statusNullableFilter<$PrismaModel> | $Enums.order_status | null
+  }
+
+  export type Enumorder_shipping_methodNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_shipping_method[] | null
+    notIn?: $Enums.order_shipping_method[] | null
+    not?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel> | $Enums.order_shipping_method | null
+  }
+
+  export type Enumorder_pay_methodNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_pay_method[] | null
+    notIn?: $Enums.order_pay_method[] | null
+    not?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel> | $Enums.order_pay_method | null
+  }
+
+  export type RefundsListRelationFilter = {
+    every?: refundsWhereInput
+    some?: refundsWhereInput
+    none?: refundsWhereInput
+  }
+
+  export type refundsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type orderOrderByRelevanceInput = {
+    fields: orderOrderByRelevanceFieldEnum | orderOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type orderCountOrderByAggregateInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    stripePaymentIntentId?: SortOrder
+    status?: SortOrder
+    paidAtOxxo?: SortOrder
+    shipping_method?: SortOrder
+    pay_method?: SortOrder
+    oxxo_reference?: SortOrder
+    gatewayPaymentId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type orderAvgOrderByAggregateInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    paidAtOxxo?: SortOrder
+  }
+
+  export type orderMaxOrderByAggregateInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    stripePaymentIntentId?: SortOrder
+    status?: SortOrder
+    paidAtOxxo?: SortOrder
+    shipping_method?: SortOrder
+    pay_method?: SortOrder
+    oxxo_reference?: SortOrder
+    gatewayPaymentId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type orderMinOrderByAggregateInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    stripePaymentIntentId?: SortOrder
+    status?: SortOrder
+    paidAtOxxo?: SortOrder
+    shipping_method?: SortOrder
+    pay_method?: SortOrder
+    oxxo_reference?: SortOrder
+    gatewayPaymentId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type orderSumOrderByAggregateInput = {
+    idOrder?: SortOrder
+    userId?: SortOrder
+    totalAmount?: SortOrder
+    paidAtOxxo?: SortOrder
+  }
+
+  export type Enumorder_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_status[] | null
+    notIn?: $Enums.order_status[] | null
+    not?: NestedEnumorder_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumorder_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumorder_statusNullableFilter<$PrismaModel>
+  }
+
+  export type Enumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_shipping_method[] | null
+    notIn?: $Enums.order_shipping_method[] | null
+    not?: NestedEnumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_shipping_method | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
+    _max?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
+  }
+
+  export type Enumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_pay_method[] | null
+    notIn?: $Enums.order_pay_method[] | null
+    not?: NestedEnumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_pay_method | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
+    _max?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
+  }
+
+  export type Enumshipments_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.shipments_status | Enumshipments_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.shipments_status[] | null
+    notIn?: $Enums.shipments_status[] | null
+    not?: NestedEnumshipments_statusNullableFilter<$PrismaModel> | $Enums.shipments_status | null
+  }
+
+  export type OrderNullableScalarRelationFilter = {
+    is?: orderWhereInput | null
+    isNot?: orderWhereInput | null
+  }
+
+  export type AddressesNullableScalarRelationFilter = {
+    is?: addressesWhereInput | null
+    isNot?: addressesWhereInput | null
+  }
+
+  export type shipmentsOrderByRelevanceInput = {
+    fields: shipmentsOrderByRelevanceFieldEnum | shipmentsOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type shipmentsCountOrderByAggregateInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrder
+    addressId?: SortOrder
+    trackingNumber?: SortOrder
+    lastStatus?: SortOrder
+    lastLocation?: SortOrder
+    lastUpdated?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type shipmentsAvgOrderByAggregateInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrder
+    addressId?: SortOrder
+  }
+
+  export type shipmentsMaxOrderByAggregateInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrder
+    addressId?: SortOrder
+    trackingNumber?: SortOrder
+    lastStatus?: SortOrder
+    lastLocation?: SortOrder
+    lastUpdated?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type shipmentsMinOrderByAggregateInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrder
+    addressId?: SortOrder
+    trackingNumber?: SortOrder
+    lastStatus?: SortOrder
+    lastLocation?: SortOrder
+    lastUpdated?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type shipmentsSumOrderByAggregateInput = {
+    idShipment?: SortOrder
+    orderId?: SortOrder
+    addressId?: SortOrder
+  }
+
+  export type Enumshipments_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.shipments_status | Enumshipments_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.shipments_status[] | null
+    notIn?: $Enums.shipments_status[] | null
+    not?: NestedEnumshipments_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.shipments_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumshipments_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumshipments_statusNullableFilter<$PrismaModel>
+  }
+
+  export type Enumrefunds_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.refunds_status[] | null
+    notIn?: $Enums.refunds_status[] | null
+    not?: NestedEnumrefunds_statusNullableFilter<$PrismaModel> | $Enums.refunds_status | null
+  }
+
+  export type refundsOrderByRelevanceInput = {
+    fields: refundsOrderByRelevanceFieldEnum | refundsOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type refundsCountOrderByAggregateInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    gatewayRefundId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type refundsAvgOrderByAggregateInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type refundsMaxOrderByAggregateInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    gatewayRefundId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type refundsMinOrderByAggregateInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    gatewayRefundId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type refundsSumOrderByAggregateInput = {
+    idRefund?: SortOrder
+    orderId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type Enumrefunds_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.refunds_status[] | null
+    notIn?: $Enums.refunds_status[] | null
+    not?: NestedEnumrefunds_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.refunds_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
+  }
+
+  export type Enumtransfers_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.transfers_status[] | null
+    notIn?: $Enums.transfers_status[] | null
+    not?: NestedEnumtransfers_statusNullableFilter<$PrismaModel> | $Enums.transfers_status | null
+  }
+
+  export type transfersOrderByRelevanceInput = {
+    fields: transfersOrderByRelevanceFieldEnum | transfersOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type transfersCountOrderByAggregateInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    gatewayTransferId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type transfersAvgOrderByAggregateInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type transfersMaxOrderByAggregateInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    gatewayTransferId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type transfersMinOrderByAggregateInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    status?: SortOrder
+    gatewayTransferId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type transfersSumOrderByAggregateInput = {
+    idTransfer?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type Enumtransfers_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.transfers_status[] | null
+    notIn?: $Enums.transfers_status[] | null
+    not?: NestedEnumtransfers_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.transfers_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
   }
 
   export type marcaOrderByRelevanceInput = {
@@ -27349,6 +27663,20 @@ export namespace Prisma {
     connect?: usersWhereUniqueInput
   }
 
+  export type shipmentsCreateNestedManyWithoutAddressesInput = {
+    create?: XOR<shipmentsCreateWithoutAddressesInput, shipmentsUncheckedCreateWithoutAddressesInput> | shipmentsCreateWithoutAddressesInput[] | shipmentsUncheckedCreateWithoutAddressesInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutAddressesInput | shipmentsCreateOrConnectWithoutAddressesInput[]
+    createMany?: shipmentsCreateManyAddressesInputEnvelope
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+  }
+
+  export type shipmentsUncheckedCreateNestedManyWithoutAddressesInput = {
+    create?: XOR<shipmentsCreateWithoutAddressesInput, shipmentsUncheckedCreateWithoutAddressesInput> | shipmentsCreateWithoutAddressesInput[] | shipmentsUncheckedCreateWithoutAddressesInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutAddressesInput | shipmentsCreateOrConnectWithoutAddressesInput[]
+    createMany?: shipmentsCreateManyAddressesInputEnvelope
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+  }
+
   export type BigIntFieldUpdateOperationsInput = {
     set?: bigint | number
     increment?: bigint | number
@@ -27383,6 +27711,34 @@ export namespace Prisma {
     upsert?: usersUpsertWithoutAddressesInput
     connect?: usersWhereUniqueInput
     update?: XOR<XOR<usersUpdateToOneWithWhereWithoutAddressesInput, usersUpdateWithoutAddressesInput>, usersUncheckedUpdateWithoutAddressesInput>
+  }
+
+  export type shipmentsUpdateManyWithoutAddressesNestedInput = {
+    create?: XOR<shipmentsCreateWithoutAddressesInput, shipmentsUncheckedCreateWithoutAddressesInput> | shipmentsCreateWithoutAddressesInput[] | shipmentsUncheckedCreateWithoutAddressesInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutAddressesInput | shipmentsCreateOrConnectWithoutAddressesInput[]
+    upsert?: shipmentsUpsertWithWhereUniqueWithoutAddressesInput | shipmentsUpsertWithWhereUniqueWithoutAddressesInput[]
+    createMany?: shipmentsCreateManyAddressesInputEnvelope
+    set?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    disconnect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    delete?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    update?: shipmentsUpdateWithWhereUniqueWithoutAddressesInput | shipmentsUpdateWithWhereUniqueWithoutAddressesInput[]
+    updateMany?: shipmentsUpdateManyWithWhereWithoutAddressesInput | shipmentsUpdateManyWithWhereWithoutAddressesInput[]
+    deleteMany?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
+  }
+
+  export type shipmentsUncheckedUpdateManyWithoutAddressesNestedInput = {
+    create?: XOR<shipmentsCreateWithoutAddressesInput, shipmentsUncheckedCreateWithoutAddressesInput> | shipmentsCreateWithoutAddressesInput[] | shipmentsUncheckedCreateWithoutAddressesInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutAddressesInput | shipmentsCreateOrConnectWithoutAddressesInput[]
+    upsert?: shipmentsUpsertWithWhereUniqueWithoutAddressesInput | shipmentsUpsertWithWhereUniqueWithoutAddressesInput[]
+    createMany?: shipmentsCreateManyAddressesInputEnvelope
+    set?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    disconnect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    delete?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    update?: shipmentsUpdateWithWhereUniqueWithoutAddressesInput | shipmentsUpdateWithWhereUniqueWithoutAddressesInput[]
+    updateMany?: shipmentsUpdateManyWithWhereWithoutAddressesInput | shipmentsUpdateManyWithWhereWithoutAddressesInput[]
+    deleteMany?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
   }
 
   export type usersCreateNestedOneWithoutBillingInput = {
@@ -27619,166 +27975,6 @@ export namespace Prisma {
     update?: XOR<XOR<productsUpdateToOneWithWhereWithoutFavoritesInput, productsUpdateWithoutFavoritesInput>, productsUncheckedUpdateWithoutFavoritesInput>
   }
 
-  export type usersCreateNestedOneWithoutOrderInput = {
-    create?: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
-    connectOrCreate?: usersCreateOrConnectWithoutOrderInput
-    connect?: usersWhereUniqueInput
-  }
-
-  export type refundsCreateNestedManyWithoutOrderInput = {
-    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
-    createMany?: refundsCreateManyOrderInputEnvelope
-    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-  }
-
-  export type salesCreateNestedManyWithoutOrderInput = {
-    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
-    createMany?: salesCreateManyOrderInputEnvelope
-    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
-  }
-
-  export type shipmentsCreateNestedManyWithoutOrderInput = {
-    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
-    createMany?: shipmentsCreateManyOrderInputEnvelope
-    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-  }
-
-  export type refundsUncheckedCreateNestedManyWithoutOrderInput = {
-    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
-    createMany?: refundsCreateManyOrderInputEnvelope
-    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-  }
-
-  export type salesUncheckedCreateNestedManyWithoutOrderInput = {
-    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
-    createMany?: salesCreateManyOrderInputEnvelope
-    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
-  }
-
-  export type shipmentsUncheckedCreateNestedManyWithoutOrderInput = {
-    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
-    createMany?: shipmentsCreateManyOrderInputEnvelope
-    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-  }
-
-  export type DecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
-  }
-
-  export type NullableEnumorder_statusFieldUpdateOperationsInput = {
-    set?: $Enums.order_status | null
-  }
-
-  export type NullableEnumorder_shipping_methodFieldUpdateOperationsInput = {
-    set?: $Enums.order_shipping_method | null
-  }
-
-  export type NullableEnumorder_pay_methodFieldUpdateOperationsInput = {
-    set?: $Enums.order_pay_method | null
-  }
-
-  export type usersUpdateOneRequiredWithoutOrderNestedInput = {
-    create?: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
-    connectOrCreate?: usersCreateOrConnectWithoutOrderInput
-    upsert?: usersUpsertWithoutOrderInput
-    connect?: usersWhereUniqueInput
-    update?: XOR<XOR<usersUpdateToOneWithWhereWithoutOrderInput, usersUpdateWithoutOrderInput>, usersUncheckedUpdateWithoutOrderInput>
-  }
-
-  export type refundsUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
-    upsert?: refundsUpsertWithWhereUniqueWithoutOrderInput | refundsUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: refundsCreateManyOrderInputEnvelope
-    set?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    disconnect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    delete?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    update?: refundsUpdateWithWhereUniqueWithoutOrderInput | refundsUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: refundsUpdateManyWithWhereWithoutOrderInput | refundsUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: refundsScalarWhereInput | refundsScalarWhereInput[]
-  }
-
-  export type salesUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
-    upsert?: salesUpsertWithWhereUniqueWithoutOrderInput | salesUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: salesCreateManyOrderInputEnvelope
-    set?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    disconnect?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    delete?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    update?: salesUpdateWithWhereUniqueWithoutOrderInput | salesUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: salesUpdateManyWithWhereWithoutOrderInput | salesUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: salesScalarWhereInput | salesScalarWhereInput[]
-  }
-
-  export type shipmentsUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
-    upsert?: shipmentsUpsertWithWhereUniqueWithoutOrderInput | shipmentsUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: shipmentsCreateManyOrderInputEnvelope
-    set?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    disconnect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    delete?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    update?: shipmentsUpdateWithWhereUniqueWithoutOrderInput | shipmentsUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: shipmentsUpdateManyWithWhereWithoutOrderInput | shipmentsUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
-  }
-
-  export type refundsUncheckedUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
-    upsert?: refundsUpsertWithWhereUniqueWithoutOrderInput | refundsUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: refundsCreateManyOrderInputEnvelope
-    set?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    disconnect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    delete?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
-    update?: refundsUpdateWithWhereUniqueWithoutOrderInput | refundsUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: refundsUpdateManyWithWhereWithoutOrderInput | refundsUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: refundsScalarWhereInput | refundsScalarWhereInput[]
-  }
-
-  export type salesUncheckedUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
-    upsert?: salesUpsertWithWhereUniqueWithoutOrderInput | salesUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: salesCreateManyOrderInputEnvelope
-    set?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    disconnect?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    delete?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
-    update?: salesUpdateWithWhereUniqueWithoutOrderInput | salesUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: salesUpdateManyWithWhereWithoutOrderInput | salesUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: salesScalarWhereInput | salesScalarWhereInput[]
-  }
-
-  export type shipmentsUncheckedUpdateManyWithoutOrderNestedInput = {
-    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
-    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
-    upsert?: shipmentsUpsertWithWhereUniqueWithoutOrderInput | shipmentsUpsertWithWhereUniqueWithoutOrderInput[]
-    createMany?: shipmentsCreateManyOrderInputEnvelope
-    set?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    disconnect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    delete?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
-    update?: shipmentsUpdateWithWhereUniqueWithoutOrderInput | shipmentsUpdateWithWhereUniqueWithoutOrderInput[]
-    updateMany?: shipmentsUpdateManyWithWhereWithoutOrderInput | shipmentsUpdateManyWithWhereWithoutOrderInput[]
-    deleteMany?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
-  }
-
   export type cart_itemsCreateNestedManyWithoutProductsInput = {
     create?: XOR<cart_itemsCreateWithoutProductsInput, cart_itemsUncheckedCreateWithoutProductsInput> | cart_itemsCreateWithoutProductsInput[] | cart_itemsUncheckedCreateWithoutProductsInput[]
     connectOrCreate?: cart_itemsCreateOrConnectWithoutProductsInput | cart_itemsCreateOrConnectWithoutProductsInput[]
@@ -27845,6 +28041,14 @@ export namespace Prisma {
     connectOrCreate?: salesCreateOrConnectWithoutProductsInput | salesCreateOrConnectWithoutProductsInput[]
     createMany?: salesCreateManyProductsInputEnvelope
     connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+  }
+
+  export type DecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -28075,26 +28279,6 @@ export namespace Prisma {
     deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
   }
 
-  export type orderCreateNestedOneWithoutRefundsInput = {
-    create?: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
-    connectOrCreate?: orderCreateOrConnectWithoutRefundsInput
-    connect?: orderWhereUniqueInput
-  }
-
-  export type NullableEnumrefunds_statusFieldUpdateOperationsInput = {
-    set?: $Enums.refunds_status | null
-  }
-
-  export type orderUpdateOneWithoutRefundsNestedInput = {
-    create?: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
-    connectOrCreate?: orderCreateOrConnectWithoutRefundsInput
-    upsert?: orderUpsertWithoutRefundsInput
-    disconnect?: orderWhereInput | boolean
-    delete?: orderWhereInput | boolean
-    connect?: orderWhereUniqueInput
-    update?: XOR<XOR<orderUpdateToOneWithWhereWithoutRefundsInput, orderUpdateWithoutRefundsInput>, orderUncheckedUpdateWithoutRefundsInput>
-  }
-
   export type usersCreateNestedOneWithoutResetpasswordInput = {
     create?: XOR<usersCreateWithoutResetpasswordInput, usersUncheckedCreateWithoutResetpasswordInput>
     connectOrCreate?: usersCreateOrConnectWithoutResetpasswordInput
@@ -28125,26 +28309,6 @@ export namespace Prisma {
     upsert?: productsUpsertWithoutReviewsInput
     connect?: productsWhereUniqueInput
     update?: XOR<XOR<productsUpdateToOneWithWhereWithoutReviewsInput, productsUpdateWithoutReviewsInput>, productsUncheckedUpdateWithoutReviewsInput>
-  }
-
-  export type orderCreateNestedOneWithoutShipmentsInput = {
-    create?: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
-    connectOrCreate?: orderCreateOrConnectWithoutShipmentsInput
-    connect?: orderWhereUniqueInput
-  }
-
-  export type orderUpdateOneWithoutShipmentsNestedInput = {
-    create?: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
-    connectOrCreate?: orderCreateOrConnectWithoutShipmentsInput
-    upsert?: orderUpsertWithoutShipmentsInput
-    disconnect?: orderWhereInput | boolean
-    delete?: orderWhereInput | boolean
-    connect?: orderWhereUniqueInput
-    update?: XOR<XOR<orderUpdateToOneWithWhereWithoutShipmentsInput, orderUpdateWithoutShipmentsInput>, orderUncheckedUpdateWithoutShipmentsInput>
-  }
-
-  export type NullableEnumtransfers_statusFieldUpdateOperationsInput = {
-    set?: $Enums.transfers_status | null
   }
 
   export type addressesCreateNestedManyWithoutUsersInput = {
@@ -28529,6 +28693,218 @@ export namespace Prisma {
     deleteMany?: salesScalarWhereInput | salesScalarWhereInput[]
   }
 
+  export type usersCreateNestedOneWithoutOrderInput = {
+    create?: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: usersCreateOrConnectWithoutOrderInput
+    connect?: usersWhereUniqueInput
+  }
+
+  export type refundsCreateNestedManyWithoutOrderInput = {
+    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
+    createMany?: refundsCreateManyOrderInputEnvelope
+    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+  }
+
+  export type salesCreateNestedManyWithoutOrderInput = {
+    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
+    createMany?: salesCreateManyOrderInputEnvelope
+    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+  }
+
+  export type shipmentsCreateNestedManyWithoutOrderInput = {
+    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
+    createMany?: shipmentsCreateManyOrderInputEnvelope
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+  }
+
+  export type refundsUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
+    createMany?: refundsCreateManyOrderInputEnvelope
+    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+  }
+
+  export type salesUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
+    createMany?: salesCreateManyOrderInputEnvelope
+    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+  }
+
+  export type shipmentsUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
+    createMany?: shipmentsCreateManyOrderInputEnvelope
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+  }
+
+  export type NullableEnumorder_statusFieldUpdateOperationsInput = {
+    set?: $Enums.order_status | null
+  }
+
+  export type NullableEnumorder_shipping_methodFieldUpdateOperationsInput = {
+    set?: $Enums.order_shipping_method | null
+  }
+
+  export type NullableEnumorder_pay_methodFieldUpdateOperationsInput = {
+    set?: $Enums.order_pay_method | null
+  }
+
+  export type usersUpdateOneRequiredWithoutOrderNestedInput = {
+    create?: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: usersCreateOrConnectWithoutOrderInput
+    upsert?: usersUpsertWithoutOrderInput
+    connect?: usersWhereUniqueInput
+    update?: XOR<XOR<usersUpdateToOneWithWhereWithoutOrderInput, usersUpdateWithoutOrderInput>, usersUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type refundsUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
+    upsert?: refundsUpsertWithWhereUniqueWithoutOrderInput | refundsUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: refundsCreateManyOrderInputEnvelope
+    set?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    disconnect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    delete?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    update?: refundsUpdateWithWhereUniqueWithoutOrderInput | refundsUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: refundsUpdateManyWithWhereWithoutOrderInput | refundsUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: refundsScalarWhereInput | refundsScalarWhereInput[]
+  }
+
+  export type salesUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
+    upsert?: salesUpsertWithWhereUniqueWithoutOrderInput | salesUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: salesCreateManyOrderInputEnvelope
+    set?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    disconnect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    delete?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    update?: salesUpdateWithWhereUniqueWithoutOrderInput | salesUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: salesUpdateManyWithWhereWithoutOrderInput | salesUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: salesScalarWhereInput | salesScalarWhereInput[]
+  }
+
+  export type shipmentsUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
+    upsert?: shipmentsUpsertWithWhereUniqueWithoutOrderInput | shipmentsUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: shipmentsCreateManyOrderInputEnvelope
+    set?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    disconnect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    delete?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    update?: shipmentsUpdateWithWhereUniqueWithoutOrderInput | shipmentsUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: shipmentsUpdateManyWithWhereWithoutOrderInput | shipmentsUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
+  }
+
+  export type refundsUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput> | refundsCreateWithoutOrderInput[] | refundsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: refundsCreateOrConnectWithoutOrderInput | refundsCreateOrConnectWithoutOrderInput[]
+    upsert?: refundsUpsertWithWhereUniqueWithoutOrderInput | refundsUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: refundsCreateManyOrderInputEnvelope
+    set?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    disconnect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    delete?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    connect?: refundsWhereUniqueInput | refundsWhereUniqueInput[]
+    update?: refundsUpdateWithWhereUniqueWithoutOrderInput | refundsUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: refundsUpdateManyWithWhereWithoutOrderInput | refundsUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: refundsScalarWhereInput | refundsScalarWhereInput[]
+  }
+
+  export type salesUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput> | salesCreateWithoutOrderInput[] | salesUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: salesCreateOrConnectWithoutOrderInput | salesCreateOrConnectWithoutOrderInput[]
+    upsert?: salesUpsertWithWhereUniqueWithoutOrderInput | salesUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: salesCreateManyOrderInputEnvelope
+    set?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    disconnect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    delete?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    connect?: salesWhereUniqueInput | salesWhereUniqueInput[]
+    update?: salesUpdateWithWhereUniqueWithoutOrderInput | salesUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: salesUpdateManyWithWhereWithoutOrderInput | salesUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: salesScalarWhereInput | salesScalarWhereInput[]
+  }
+
+  export type shipmentsUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput> | shipmentsCreateWithoutOrderInput[] | shipmentsUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: shipmentsCreateOrConnectWithoutOrderInput | shipmentsCreateOrConnectWithoutOrderInput[]
+    upsert?: shipmentsUpsertWithWhereUniqueWithoutOrderInput | shipmentsUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: shipmentsCreateManyOrderInputEnvelope
+    set?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    disconnect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    delete?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    connect?: shipmentsWhereUniqueInput | shipmentsWhereUniqueInput[]
+    update?: shipmentsUpdateWithWhereUniqueWithoutOrderInput | shipmentsUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: shipmentsUpdateManyWithWhereWithoutOrderInput | shipmentsUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
+  }
+
+  export type orderCreateNestedOneWithoutShipmentsInput = {
+    create?: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
+    connectOrCreate?: orderCreateOrConnectWithoutShipmentsInput
+    connect?: orderWhereUniqueInput
+  }
+
+  export type addressesCreateNestedOneWithoutShipmentsInput = {
+    create?: XOR<addressesCreateWithoutShipmentsInput, addressesUncheckedCreateWithoutShipmentsInput>
+    connectOrCreate?: addressesCreateOrConnectWithoutShipmentsInput
+    connect?: addressesWhereUniqueInput
+  }
+
+  export type NullableEnumshipments_statusFieldUpdateOperationsInput = {
+    set?: $Enums.shipments_status | null
+  }
+
+  export type orderUpdateOneWithoutShipmentsNestedInput = {
+    create?: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
+    connectOrCreate?: orderCreateOrConnectWithoutShipmentsInput
+    upsert?: orderUpsertWithoutShipmentsInput
+    disconnect?: orderWhereInput | boolean
+    delete?: orderWhereInput | boolean
+    connect?: orderWhereUniqueInput
+    update?: XOR<XOR<orderUpdateToOneWithWhereWithoutShipmentsInput, orderUpdateWithoutShipmentsInput>, orderUncheckedUpdateWithoutShipmentsInput>
+  }
+
+  export type addressesUpdateOneWithoutShipmentsNestedInput = {
+    create?: XOR<addressesCreateWithoutShipmentsInput, addressesUncheckedCreateWithoutShipmentsInput>
+    connectOrCreate?: addressesCreateOrConnectWithoutShipmentsInput
+    upsert?: addressesUpsertWithoutShipmentsInput
+    disconnect?: addressesWhereInput | boolean
+    delete?: addressesWhereInput | boolean
+    connect?: addressesWhereUniqueInput
+    update?: XOR<XOR<addressesUpdateToOneWithWhereWithoutShipmentsInput, addressesUpdateWithoutShipmentsInput>, addressesUncheckedUpdateWithoutShipmentsInput>
+  }
+
+  export type orderCreateNestedOneWithoutRefundsInput = {
+    create?: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: orderCreateOrConnectWithoutRefundsInput
+    connect?: orderWhereUniqueInput
+  }
+
+  export type NullableEnumrefunds_statusFieldUpdateOperationsInput = {
+    set?: $Enums.refunds_status | null
+  }
+
+  export type orderUpdateOneWithoutRefundsNestedInput = {
+    create?: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
+    connectOrCreate?: orderCreateOrConnectWithoutRefundsInput
+    upsert?: orderUpsertWithoutRefundsInput
+    disconnect?: orderWhereInput | boolean
+    delete?: orderWhereInput | boolean
+    connect?: orderWhereUniqueInput
+    update?: XOR<XOR<orderUpdateToOneWithWhereWithoutRefundsInput, orderUpdateWithoutRefundsInput>, orderUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type NullableEnumtransfers_statusFieldUpdateOperationsInput = {
+    set?: $Enums.transfers_status | null
+  }
+
   export type orderCreateNestedOneWithoutSalesInput = {
     create?: XOR<orderCreateWithoutSalesInput, orderUncheckedCreateWithoutSalesInput>
     connectOrCreate?: orderCreateOrConnectWithoutSalesInput
@@ -28850,27 +29226,6 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
-  export type NestedEnumorder_statusNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_status[] | null
-    notIn?: $Enums.order_status[] | null
-    not?: NestedEnumorder_statusNullableFilter<$PrismaModel> | $Enums.order_status | null
-  }
-
-  export type NestedEnumorder_shipping_methodNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_shipping_method[] | null
-    notIn?: $Enums.order_shipping_method[] | null
-    not?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel> | $Enums.order_shipping_method | null
-  }
-
-  export type NestedEnumorder_pay_methodNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_pay_method[] | null
-    notIn?: $Enums.order_pay_method[] | null
-    not?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel> | $Enums.order_pay_method | null
-  }
-
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[]
@@ -28885,36 +29240,6 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
-  }
-
-  export type NestedEnumorder_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_status[] | null
-    notIn?: $Enums.order_status[] | null
-    not?: NestedEnumorder_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_status | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumorder_statusNullableFilter<$PrismaModel>
-    _max?: NestedEnumorder_statusNullableFilter<$PrismaModel>
-  }
-
-  export type NestedEnumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_shipping_method[] | null
-    notIn?: $Enums.order_shipping_method[] | null
-    not?: NestedEnumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_shipping_method | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
-    _max?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
-  }
-
-  export type NestedEnumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
-    in?: $Enums.order_pay_method[] | null
-    notIn?: $Enums.order_pay_method[] | null
-    not?: NestedEnumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_pay_method | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
-    _max?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -28972,23 +29297,6 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type NestedEnumrefunds_statusNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.refunds_status[] | null
-    notIn?: $Enums.refunds_status[] | null
-    not?: NestedEnumrefunds_statusNullableFilter<$PrismaModel> | $Enums.refunds_status | null
-  }
-
-  export type NestedEnumrefunds_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.refunds_status[] | null
-    notIn?: $Enums.refunds_status[] | null
-    not?: NestedEnumrefunds_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.refunds_status | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
-    _max?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
-  }
-
   export type NestedBoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -29000,23 +29308,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedEnumtransfers_statusNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.transfers_status[] | null
-    notIn?: $Enums.transfers_status[] | null
-    not?: NestedEnumtransfers_statusNullableFilter<$PrismaModel> | $Enums.transfers_status | null
-  }
-
-  export type NestedEnumtransfers_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
-    in?: $Enums.transfers_status[] | null
-    notIn?: $Enums.transfers_status[] | null
-    not?: NestedEnumtransfers_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.transfers_status | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
-    _max?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumusers_roleFilter<$PrismaModel = never> = {
@@ -29034,6 +29325,108 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumusers_roleFilter<$PrismaModel>
     _max?: NestedEnumusers_roleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumorder_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_status[] | null
+    notIn?: $Enums.order_status[] | null
+    not?: NestedEnumorder_statusNullableFilter<$PrismaModel> | $Enums.order_status | null
+  }
+
+  export type NestedEnumorder_shipping_methodNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_shipping_method[] | null
+    notIn?: $Enums.order_shipping_method[] | null
+    not?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel> | $Enums.order_shipping_method | null
+  }
+
+  export type NestedEnumorder_pay_methodNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_pay_method[] | null
+    notIn?: $Enums.order_pay_method[] | null
+    not?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel> | $Enums.order_pay_method | null
+  }
+
+  export type NestedEnumorder_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_status | Enumorder_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_status[] | null
+    notIn?: $Enums.order_status[] | null
+    not?: NestedEnumorder_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumorder_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumorder_statusNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_shipping_method | Enumorder_shipping_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_shipping_method[] | null
+    notIn?: $Enums.order_shipping_method[] | null
+    not?: NestedEnumorder_shipping_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_shipping_method | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
+    _max?: NestedEnumorder_shipping_methodNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.order_pay_method | Enumorder_pay_methodFieldRefInput<$PrismaModel> | null
+    in?: $Enums.order_pay_method[] | null
+    notIn?: $Enums.order_pay_method[] | null
+    not?: NestedEnumorder_pay_methodNullableWithAggregatesFilter<$PrismaModel> | $Enums.order_pay_method | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
+    _max?: NestedEnumorder_pay_methodNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumshipments_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.shipments_status | Enumshipments_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.shipments_status[] | null
+    notIn?: $Enums.shipments_status[] | null
+    not?: NestedEnumshipments_statusNullableFilter<$PrismaModel> | $Enums.shipments_status | null
+  }
+
+  export type NestedEnumshipments_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.shipments_status | Enumshipments_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.shipments_status[] | null
+    notIn?: $Enums.shipments_status[] | null
+    not?: NestedEnumshipments_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.shipments_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumshipments_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumshipments_statusNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumrefunds_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.refunds_status[] | null
+    notIn?: $Enums.refunds_status[] | null
+    not?: NestedEnumrefunds_statusNullableFilter<$PrismaModel> | $Enums.refunds_status | null
+  }
+
+  export type NestedEnumrefunds_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.refunds_status | Enumrefunds_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.refunds_status[] | null
+    notIn?: $Enums.refunds_status[] | null
+    not?: NestedEnumrefunds_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.refunds_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumrefunds_statusNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumtransfers_statusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.transfers_status[] | null
+    notIn?: $Enums.transfers_status[] | null
+    not?: NestedEnumtransfers_statusNullableFilter<$PrismaModel> | $Enums.transfers_status | null
+  }
+
+  export type NestedEnumtransfers_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.transfers_status | Enumtransfers_statusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.transfers_status[] | null
+    notIn?: $Enums.transfers_status[] | null
+    not?: NestedEnumtransfers_statusNullableWithAggregatesFilter<$PrismaModel> | $Enums.transfers_status | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
+    _max?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
   }
 
   export type NestedDecimalNullableFilter<$PrismaModel = never> = {
@@ -29123,6 +29516,38 @@ export namespace Prisma {
     create: XOR<usersCreateWithoutAddressesInput, usersUncheckedCreateWithoutAddressesInput>
   }
 
+  export type shipmentsCreateWithoutAddressesInput = {
+    idShipment?: bigint | number
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+    order?: orderCreateNestedOneWithoutShipmentsInput
+  }
+
+  export type shipmentsUncheckedCreateWithoutAddressesInput = {
+    idShipment?: bigint | number
+    orderId?: bigint | number | null
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type shipmentsCreateOrConnectWithoutAddressesInput = {
+    where: shipmentsWhereUniqueInput
+    create: XOR<shipmentsCreateWithoutAddressesInput, shipmentsUncheckedCreateWithoutAddressesInput>
+  }
+
+  export type shipmentsCreateManyAddressesInputEnvelope = {
+    data: shipmentsCreateManyAddressesInput | shipmentsCreateManyAddressesInput[]
+    skipDuplicates?: boolean
+  }
+
   export type usersUpsertWithoutAddressesInput = {
     update: XOR<usersUpdateWithoutAddressesInput, usersUncheckedUpdateWithoutAddressesInput>
     create: XOR<usersCreateWithoutAddressesInput, usersUncheckedCreateWithoutAddressesInput>
@@ -29170,6 +29595,37 @@ export namespace Prisma {
     order?: orderUncheckedUpdateManyWithoutUsersNestedInput
     resetpassword?: resetpasswordUncheckedUpdateManyWithoutUsersNestedInput
     sales?: salesUncheckedUpdateManyWithoutUsersNestedInput
+  }
+
+  export type shipmentsUpsertWithWhereUniqueWithoutAddressesInput = {
+    where: shipmentsWhereUniqueInput
+    update: XOR<shipmentsUpdateWithoutAddressesInput, shipmentsUncheckedUpdateWithoutAddressesInput>
+    create: XOR<shipmentsCreateWithoutAddressesInput, shipmentsUncheckedCreateWithoutAddressesInput>
+  }
+
+  export type shipmentsUpdateWithWhereUniqueWithoutAddressesInput = {
+    where: shipmentsWhereUniqueInput
+    data: XOR<shipmentsUpdateWithoutAddressesInput, shipmentsUncheckedUpdateWithoutAddressesInput>
+  }
+
+  export type shipmentsUpdateManyWithWhereWithoutAddressesInput = {
+    where: shipmentsScalarWhereInput
+    data: XOR<shipmentsUpdateManyMutationInput, shipmentsUncheckedUpdateManyWithoutAddressesInput>
+  }
+
+  export type shipmentsScalarWhereInput = {
+    AND?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
+    OR?: shipmentsScalarWhereInput[]
+    NOT?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
+    idShipment?: BigIntFilter<"shipments"> | bigint | number
+    orderId?: BigIntNullableFilter<"shipments"> | bigint | number | null
+    addressId?: BigIntNullableFilter<"shipments"> | bigint | number | null
+    trackingNumber?: StringNullableFilter<"shipments"> | string | null
+    lastStatus?: StringNullableFilter<"shipments"> | string | null
+    lastLocation?: StringNullableFilter<"shipments"> | string | null
+    lastUpdated?: DateTimeNullableFilter<"shipments"> | Date | string | null
+    status?: Enumshipments_statusNullableFilter<"shipments"> | $Enums.shipments_status | null
+    createdAt?: DateTimeNullableFilter<"shipments"> | Date | string | null
   }
 
   export type usersCreateWithoutBillingInput = {
@@ -30035,272 +30491,6 @@ export namespace Prisma {
     sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
   }
 
-  export type usersCreateWithoutOrderInput = {
-    idUser?: bigint | number
-    name: string
-    lastname?: string | null
-    email: string
-    password?: string | null
-    role?: $Enums.users_role
-    customerId?: string | null
-    createdAT?: Date | string | null
-    addresses?: addressesCreateNestedManyWithoutUsersInput
-    billing?: billingCreateNestedManyWithoutUsersInput
-    cards?: cardsCreateNestedManyWithoutUsersInput
-    carts?: cartsCreateNestedManyWithoutUsersInput
-    changepassword?: changepasswordCreateNestedManyWithoutUsersInput
-    favorites?: favoritesCreateNestedManyWithoutUsersInput
-    resetpassword?: resetpasswordCreateNestedManyWithoutUsersInput
-    sales?: salesCreateNestedManyWithoutUsersInput
-  }
-
-  export type usersUncheckedCreateWithoutOrderInput = {
-    idUser?: bigint | number
-    name: string
-    lastname?: string | null
-    email: string
-    password?: string | null
-    role?: $Enums.users_role
-    customerId?: string | null
-    createdAT?: Date | string | null
-    addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
-    billing?: billingUncheckedCreateNestedManyWithoutUsersInput
-    cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
-    carts?: cartsUncheckedCreateNestedManyWithoutUsersInput
-    changepassword?: changepasswordUncheckedCreateNestedManyWithoutUsersInput
-    favorites?: favoritesUncheckedCreateNestedManyWithoutUsersInput
-    resetpassword?: resetpasswordUncheckedCreateNestedManyWithoutUsersInput
-    sales?: salesUncheckedCreateNestedManyWithoutUsersInput
-  }
-
-  export type usersCreateOrConnectWithoutOrderInput = {
-    where: usersWhereUniqueInput
-    create: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
-  }
-
-  export type refundsCreateWithoutOrderInput = {
-    idRefund?: bigint | number
-    amount?: number | null
-    reason?: string | null
-    status?: $Enums.refunds_status | null
-    gatewayRefundId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type refundsUncheckedCreateWithoutOrderInput = {
-    idRefund?: bigint | number
-    amount?: number | null
-    reason?: string | null
-    status?: $Enums.refunds_status | null
-    gatewayRefundId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type refundsCreateOrConnectWithoutOrderInput = {
-    where: refundsWhereUniqueInput
-    create: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput>
-  }
-
-  export type refundsCreateManyOrderInputEnvelope = {
-    data: refundsCreateManyOrderInput | refundsCreateManyOrderInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type salesCreateWithoutOrderInput = {
-    idSale?: bigint | number
-    quantity?: number | null
-    total?: Decimal | DecimalJsLike | number | string | null
-    status?: $Enums.sales_status | null
-    createdAt?: Date | string | null
-    products: productsCreateNestedOneWithoutSalesInput
-    users: usersCreateNestedOneWithoutSalesInput
-  }
-
-  export type salesUncheckedCreateWithoutOrderInput = {
-    idSale?: bigint | number
-    productId: bigint | number
-    userId: bigint | number
-    quantity?: number | null
-    total?: Decimal | DecimalJsLike | number | string | null
-    status?: $Enums.sales_status | null
-    createdAt?: Date | string | null
-  }
-
-  export type salesCreateOrConnectWithoutOrderInput = {
-    where: salesWhereUniqueInput
-    create: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput>
-  }
-
-  export type salesCreateManyOrderInputEnvelope = {
-    data: salesCreateManyOrderInput | salesCreateManyOrderInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type shipmentsCreateWithoutOrderInput = {
-    idShipment?: bigint | number
-    trackingNumber?: string | null
-    lastStatus?: string | null
-    lastLocation?: string | null
-    lastUpdated?: Date | string | null
-  }
-
-  export type shipmentsUncheckedCreateWithoutOrderInput = {
-    idShipment?: bigint | number
-    trackingNumber?: string | null
-    lastStatus?: string | null
-    lastLocation?: string | null
-    lastUpdated?: Date | string | null
-  }
-
-  export type shipmentsCreateOrConnectWithoutOrderInput = {
-    where: shipmentsWhereUniqueInput
-    create: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput>
-  }
-
-  export type shipmentsCreateManyOrderInputEnvelope = {
-    data: shipmentsCreateManyOrderInput | shipmentsCreateManyOrderInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type usersUpsertWithoutOrderInput = {
-    update: XOR<usersUpdateWithoutOrderInput, usersUncheckedUpdateWithoutOrderInput>
-    create: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
-    where?: usersWhereInput
-  }
-
-  export type usersUpdateToOneWithWhereWithoutOrderInput = {
-    where?: usersWhereInput
-    data: XOR<usersUpdateWithoutOrderInput, usersUncheckedUpdateWithoutOrderInput>
-  }
-
-  export type usersUpdateWithoutOrderInput = {
-    idUser?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
-    lastname?: NullableStringFieldUpdateOperationsInput | string | null
-    email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
-    role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    addresses?: addressesUpdateManyWithoutUsersNestedInput
-    billing?: billingUpdateManyWithoutUsersNestedInput
-    cards?: cardsUpdateManyWithoutUsersNestedInput
-    carts?: cartsUpdateManyWithoutUsersNestedInput
-    changepassword?: changepasswordUpdateManyWithoutUsersNestedInput
-    favorites?: favoritesUpdateManyWithoutUsersNestedInput
-    resetpassword?: resetpasswordUpdateManyWithoutUsersNestedInput
-    sales?: salesUpdateManyWithoutUsersNestedInput
-  }
-
-  export type usersUncheckedUpdateWithoutOrderInput = {
-    idUser?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
-    lastname?: NullableStringFieldUpdateOperationsInput | string | null
-    email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
-    role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
-    billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
-    cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
-    carts?: cartsUncheckedUpdateManyWithoutUsersNestedInput
-    changepassword?: changepasswordUncheckedUpdateManyWithoutUsersNestedInput
-    favorites?: favoritesUncheckedUpdateManyWithoutUsersNestedInput
-    resetpassword?: resetpasswordUncheckedUpdateManyWithoutUsersNestedInput
-    sales?: salesUncheckedUpdateManyWithoutUsersNestedInput
-  }
-
-  export type refundsUpsertWithWhereUniqueWithoutOrderInput = {
-    where: refundsWhereUniqueInput
-    update: XOR<refundsUpdateWithoutOrderInput, refundsUncheckedUpdateWithoutOrderInput>
-    create: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput>
-  }
-
-  export type refundsUpdateWithWhereUniqueWithoutOrderInput = {
-    where: refundsWhereUniqueInput
-    data: XOR<refundsUpdateWithoutOrderInput, refundsUncheckedUpdateWithoutOrderInput>
-  }
-
-  export type refundsUpdateManyWithWhereWithoutOrderInput = {
-    where: refundsScalarWhereInput
-    data: XOR<refundsUpdateManyMutationInput, refundsUncheckedUpdateManyWithoutOrderInput>
-  }
-
-  export type refundsScalarWhereInput = {
-    AND?: refundsScalarWhereInput | refundsScalarWhereInput[]
-    OR?: refundsScalarWhereInput[]
-    NOT?: refundsScalarWhereInput | refundsScalarWhereInput[]
-    idRefund?: BigIntFilter<"refunds"> | bigint | number
-    orderId?: BigIntNullableFilter<"refunds"> | bigint | number | null
-    amount?: IntNullableFilter<"refunds"> | number | null
-    reason?: StringNullableFilter<"refunds"> | string | null
-    status?: Enumrefunds_statusNullableFilter<"refunds"> | $Enums.refunds_status | null
-    gatewayRefundId?: StringNullableFilter<"refunds"> | string | null
-    createdAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
-    updatedAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
-  }
-
-  export type salesUpsertWithWhereUniqueWithoutOrderInput = {
-    where: salesWhereUniqueInput
-    update: XOR<salesUpdateWithoutOrderInput, salesUncheckedUpdateWithoutOrderInput>
-    create: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput>
-  }
-
-  export type salesUpdateWithWhereUniqueWithoutOrderInput = {
-    where: salesWhereUniqueInput
-    data: XOR<salesUpdateWithoutOrderInput, salesUncheckedUpdateWithoutOrderInput>
-  }
-
-  export type salesUpdateManyWithWhereWithoutOrderInput = {
-    where: salesScalarWhereInput
-    data: XOR<salesUpdateManyMutationInput, salesUncheckedUpdateManyWithoutOrderInput>
-  }
-
-  export type salesScalarWhereInput = {
-    AND?: salesScalarWhereInput | salesScalarWhereInput[]
-    OR?: salesScalarWhereInput[]
-    NOT?: salesScalarWhereInput | salesScalarWhereInput[]
-    idSale?: BigIntFilter<"sales"> | bigint | number
-    orderId?: BigIntFilter<"sales"> | bigint | number
-    productId?: BigIntFilter<"sales"> | bigint | number
-    userId?: BigIntFilter<"sales"> | bigint | number
-    quantity?: IntNullableFilter<"sales"> | number | null
-    total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
-    status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
-    createdAt?: DateTimeNullableFilter<"sales"> | Date | string | null
-  }
-
-  export type shipmentsUpsertWithWhereUniqueWithoutOrderInput = {
-    where: shipmentsWhereUniqueInput
-    update: XOR<shipmentsUpdateWithoutOrderInput, shipmentsUncheckedUpdateWithoutOrderInput>
-    create: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput>
-  }
-
-  export type shipmentsUpdateWithWhereUniqueWithoutOrderInput = {
-    where: shipmentsWhereUniqueInput
-    data: XOR<shipmentsUpdateWithoutOrderInput, shipmentsUncheckedUpdateWithoutOrderInput>
-  }
-
-  export type shipmentsUpdateManyWithWhereWithoutOrderInput = {
-    where: shipmentsScalarWhereInput
-    data: XOR<shipmentsUpdateManyMutationInput, shipmentsUncheckedUpdateManyWithoutOrderInput>
-  }
-
-  export type shipmentsScalarWhereInput = {
-    AND?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
-    OR?: shipmentsScalarWhereInput[]
-    NOT?: shipmentsScalarWhereInput | shipmentsScalarWhereInput[]
-    idShipment?: BigIntFilter<"shipments"> | bigint | number
-    orderId?: BigIntNullableFilter<"shipments"> | bigint | number | null
-    trackingNumber?: StringNullableFilter<"shipments"> | string | null
-    lastStatus?: StringNullableFilter<"shipments"> | string | null
-    lastLocation?: StringNullableFilter<"shipments"> | string | null
-    lastUpdated?: DateTimeNullableFilter<"shipments"> | Date | string | null
-  }
-
   export type cart_itemsCreateWithoutProductsInput = {
     idCartItem?: bigint | number
     quantity?: number | null
@@ -30392,6 +30582,7 @@ export namespace Prisma {
   export type reviewsCreateWithoutProductsInput = {
     idReview?: bigint | number
     rating?: number | null
+    title?: string | null
     description?: string | null
     date?: Date | string | null
     reviewerName?: string | null
@@ -30401,6 +30592,7 @@ export namespace Prisma {
   export type reviewsUncheckedCreateWithoutProductsInput = {
     idReview?: bigint | number
     rating?: number | null
+    title?: string | null
     description?: string | null
     date?: Date | string | null
     reviewerName?: string | null
@@ -30565,6 +30757,7 @@ export namespace Prisma {
     idReview?: BigIntFilter<"reviews"> | bigint | number
     productId?: BigIntFilter<"reviews"> | bigint | number
     rating?: FloatNullableFilter<"reviews"> | number | null
+    title?: StringNullableFilter<"reviews"> | string | null
     description?: StringNullableFilter<"reviews"> | string | null
     date?: DateTimeNullableFilter<"reviews"> | Date | string | null
     reviewerName?: StringNullableFilter<"reviews"> | string | null
@@ -30585,6 +30778,20 @@ export namespace Prisma {
   export type salesUpdateManyWithWhereWithoutProductsInput = {
     where: salesScalarWhereInput
     data: XOR<salesUpdateManyMutationInput, salesUncheckedUpdateManyWithoutProductsInput>
+  }
+
+  export type salesScalarWhereInput = {
+    AND?: salesScalarWhereInput | salesScalarWhereInput[]
+    OR?: salesScalarWhereInput[]
+    NOT?: salesScalarWhereInput | salesScalarWhereInput[]
+    idSale?: BigIntFilter<"sales"> | bigint | number
+    orderId?: BigIntFilter<"sales"> | bigint | number
+    productId?: BigIntFilter<"sales"> | bigint | number
+    userId?: BigIntFilter<"sales"> | bigint | number
+    quantity?: IntNullableFilter<"sales"> | number | null
+    total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
+    status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
+    createdAt?: DateTimeNullableFilter<"sales"> | Date | string | null
   }
 
   export type categoriesCreateWithoutProvidersInput = {
@@ -30694,82 +30901,6 @@ export namespace Prisma {
   export type productsUpdateManyWithWhereWithoutProvidersInput = {
     where: productsScalarWhereInput
     data: XOR<productsUpdateManyMutationInput, productsUncheckedUpdateManyWithoutProvidersInput>
-  }
-
-  export type orderCreateWithoutRefundsInput = {
-    idOrder?: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-    users: usersCreateNestedOneWithoutOrderInput
-    sales?: salesCreateNestedManyWithoutOrderInput
-    shipments?: shipmentsCreateNestedManyWithoutOrderInput
-  }
-
-  export type orderUncheckedCreateWithoutRefundsInput = {
-    idOrder?: bigint | number
-    userId: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-    sales?: salesUncheckedCreateNestedManyWithoutOrderInput
-    shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
-  }
-
-  export type orderCreateOrConnectWithoutRefundsInput = {
-    where: orderWhereUniqueInput
-    create: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
-  }
-
-  export type orderUpsertWithoutRefundsInput = {
-    update: XOR<orderUpdateWithoutRefundsInput, orderUncheckedUpdateWithoutRefundsInput>
-    create: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
-    where?: orderWhereInput
-  }
-
-  export type orderUpdateToOneWithWhereWithoutRefundsInput = {
-    where?: orderWhereInput
-    data: XOR<orderUpdateWithoutRefundsInput, orderUncheckedUpdateWithoutRefundsInput>
-  }
-
-  export type orderUpdateWithoutRefundsInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    users?: usersUpdateOneRequiredWithoutOrderNestedInput
-    sales?: salesUpdateManyWithoutOrderNestedInput
-    shipments?: shipmentsUpdateManyWithoutOrderNestedInput
-  }
-
-  export type orderUncheckedUpdateWithoutRefundsInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    userId?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
-    shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type usersCreateWithoutResetpasswordInput = {
@@ -30952,82 +31083,6 @@ export namespace Prisma {
     sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
   }
 
-  export type orderCreateWithoutShipmentsInput = {
-    idOrder?: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-    users: usersCreateNestedOneWithoutOrderInput
-    refunds?: refundsCreateNestedManyWithoutOrderInput
-    sales?: salesCreateNestedManyWithoutOrderInput
-  }
-
-  export type orderUncheckedCreateWithoutShipmentsInput = {
-    idOrder?: bigint | number
-    userId: bigint | number
-    totalAmount: Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: string | null
-    status?: $Enums.order_status | null
-    shipping_method?: $Enums.order_shipping_method | null
-    pay_method?: $Enums.order_pay_method | null
-    oxxo_reference?: string | null
-    gatewayPaymentId?: string | null
-    createdAt?: Date | string | null
-    refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
-    sales?: salesUncheckedCreateNestedManyWithoutOrderInput
-  }
-
-  export type orderCreateOrConnectWithoutShipmentsInput = {
-    where: orderWhereUniqueInput
-    create: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
-  }
-
-  export type orderUpsertWithoutShipmentsInput = {
-    update: XOR<orderUpdateWithoutShipmentsInput, orderUncheckedUpdateWithoutShipmentsInput>
-    create: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
-    where?: orderWhereInput
-  }
-
-  export type orderUpdateToOneWithWhereWithoutShipmentsInput = {
-    where?: orderWhereInput
-    data: XOR<orderUpdateWithoutShipmentsInput, orderUncheckedUpdateWithoutShipmentsInput>
-  }
-
-  export type orderUpdateWithoutShipmentsInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    users?: usersUpdateOneRequiredWithoutOrderNestedInput
-    refunds?: refundsUpdateManyWithoutOrderNestedInput
-    sales?: salesUpdateManyWithoutOrderNestedInput
-  }
-
-  export type orderUncheckedUpdateWithoutShipmentsInput = {
-    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
-    userId?: BigIntFieldUpdateOperationsInput | bigint | number
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
-    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
-    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
-    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
-    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
-    sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
-  }
-
   export type addressesCreateWithoutUsersInput = {
     idAddress?: bigint | number
     street?: string | null
@@ -31043,6 +31098,7 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     active?: number | null
+    shipments?: shipmentsCreateNestedManyWithoutAddressesInput
   }
 
   export type addressesUncheckedCreateWithoutUsersInput = {
@@ -31060,6 +31116,7 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     active?: number | null
+    shipments?: shipmentsUncheckedCreateNestedManyWithoutAddressesInput
   }
 
   export type addressesCreateOrConnectWithoutUsersInput = {
@@ -31223,11 +31280,13 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: string | null
     status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
     shipping_method?: $Enums.order_shipping_method | null
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
     createdAt?: Date | string | null
+    updatedAt?: Date | string | null
     refunds?: refundsCreateNestedManyWithoutOrderInput
     sales?: salesCreateNestedManyWithoutOrderInput
     shipments?: shipmentsCreateNestedManyWithoutOrderInput
@@ -31238,11 +31297,13 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: string | null
     status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
     shipping_method?: $Enums.order_shipping_method | null
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
     createdAt?: Date | string | null
+    updatedAt?: Date | string | null
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
     shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
@@ -31512,11 +31573,13 @@ export namespace Prisma {
     totalAmount?: DecimalFilter<"order"> | Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: StringNullableFilter<"order"> | string | null
     status?: Enumorder_statusNullableFilter<"order"> | $Enums.order_status | null
+    paidAtOxxo?: IntNullableFilter<"order"> | number | null
     shipping_method?: Enumorder_shipping_methodNullableFilter<"order"> | $Enums.order_shipping_method | null
     pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
     oxxo_reference?: StringNullableFilter<"order"> | string | null
     gatewayPaymentId?: StringNullableFilter<"order"> | string | null
     createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
   }
 
   export type resetpasswordUpsertWithWhereUniqueWithoutUsersInput = {
@@ -31563,16 +31626,520 @@ export namespace Prisma {
     data: XOR<salesUpdateManyMutationInput, salesUncheckedUpdateManyWithoutUsersInput>
   }
 
-  export type orderCreateWithoutSalesInput = {
+  export type usersCreateWithoutOrderInput = {
+    idUser?: bigint | number
+    name: string
+    lastname?: string | null
+    email: string
+    password?: string | null
+    role?: $Enums.users_role
+    customerId?: string | null
+    createdAT?: Date | string | null
+    addresses?: addressesCreateNestedManyWithoutUsersInput
+    billing?: billingCreateNestedManyWithoutUsersInput
+    cards?: cardsCreateNestedManyWithoutUsersInput
+    carts?: cartsCreateNestedManyWithoutUsersInput
+    changepassword?: changepasswordCreateNestedManyWithoutUsersInput
+    favorites?: favoritesCreateNestedManyWithoutUsersInput
+    resetpassword?: resetpasswordCreateNestedManyWithoutUsersInput
+    sales?: salesCreateNestedManyWithoutUsersInput
+  }
+
+  export type usersUncheckedCreateWithoutOrderInput = {
+    idUser?: bigint | number
+    name: string
+    lastname?: string | null
+    email: string
+    password?: string | null
+    role?: $Enums.users_role
+    customerId?: string | null
+    createdAT?: Date | string | null
+    addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
+    billing?: billingUncheckedCreateNestedManyWithoutUsersInput
+    cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
+    carts?: cartsUncheckedCreateNestedManyWithoutUsersInput
+    changepassword?: changepasswordUncheckedCreateNestedManyWithoutUsersInput
+    favorites?: favoritesUncheckedCreateNestedManyWithoutUsersInput
+    resetpassword?: resetpasswordUncheckedCreateNestedManyWithoutUsersInput
+    sales?: salesUncheckedCreateNestedManyWithoutUsersInput
+  }
+
+  export type usersCreateOrConnectWithoutOrderInput = {
+    where: usersWhereUniqueInput
+    create: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
+  }
+
+  export type refundsCreateWithoutOrderInput = {
+    idRefund?: bigint | number
+    amount?: number | null
+    reason?: string | null
+    status?: $Enums.refunds_status | null
+    gatewayRefundId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type refundsUncheckedCreateWithoutOrderInput = {
+    idRefund?: bigint | number
+    amount?: number | null
+    reason?: string | null
+    status?: $Enums.refunds_status | null
+    gatewayRefundId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type refundsCreateOrConnectWithoutOrderInput = {
+    where: refundsWhereUniqueInput
+    create: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput>
+  }
+
+  export type refundsCreateManyOrderInputEnvelope = {
+    data: refundsCreateManyOrderInput | refundsCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type salesCreateWithoutOrderInput = {
+    idSale?: bigint | number
+    quantity?: number | null
+    total?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.sales_status | null
+    createdAt?: Date | string | null
+    products: productsCreateNestedOneWithoutSalesInput
+    users: usersCreateNestedOneWithoutSalesInput
+  }
+
+  export type salesUncheckedCreateWithoutOrderInput = {
+    idSale?: bigint | number
+    productId: bigint | number
+    userId: bigint | number
+    quantity?: number | null
+    total?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.sales_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type salesCreateOrConnectWithoutOrderInput = {
+    where: salesWhereUniqueInput
+    create: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput>
+  }
+
+  export type salesCreateManyOrderInputEnvelope = {
+    data: salesCreateManyOrderInput | salesCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type shipmentsCreateWithoutOrderInput = {
+    idShipment?: bigint | number
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+    addresses?: addressesCreateNestedOneWithoutShipmentsInput
+  }
+
+  export type shipmentsUncheckedCreateWithoutOrderInput = {
+    idShipment?: bigint | number
+    addressId?: bigint | number | null
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type shipmentsCreateOrConnectWithoutOrderInput = {
+    where: shipmentsWhereUniqueInput
+    create: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput>
+  }
+
+  export type shipmentsCreateManyOrderInputEnvelope = {
+    data: shipmentsCreateManyOrderInput | shipmentsCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type usersUpsertWithoutOrderInput = {
+    update: XOR<usersUpdateWithoutOrderInput, usersUncheckedUpdateWithoutOrderInput>
+    create: XOR<usersCreateWithoutOrderInput, usersUncheckedCreateWithoutOrderInput>
+    where?: usersWhereInput
+  }
+
+  export type usersUpdateToOneWithWhereWithoutOrderInput = {
+    where?: usersWhereInput
+    data: XOR<usersUpdateWithoutOrderInput, usersUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type usersUpdateWithoutOrderInput = {
+    idUser?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastname?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addresses?: addressesUpdateManyWithoutUsersNestedInput
+    billing?: billingUpdateManyWithoutUsersNestedInput
+    cards?: cardsUpdateManyWithoutUsersNestedInput
+    carts?: cartsUpdateManyWithoutUsersNestedInput
+    changepassword?: changepasswordUpdateManyWithoutUsersNestedInput
+    favorites?: favoritesUpdateManyWithoutUsersNestedInput
+    resetpassword?: resetpasswordUpdateManyWithoutUsersNestedInput
+    sales?: salesUpdateManyWithoutUsersNestedInput
+  }
+
+  export type usersUncheckedUpdateWithoutOrderInput = {
+    idUser?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastname?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
+    billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
+    cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
+    carts?: cartsUncheckedUpdateManyWithoutUsersNestedInput
+    changepassword?: changepasswordUncheckedUpdateManyWithoutUsersNestedInput
+    favorites?: favoritesUncheckedUpdateManyWithoutUsersNestedInput
+    resetpassword?: resetpasswordUncheckedUpdateManyWithoutUsersNestedInput
+    sales?: salesUncheckedUpdateManyWithoutUsersNestedInput
+  }
+
+  export type refundsUpsertWithWhereUniqueWithoutOrderInput = {
+    where: refundsWhereUniqueInput
+    update: XOR<refundsUpdateWithoutOrderInput, refundsUncheckedUpdateWithoutOrderInput>
+    create: XOR<refundsCreateWithoutOrderInput, refundsUncheckedCreateWithoutOrderInput>
+  }
+
+  export type refundsUpdateWithWhereUniqueWithoutOrderInput = {
+    where: refundsWhereUniqueInput
+    data: XOR<refundsUpdateWithoutOrderInput, refundsUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type refundsUpdateManyWithWhereWithoutOrderInput = {
+    where: refundsScalarWhereInput
+    data: XOR<refundsUpdateManyMutationInput, refundsUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type refundsScalarWhereInput = {
+    AND?: refundsScalarWhereInput | refundsScalarWhereInput[]
+    OR?: refundsScalarWhereInput[]
+    NOT?: refundsScalarWhereInput | refundsScalarWhereInput[]
+    idRefund?: BigIntFilter<"refunds"> | bigint | number
+    orderId?: BigIntNullableFilter<"refunds"> | bigint | number | null
+    amount?: IntNullableFilter<"refunds"> | number | null
+    reason?: StringNullableFilter<"refunds"> | string | null
+    status?: Enumrefunds_statusNullableFilter<"refunds"> | $Enums.refunds_status | null
+    gatewayRefundId?: StringNullableFilter<"refunds"> | string | null
+    createdAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
+    updatedAt?: DateTimeNullableFilter<"refunds"> | Date | string | null
+  }
+
+  export type salesUpsertWithWhereUniqueWithoutOrderInput = {
+    where: salesWhereUniqueInput
+    update: XOR<salesUpdateWithoutOrderInput, salesUncheckedUpdateWithoutOrderInput>
+    create: XOR<salesCreateWithoutOrderInput, salesUncheckedCreateWithoutOrderInput>
+  }
+
+  export type salesUpdateWithWhereUniqueWithoutOrderInput = {
+    where: salesWhereUniqueInput
+    data: XOR<salesUpdateWithoutOrderInput, salesUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type salesUpdateManyWithWhereWithoutOrderInput = {
+    where: salesScalarWhereInput
+    data: XOR<salesUpdateManyMutationInput, salesUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type shipmentsUpsertWithWhereUniqueWithoutOrderInput = {
+    where: shipmentsWhereUniqueInput
+    update: XOR<shipmentsUpdateWithoutOrderInput, shipmentsUncheckedUpdateWithoutOrderInput>
+    create: XOR<shipmentsCreateWithoutOrderInput, shipmentsUncheckedCreateWithoutOrderInput>
+  }
+
+  export type shipmentsUpdateWithWhereUniqueWithoutOrderInput = {
+    where: shipmentsWhereUniqueInput
+    data: XOR<shipmentsUpdateWithoutOrderInput, shipmentsUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type shipmentsUpdateManyWithWhereWithoutOrderInput = {
+    where: shipmentsScalarWhereInput
+    data: XOR<shipmentsUpdateManyMutationInput, shipmentsUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type orderCreateWithoutShipmentsInput = {
     idOrder?: bigint | number
     totalAmount: Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: string | null
     status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
     shipping_method?: $Enums.order_shipping_method | null
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
     createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    users: usersCreateNestedOneWithoutOrderInput
+    refunds?: refundsCreateNestedManyWithoutOrderInput
+    sales?: salesCreateNestedManyWithoutOrderInput
+  }
+
+  export type orderUncheckedCreateWithoutShipmentsInput = {
+    idOrder?: bigint | number
+    userId: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
+    sales?: salesUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type orderCreateOrConnectWithoutShipmentsInput = {
+    where: orderWhereUniqueInput
+    create: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
+  }
+
+  export type addressesCreateWithoutShipmentsInput = {
+    idAddress?: bigint | number
+    street?: string | null
+    noExt: string
+    noInt?: string | null
+    cologne?: string | null
+    city?: string | null
+    state?: string | null
+    country?: string | null
+    postalCode?: string | null
+    phone1?: string | null
+    phone2?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    active?: number | null
+    users: usersCreateNestedOneWithoutAddressesInput
+  }
+
+  export type addressesUncheckedCreateWithoutShipmentsInput = {
+    idAddress?: bigint | number
+    userId: bigint | number
+    street?: string | null
+    noExt: string
+    noInt?: string | null
+    cologne?: string | null
+    city?: string | null
+    state?: string | null
+    country?: string | null
+    postalCode?: string | null
+    phone1?: string | null
+    phone2?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    active?: number | null
+  }
+
+  export type addressesCreateOrConnectWithoutShipmentsInput = {
+    where: addressesWhereUniqueInput
+    create: XOR<addressesCreateWithoutShipmentsInput, addressesUncheckedCreateWithoutShipmentsInput>
+  }
+
+  export type orderUpsertWithoutShipmentsInput = {
+    update: XOR<orderUpdateWithoutShipmentsInput, orderUncheckedUpdateWithoutShipmentsInput>
+    create: XOR<orderCreateWithoutShipmentsInput, orderUncheckedCreateWithoutShipmentsInput>
+    where?: orderWhereInput
+  }
+
+  export type orderUpdateToOneWithWhereWithoutShipmentsInput = {
+    where?: orderWhereInput
+    data: XOR<orderUpdateWithoutShipmentsInput, orderUncheckedUpdateWithoutShipmentsInput>
+  }
+
+  export type orderUpdateWithoutShipmentsInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    users?: usersUpdateOneRequiredWithoutOrderNestedInput
+    refunds?: refundsUpdateManyWithoutOrderNestedInput
+    sales?: salesUpdateManyWithoutOrderNestedInput
+  }
+
+  export type orderUncheckedUpdateWithoutShipmentsInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
+    sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type addressesUpsertWithoutShipmentsInput = {
+    update: XOR<addressesUpdateWithoutShipmentsInput, addressesUncheckedUpdateWithoutShipmentsInput>
+    create: XOR<addressesCreateWithoutShipmentsInput, addressesUncheckedCreateWithoutShipmentsInput>
+    where?: addressesWhereInput
+  }
+
+  export type addressesUpdateToOneWithWhereWithoutShipmentsInput = {
+    where?: addressesWhereInput
+    data: XOR<addressesUpdateWithoutShipmentsInput, addressesUncheckedUpdateWithoutShipmentsInput>
+  }
+
+  export type addressesUpdateWithoutShipmentsInput = {
+    idAddress?: BigIntFieldUpdateOperationsInput | bigint | number
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    noExt?: StringFieldUpdateOperationsInput | string
+    noInt?: NullableStringFieldUpdateOperationsInput | string | null
+    cologne?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    phone1?: NullableStringFieldUpdateOperationsInput | string | null
+    phone2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
+    users?: usersUpdateOneRequiredWithoutAddressesNestedInput
+  }
+
+  export type addressesUncheckedUpdateWithoutShipmentsInput = {
+    idAddress?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    noExt?: StringFieldUpdateOperationsInput | string
+    noInt?: NullableStringFieldUpdateOperationsInput | string | null
+    cologne?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    phone1?: NullableStringFieldUpdateOperationsInput | string | null
+    phone2?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type orderCreateWithoutRefundsInput = {
+    idOrder?: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    users: usersCreateNestedOneWithoutOrderInput
+    sales?: salesCreateNestedManyWithoutOrderInput
+    shipments?: shipmentsCreateNestedManyWithoutOrderInput
+  }
+
+  export type orderUncheckedCreateWithoutRefundsInput = {
+    idOrder?: bigint | number
+    userId: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    sales?: salesUncheckedCreateNestedManyWithoutOrderInput
+    shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type orderCreateOrConnectWithoutRefundsInput = {
+    where: orderWhereUniqueInput
+    create: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
+  }
+
+  export type orderUpsertWithoutRefundsInput = {
+    update: XOR<orderUpdateWithoutRefundsInput, orderUncheckedUpdateWithoutRefundsInput>
+    create: XOR<orderCreateWithoutRefundsInput, orderUncheckedCreateWithoutRefundsInput>
+    where?: orderWhereInput
+  }
+
+  export type orderUpdateToOneWithWhereWithoutRefundsInput = {
+    where?: orderWhereInput
+    data: XOR<orderUpdateWithoutRefundsInput, orderUncheckedUpdateWithoutRefundsInput>
+  }
+
+  export type orderUpdateWithoutRefundsInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    users?: usersUpdateOneRequiredWithoutOrderNestedInput
+    sales?: salesUpdateManyWithoutOrderNestedInput
+    shipments?: shipmentsUpdateManyWithoutOrderNestedInput
+  }
+
+  export type orderUncheckedUpdateWithoutRefundsInput = {
+    idOrder?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
+    shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
+    pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
+    oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
+    shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type orderCreateWithoutSalesInput = {
+    idOrder?: bigint | number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    stripePaymentIntentId?: string | null
+    status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
+    shipping_method?: $Enums.order_shipping_method | null
+    pay_method?: $Enums.order_pay_method | null
+    oxxo_reference?: string | null
+    gatewayPaymentId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
     users: usersCreateNestedOneWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
     shipments?: shipmentsCreateNestedManyWithoutOrderInput
@@ -31584,11 +32151,13 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: string | null
     status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
     shipping_method?: $Enums.order_shipping_method | null
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
     createdAt?: Date | string | null
+    updatedAt?: Date | string | null
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -31698,11 +32267,13 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
     shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUpdateManyWithoutOrderNestedInput
@@ -31714,11 +32285,13 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
     shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -31819,6 +32392,50 @@ export namespace Prisma {
     resetpassword?: resetpasswordUncheckedUpdateManyWithoutUsersNestedInput
   }
 
+  export type shipmentsCreateManyAddressesInput = {
+    idShipment?: bigint | number
+    orderId?: bigint | number | null
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type shipmentsUpdateWithoutAddressesInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: orderUpdateOneWithoutShipmentsNestedInput
+  }
+
+  export type shipmentsUncheckedUpdateWithoutAddressesInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type shipmentsUncheckedUpdateManyWithoutAddressesInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    orderId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type cart_itemsCreateManyCartsInput = {
     idCartItem?: bigint | number
     productId: bigint | number
@@ -31911,118 +32528,6 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type refundsCreateManyOrderInput = {
-    idRefund?: bigint | number
-    amount?: number | null
-    reason?: string | null
-    status?: $Enums.refunds_status | null
-    gatewayRefundId?: string | null
-    createdAt?: Date | string | null
-    updatedAt?: Date | string | null
-  }
-
-  export type salesCreateManyOrderInput = {
-    idSale?: bigint | number
-    productId: bigint | number
-    userId: bigint | number
-    quantity?: number | null
-    total?: Decimal | DecimalJsLike | number | string | null
-    status?: $Enums.sales_status | null
-    createdAt?: Date | string | null
-  }
-
-  export type shipmentsCreateManyOrderInput = {
-    idShipment?: bigint | number
-    trackingNumber?: string | null
-    lastStatus?: string | null
-    lastLocation?: string | null
-    lastUpdated?: Date | string | null
-  }
-
-  export type refundsUpdateWithoutOrderInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type refundsUncheckedUpdateWithoutOrderInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type refundsUncheckedUpdateManyWithoutOrderInput = {
-    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
-    amount?: NullableIntFieldUpdateOperationsInput | number | null
-    reason?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
-    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type salesUpdateWithoutOrderInput = {
-    idSale?: BigIntFieldUpdateOperationsInput | bigint | number
-    quantity?: NullableIntFieldUpdateOperationsInput | number | null
-    total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    products?: productsUpdateOneRequiredWithoutSalesNestedInput
-    users?: usersUpdateOneRequiredWithoutSalesNestedInput
-  }
-
-  export type salesUncheckedUpdateWithoutOrderInput = {
-    idSale?: BigIntFieldUpdateOperationsInput | bigint | number
-    productId?: BigIntFieldUpdateOperationsInput | bigint | number
-    userId?: BigIntFieldUpdateOperationsInput | bigint | number
-    quantity?: NullableIntFieldUpdateOperationsInput | number | null
-    total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type salesUncheckedUpdateManyWithoutOrderInput = {
-    idSale?: BigIntFieldUpdateOperationsInput | bigint | number
-    productId?: BigIntFieldUpdateOperationsInput | bigint | number
-    userId?: BigIntFieldUpdateOperationsInput | bigint | number
-    quantity?: NullableIntFieldUpdateOperationsInput | number | null
-    total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type shipmentsUpdateWithoutOrderInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type shipmentsUncheckedUpdateWithoutOrderInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type shipmentsUncheckedUpdateManyWithoutOrderInput = {
-    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
-    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
   export type cart_itemsCreateManyProductsInput = {
     idCartItem?: bigint | number
     carId: bigint | number
@@ -32040,6 +32545,7 @@ export namespace Prisma {
   export type reviewsCreateManyProductsInput = {
     idReview?: bigint | number
     rating?: number | null
+    title?: string | null
     description?: string | null
     date?: Date | string | null
     reviewerName?: string | null
@@ -32101,6 +32607,7 @@ export namespace Prisma {
   export type reviewsUpdateWithoutProductsInput = {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32110,6 +32617,7 @@ export namespace Prisma {
   export type reviewsUncheckedUpdateWithoutProductsInput = {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32119,6 +32627,7 @@ export namespace Prisma {
   export type reviewsUncheckedUpdateManyWithoutProductsInput = {
     idReview?: BigIntFieldUpdateOperationsInput | bigint | number
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32310,11 +32819,13 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: string | null
     status?: $Enums.order_status | null
+    paidAtOxxo?: number | null
     shipping_method?: $Enums.order_shipping_method | null
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
     createdAt?: Date | string | null
+    updatedAt?: Date | string | null
   }
 
   export type resetpasswordCreateManyUsersInput = {
@@ -32350,6 +32861,7 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    shipments?: shipmentsUpdateManyWithoutAddressesNestedInput
   }
 
   export type addressesUncheckedUpdateWithoutUsersInput = {
@@ -32367,6 +32879,7 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    shipments?: shipmentsUncheckedUpdateManyWithoutAddressesNestedInput
   }
 
   export type addressesUncheckedUpdateManyWithoutUsersInput = {
@@ -32534,11 +33047,13 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
     shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refunds?: refundsUpdateManyWithoutOrderNestedInput
     sales?: salesUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUpdateManyWithoutOrderNestedInput
@@ -32549,11 +33064,13 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
     shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
@@ -32564,11 +33081,13 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stripePaymentIntentId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableEnumorder_statusFieldUpdateOperationsInput | $Enums.order_status | null
+    paidAtOxxo?: NullableIntFieldUpdateOperationsInput | number | null
     shipping_method?: NullableEnumorder_shipping_methodFieldUpdateOperationsInput | $Enums.order_shipping_method | null
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type resetpasswordUpdateWithoutUsersInput = {
@@ -32622,6 +33141,130 @@ export namespace Prisma {
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refundsCreateManyOrderInput = {
+    idRefund?: bigint | number
+    amount?: number | null
+    reason?: string | null
+    status?: $Enums.refunds_status | null
+    gatewayRefundId?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+  }
+
+  export type salesCreateManyOrderInput = {
+    idSale?: bigint | number
+    productId: bigint | number
+    userId: bigint | number
+    quantity?: number | null
+    total?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.sales_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type shipmentsCreateManyOrderInput = {
+    idShipment?: bigint | number
+    addressId?: bigint | number | null
+    trackingNumber?: string | null
+    lastStatus?: string | null
+    lastLocation?: string | null
+    lastUpdated?: Date | string | null
+    status?: $Enums.shipments_status | null
+    createdAt?: Date | string | null
+  }
+
+  export type refundsUpdateWithoutOrderInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refundsUncheckedUpdateWithoutOrderInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type refundsUncheckedUpdateManyWithoutOrderInput = {
+    idRefund?: BigIntFieldUpdateOperationsInput | bigint | number
+    amount?: NullableIntFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableEnumrefunds_statusFieldUpdateOperationsInput | $Enums.refunds_status | null
+    gatewayRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type salesUpdateWithoutOrderInput = {
+    idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    quantity?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    products?: productsUpdateOneRequiredWithoutSalesNestedInput
+    users?: usersUpdateOneRequiredWithoutSalesNestedInput
+  }
+
+  export type salesUncheckedUpdateWithoutOrderInput = {
+    idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    productId?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    quantity?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type salesUncheckedUpdateManyWithoutOrderInput = {
+    idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    productId?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    quantity?: NullableIntFieldUpdateOperationsInput | number | null
+    total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type shipmentsUpdateWithoutOrderInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addresses?: addressesUpdateOneWithoutShipmentsNestedInput
+  }
+
+  export type shipmentsUncheckedUpdateWithoutOrderInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    addressId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type shipmentsUncheckedUpdateManyWithoutOrderInput = {
+    idShipment?: BigIntFieldUpdateOperationsInput | bigint | number
+    addressId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 

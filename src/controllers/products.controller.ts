@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { prismaInventario } from "../db/prismaInventario";
 import { prismaPrincipal } from "../db/prismaPrincipal";
 import { processFrontEndData } from "./../services/webhook";
 import imageKit from "./../services/imagekit.service";
@@ -41,7 +40,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
   }
 };
 
-export const newProduct = async (req: Request, res: Response) => {
+export const newProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
       name,
@@ -51,13 +50,19 @@ export const newProduct = async (req: Request, res: Response) => {
       rating,
       categoryId,
       marcaId,
-      providerId,
-      // urlLocation,
       stock,
-      id,
     } = req.body;
 
-    if (!name || !price) {
+    if (
+      !name ||
+      !description ||
+      !price ||
+      !sku ||
+      !rating ||
+      !categoryId ||
+      !marcaId ||
+      !stock
+    ) {
       return res.status(400).json({
         ok: false,
         message: "Faltan campos por enviar en el body",
@@ -70,63 +75,81 @@ export const newProduct = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
-    // //Verificar si ya existe el producto
-    // const isExistProduct = await prismaPrincipal.products.findFirst({
-    //   where: {
-    //     idProductExt: id,
-    //   },
-    // });
-
-    // if (isExistProduct) {
-    //   return res.status(400).json({
-    //     ok: false,
-    //     message: "Ya existe el producto " + name + " en el sistema",
-    //   });
-    // }
-
-    // //Verificar si ya existe la categoria
-    // const isExisteCategory = await prismaPrincipal.categories.findFirst({
-    //   where: {
-    //     idCategorie: categoryId, //Debe cambiarse al idCategorieExt,
-    //     providerId: providerId,
-    //   },
-    // });
-
-    // if (!isExisteCategory) {
-    //   //en caso de que no exista insertar la categoria
-    // }
-
-    // //Verificar si existe la marca
-    // const isExisteMarca = await prismaPrincipal.marca.findFirst({
-    //   where: {
-    //     idMarca: marcaId, //Debe cambiarse al idMarcaExt.
-    //     //Agregar columna de providerId en la tabla marca
-    //   },
-    // });
-
-    // if (isExistProduct) {
-    //   //En caso de que no exista se debe de insertar
-    // }
-
-    await prismaPrincipal.products.create({
+    const insertProduct = await prismaPrincipal.products.create({
       data: {
         name,
-        price,
+        price: Number(price),
         stock: Number(stock),
         categoryId: Number(categoryId),
-        //  image_url: files,
-        idProductExt: id,
-        rating,
+        rating: Number(rating),
         sku,
         description,
         image_url: [],
-        providerId,
+        providerId: 1,
       },
     });
 
-    //Mandar socket global con el evento newProduct
+    if (insertProduct) {
+      const uploadPromises = files.map((file) =>
+        imageKit.upload({
+          file: file.buffer,
+          fileName: file.originalname,
+          folder: `/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
+        })
+      );
 
-    //Responder con res.json(200)
+      const results = await Promise.all(uploadPromises);
+
+      const imageUrls = results.map((img) => img.url);
+
+      await prismaPrincipal.products.update({
+        where: {
+          idProduct: insertProduct.idProduct,
+        },
+        data: {
+          image_url: imageUrls,
+        },
+      });
+
+      //Mandar socket global con el evento newProduct
+      processFrontEndData(
+        {
+          idProduct: Number(insertProduct.idProduct),
+          idProductExt: insertProduct.idProductExt,
+          name: insertProduct.name,
+          description: insertProduct.description,
+          price: insertProduct.price,
+          stock: insertProduct.stock,
+          sku: insertProduct.sku,
+          rating: insertProduct.rating,
+          imageUrl: imageUrls,
+          createdAt: insertProduct.createdAt,
+          categoryId: Number(insertProduct.categoryId),
+          providerId: Number(insertProduct.providerId),
+        },
+        "newProduct"
+      );
+
+      //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
+      const recordProductsProveedor = await prismaPrincipal.products.findMany({
+        where: {
+          providerId: Number(1),
+        },
+      });
+
+      return res.status(200).json({
+        ok: true,
+        message: "OK!",
+        data: {
+          data: recordProductsProveedor.map((product) => ({
+            ...product,
+            categoryId: Number(product.categoryId),
+            idProduct: Number(product.idProduct),
+            providerId: Number(product.providerId),
+          })),
+        },
+      });
+    }
   } catch (error: any) {
     return res.status(500).json({
       ok: true,
@@ -151,8 +174,27 @@ export const getProduct = async (req: Request, res: Response) => {
       where: {
         idProduct: Number(idProduct),
       },
-      include: {
-        reviews: true,
+      select: {
+        createdAt: true,
+        idProduct: true,
+        description: true,
+        name: true,
+        rating: true,
+        image_url: true,
+        price: true,
+        stock: true,
+        reviews: {
+          select: {
+            idReview: true,
+            productId: true,
+            rating: true,
+            title: true,
+            description: true,
+            date: true,
+            reviewerName: true,
+            userId: true,
+          },
+        },
       },
     });
 
@@ -167,10 +209,14 @@ export const getProduct = async (req: Request, res: Response) => {
           name: findProduct?.name,
           rating: findProduct?.rating,
           reviews: findProduct?.reviews.map((review) => ({
-            ...review,
-            productId: Number(review.productId),
             idReview: Number(review.idReview),
-            userId: Number(review.productId),
+            productId: Number(review.productId),
+            rating: review.rating ?? null,
+            title: review.title ?? null,
+            description: review.description ?? null,
+            date: review.date ?? null,
+            reviewerName: review.reviewerName ?? null,
+            userId: review.userId ? Number(review.userId) : null,
           })),
           imageUrl: findProduct?.image_url,
           price: findProduct?.price,
