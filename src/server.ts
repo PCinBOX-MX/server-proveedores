@@ -17,15 +17,20 @@ dotenv.config({ path: ".env.prod" });
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://pcinbox-client.netlify.app",
+  "https://434170b7afe4.ngrok-free.app",
+  "https://pcinbox-client-fgmohbbf2-alejandro-paredes-sotos-projects.vercel.app",
+  "https://pcinbox-client.vercel.app",
+  "http://localhost:3001",
+  "https://www.pcinbox.com.mx",
+  "https://pcinbox-admin.vercel.app",
+];
+
 app.use(
   cors({
-    origin: [
-      "https://pcinbox-client.vercel.app",
-      "http://localhost:3000",
-      "http://localhost:3001",
-      "https://www.pcinbox.com.mx",
-      "https://pcinbox-admin.vercel.app",
-    ],
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -35,13 +40,7 @@ app.use(bodyParser.json());
 
 const io = new Server(server, {
   cors: {
-    origin: [
-      "https://pcinbox-client.vercel.app",
-      "http://localhost:3000",
-      "http://localhost:3001",
-      "https://www.pcinbox.com.mx",
-      "https://pcinbox-admin.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   },
 });
@@ -56,10 +55,6 @@ app.use("/api/v1", [
   routesProveedores,
   routesSales,
 ]);
-// app.use("/api/v1", routesCategori);
-// app.use("/api/v1", routesMarca);
-
-// setInterval(() => asyncProducts(), 30000);
 
 server.listen(process.env.PORT, () => {
   console.log(`Server de proveedor running in the port ${process.env.PORT}`);
