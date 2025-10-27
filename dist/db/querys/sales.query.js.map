@@ -1,1 +1,1 @@
-{"version":3,"file":"sales.query.js","sourceRoot":"","sources":["../../../src/db/querys/sales.query.ts"],"names":[],"mappings":";;;AAAO,MAAM,UAAU,GAAG,GAAG,EAAE;IAC7B,OAAO;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;KA6CJ,CAAC;AACN,CAAC,CAAC;AA/CW,QAAA,UAAU,cA+CrB"}
+{"version":3,"file":"sales.query.js","sourceRoot":"","sources":["../../../src/db/querys/sales.query.ts"],"names":[],"mappings":";;;AAAO,MAAM,UAAU,GAAG,GAAG,EAAE;IAC7B,OAAO;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;KAsDJ,CAAC;AACN,CAAC,CAAC;AAxDW,QAAA,UAAU,cAwDrB"}

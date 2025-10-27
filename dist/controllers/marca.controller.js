@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.newMarca = void 0;
+exports.getAllMarcaPrincipal = exports.newMarca = void 0;
 const prismaInventario_1 = require("../db/prismaInventario");
+const prismaPrincipal_1 = require("../db/prismaPrincipal");
 const newMarca = async (req, res) => {
     try {
         const { name, description } = req.body;
@@ -50,4 +51,27 @@ const newMarca = async (req, res) => {
     }
 };
 exports.newMarca = newMarca;
+const getAllMarcaPrincipal = async (req, res) => {
+    try {
+        const recordMarca = await prismaPrincipal_1.prismaPrincipal.marca.findMany();
+        return res.status(200).json({
+            ok: true,
+            message: "OK!",
+            data: {
+                data: recordMarca.map((item) => ({
+                    ...item,
+                    idMarca: Number(item.idMarca),
+                })),
+            },
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+            error: error.message,
+        });
+    }
+};
+exports.getAllMarcaPrincipal = getAllMarcaPrincipal;
 //# sourceMappingURL=marca.controller.js.map

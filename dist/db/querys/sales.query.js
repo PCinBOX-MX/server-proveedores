@@ -17,7 +17,18 @@ const querySales = () => {
         )
     ) AS products,
     s.total AS totalAmount,
-    CONCAT_WS(' ', a.street, a.noExt, a.noInt, a.cologne, a.city, a.state, a.country) AS address,
+     JSON_ARRAYAGG(
+        JSON_OBJECT(
+            'street', a.street,
+            'noExt', a.noExt,
+            'noInt', a.noInt,
+            'cologne', a.cologne,
+            'city', a.city,
+            'state', a.state,
+            'country', a.country
+        )
+    ) AS address,
+   
     s.status AS statusPay,
     sh.status AS statusShip
 
@@ -27,7 +38,7 @@ INNER JOIN pcinbox_db.users u ON o.userId = u.idUser
 INNER JOIN pcinbox_db.sales s ON s.orderId = o.idOrder
 INNER JOIN pcinbox_db.products p ON p.idProduct = s.productId
 INNER JOIN pcinbox_db.shipments sh ON s.orderId = sh.orderId
-LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress  -- CAMBIO AQUÍ
+LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress 
 
 GROUP BY 
     o.idOrder, 
@@ -45,8 +56,6 @@ GROUP BY
     u.idUser
 
 ORDER BY o.idOrder DESC;
-
-    
     `;
 };
 exports.querySales = querySales;

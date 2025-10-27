@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.newCategori = void 0;
+exports.getAllCategoriPrincipal = exports.newCategori = void 0;
 const prismaInventario_1 = require("../db/prismaInventario");
+const prismaPrincipal_1 = require("../db/prismaPrincipal");
 const newCategori = async (req, res) => {
     try {
         const { name, description } = req.body;
@@ -50,4 +51,28 @@ const newCategori = async (req, res) => {
     }
 };
 exports.newCategori = newCategori;
+const getAllCategoriPrincipal = async (req, res) => {
+    try {
+        const recordCategori = await prismaPrincipal_1.prismaPrincipal.categories.findMany();
+        return res.status(200).json({
+            ok: true,
+            message: "OK!",
+            data: {
+                data: recordCategori.map((categori) => ({
+                    ...categori,
+                    idCategorie: Number(categori.idCategorie),
+                    providerId: Number(categori.providerId),
+                })),
+            },
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+            error: error.message,
+        });
+    }
+};
+exports.getAllCategoriPrincipal = getAllCategoriPrincipal;
 //# sourceMappingURL=categori.controller.js.map
