@@ -24,6 +24,8 @@ app.use((0, cors_1.default)({
         "https://pcinbox-client.vercel.app",
         "http://localhost:3000",
         "http://localhost:3001",
+        "https://www.pcinbox.com.mx",
+        "https://pcinbox-admin.vercel.app",
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
@@ -36,6 +38,8 @@ const io = new socket_io_1.Server(server, {
             "https://pcinbox-client.vercel.app",
             "http://localhost:3000",
             "http://localhost:3001",
+            "https://www.pcinbox.com.mx",
+            "https://pcinbox-admin.vercel.app",
         ],
         credentials: true,
     },
@@ -53,6 +57,6 @@ app.use("/api/v1", [
 // app.use("/api/v1", routesMarca);
 // setInterval(() => asyncProducts(), 30000);
 server.listen(process.env.PORT, () => {
-    console.log(`Server de proveedor1 running in the port ${process.env.PORT}`);
+    console.log(`Server de proveedor running in the port ${process.env.PORT}`);
 });
 //# sourceMappingURL=server.js.map

@@ -11,6 +11,6 @@ const upload = (0, multer_1.default)({ storage });
 const router = (0, express_1.Router)();
 router.get("/getProduct/:idProduct", products_controller_1.getProduct);
 router.get("/getAllProduct", products_controller_1.getAllProduct);
-router.post("/newProduct", upload.array("files", 5), products_controller_1.newProduct);
+router.post("/newProductPcinbox", upload.array("files", 5), products_controller_1.newProductPcinbox);
 exports.default = router;
 //# sourceMappingURL=products.route.js.map
