@@ -130,16 +130,6 @@ export const users_role: {
 export type users_role = (typeof users_role)[keyof typeof users_role]
 
 
-export const billing_methodPay: {
-  Efectivo: 'Efectivo',
-  Tarjeta_de_Credito: 'Tarjeta_de_Credito',
-  Tarjeta_de_Debito: 'Tarjeta_de_Debito',
-  Transferencia_Bancaria: 'Transferencia_Bancaria'
-};
-
-export type billing_methodPay = (typeof billing_methodPay)[keyof typeof billing_methodPay]
-
-
 export const billing_country: {
   M_xico: 'M_xico'
 };
@@ -222,6 +212,16 @@ export const order_pay_method: {
 
 export type order_pay_method = (typeof order_pay_method)[keyof typeof order_pay_method]
 
+
+export const billing_methodPay: {
+  Efectivo: 'Efectivo',
+  Tarjeta_de_Credito: 'Tarjeta_de_Credito',
+  Tarjeta_de_Debito: 'Tarjeta_de_Debito',
+  Mercado_Pago: 'Mercado_Pago'
+};
+
+export type billing_methodPay = (typeof billing_methodPay)[keyof typeof billing_methodPay]
+
 }
 
 export type carts_status = $Enums.carts_status
@@ -231,10 +231,6 @@ export const carts_status: typeof $Enums.carts_status
 export type users_role = $Enums.users_role
 
 export const users_role: typeof $Enums.users_role
-
-export type billing_methodPay = $Enums.billing_methodPay
-
-export const billing_methodPay: typeof $Enums.billing_methodPay
 
 export type billing_country = $Enums.billing_country
 
@@ -267,6 +263,10 @@ export const shipments_status: typeof $Enums.shipments_status
 export type order_pay_method = $Enums.order_pay_method
 
 export const order_pay_method: typeof $Enums.order_pay_method
+
+export type billing_methodPay = $Enums.billing_methodPay
+
+export const billing_methodPay: typeof $Enums.billing_methodPay
 
 /**
  * ##  Prisma Client ʲˢ
@@ -11030,6 +11030,7 @@ export namespace Prisma {
     idProductExt: number
     name: number
     description: number
+    caracteristicas: number
     price: number
     stock: number
     sku: number
@@ -11093,6 +11094,7 @@ export namespace Prisma {
     idProductExt?: true
     name?: true
     description?: true
+    caracteristicas?: true
     price?: true
     stock?: true
     sku?: true
@@ -11195,6 +11197,7 @@ export namespace Prisma {
     idProductExt: string | null
     name: string
     description: string | null
+    caracteristicas: JsonValue | null
     price: Decimal
     stock: number
     sku: string | null
@@ -11229,6 +11232,7 @@ export namespace Prisma {
     idProductExt?: boolean
     name?: boolean
     description?: boolean
+    caracteristicas?: boolean
     price?: boolean
     stock?: boolean
     sku?: boolean
@@ -11253,6 +11257,7 @@ export namespace Prisma {
     idProductExt?: boolean
     name?: boolean
     description?: boolean
+    caracteristicas?: boolean
     price?: boolean
     stock?: boolean
     sku?: boolean
@@ -11263,7 +11268,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "price" | "stock" | "sku" | "rating" | "image_url" | "categoryId" | "providerId" | "createdAt", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "rating" | "image_url" | "categoryId" | "providerId" | "createdAt", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
@@ -11289,6 +11294,7 @@ export namespace Prisma {
       idProductExt: string | null
       name: string
       description: string | null
+      caracteristicas: Prisma.JsonValue | null
       price: Prisma.Decimal
       stock: number
       sku: string | null
@@ -11676,6 +11682,7 @@ export namespace Prisma {
     readonly idProductExt: FieldRef<"products", 'String'>
     readonly name: FieldRef<"products", 'String'>
     readonly description: FieldRef<"products", 'String'>
+    readonly caracteristicas: FieldRef<"products", 'Json'>
     readonly price: FieldRef<"products", 'Decimal'>
     readonly stock: FieldRef<"products", 'Int'>
     readonly sku: FieldRef<"products", 'String'>
@@ -22606,6 +22613,7 @@ export namespace Prisma {
     idProductExt: 'idProductExt',
     name: 'name',
     description: 'description',
+    caracteristicas: 'caracteristicas',
     price: 'price',
     stock: 'stock',
     sku: 'sku',
@@ -22991,20 +22999,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Decimal'
-   */
-  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -23015,6 +23009,20 @@ export namespace Prisma {
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
@@ -23667,6 +23675,7 @@ export namespace Prisma {
     idProductExt?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     description?: StringNullableFilter<"products"> | string | null
+    caracteristicas?: JsonNullableFilter<"products">
     price?: DecimalFilter<"products"> | Decimal | DecimalJsLike | number | string
     stock?: IntFilter<"products"> | number
     sku?: StringNullableFilter<"products"> | string | null
@@ -23688,6 +23697,7 @@ export namespace Prisma {
     idProductExt?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
+    caracteristicas?: SortOrderInput | SortOrder
     price?: SortOrder
     stock?: SortOrder
     sku?: SortOrderInput | SortOrder
@@ -23713,6 +23723,7 @@ export namespace Prisma {
     idProductExt?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     description?: StringNullableFilter<"products"> | string | null
+    caracteristicas?: JsonNullableFilter<"products">
     price?: DecimalFilter<"products"> | Decimal | DecimalJsLike | number | string
     stock?: IntFilter<"products"> | number
     sku?: StringNullableFilter<"products"> | string | null
@@ -23734,6 +23745,7 @@ export namespace Prisma {
     idProductExt?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
+    caracteristicas?: SortOrderInput | SortOrder
     price?: SortOrder
     stock?: SortOrder
     sku?: SortOrderInput | SortOrder
@@ -23757,6 +23769,7 @@ export namespace Prisma {
     idProductExt?: StringNullableWithAggregatesFilter<"products"> | string | null
     name?: StringWithAggregatesFilter<"products"> | string
     description?: StringNullableWithAggregatesFilter<"products"> | string | null
+    caracteristicas?: JsonNullableWithAggregatesFilter<"products">
     price?: DecimalWithAggregatesFilter<"products"> | Decimal | DecimalJsLike | number | string
     stock?: IntWithAggregatesFilter<"products"> | number
     sku?: StringNullableWithAggregatesFilter<"products"> | string | null
@@ -25105,6 +25118,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -25124,6 +25138,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -25143,6 +25158,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25162,6 +25178,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25181,6 +25198,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -25196,6 +25214,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -25209,6 +25228,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -26655,6 +26675,29 @@ export namespace Prisma {
     productId?: SortOrder
     active?: SortOrder
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type DecimalFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
@@ -26687,29 +26730,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue
-    lte?: InputJsonValue
-    gt?: InputJsonValue
-    gte?: InputJsonValue
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type FavoritesListRelationFilter = {
@@ -26763,6 +26783,7 @@ export namespace Prisma {
     idProductExt?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    caracteristicas?: SortOrder
     price?: SortOrder
     stock?: SortOrder
     sku?: SortOrder
@@ -26818,6 +26839,32 @@ export namespace Prisma {
     categoryId?: SortOrder
     providerId?: SortOrder
   }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
@@ -26865,32 +26912,6 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue
-    lte?: InputJsonValue
-    gt?: InputJsonValue
-    gte?: InputJsonValue
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type CategoriesListRelationFilter = {
@@ -29225,6 +29246,29 @@ export namespace Prisma {
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue
+    lte?: InputJsonValue
+    gt?: InputJsonValue
+    gte?: InputJsonValue
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
@@ -29272,29 +29316,6 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue
-    lte?: InputJsonValue
-    gt?: InputJsonValue
-    gte?: InputJsonValue
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedBoolFilter<$PrismaModel = never> = {
@@ -29836,6 +29857,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -29854,6 +29876,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -29913,6 +29936,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -29931,6 +29955,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -30115,6 +30140,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -30133,6 +30159,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -30209,6 +30236,7 @@ export namespace Prisma {
     idProductExt?: StringNullableFilter<"products"> | string | null
     name?: StringFilter<"products"> | string
     description?: StringNullableFilter<"products"> | string | null
+    caracteristicas?: JsonNullableFilter<"products">
     price?: DecimalFilter<"products"> | Decimal | DecimalJsLike | number | string
     stock?: IntFilter<"products"> | number
     sku?: StringNullableFilter<"products"> | string | null
@@ -30359,6 +30387,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -30377,6 +30406,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -30460,6 +30490,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -30478,6 +30509,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -30821,6 +30853,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -30839,6 +30872,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -31000,6 +31034,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -31018,6 +31053,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -31052,6 +31088,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -31070,6 +31107,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32172,6 +32210,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -32190,6 +32229,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -32312,6 +32352,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32330,6 +32371,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32469,6 +32511,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -32483,6 +32526,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32501,6 +32545,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32519,6 +32564,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32674,6 +32720,7 @@ export namespace Prisma {
     idProductExt?: string | null
     name: string
     description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price: Decimal | DecimalJsLike | number | string
     stock: number
     sku?: string | null
@@ -32705,6 +32752,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32723,6 +32771,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32741,6 +32790,7 @@ export namespace Prisma {
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     stock?: IntFieldUpdateOperationsInput | number
     sku?: NullableStringFieldUpdateOperationsInput | string | null

@@ -209,6 +209,7 @@ exports.Prisma.ProductsScalarFieldEnum = {
   idProductExt: 'idProductExt',
   name: 'name',
   description: 'description',
+  caracteristicas: 'caracteristicas',
   price: 'price',
   stock: 'stock',
   sku: 'sku',
@@ -452,7 +453,7 @@ exports.billing_methodPay = exports.$Enums.billing_methodPay = {
   Efectivo: 'Efectivo',
   Tarjeta_de_Credito: 'Tarjeta_de_Credito',
   Tarjeta_de_Debito: 'Tarjeta_de_Debito',
-  Transferencia_Bancaria: 'Transferencia_Bancaria'
+  Mercado_Pago: 'Mercado_Pago'
 };
 
 exports.billing_country = exports.$Enums.billing_country = {

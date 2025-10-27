@@ -48,9 +48,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       price,
       sku,
       rating,
-      categoryId,
-      marcaId,
+      // categoryId,
+      // marcaId,
       stock,
+      caracteristicas,
     } = req.body;
 
     if (
@@ -58,9 +59,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       !description ||
       !price ||
       !sku ||
-      !rating ||
-      !categoryId ||
-      !marcaId ||
+      // !rating ||
+      // !categoryId ||
+      // !marcaId ||
       !stock
     ) {
       return res.status(400).json({
@@ -80,12 +81,13 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         name,
         price: Number(price),
         stock: Number(stock),
-        categoryId: Number(categoryId),
-        rating: Number(rating),
+        categoryId: Number(1),
+        rating: Number(5),
         sku,
         description,
         image_url: [],
         providerId: 1,
+        caracteristicas: caracteristicas,
       },
     });
 
@@ -195,6 +197,7 @@ export const getProduct = async (req: Request, res: Response) => {
             userId: true,
           },
         },
+        caracteristicas: true,
       },
     });
 
@@ -221,6 +224,7 @@ export const getProduct = async (req: Request, res: Response) => {
           imageUrl: findProduct?.image_url,
           price: findProduct?.price,
           stock: findProduct?.stock,
+          caracteristicas: findProduct?.caracteristicas,
         },
       },
     });
