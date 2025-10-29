@@ -10986,6 +10986,7 @@ export namespace Prisma {
     rating: number | null
     categoryId: number | null
     providerId: number | null
+    active: number | null
   }
 
   export type ProductsSumAggregateOutputType = {
@@ -10995,6 +10996,7 @@ export namespace Prisma {
     rating: number | null
     categoryId: bigint | null
     providerId: bigint | null
+    active: number | null
   }
 
   export type ProductsMinAggregateOutputType = {
@@ -11009,6 +11011,7 @@ export namespace Prisma {
     categoryId: bigint | null
     providerId: bigint | null
     createdAt: Date | null
+    active: number | null
   }
 
   export type ProductsMaxAggregateOutputType = {
@@ -11023,6 +11026,7 @@ export namespace Prisma {
     categoryId: bigint | null
     providerId: bigint | null
     createdAt: Date | null
+    active: number | null
   }
 
   export type ProductsCountAggregateOutputType = {
@@ -11039,6 +11043,7 @@ export namespace Prisma {
     categoryId: number
     providerId: number
     createdAt: number
+    active: number
     _all: number
   }
 
@@ -11050,6 +11055,7 @@ export namespace Prisma {
     rating?: true
     categoryId?: true
     providerId?: true
+    active?: true
   }
 
   export type ProductsSumAggregateInputType = {
@@ -11059,6 +11065,7 @@ export namespace Prisma {
     rating?: true
     categoryId?: true
     providerId?: true
+    active?: true
   }
 
   export type ProductsMinAggregateInputType = {
@@ -11073,6 +11080,7 @@ export namespace Prisma {
     categoryId?: true
     providerId?: true
     createdAt?: true
+    active?: true
   }
 
   export type ProductsMaxAggregateInputType = {
@@ -11087,6 +11095,7 @@ export namespace Prisma {
     categoryId?: true
     providerId?: true
     createdAt?: true
+    active?: true
   }
 
   export type ProductsCountAggregateInputType = {
@@ -11103,6 +11112,7 @@ export namespace Prisma {
     categoryId?: true
     providerId?: true
     createdAt?: true
+    active?: true
     _all?: true
   }
 
@@ -11206,6 +11216,7 @@ export namespace Prisma {
     categoryId: bigint
     providerId: bigint
     createdAt: Date | null
+    active: number | null
     _count: ProductsCountAggregateOutputType | null
     _avg: ProductsAvgAggregateOutputType | null
     _sum: ProductsSumAggregateOutputType | null
@@ -11241,6 +11252,7 @@ export namespace Prisma {
     categoryId?: boolean
     providerId?: boolean
     createdAt?: boolean
+    active?: boolean
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
     categories?: boolean | categoriesDefaultArgs<ExtArgs>
@@ -11266,9 +11278,10 @@ export namespace Prisma {
     categoryId?: boolean
     providerId?: boolean
     createdAt?: boolean
+    active?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "rating" | "image_url" | "categoryId" | "providerId" | "createdAt", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "rating" | "image_url" | "categoryId" | "providerId" | "createdAt" | "active", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
@@ -11303,6 +11316,7 @@ export namespace Prisma {
       categoryId: bigint
       providerId: bigint
       createdAt: Date | null
+      active: number | null
     }, ExtArgs["result"]["products"]>
     composites: {}
   }
@@ -11691,6 +11705,7 @@ export namespace Prisma {
     readonly categoryId: FieldRef<"products", 'BigInt'>
     readonly providerId: FieldRef<"products", 'BigInt'>
     readonly createdAt: FieldRef<"products", 'DateTime'>
+    readonly active: FieldRef<"products", 'Int'>
   }
     
 
@@ -22621,7 +22636,8 @@ export namespace Prisma {
     image_url: 'image_url',
     categoryId: 'categoryId',
     providerId: 'providerId',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    active: 'active'
   };
 
   export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
@@ -23684,6 +23700,7 @@ export namespace Prisma {
     categoryId?: BigIntFilter<"products"> | bigint | number
     providerId?: BigIntFilter<"products"> | bigint | number
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
+    active?: IntNullableFilter<"products"> | number | null
     cart_items?: Cart_itemsListRelationFilter
     favorites?: FavoritesListRelationFilter
     categories?: XOR<CategoriesScalarRelationFilter, categoriesWhereInput>
@@ -23706,6 +23723,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     providerId?: SortOrder
     createdAt?: SortOrderInput | SortOrder
+    active?: SortOrderInput | SortOrder
     cart_items?: cart_itemsOrderByRelationAggregateInput
     favorites?: favoritesOrderByRelationAggregateInput
     categories?: categoriesOrderByWithRelationInput
@@ -23732,6 +23750,7 @@ export namespace Prisma {
     categoryId?: BigIntFilter<"products"> | bigint | number
     providerId?: BigIntFilter<"products"> | bigint | number
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
+    active?: IntNullableFilter<"products"> | number | null
     cart_items?: Cart_itemsListRelationFilter
     favorites?: FavoritesListRelationFilter
     categories?: XOR<CategoriesScalarRelationFilter, categoriesWhereInput>
@@ -23754,6 +23773,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     providerId?: SortOrder
     createdAt?: SortOrderInput | SortOrder
+    active?: SortOrderInput | SortOrder
     _count?: productsCountOrderByAggregateInput
     _avg?: productsAvgOrderByAggregateInput
     _max?: productsMaxOrderByAggregateInput
@@ -23778,6 +23798,7 @@ export namespace Prisma {
     categoryId?: BigIntWithAggregatesFilter<"products"> | bigint | number
     providerId?: BigIntWithAggregatesFilter<"products"> | bigint | number
     createdAt?: DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
+    active?: IntNullableWithAggregatesFilter<"products"> | number | null
   }
 
   export type providersWhereInput = {
@@ -25125,6 +25146,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
     categories: categoriesCreateNestedOneWithoutProductsInput
@@ -25147,6 +25169,7 @@ export namespace Prisma {
     categoryId: bigint | number
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -25165,6 +25188,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
     categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -25187,6 +25211,7 @@ export namespace Prisma {
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -25207,6 +25232,7 @@ export namespace Prisma {
     categoryId: bigint | number
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
   }
 
   export type productsUpdateManyMutationInput = {
@@ -25221,6 +25247,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type productsUncheckedUpdateManyInput = {
@@ -25237,6 +25264,7 @@ export namespace Prisma {
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type providersCreateInput = {
@@ -26792,6 +26820,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     providerId?: SortOrder
     createdAt?: SortOrder
+    active?: SortOrder
   }
 
   export type productsAvgOrderByAggregateInput = {
@@ -26801,6 +26830,7 @@ export namespace Prisma {
     rating?: SortOrder
     categoryId?: SortOrder
     providerId?: SortOrder
+    active?: SortOrder
   }
 
   export type productsMaxOrderByAggregateInput = {
@@ -26815,6 +26845,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     providerId?: SortOrder
     createdAt?: SortOrder
+    active?: SortOrder
   }
 
   export type productsMinOrderByAggregateInput = {
@@ -26829,6 +26860,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     providerId?: SortOrder
     createdAt?: SortOrder
+    active?: SortOrder
   }
 
   export type productsSumOrderByAggregateInput = {
@@ -26838,6 +26870,7 @@ export namespace Prisma {
     rating?: SortOrder
     categoryId?: SortOrder
     providerId?: SortOrder
+    active?: SortOrder
   }
   export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -29864,6 +29897,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     favorites?: favoritesCreateNestedManyWithoutProductsInput
     categories: categoriesCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
@@ -29885,6 +29919,7 @@ export namespace Prisma {
     categoryId: bigint | number
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
     sales?: salesUncheckedCreateNestedManyWithoutProductsInput
@@ -29943,6 +29978,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
     categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
@@ -29964,6 +30000,7 @@ export namespace Prisma {
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
     sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
@@ -30147,6 +30184,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
@@ -30167,6 +30205,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -30245,6 +30284,7 @@ export namespace Prisma {
     categoryId?: BigIntFilter<"products"> | bigint | number
     providerId?: BigIntFilter<"products"> | bigint | number
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
+    active?: IntNullableFilter<"products"> | number | null
   }
 
   export type usersCreateWithoutChangepasswordInput = {
@@ -30394,6 +30434,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     categories: categoriesCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
@@ -30415,6 +30456,7 @@ export namespace Prisma {
     categoryId: bigint | number
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
     sales?: salesUncheckedCreateNestedManyWithoutProductsInput
@@ -30497,6 +30539,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
@@ -30518,6 +30561,7 @@ export namespace Prisma {
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
     sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
@@ -30860,6 +30904,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
     categories: categoriesCreateNestedOneWithoutProductsInput
@@ -30880,6 +30925,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     categoryId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -31041,6 +31087,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
     categories: categoriesCreateNestedOneWithoutProductsInput
@@ -31062,6 +31109,7 @@ export namespace Prisma {
     categoryId: bigint | number
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
     sales?: salesUncheckedCreateNestedManyWithoutProductsInput
@@ -31095,6 +31143,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
     categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -31116,6 +31165,7 @@ export namespace Prisma {
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
     sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
@@ -32217,6 +32267,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
     categories: categoriesCreateNestedOneWithoutProductsInput
@@ -32238,6 +32289,7 @@ export namespace Prisma {
     categoryId: bigint | number
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
     reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
@@ -32359,6 +32411,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
     categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -32380,6 +32433,7 @@ export namespace Prisma {
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -32519,6 +32573,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     providerId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
   }
 
   export type productsUpdateWithoutCategoriesInput = {
@@ -32533,6 +32588,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
@@ -32553,6 +32609,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -32572,6 +32629,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type cart_itemsCreateManyProductsInput = {
@@ -32728,6 +32786,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     categoryId: bigint | number
     createdAt?: Date | string | null
+    active?: number | null
   }
 
   export type categoriesUpdateWithoutProvidersInput = {
@@ -32759,6 +32818,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
     categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -32779,6 +32839,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
@@ -32798,6 +32859,7 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type addressesCreateManyUsersInput = {

@@ -9,6 +9,9 @@ export const getAllProduct = async (req: Request, res: Response) => {
       include: {
         reviews: true,
       },
+      where: {
+        active: 1,
+      },
     });
 
     return res.status(200).json({
@@ -56,7 +59,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
 
     if (
       !name ||
-      !description ||
+      // !description ||
       !price ||
       !sku ||
       // !rating ||
@@ -82,7 +85,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         price: Number(price),
         stock: Number(stock),
         categoryId: Number(1),
-        rating: Number(5),
+        rating: Number(0),
         sku,
         description,
         image_url: [],
@@ -96,7 +99,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         imageKit.upload({
           file: file.buffer,
           fileName: file.originalname,
-          folder: `/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
+          folder: `/prod/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
         })
       );
 

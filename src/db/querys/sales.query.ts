@@ -2,6 +2,7 @@ export const querySales = () => {
   return `
    SELECT 
     u.idUser,
+    u.email,
     sh.idShipment,
     o.idOrder,
     CONCAT_WS(' ', u.name, u.lastname) AS name,
@@ -50,7 +51,8 @@ GROUP BY
     s.status,
     sh.status,
     sh.idShipment,
-    u.idUser
+    u.idUser,
+    u.email
 
 ORDER BY o.idOrder DESC;
     `;

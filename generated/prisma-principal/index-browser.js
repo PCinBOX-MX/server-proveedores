@@ -217,7 +217,8 @@ exports.Prisma.ProductsScalarFieldEnum = {
   image_url: 'image_url',
   categoryId: 'categoryId',
   providerId: 'providerId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  active: 'active'
 };
 
 exports.Prisma.ProvidersScalarFieldEnum = {
