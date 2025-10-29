@@ -166,7 +166,8 @@ exports.Prisma.CardsScalarFieldEnum = {
   brand: 'brand',
   expirationMonth: 'expirationMonth',
   expirationYear: 'expirationYear',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  active: 'active'
 };
 
 exports.Prisma.Cart_itemsScalarFieldEnum = {
@@ -272,7 +273,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   oxxo_reference: 'oxxo_reference',
   gatewayPaymentId: 'gatewayPaymentId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  requiredFactura: 'requiredFactura'
 };
 
 exports.Prisma.ShipmentsScalarFieldEnum = {
