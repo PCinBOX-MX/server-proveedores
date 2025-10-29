@@ -51,6 +51,22 @@ app.use("/api/v1", [
     proveedores_route_1.default,
     sales_route_1.default,
 ]);
+// async function init() {
+//   (async () => {
+//     const url =
+//       "https://ddtech.mx/producto/procesador-amd-ryzen-5-8500g-5-0-ghz-6-nucleos-socket-am5-amd-radeon-740m-graphics-8000-series-100-100000931box?id=14550";
+//     const res = await fetch(url);
+//     const html = await res.text();
+//     const m = html.match(/Cantidad[:\s]*([0-9]+)/i);
+//     console.log(m);
+//     if (m) {
+//       console.log("Stock encontrado:", Number(m[1]));
+//     } else {
+//       console.log("No se encontró 'Disponibilidad' en el HTML.");
+//     }
+//   })();
+// }
+// init();
 server.listen(process.env.PORT, () => {
     console.log(`Server de proveedor running in the port ${process.env.PORT}`);
 });

@@ -13,6 +13,9 @@ const getAllProduct = async (req, res) => {
             include: {
                 reviews: true,
             },
+            where: {
+                active: 1,
+            },
         });
         return res.status(200).json({
             ok: true,
@@ -48,7 +51,7 @@ const newProductPcinbox = async (req, res) => {
         // marcaId,
         stock, caracteristicas, } = req.body;
         if (!name ||
-            !description ||
+            // !description ||
             !price ||
             !sku ||
             // !rating ||
@@ -70,7 +73,7 @@ const newProductPcinbox = async (req, res) => {
                 price: Number(price),
                 stock: Number(stock),
                 categoryId: Number(1),
-                rating: Number(5),
+                rating: Number(0),
                 sku,
                 description,
                 image_url: [],
@@ -82,7 +85,7 @@ const newProductPcinbox = async (req, res) => {
             const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                 file: file.buffer,
                 fileName: file.originalname,
-                folder: `/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
+                folder: `/prod/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
             }));
             const results = await Promise.all(uploadPromises);
             const imageUrls = results.map((img) => img.url);
