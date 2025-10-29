@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.querySales = void 0;
 const querySales = () => {
     return `
-   SELECT 
+     SELECT 
     u.idUser,
     u.email,
     sh.idShipment,
@@ -31,7 +31,27 @@ const querySales = () => {
     ) AS address,
    
     s.status AS statusPay,
-    sh.status AS statusShip
+    sh.status AS statusShip,
+    
+   CASE 
+    WHEN o.requiredFactura = 1 THEN 
+        JSON_ARRAYAGG(
+            JSON_OBJECT(
+                'orden', o.idOrder,
+                'email', u.email,
+                'companyName', b.companyName,
+                'rfc', b.rfc,
+                'cfdi', b.cfdi,
+                'taxRegimen', b.taxRegimen,
+                'methodPay', b.methodPay,
+                'codePostal', b.codePostal,
+                'state', b.state,
+                'city', b.city
+            )
+        )
+    ELSE JSON_ARRAY() 
+END AS billing,
+o.requiredFactura
 
 FROM pcinbox_db.order o
 
@@ -40,6 +60,7 @@ INNER JOIN pcinbox_db.sales s ON s.orderId = o.idOrder
 INNER JOIN pcinbox_db.products p ON p.idProduct = s.productId
 INNER JOIN pcinbox_db.shipments sh ON s.orderId = sh.orderId
 LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress 
+LEFt JOIN pcinbox_db.billing b ON  o.userId = b.userId
 
 GROUP BY 
     o.idOrder, 
@@ -58,6 +79,8 @@ GROUP BY
     u.email
 
 ORDER BY o.idOrder DESC;
+
+
     `;
 };
 exports.querySales = querySales;
