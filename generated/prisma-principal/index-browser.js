@@ -258,7 +258,8 @@ exports.Prisma.UsersScalarFieldEnum = {
   password: 'password',
   role: 'role',
   customerId: 'customerId',
-  createdAT: 'createdAT'
+  createdAT: 'createdAT',
+  active: 'active'
 };
 
 exports.Prisma.OrderScalarFieldEnum = {
