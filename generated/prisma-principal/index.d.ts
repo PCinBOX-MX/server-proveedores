@@ -15195,10 +15195,12 @@ export namespace Prisma {
 
   export type UsersAvgAggregateOutputType = {
     idUser: number | null
+    active: number | null
   }
 
   export type UsersSumAggregateOutputType = {
     idUser: bigint | null
+    active: number | null
   }
 
   export type UsersMinAggregateOutputType = {
@@ -15210,6 +15212,7 @@ export namespace Prisma {
     role: $Enums.users_role | null
     customerId: string | null
     createdAT: Date | null
+    active: number | null
   }
 
   export type UsersMaxAggregateOutputType = {
@@ -15221,6 +15224,7 @@ export namespace Prisma {
     role: $Enums.users_role | null
     customerId: string | null
     createdAT: Date | null
+    active: number | null
   }
 
   export type UsersCountAggregateOutputType = {
@@ -15232,16 +15236,19 @@ export namespace Prisma {
     role: number
     customerId: number
     createdAT: number
+    active: number
     _all: number
   }
 
 
   export type UsersAvgAggregateInputType = {
     idUser?: true
+    active?: true
   }
 
   export type UsersSumAggregateInputType = {
     idUser?: true
+    active?: true
   }
 
   export type UsersMinAggregateInputType = {
@@ -15253,6 +15260,7 @@ export namespace Prisma {
     role?: true
     customerId?: true
     createdAT?: true
+    active?: true
   }
 
   export type UsersMaxAggregateInputType = {
@@ -15264,6 +15272,7 @@ export namespace Prisma {
     role?: true
     customerId?: true
     createdAT?: true
+    active?: true
   }
 
   export type UsersCountAggregateInputType = {
@@ -15275,6 +15284,7 @@ export namespace Prisma {
     role?: true
     customerId?: true
     createdAT?: true
+    active?: true
     _all?: true
   }
 
@@ -15373,6 +15383,7 @@ export namespace Prisma {
     role: $Enums.users_role
     customerId: string | null
     createdAT: Date | null
+    active: number | null
     _count: UsersCountAggregateOutputType | null
     _avg: UsersAvgAggregateOutputType | null
     _sum: UsersSumAggregateOutputType | null
@@ -15403,6 +15414,7 @@ export namespace Prisma {
     role?: boolean
     customerId?: boolean
     createdAT?: boolean
+    active?: boolean
     addresses?: boolean | users$addressesArgs<ExtArgs>
     billing?: boolean | users$billingArgs<ExtArgs>
     cards?: boolean | users$cardsArgs<ExtArgs>
@@ -15426,9 +15438,10 @@ export namespace Prisma {
     role?: boolean
     customerId?: boolean
     createdAT?: boolean
+    active?: boolean
   }
 
-  export type usersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idUser" | "name" | "lastname" | "email" | "password" | "role" | "customerId" | "createdAT", ExtArgs["result"]["users"]>
+  export type usersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idUser" | "name" | "lastname" | "email" | "password" | "role" | "customerId" | "createdAT" | "active", ExtArgs["result"]["users"]>
   export type usersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     addresses?: boolean | users$addressesArgs<ExtArgs>
     billing?: boolean | users$billingArgs<ExtArgs>
@@ -15464,6 +15477,7 @@ export namespace Prisma {
       role: $Enums.users_role
       customerId: string | null
       createdAT: Date | null
+      active: number | null
     }, ExtArgs["result"]["users"]>
     composites: {}
   }
@@ -15850,6 +15864,7 @@ export namespace Prisma {
     readonly role: FieldRef<"users", 'users_role'>
     readonly customerId: FieldRef<"users", 'String'>
     readonly createdAT: FieldRef<"users", 'DateTime'>
+    readonly active: FieldRef<"users", 'Int'>
   }
     
 
@@ -22719,7 +22734,8 @@ export namespace Prisma {
     password: 'password',
     role: 'role',
     customerId: 'customerId',
-    createdAT: 'createdAT'
+    createdAT: 'createdAT',
+    active: 'active'
   };
 
   export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
@@ -24047,6 +24063,7 @@ export namespace Prisma {
     role?: Enumusers_roleFilter<"users"> | $Enums.users_role
     customerId?: StringNullableFilter<"users"> | string | null
     createdAT?: DateTimeNullableFilter<"users"> | Date | string | null
+    active?: IntNullableFilter<"users"> | number | null
     addresses?: AddressesListRelationFilter
     billing?: BillingListRelationFilter
     cards?: CardsListRelationFilter
@@ -24067,6 +24084,7 @@ export namespace Prisma {
     role?: SortOrder
     customerId?: SortOrderInput | SortOrder
     createdAT?: SortOrderInput | SortOrder
+    active?: SortOrderInput | SortOrder
     addresses?: addressesOrderByRelationAggregateInput
     billing?: billingOrderByRelationAggregateInput
     cards?: cardsOrderByRelationAggregateInput
@@ -24091,6 +24109,7 @@ export namespace Prisma {
     role?: Enumusers_roleFilter<"users"> | $Enums.users_role
     customerId?: StringNullableFilter<"users"> | string | null
     createdAT?: DateTimeNullableFilter<"users"> | Date | string | null
+    active?: IntNullableFilter<"users"> | number | null
     addresses?: AddressesListRelationFilter
     billing?: BillingListRelationFilter
     cards?: CardsListRelationFilter
@@ -24111,6 +24130,7 @@ export namespace Prisma {
     role?: SortOrder
     customerId?: SortOrderInput | SortOrder
     createdAT?: SortOrderInput | SortOrder
+    active?: SortOrderInput | SortOrder
     _count?: usersCountOrderByAggregateInput
     _avg?: usersAvgOrderByAggregateInput
     _max?: usersMaxOrderByAggregateInput
@@ -24130,6 +24150,7 @@ export namespace Prisma {
     role?: Enumusers_roleWithAggregatesFilter<"users"> | $Enums.users_role
     customerId?: StringNullableWithAggregatesFilter<"users"> | string | null
     createdAT?: DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+    active?: IntNullableWithAggregatesFilter<"users"> | number | null
   }
 
   export type orderWhereInput = {
@@ -25527,6 +25548,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -25547,6 +25569,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -25567,6 +25590,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -25587,6 +25611,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
@@ -25607,6 +25632,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
   }
 
   export type usersUpdateManyMutationInput = {
@@ -25618,6 +25644,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type usersUncheckedUpdateManyInput = {
@@ -25629,6 +25656,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type orderCreateInput = {
@@ -27257,10 +27285,12 @@ export namespace Prisma {
     role?: SortOrder
     customerId?: SortOrder
     createdAT?: SortOrder
+    active?: SortOrder
   }
 
   export type usersAvgOrderByAggregateInput = {
     idUser?: SortOrder
+    active?: SortOrder
   }
 
   export type usersMaxOrderByAggregateInput = {
@@ -27272,6 +27302,7 @@ export namespace Prisma {
     role?: SortOrder
     customerId?: SortOrder
     createdAT?: SortOrder
+    active?: SortOrder
   }
 
   export type usersMinOrderByAggregateInput = {
@@ -27283,10 +27314,12 @@ export namespace Prisma {
     role?: SortOrder
     customerId?: SortOrder
     createdAT?: SortOrder
+    active?: SortOrder
   }
 
   export type usersSumOrderByAggregateInput = {
     idUser?: SortOrder
+    active?: SortOrder
   }
 
   export type Enumusers_roleWithAggregatesFilter<$PrismaModel = never> = {
@@ -29602,6 +29635,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
     carts?: cartsCreateNestedManyWithoutUsersInput
@@ -29621,6 +29655,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
     carts?: cartsUncheckedCreateNestedManyWithoutUsersInput
@@ -29688,6 +29723,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
     carts?: cartsUpdateManyWithoutUsersNestedInput
@@ -29707,6 +29743,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
     carts?: cartsUncheckedUpdateManyWithoutUsersNestedInput
@@ -29757,6 +29794,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
     carts?: cartsCreateNestedManyWithoutUsersInput
@@ -29776,6 +29814,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
     carts?: cartsUncheckedCreateNestedManyWithoutUsersInput
@@ -29811,6 +29850,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
     carts?: cartsUpdateManyWithoutUsersNestedInput
@@ -29830,6 +29870,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
     carts?: cartsUncheckedUpdateManyWithoutUsersNestedInput
@@ -29849,6 +29890,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     carts?: cartsCreateNestedManyWithoutUsersInput
@@ -29868,6 +29910,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     carts?: cartsUncheckedCreateNestedManyWithoutUsersInput
@@ -29903,6 +29946,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     carts?: cartsUpdateManyWithoutUsersNestedInput
@@ -29922,6 +29966,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     carts?: cartsUncheckedUpdateManyWithoutUsersNestedInput
@@ -30105,6 +30150,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -30124,6 +30170,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -30186,6 +30233,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -30205,6 +30253,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
@@ -30362,6 +30411,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -30381,6 +30431,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -30416,6 +30467,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -30435,6 +30487,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
@@ -30454,6 +30507,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -30473,6 +30527,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -30553,6 +30608,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -30572,6 +30628,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
@@ -31058,6 +31115,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -31077,6 +31135,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -31112,6 +31171,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -31131,6 +31191,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
@@ -31795,6 +31856,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -31814,6 +31876,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -31941,6 +32004,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -31960,6 +32024,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
@@ -32391,6 +32456,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesCreateNestedManyWithoutUsersInput
     billing?: billingCreateNestedManyWithoutUsersInput
     cards?: cardsCreateNestedManyWithoutUsersInput
@@ -32410,6 +32476,7 @@ export namespace Prisma {
     role?: $Enums.users_role
     customerId?: string | null
     createdAT?: Date | string | null
+    active?: number | null
     addresses?: addressesUncheckedCreateNestedManyWithoutUsersInput
     billing?: billingUncheckedCreateNestedManyWithoutUsersInput
     cards?: cardsUncheckedCreateNestedManyWithoutUsersInput
@@ -32543,6 +32610,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUpdateManyWithoutUsersNestedInput
     billing?: billingUpdateManyWithoutUsersNestedInput
     cards?: cardsUpdateManyWithoutUsersNestedInput
@@ -32562,6 +32630,7 @@ export namespace Prisma {
     role?: Enumusers_roleFieldUpdateOperationsInput | $Enums.users_role
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAT?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
     addresses?: addressesUncheckedUpdateManyWithoutUsersNestedInput
     billing?: billingUncheckedUpdateManyWithoutUsersNestedInput
     cards?: cardsUncheckedUpdateManyWithoutUsersNestedInput
