@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  editProductPcinbox,
   getAllProduct,
   getProduct,
   newProductPcinbox,
@@ -14,5 +15,6 @@ const router = Router();
 router.get("/getProduct/:idProduct", getProduct);
 router.get("/getAllProduct", getAllProduct);
 router.post("/newProductPcinbox", upload.array("files", 5), newProductPcinbox);
+router.post("/editProductPcinbox", editProductPcinbox);
 
 export default router;

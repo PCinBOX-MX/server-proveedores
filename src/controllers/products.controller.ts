@@ -99,7 +99,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         imageKit.upload({
           file: file.buffer,
           fileName: file.originalname,
-          folder: `/prod/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
+          folder: `/local/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
         })
       );
 
@@ -131,6 +131,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           createdAt: insertProduct.createdAt,
           categoryId: Number(insertProduct.categoryId),
           providerId: Number(insertProduct.providerId),
+          caracteristicas: insertProduct.caracteristicas,
         },
         "newProduct"
       );
@@ -139,6 +140,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       const recordProductsProveedor = await prismaPrincipal.products.findMany({
         where: {
           providerId: Number(1),
+          active: 1,
+        },
+        orderBy: {
+          idProduct: "desc",
         },
       });
 
@@ -230,6 +235,72 @@ export const getProduct = async (req: Request, res: Response) => {
           caracteristicas: findProduct?.caracteristicas,
         },
       },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
+export const editProductPcinbox = async (req: Request, res: Response) => {
+  try {
+    const { idProduct, stock } = req.body;
+
+    if (!idProduct || !stock) {
+      return res.status(400).json({
+        ok: false,
+        message: "Faltan campos por enviar en el body json",
+      });
+    }
+
+    const recordProduct = await prismaPrincipal.products.findFirst({
+      where: {
+        idProduct: Number(idProduct),
+      },
+    });
+
+    if (!recordProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: "Producto no encontrado con el id " + idProduct,
+      });
+    }
+
+    const updateProduct = await prismaPrincipal.products.update({
+      where: {
+        idProduct: Number(idProduct),
+      },
+      data: {
+        stock: Number(stock),
+      },
+    });
+
+    processFrontEndData(
+      {
+        idProduct: Number(updateProduct.idProduct),
+        idProductExt: updateProduct.idProductExt,
+        name: updateProduct.name,
+        description: updateProduct.description,
+        caracteristicas: updateProduct.caracteristicas,
+        price: updateProduct.price,
+        stock: updateProduct.stock,
+        sku: updateProduct.sku,
+        rating: updateProduct.rating,
+        image_url: updateProduct.image_url,
+        categoryId: Number(updateProduct.categoryId),
+        providerId: Number(updateProduct.providerId),
+        createdAt: updateProduct.createdAt,
+        active: updateProduct.active,
+      },
+      "updateProduct"
+    );
+
+    return res.status(200).json({
+      ok: true,
+      message: "Producto actualizado correctamente",
     });
   } catch (error: any) {
     return res.status(500).json({
