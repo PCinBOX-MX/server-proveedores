@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
+exports.editProductPcinbox = exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
 const prismaPrincipal_1 = require("../db/prismaPrincipal");
 const webhook_1 = require("./../services/webhook");
 const imagekit_service_1 = __importDefault(require("./../services/imagekit.service"));
@@ -85,7 +85,7 @@ const newProductPcinbox = async (req, res) => {
             const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                 file: file.buffer,
                 fileName: file.originalname,
-                folder: `/prod/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
+                folder: `/local/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
             }));
             const results = await Promise.all(uploadPromises);
             const imageUrls = results.map((img) => img.url);
@@ -111,11 +111,16 @@ const newProductPcinbox = async (req, res) => {
                 createdAt: insertProduct.createdAt,
                 categoryId: Number(insertProduct.categoryId),
                 providerId: Number(insertProduct.providerId),
+                caracteristicas: insertProduct.caracteristicas,
             }, "newProduct");
             //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
             const recordProductsProveedor = await prismaPrincipal_1.prismaPrincipal.products.findMany({
                 where: {
                     providerId: Number(1),
+                    active: 1,
+                },
+                orderBy: {
+                    idProduct: "desc",
                 },
             });
             return res.status(200).json({
@@ -215,4 +220,62 @@ const getProduct = async (req, res) => {
     }
 };
 exports.getProduct = getProduct;
+const editProductPcinbox = async (req, res) => {
+    try {
+        const { idProduct, stock } = req.body;
+        if (!idProduct || !stock) {
+            return res.status(400).json({
+                ok: false,
+                message: "Faltan campos por enviar en el body json",
+            });
+        }
+        const recordProduct = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+            where: {
+                idProduct: Number(idProduct),
+            },
+        });
+        if (!recordProduct) {
+            return res.status(400).json({
+                ok: false,
+                message: "Producto no encontrado con el id " + idProduct,
+            });
+        }
+        const updateProduct = await prismaPrincipal_1.prismaPrincipal.products.update({
+            where: {
+                idProduct: Number(idProduct),
+            },
+            data: {
+                stock: Number(stock),
+            },
+        });
+        (0, webhook_1.processFrontEndData)({
+            idProduct: Number(updateProduct.idProduct),
+            idProductExt: updateProduct.idProductExt,
+            name: updateProduct.name,
+            description: updateProduct.description,
+            caracteristicas: updateProduct.caracteristicas,
+            price: updateProduct.price,
+            stock: updateProduct.stock,
+            sku: updateProduct.sku,
+            rating: updateProduct.rating,
+            image_url: updateProduct.image_url,
+            categoryId: Number(updateProduct.categoryId),
+            providerId: Number(updateProduct.providerId),
+            createdAt: updateProduct.createdAt,
+            active: updateProduct.active,
+        }, "updateProduct");
+        return res.status(200).json({
+            ok: true,
+            message: "Producto actualizado correctamente",
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+            error: error.message,
+        });
+    }
+};
+exports.editProductPcinbox = editProductPcinbox;
 //# sourceMappingURL=products.controller.js.map
