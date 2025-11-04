@@ -12,5 +12,6 @@ const router = (0, express_1.Router)();
 router.get("/getProduct/:idProduct", products_controller_1.getProduct);
 router.get("/getAllProduct", products_controller_1.getAllProduct);
 router.post("/newProductPcinbox", upload.array("files", 5), products_controller_1.newProductPcinbox);
+router.post("/editProductPcinbox", products_controller_1.editProductPcinbox);
 exports.default = router;
 //# sourceMappingURL=products.route.js.map

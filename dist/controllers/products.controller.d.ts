@@ -2,4 +2,5 @@ import { Request, Response } from "express";
 export declare const getAllProduct: (req: Request, res: Response) => Promise<Response<any, Record<string, any>>>;
 export declare const newProductPcinbox: (req: Request, res: Response) => Promise<Response<any, Record<string, any>> | undefined>;
 export declare const getProduct: (req: Request, res: Response) => Promise<Response<any, Record<string, any>>>;
+export declare const editProductPcinbox: (req: Request, res: Response) => Promise<Response<any, Record<string, any>>>;
 //# sourceMappingURL=products.controller.d.ts.map
