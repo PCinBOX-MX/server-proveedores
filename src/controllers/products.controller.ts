@@ -99,7 +99,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         imageKit.upload({
           file: file.buffer,
           fileName: file.originalname,
-          folder: `/local/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
+          folder: `/prod/proveedores/1/productos/${insertProduct.idProduct}`, // ruta en ImageKit
         })
       );
 
