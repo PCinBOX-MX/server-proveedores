@@ -207,7 +207,8 @@ export const order_pay_method: {
   tarjeta_de_debito: 'tarjeta_de_debito',
   transferencia_bancaria: 'transferencia_bancaria',
   tarjeta_sucursal: 'tarjeta_sucursal',
-  mercadopago: 'mercadopago'
+  mercadopago: 'mercadopago',
+  esperando: 'esperando'
 };
 
 export type order_pay_method = (typeof order_pay_method)[keyof typeof order_pay_method]
@@ -217,7 +218,8 @@ export const billing_methodPay: {
   Efectivo: 'Efectivo',
   Tarjeta_de_Credito: 'Tarjeta_de_Credito',
   Tarjeta_de_Debito: 'Tarjeta_de_Debito',
-  Mercado_Pago: 'Mercado_Pago'
+  Mercado_Pago: 'Mercado_Pago',
+  transferencia_bancaria: 'transferencia_bancaria'
 };
 
 export type billing_methodPay = (typeof billing_methodPay)[keyof typeof billing_methodPay]
@@ -2653,11 +2655,13 @@ export namespace Prisma {
 
   export type ProvidersCountOutputType = {
     categories: number
+    marca: number
     products: number
   }
 
   export type ProvidersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     categories?: boolean | ProvidersCountOutputTypeCountCategoriesArgs
+    marca?: boolean | ProvidersCountOutputTypeCountMarcaArgs
     products?: boolean | ProvidersCountOutputTypeCountProductsArgs
   }
 
@@ -2677,6 +2681,13 @@ export namespace Prisma {
    */
   export type ProvidersCountOutputTypeCountCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: categoriesWhereInput
+  }
+
+  /**
+   * ProvidersCountOutputType without action
+   */
+  export type ProvidersCountOutputTypeCountMarcaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: marcaWhereInput
   }
 
   /**
@@ -2836,6 +2847,37 @@ export namespace Prisma {
    */
   export type OrderCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: shipmentsWhereInput
+  }
+
+
+  /**
+   * Count Type MarcaCountOutputType
+   */
+
+  export type MarcaCountOutputType = {
+    products: number
+  }
+
+  export type MarcaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | MarcaCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MarcaCountOutputType without action
+   */
+  export type MarcaCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarcaCountOutputType
+     */
+    select?: MarcaCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MarcaCountOutputType without action
+   */
+  export type MarcaCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: productsWhereInput
   }
 
 
@@ -11000,7 +11042,9 @@ export namespace Prisma {
     stock: number | null
     rating: number | null
     categoryId: number | null
+    marcaId: number | null
     providerId: number | null
+    isPC: number | null
     active: number | null
   }
 
@@ -11010,7 +11054,9 @@ export namespace Prisma {
     stock: number | null
     rating: number | null
     categoryId: bigint | null
+    marcaId: bigint | null
     providerId: bigint | null
+    isPC: number | null
     active: number | null
   }
 
@@ -11024,7 +11070,9 @@ export namespace Prisma {
     sku: string | null
     rating: number | null
     categoryId: bigint | null
+    marcaId: bigint | null
     providerId: bigint | null
+    isPC: number | null
     createdAt: Date | null
     active: number | null
   }
@@ -11039,7 +11087,9 @@ export namespace Prisma {
     sku: string | null
     rating: number | null
     categoryId: bigint | null
+    marcaId: bigint | null
     providerId: bigint | null
+    isPC: number | null
     createdAt: Date | null
     active: number | null
   }
@@ -11056,7 +11106,9 @@ export namespace Prisma {
     rating: number
     image_url: number
     categoryId: number
+    marcaId: number
     providerId: number
+    isPC: number
     createdAt: number
     active: number
     _all: number
@@ -11069,7 +11121,9 @@ export namespace Prisma {
     stock?: true
     rating?: true
     categoryId?: true
+    marcaId?: true
     providerId?: true
+    isPC?: true
     active?: true
   }
 
@@ -11079,7 +11133,9 @@ export namespace Prisma {
     stock?: true
     rating?: true
     categoryId?: true
+    marcaId?: true
     providerId?: true
+    isPC?: true
     active?: true
   }
 
@@ -11093,7 +11149,9 @@ export namespace Prisma {
     sku?: true
     rating?: true
     categoryId?: true
+    marcaId?: true
     providerId?: true
+    isPC?: true
     createdAt?: true
     active?: true
   }
@@ -11108,7 +11166,9 @@ export namespace Prisma {
     sku?: true
     rating?: true
     categoryId?: true
+    marcaId?: true
     providerId?: true
+    isPC?: true
     createdAt?: true
     active?: true
   }
@@ -11125,7 +11185,9 @@ export namespace Prisma {
     rating?: true
     image_url?: true
     categoryId?: true
+    marcaId?: true
     providerId?: true
+    isPC?: true
     createdAt?: true
     active?: true
     _all?: true
@@ -11228,8 +11290,10 @@ export namespace Prisma {
     sku: string | null
     rating: number | null
     image_url: JsonValue | null
-    categoryId: bigint
+    categoryId: bigint | null
+    marcaId: bigint | null
     providerId: bigint
+    isPC: number | null
     createdAt: Date | null
     active: number | null
     _count: ProductsCountAggregateOutputType | null
@@ -11265,12 +11329,15 @@ export namespace Prisma {
     rating?: boolean
     image_url?: boolean
     categoryId?: boolean
+    marcaId?: boolean
     providerId?: boolean
+    isPC?: boolean
     createdAt?: boolean
     active?: boolean
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
-    categories?: boolean | categoriesDefaultArgs<ExtArgs>
+    categories?: boolean | products$categoriesArgs<ExtArgs>
+    marca?: boolean | products$marcaArgs<ExtArgs>
     providers?: boolean | providersDefaultArgs<ExtArgs>
     reviews?: boolean | products$reviewsArgs<ExtArgs>
     sales?: boolean | products$salesArgs<ExtArgs>
@@ -11291,16 +11358,19 @@ export namespace Prisma {
     rating?: boolean
     image_url?: boolean
     categoryId?: boolean
+    marcaId?: boolean
     providerId?: boolean
+    isPC?: boolean
     createdAt?: boolean
     active?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "rating" | "image_url" | "categoryId" | "providerId" | "createdAt" | "active", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "rating" | "image_url" | "categoryId" | "marcaId" | "providerId" | "isPC" | "createdAt" | "active", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
-    categories?: boolean | categoriesDefaultArgs<ExtArgs>
+    categories?: boolean | products$categoriesArgs<ExtArgs>
+    marca?: boolean | products$marcaArgs<ExtArgs>
     providers?: boolean | providersDefaultArgs<ExtArgs>
     reviews?: boolean | products$reviewsArgs<ExtArgs>
     sales?: boolean | products$salesArgs<ExtArgs>
@@ -11312,7 +11382,8 @@ export namespace Prisma {
     objects: {
       cart_items: Prisma.$cart_itemsPayload<ExtArgs>[]
       favorites: Prisma.$favoritesPayload<ExtArgs>[]
-      categories: Prisma.$categoriesPayload<ExtArgs>
+      categories: Prisma.$categoriesPayload<ExtArgs> | null
+      marca: Prisma.$marcaPayload<ExtArgs> | null
       providers: Prisma.$providersPayload<ExtArgs>
       reviews: Prisma.$reviewsPayload<ExtArgs>[]
       sales: Prisma.$salesPayload<ExtArgs>[]
@@ -11328,8 +11399,10 @@ export namespace Prisma {
       sku: string | null
       rating: number | null
       image_url: Prisma.JsonValue | null
-      categoryId: bigint
+      categoryId: bigint | null
+      marcaId: bigint | null
       providerId: bigint
+      isPC: number | null
       createdAt: Date | null
       active: number | null
     }, ExtArgs["result"]["products"]>
@@ -11674,7 +11747,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     cart_items<T extends products$cart_itemsArgs<ExtArgs> = {}>(args?: Subset<T, products$cart_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$cart_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     favorites<T extends products$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, products$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$favoritesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    categories<T extends categoriesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, categoriesDefaultArgs<ExtArgs>>): Prisma__categoriesClient<$Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    categories<T extends products$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, products$categoriesArgs<ExtArgs>>): Prisma__categoriesClient<$Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    marca<T extends products$marcaArgs<ExtArgs> = {}>(args?: Subset<T, products$marcaArgs<ExtArgs>>): Prisma__marcaClient<$Result.GetResult<Prisma.$marcaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     providers<T extends providersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, providersDefaultArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reviews<T extends products$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, products$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sales<T extends products$salesArgs<ExtArgs> = {}>(args?: Subset<T, products$salesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$salesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11718,7 +11792,9 @@ export namespace Prisma {
     readonly rating: FieldRef<"products", 'Float'>
     readonly image_url: FieldRef<"products", 'Json'>
     readonly categoryId: FieldRef<"products", 'BigInt'>
+    readonly marcaId: FieldRef<"products", 'BigInt'>
     readonly providerId: FieldRef<"products", 'BigInt'>
+    readonly isPC: FieldRef<"products", 'Int'>
     readonly createdAt: FieldRef<"products", 'DateTime'>
     readonly active: FieldRef<"products", 'Int'>
   }
@@ -12112,6 +12188,44 @@ export namespace Prisma {
   }
 
   /**
+   * products.categories
+   */
+  export type products$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categories
+     */
+    select?: categoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categories
+     */
+    omit?: categoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriesInclude<ExtArgs> | null
+    where?: categoriesWhereInput
+  }
+
+  /**
+   * products.marca
+   */
+  export type products$marcaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marca
+     */
+    select?: marcaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marca
+     */
+    omit?: marcaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    where?: marcaWhereInput
+  }
+
+  /**
    * products.reviews
    */
   export type products$reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12377,6 +12491,7 @@ export namespace Prisma {
     phone?: boolean
     address?: boolean
     categories?: boolean | providers$categoriesArgs<ExtArgs>
+    marca?: boolean | providers$marcaArgs<ExtArgs>
     products?: boolean | providers$productsArgs<ExtArgs>
     _count?: boolean | ProvidersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["providers"]>
@@ -12394,6 +12509,7 @@ export namespace Prisma {
   export type providersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProvider" | "companyName" | "contactEmail" | "phone" | "address", ExtArgs["result"]["providers"]>
   export type providersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     categories?: boolean | providers$categoriesArgs<ExtArgs>
+    marca?: boolean | providers$marcaArgs<ExtArgs>
     products?: boolean | providers$productsArgs<ExtArgs>
     _count?: boolean | ProvidersCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -12402,6 +12518,7 @@ export namespace Prisma {
     name: "providers"
     objects: {
       categories: Prisma.$categoriesPayload<ExtArgs>[]
+      marca: Prisma.$marcaPayload<ExtArgs>[]
       products: Prisma.$productsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -12751,6 +12868,7 @@ export namespace Prisma {
   export interface Prisma__providersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     categories<T extends providers$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, providers$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    marca<T extends providers$marcaArgs<ExtArgs> = {}>(args?: Subset<T, providers$marcaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$marcaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     products<T extends providers$productsArgs<ExtArgs> = {}>(args?: Subset<T, providers$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -13150,6 +13268,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CategoriesScalarFieldEnum | CategoriesScalarFieldEnum[]
+  }
+
+  /**
+   * providers.marca
+   */
+  export type providers$marcaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marca
+     */
+    select?: marcaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marca
+     */
+    omit?: marcaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    where?: marcaWhereInput
+    orderBy?: marcaOrderByWithRelationInput | marcaOrderByWithRelationInput[]
+    cursor?: marcaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MarcaScalarFieldEnum | MarcaScalarFieldEnum[]
   }
 
   /**
@@ -16459,6 +16601,7 @@ export namespace Prisma {
     userId: number | null
     totalAmount: Decimal | null
     paidAtOxxo: number | null
+    payment_plan: number | null
     requiredFactura: number | null
   }
 
@@ -16467,6 +16610,7 @@ export namespace Prisma {
     userId: bigint | null
     totalAmount: Decimal | null
     paidAtOxxo: number | null
+    payment_plan: number | null
     requiredFactura: number | null
   }
 
@@ -16481,6 +16625,7 @@ export namespace Prisma {
     pay_method: $Enums.order_pay_method | null
     oxxo_reference: string | null
     gatewayPaymentId: string | null
+    payment_plan: number | null
     createdAt: Date | null
     updatedAt: Date | null
     requiredFactura: number | null
@@ -16497,6 +16642,7 @@ export namespace Prisma {
     pay_method: $Enums.order_pay_method | null
     oxxo_reference: string | null
     gatewayPaymentId: string | null
+    payment_plan: number | null
     createdAt: Date | null
     updatedAt: Date | null
     requiredFactura: number | null
@@ -16513,6 +16659,7 @@ export namespace Prisma {
     pay_method: number
     oxxo_reference: number
     gatewayPaymentId: number
+    payment_plan: number
     createdAt: number
     updatedAt: number
     requiredFactura: number
@@ -16525,6 +16672,7 @@ export namespace Prisma {
     userId?: true
     totalAmount?: true
     paidAtOxxo?: true
+    payment_plan?: true
     requiredFactura?: true
   }
 
@@ -16533,6 +16681,7 @@ export namespace Prisma {
     userId?: true
     totalAmount?: true
     paidAtOxxo?: true
+    payment_plan?: true
     requiredFactura?: true
   }
 
@@ -16547,6 +16696,7 @@ export namespace Prisma {
     pay_method?: true
     oxxo_reference?: true
     gatewayPaymentId?: true
+    payment_plan?: true
     createdAt?: true
     updatedAt?: true
     requiredFactura?: true
@@ -16563,6 +16713,7 @@ export namespace Prisma {
     pay_method?: true
     oxxo_reference?: true
     gatewayPaymentId?: true
+    payment_plan?: true
     createdAt?: true
     updatedAt?: true
     requiredFactura?: true
@@ -16579,6 +16730,7 @@ export namespace Prisma {
     pay_method?: true
     oxxo_reference?: true
     gatewayPaymentId?: true
+    payment_plan?: true
     createdAt?: true
     updatedAt?: true
     requiredFactura?: true
@@ -16682,6 +16834,7 @@ export namespace Prisma {
     pay_method: $Enums.order_pay_method | null
     oxxo_reference: string | null
     gatewayPaymentId: string | null
+    payment_plan: number | null
     createdAt: Date | null
     updatedAt: Date | null
     requiredFactura: number | null
@@ -16717,6 +16870,7 @@ export namespace Prisma {
     pay_method?: boolean
     oxxo_reference?: boolean
     gatewayPaymentId?: boolean
+    payment_plan?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     requiredFactura?: boolean
@@ -16740,12 +16894,13 @@ export namespace Prisma {
     pay_method?: boolean
     oxxo_reference?: boolean
     gatewayPaymentId?: boolean
+    payment_plan?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     requiredFactura?: boolean
   }
 
-  export type orderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idOrder" | "userId" | "totalAmount" | "stripePaymentIntentId" | "status" | "paidAtOxxo" | "shipping_method" | "pay_method" | "oxxo_reference" | "gatewayPaymentId" | "createdAt" | "updatedAt" | "requiredFactura", ExtArgs["result"]["order"]>
+  export type orderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idOrder" | "userId" | "totalAmount" | "stripePaymentIntentId" | "status" | "paidAtOxxo" | "shipping_method" | "pay_method" | "oxxo_reference" | "gatewayPaymentId" | "payment_plan" | "createdAt" | "updatedAt" | "requiredFactura", ExtArgs["result"]["order"]>
   export type orderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | usersDefaultArgs<ExtArgs>
     refunds?: boolean | order$refundsArgs<ExtArgs>
@@ -16773,6 +16928,7 @@ export namespace Prisma {
       pay_method: $Enums.order_pay_method | null
       oxxo_reference: string | null
       gatewayPaymentId: string | null
+      payment_plan: number | null
       createdAt: Date | null
       updatedAt: Date | null
       requiredFactura: number | null
@@ -17159,6 +17315,7 @@ export namespace Prisma {
     readonly pay_method: FieldRef<"order", 'order_pay_method'>
     readonly oxxo_reference: FieldRef<"order", 'String'>
     readonly gatewayPaymentId: FieldRef<"order", 'String'>
+    readonly payment_plan: FieldRef<"order", 'Int'>
     readonly createdAt: FieldRef<"order", 'DateTime'>
     readonly updatedAt: FieldRef<"order", 'DateTime'>
     readonly requiredFactura: FieldRef<"order", 'Int'>
@@ -20631,62 +20788,66 @@ export namespace Prisma {
 
   export type MarcaAvgAggregateOutputType = {
     idMarca: number | null
+    providerId: number | null
   }
 
   export type MarcaSumAggregateOutputType = {
     idMarca: bigint | null
+    providerId: bigint | null
   }
 
   export type MarcaMinAggregateOutputType = {
     idMarca: bigint | null
     name: string | null
     description: string | null
-    marcacol: string | null
+    providerId: bigint | null
   }
 
   export type MarcaMaxAggregateOutputType = {
     idMarca: bigint | null
     name: string | null
     description: string | null
-    marcacol: string | null
+    providerId: bigint | null
   }
 
   export type MarcaCountAggregateOutputType = {
     idMarca: number
     name: number
     description: number
-    marcacol: number
+    providerId: number
     _all: number
   }
 
 
   export type MarcaAvgAggregateInputType = {
     idMarca?: true
+    providerId?: true
   }
 
   export type MarcaSumAggregateInputType = {
     idMarca?: true
+    providerId?: true
   }
 
   export type MarcaMinAggregateInputType = {
     idMarca?: true
     name?: true
     description?: true
-    marcacol?: true
+    providerId?: true
   }
 
   export type MarcaMaxAggregateInputType = {
     idMarca?: true
     name?: true
     description?: true
-    marcacol?: true
+    providerId?: true
   }
 
   export type MarcaCountAggregateInputType = {
     idMarca?: true
     name?: true
     description?: true
-    marcacol?: true
+    providerId?: true
     _all?: true
   }
 
@@ -20780,7 +20941,7 @@ export namespace Prisma {
     idMarca: bigint
     name: string | null
     description: string | null
-    marcacol: string | null
+    providerId: bigint | null
     _count: MarcaCountAggregateOutputType | null
     _avg: MarcaAvgAggregateOutputType | null
     _sum: MarcaSumAggregateOutputType | null
@@ -20806,7 +20967,10 @@ export namespace Prisma {
     idMarca?: boolean
     name?: boolean
     description?: boolean
-    marcacol?: boolean
+    providerId?: boolean
+    providers?: boolean | marca$providersArgs<ExtArgs>
+    products?: boolean | marca$productsArgs<ExtArgs>
+    _count?: boolean | MarcaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["marca"]>
 
 
@@ -20815,19 +20979,27 @@ export namespace Prisma {
     idMarca?: boolean
     name?: boolean
     description?: boolean
-    marcacol?: boolean
+    providerId?: boolean
   }
 
-  export type marcaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idMarca" | "name" | "description" | "marcacol", ExtArgs["result"]["marca"]>
+  export type marcaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idMarca" | "name" | "description" | "providerId", ExtArgs["result"]["marca"]>
+  export type marcaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    providers?: boolean | marca$providersArgs<ExtArgs>
+    products?: boolean | marca$productsArgs<ExtArgs>
+    _count?: boolean | MarcaCountOutputTypeDefaultArgs<ExtArgs>
+  }
 
   export type $marcaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "marca"
-    objects: {}
+    objects: {
+      providers: Prisma.$providersPayload<ExtArgs> | null
+      products: Prisma.$productsPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       idMarca: bigint
       name: string | null
       description: string | null
-      marcacol: string | null
+      providerId: bigint | null
     }, ExtArgs["result"]["marca"]>
     composites: {}
   }
@@ -21168,6 +21340,8 @@ export namespace Prisma {
    */
   export interface Prisma__marcaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    providers<T extends marca$providersArgs<ExtArgs> = {}>(args?: Subset<T, marca$providersArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    products<T extends marca$productsArgs<ExtArgs> = {}>(args?: Subset<T, marca$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21200,7 +21374,7 @@ export namespace Prisma {
     readonly idMarca: FieldRef<"marca", 'BigInt'>
     readonly name: FieldRef<"marca", 'String'>
     readonly description: FieldRef<"marca", 'String'>
-    readonly marcacol: FieldRef<"marca", 'String'>
+    readonly providerId: FieldRef<"marca", 'BigInt'>
   }
     
 
@@ -21217,6 +21391,10 @@ export namespace Prisma {
      * Omit specific fields from the marca
      */
     omit?: marcaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
     /**
      * Filter, which marca to fetch.
      */
@@ -21236,6 +21414,10 @@ export namespace Prisma {
      */
     omit?: marcaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    /**
      * Filter, which marca to fetch.
      */
     where: marcaWhereUniqueInput
@@ -21253,6 +21435,10 @@ export namespace Prisma {
      * Omit specific fields from the marca
      */
     omit?: marcaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
     /**
      * Filter, which marca to fetch.
      */
@@ -21302,6 +21488,10 @@ export namespace Prisma {
      */
     omit?: marcaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    /**
      * Filter, which marca to fetch.
      */
     where?: marcaWhereInput
@@ -21350,6 +21540,10 @@ export namespace Prisma {
      */
     omit?: marcaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    /**
      * Filter, which marcas to fetch.
      */
     where?: marcaWhereInput
@@ -21393,6 +21587,10 @@ export namespace Prisma {
      */
     omit?: marcaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    /**
      * The data needed to create a marca.
      */
     data?: XOR<marcaCreateInput, marcaUncheckedCreateInput>
@@ -21421,6 +21619,10 @@ export namespace Prisma {
      * Omit specific fields from the marca
      */
     omit?: marcaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
     /**
      * The data needed to update a marca.
      */
@@ -21462,6 +21664,10 @@ export namespace Prisma {
      */
     omit?: marcaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    /**
      * The filter to search for the marca to update in case it exists.
      */
     where: marcaWhereUniqueInput
@@ -21488,6 +21694,10 @@ export namespace Prisma {
      */
     omit?: marcaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
+    /**
      * Filter which marca to delete.
      */
     where: marcaWhereUniqueInput
@@ -21508,6 +21718,49 @@ export namespace Prisma {
   }
 
   /**
+   * marca.providers
+   */
+  export type marca$providersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the providers
+     */
+    select?: providersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the providers
+     */
+    omit?: providersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: providersInclude<ExtArgs> | null
+    where?: providersWhereInput
+  }
+
+  /**
+   * marca.products
+   */
+  export type marca$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the products
+     */
+    select?: productsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the products
+     */
+    omit?: productsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: productsInclude<ExtArgs> | null
+    where?: productsWhereInput
+    orderBy?: productsOrderByWithRelationInput | productsOrderByWithRelationInput[]
+    cursor?: productsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductsScalarFieldEnum | ProductsScalarFieldEnum[]
+  }
+
+  /**
    * marca without action
    */
   export type marcaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -21519,6 +21772,10 @@ export namespace Prisma {
      * Omit specific fields from the marca
      */
     omit?: marcaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcaInclude<ExtArgs> | null
   }
 
 
@@ -22681,7 +22938,9 @@ export namespace Prisma {
     rating: 'rating',
     image_url: 'image_url',
     categoryId: 'categoryId',
+    marcaId: 'marcaId',
     providerId: 'providerId',
+    isPC: 'isPC',
     createdAt: 'createdAt',
     active: 'active'
   };
@@ -22752,6 +23011,7 @@ export namespace Prisma {
     pay_method: 'pay_method',
     oxxo_reference: 'oxxo_reference',
     gatewayPaymentId: 'gatewayPaymentId',
+    payment_plan: 'payment_plan',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     requiredFactura: 'requiredFactura'
@@ -22806,7 +23066,7 @@ export namespace Prisma {
     idMarca: 'idMarca',
     name: 'name',
     description: 'description',
-    marcacol: 'marcacol'
+    providerId: 'providerId'
   };
 
   export type MarcaScalarFieldEnum = (typeof MarcaScalarFieldEnum)[keyof typeof MarcaScalarFieldEnum]
@@ -23001,8 +23261,7 @@ export namespace Prisma {
 
   export const marcaOrderByRelevanceFieldEnum: {
     name: 'name',
-    description: 'description',
-    marcacol: 'marcacol'
+    description: 'description'
   };
 
   export type marcaOrderByRelevanceFieldEnum = (typeof marcaOrderByRelevanceFieldEnum)[keyof typeof marcaOrderByRelevanceFieldEnum]
@@ -23750,13 +24009,16 @@ export namespace Prisma {
     sku?: StringNullableFilter<"products"> | string | null
     rating?: FloatNullableFilter<"products"> | number | null
     image_url?: JsonNullableFilter<"products">
-    categoryId?: BigIntFilter<"products"> | bigint | number
+    categoryId?: BigIntNullableFilter<"products"> | bigint | number | null
+    marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     providerId?: BigIntFilter<"products"> | bigint | number
+    isPC?: IntNullableFilter<"products"> | number | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     cart_items?: Cart_itemsListRelationFilter
     favorites?: FavoritesListRelationFilter
-    categories?: XOR<CategoriesScalarRelationFilter, categoriesWhereInput>
+    categories?: XOR<CategoriesNullableScalarRelationFilter, categoriesWhereInput> | null
+    marca?: XOR<MarcaNullableScalarRelationFilter, marcaWhereInput> | null
     providers?: XOR<ProvidersScalarRelationFilter, providersWhereInput>
     reviews?: ReviewsListRelationFilter
     sales?: SalesListRelationFilter
@@ -23773,13 +24035,16 @@ export namespace Prisma {
     sku?: SortOrderInput | SortOrder
     rating?: SortOrderInput | SortOrder
     image_url?: SortOrderInput | SortOrder
-    categoryId?: SortOrder
+    categoryId?: SortOrderInput | SortOrder
+    marcaId?: SortOrderInput | SortOrder
     providerId?: SortOrder
+    isPC?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     cart_items?: cart_itemsOrderByRelationAggregateInput
     favorites?: favoritesOrderByRelationAggregateInput
     categories?: categoriesOrderByWithRelationInput
+    marca?: marcaOrderByWithRelationInput
     providers?: providersOrderByWithRelationInput
     reviews?: reviewsOrderByRelationAggregateInput
     sales?: salesOrderByRelationAggregateInput
@@ -23800,13 +24065,16 @@ export namespace Prisma {
     sku?: StringNullableFilter<"products"> | string | null
     rating?: FloatNullableFilter<"products"> | number | null
     image_url?: JsonNullableFilter<"products">
-    categoryId?: BigIntFilter<"products"> | bigint | number
+    categoryId?: BigIntNullableFilter<"products"> | bigint | number | null
+    marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     providerId?: BigIntFilter<"products"> | bigint | number
+    isPC?: IntNullableFilter<"products"> | number | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     cart_items?: Cart_itemsListRelationFilter
     favorites?: FavoritesListRelationFilter
-    categories?: XOR<CategoriesScalarRelationFilter, categoriesWhereInput>
+    categories?: XOR<CategoriesNullableScalarRelationFilter, categoriesWhereInput> | null
+    marca?: XOR<MarcaNullableScalarRelationFilter, marcaWhereInput> | null
     providers?: XOR<ProvidersScalarRelationFilter, providersWhereInput>
     reviews?: ReviewsListRelationFilter
     sales?: SalesListRelationFilter
@@ -23823,8 +24091,10 @@ export namespace Prisma {
     sku?: SortOrderInput | SortOrder
     rating?: SortOrderInput | SortOrder
     image_url?: SortOrderInput | SortOrder
-    categoryId?: SortOrder
+    categoryId?: SortOrderInput | SortOrder
+    marcaId?: SortOrderInput | SortOrder
     providerId?: SortOrder
+    isPC?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     _count?: productsCountOrderByAggregateInput
@@ -23848,8 +24118,10 @@ export namespace Prisma {
     sku?: StringNullableWithAggregatesFilter<"products"> | string | null
     rating?: FloatNullableWithAggregatesFilter<"products"> | number | null
     image_url?: JsonNullableWithAggregatesFilter<"products">
-    categoryId?: BigIntWithAggregatesFilter<"products"> | bigint | number
+    categoryId?: BigIntNullableWithAggregatesFilter<"products"> | bigint | number | null
+    marcaId?: BigIntNullableWithAggregatesFilter<"products"> | bigint | number | null
     providerId?: BigIntWithAggregatesFilter<"products"> | bigint | number
+    isPC?: IntNullableWithAggregatesFilter<"products"> | number | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
     active?: IntNullableWithAggregatesFilter<"products"> | number | null
   }
@@ -23864,6 +24136,7 @@ export namespace Prisma {
     phone?: StringNullableFilter<"providers"> | string | null
     address?: StringNullableFilter<"providers"> | string | null
     categories?: CategoriesListRelationFilter
+    marca?: MarcaListRelationFilter
     products?: ProductsListRelationFilter
   }
 
@@ -23874,6 +24147,7 @@ export namespace Prisma {
     phone?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
     categories?: categoriesOrderByRelationAggregateInput
+    marca?: marcaOrderByRelationAggregateInput
     products?: productsOrderByRelationAggregateInput
     _relevance?: providersOrderByRelevanceInput
   }
@@ -23888,6 +24162,7 @@ export namespace Prisma {
     phone?: StringNullableFilter<"providers"> | string | null
     address?: StringNullableFilter<"providers"> | string | null
     categories?: CategoriesListRelationFilter
+    marca?: MarcaListRelationFilter
     products?: ProductsListRelationFilter
   }, "idProvider">
 
@@ -24167,6 +24442,7 @@ export namespace Prisma {
     pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
     oxxo_reference?: StringNullableFilter<"order"> | string | null
     gatewayPaymentId?: StringNullableFilter<"order"> | string | null
+    payment_plan?: IntNullableFilter<"order"> | number | null
     createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
     updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableFilter<"order"> | number | null
@@ -24187,6 +24463,7 @@ export namespace Prisma {
     pay_method?: SortOrderInput | SortOrder
     oxxo_reference?: SortOrderInput | SortOrder
     gatewayPaymentId?: SortOrderInput | SortOrder
+    payment_plan?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrderInput | SortOrder
     requiredFactura?: SortOrderInput | SortOrder
@@ -24211,6 +24488,7 @@ export namespace Prisma {
     pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
     oxxo_reference?: StringNullableFilter<"order"> | string | null
     gatewayPaymentId?: StringNullableFilter<"order"> | string | null
+    payment_plan?: IntNullableFilter<"order"> | number | null
     createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
     updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableFilter<"order"> | number | null
@@ -24231,6 +24509,7 @@ export namespace Prisma {
     pay_method?: SortOrderInput | SortOrder
     oxxo_reference?: SortOrderInput | SortOrder
     gatewayPaymentId?: SortOrderInput | SortOrder
+    payment_plan?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     updatedAt?: SortOrderInput | SortOrder
     requiredFactura?: SortOrderInput | SortOrder
@@ -24255,6 +24534,7 @@ export namespace Prisma {
     pay_method?: Enumorder_pay_methodNullableWithAggregatesFilter<"order"> | $Enums.order_pay_method | null
     oxxo_reference?: StringNullableWithAggregatesFilter<"order"> | string | null
     gatewayPaymentId?: StringNullableWithAggregatesFilter<"order"> | string | null
+    payment_plan?: IntNullableWithAggregatesFilter<"order"> | number | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"order"> | Date | string | null
     updatedAt?: DateTimeNullableWithAggregatesFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableWithAggregatesFilter<"order"> | number | null
@@ -24486,14 +24766,18 @@ export namespace Prisma {
     idMarca?: BigIntFilter<"marca"> | bigint | number
     name?: StringNullableFilter<"marca"> | string | null
     description?: StringNullableFilter<"marca"> | string | null
-    marcacol?: StringNullableFilter<"marca"> | string | null
+    providerId?: BigIntNullableFilter<"marca"> | bigint | number | null
+    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
+    products?: ProductsListRelationFilter
   }
 
   export type marcaOrderByWithRelationInput = {
     idMarca?: SortOrder
     name?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
-    marcacol?: SortOrderInput | SortOrder
+    providerId?: SortOrderInput | SortOrder
+    providers?: providersOrderByWithRelationInput
+    products?: productsOrderByRelationAggregateInput
     _relevance?: marcaOrderByRelevanceInput
   }
 
@@ -24504,14 +24788,16 @@ export namespace Prisma {
     NOT?: marcaWhereInput | marcaWhereInput[]
     name?: StringNullableFilter<"marca"> | string | null
     description?: StringNullableFilter<"marca"> | string | null
-    marcacol?: StringNullableFilter<"marca"> | string | null
+    providerId?: BigIntNullableFilter<"marca"> | bigint | number | null
+    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
+    products?: ProductsListRelationFilter
   }, "idMarca">
 
   export type marcaOrderByWithAggregationInput = {
     idMarca?: SortOrder
     name?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
-    marcacol?: SortOrderInput | SortOrder
+    providerId?: SortOrderInput | SortOrder
     _count?: marcaCountOrderByAggregateInput
     _avg?: marcaAvgOrderByAggregateInput
     _max?: marcaMaxOrderByAggregateInput
@@ -24526,7 +24812,7 @@ export namespace Prisma {
     idMarca?: BigIntWithAggregatesFilter<"marca"> | bigint | number
     name?: StringNullableWithAggregatesFilter<"marca"> | string | null
     description?: StringNullableWithAggregatesFilter<"marca"> | string | null
-    marcacol?: StringNullableWithAggregatesFilter<"marca"> | string | null
+    providerId?: BigIntNullableWithAggregatesFilter<"marca"> | bigint | number | null
   }
 
   export type salesWhereInput = {
@@ -25215,11 +25501,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories: categoriesCreateNestedOneWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -25236,8 +25524,10 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
@@ -25257,11 +25547,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -25278,8 +25570,10 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -25299,8 +25593,10 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -25316,6 +25612,7 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -25331,8 +25628,10 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -25344,6 +25643,7 @@ export namespace Prisma {
     phone?: string | null
     address?: string | null
     categories?: categoriesCreateNestedManyWithoutProvidersInput
+    marca?: marcaCreateNestedManyWithoutProvidersInput
     products?: productsCreateNestedManyWithoutProvidersInput
   }
 
@@ -25354,6 +25654,7 @@ export namespace Prisma {
     phone?: string | null
     address?: string | null
     categories?: categoriesUncheckedCreateNestedManyWithoutProvidersInput
+    marca?: marcaUncheckedCreateNestedManyWithoutProvidersInput
     products?: productsUncheckedCreateNestedManyWithoutProvidersInput
   }
 
@@ -25364,6 +25665,7 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     categories?: categoriesUpdateManyWithoutProvidersNestedInput
+    marca?: marcaUpdateManyWithoutProvidersNestedInput
     products?: productsUpdateManyWithoutProvidersNestedInput
   }
 
@@ -25374,6 +25676,7 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     categories?: categoriesUncheckedUpdateManyWithoutProvidersNestedInput
+    marca?: marcaUncheckedUpdateManyWithoutProvidersNestedInput
     products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
   }
 
@@ -25669,6 +25972,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -25689,6 +25993,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -25707,6 +26012,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -25727,6 +26033,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -25746,6 +26053,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -25761,6 +26069,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -25777,6 +26086,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -26014,49 +26324,52 @@ export namespace Prisma {
     idMarca?: bigint | number
     name?: string | null
     description?: string | null
-    marcacol?: string | null
+    providers?: providersCreateNestedOneWithoutMarcaInput
+    products?: productsCreateNestedManyWithoutMarcaInput
   }
 
   export type marcaUncheckedCreateInput = {
     idMarca?: bigint | number
     name?: string | null
     description?: string | null
-    marcacol?: string | null
+    providerId?: bigint | number | null
+    products?: productsUncheckedCreateNestedManyWithoutMarcaInput
   }
 
   export type marcaUpdateInput = {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    marcacol?: NullableStringFieldUpdateOperationsInput | string | null
+    providers?: providersUpdateOneWithoutMarcaNestedInput
+    products?: productsUpdateManyWithoutMarcaNestedInput
   }
 
   export type marcaUncheckedUpdateInput = {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    marcacol?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    products?: productsUncheckedUpdateManyWithoutMarcaNestedInput
   }
 
   export type marcaCreateManyInput = {
     idMarca?: bigint | number
     name?: string | null
     description?: string | null
-    marcacol?: string | null
+    providerId?: bigint | number | null
   }
 
   export type marcaUpdateManyMutationInput = {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    marcacol?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type marcaUncheckedUpdateManyInput = {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    marcacol?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type salesCreateInput = {
@@ -26855,9 +27168,14 @@ export namespace Prisma {
     none?: favoritesWhereInput
   }
 
-  export type CategoriesScalarRelationFilter = {
-    is?: categoriesWhereInput
-    isNot?: categoriesWhereInput
+  export type CategoriesNullableScalarRelationFilter = {
+    is?: categoriesWhereInput | null
+    isNot?: categoriesWhereInput | null
+  }
+
+  export type MarcaNullableScalarRelationFilter = {
+    is?: marcaWhereInput | null
+    isNot?: marcaWhereInput | null
   }
 
   export type ProvidersScalarRelationFilter = {
@@ -26907,7 +27225,9 @@ export namespace Prisma {
     rating?: SortOrder
     image_url?: SortOrder
     categoryId?: SortOrder
+    marcaId?: SortOrder
     providerId?: SortOrder
+    isPC?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -26918,7 +27238,9 @@ export namespace Prisma {
     stock?: SortOrder
     rating?: SortOrder
     categoryId?: SortOrder
+    marcaId?: SortOrder
     providerId?: SortOrder
+    isPC?: SortOrder
     active?: SortOrder
   }
 
@@ -26932,7 +27254,9 @@ export namespace Prisma {
     sku?: SortOrder
     rating?: SortOrder
     categoryId?: SortOrder
+    marcaId?: SortOrder
     providerId?: SortOrder
+    isPC?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -26947,7 +27271,9 @@ export namespace Prisma {
     sku?: SortOrder
     rating?: SortOrder
     categoryId?: SortOrder
+    marcaId?: SortOrder
     providerId?: SortOrder
+    isPC?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -26958,7 +27284,9 @@ export namespace Prisma {
     stock?: SortOrder
     rating?: SortOrder
     categoryId?: SortOrder
+    marcaId?: SortOrder
     providerId?: SortOrder
+    isPC?: SortOrder
     active?: SortOrder
   }
   export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
@@ -27042,7 +27370,17 @@ export namespace Prisma {
     none?: categoriesWhereInput
   }
 
+  export type MarcaListRelationFilter = {
+    every?: marcaWhereInput
+    some?: marcaWhereInput
+    none?: marcaWhereInput
+  }
+
   export type categoriesOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type marcaOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -27380,6 +27718,7 @@ export namespace Prisma {
     pay_method?: SortOrder
     oxxo_reference?: SortOrder
     gatewayPaymentId?: SortOrder
+    payment_plan?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     requiredFactura?: SortOrder
@@ -27390,6 +27729,7 @@ export namespace Prisma {
     userId?: SortOrder
     totalAmount?: SortOrder
     paidAtOxxo?: SortOrder
+    payment_plan?: SortOrder
     requiredFactura?: SortOrder
   }
 
@@ -27404,6 +27744,7 @@ export namespace Prisma {
     pay_method?: SortOrder
     oxxo_reference?: SortOrder
     gatewayPaymentId?: SortOrder
+    payment_plan?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     requiredFactura?: SortOrder
@@ -27420,6 +27761,7 @@ export namespace Prisma {
     pay_method?: SortOrder
     oxxo_reference?: SortOrder
     gatewayPaymentId?: SortOrder
+    payment_plan?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     requiredFactura?: SortOrder
@@ -27430,6 +27772,7 @@ export namespace Prisma {
     userId?: SortOrder
     totalAmount?: SortOrder
     paidAtOxxo?: SortOrder
+    payment_plan?: SortOrder
     requiredFactura?: SortOrder
   }
 
@@ -27685,29 +28028,31 @@ export namespace Prisma {
     idMarca?: SortOrder
     name?: SortOrder
     description?: SortOrder
-    marcacol?: SortOrder
+    providerId?: SortOrder
   }
 
   export type marcaAvgOrderByAggregateInput = {
     idMarca?: SortOrder
+    providerId?: SortOrder
   }
 
   export type marcaMaxOrderByAggregateInput = {
     idMarca?: SortOrder
     name?: SortOrder
     description?: SortOrder
-    marcacol?: SortOrder
+    providerId?: SortOrder
   }
 
   export type marcaMinOrderByAggregateInput = {
     idMarca?: SortOrder
     name?: SortOrder
     description?: SortOrder
-    marcacol?: SortOrder
+    providerId?: SortOrder
   }
 
   export type marcaSumOrderByAggregateInput = {
     idMarca?: SortOrder
+    providerId?: SortOrder
   }
 
   export type DecimalNullableFilter<$PrismaModel = never> = {
@@ -28148,6 +28493,12 @@ export namespace Prisma {
     connect?: categoriesWhereUniqueInput
   }
 
+  export type marcaCreateNestedOneWithoutProductsInput = {
+    create?: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: marcaCreateOrConnectWithoutProductsInput
+    connect?: marcaWhereUniqueInput
+  }
+
   export type providersCreateNestedOneWithoutProductsInput = {
     create?: XOR<providersCreateWithoutProductsInput, providersUncheckedCreateWithoutProductsInput>
     connectOrCreate?: providersCreateOrConnectWithoutProductsInput
@@ -28248,12 +28599,24 @@ export namespace Prisma {
     deleteMany?: favoritesScalarWhereInput | favoritesScalarWhereInput[]
   }
 
-  export type categoriesUpdateOneRequiredWithoutProductsNestedInput = {
+  export type categoriesUpdateOneWithoutProductsNestedInput = {
     create?: XOR<categoriesCreateWithoutProductsInput, categoriesUncheckedCreateWithoutProductsInput>
     connectOrCreate?: categoriesCreateOrConnectWithoutProductsInput
     upsert?: categoriesUpsertWithoutProductsInput
+    disconnect?: categoriesWhereInput | boolean
+    delete?: categoriesWhereInput | boolean
     connect?: categoriesWhereUniqueInput
     update?: XOR<XOR<categoriesUpdateToOneWithWhereWithoutProductsInput, categoriesUpdateWithoutProductsInput>, categoriesUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type marcaUpdateOneWithoutProductsNestedInput = {
+    create?: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: marcaCreateOrConnectWithoutProductsInput
+    upsert?: marcaUpsertWithoutProductsInput
+    disconnect?: marcaWhereInput | boolean
+    delete?: marcaWhereInput | boolean
+    connect?: marcaWhereUniqueInput
+    update?: XOR<XOR<marcaUpdateToOneWithWhereWithoutProductsInput, marcaUpdateWithoutProductsInput>, marcaUncheckedUpdateWithoutProductsInput>
   }
 
   export type providersUpdateOneRequiredWithoutProductsNestedInput = {
@@ -28355,6 +28718,13 @@ export namespace Prisma {
     connect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
   }
 
+  export type marcaCreateNestedManyWithoutProvidersInput = {
+    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
+    createMany?: marcaCreateManyProvidersInputEnvelope
+    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+  }
+
   export type productsCreateNestedManyWithoutProvidersInput = {
     create?: XOR<productsCreateWithoutProvidersInput, productsUncheckedCreateWithoutProvidersInput> | productsCreateWithoutProvidersInput[] | productsUncheckedCreateWithoutProvidersInput[]
     connectOrCreate?: productsCreateOrConnectWithoutProvidersInput | productsCreateOrConnectWithoutProvidersInput[]
@@ -28367,6 +28737,13 @@ export namespace Prisma {
     connectOrCreate?: categoriesCreateOrConnectWithoutProvidersInput | categoriesCreateOrConnectWithoutProvidersInput[]
     createMany?: categoriesCreateManyProvidersInputEnvelope
     connect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
+  }
+
+  export type marcaUncheckedCreateNestedManyWithoutProvidersInput = {
+    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
+    createMany?: marcaCreateManyProvidersInputEnvelope
+    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
   }
 
   export type productsUncheckedCreateNestedManyWithoutProvidersInput = {
@@ -28388,6 +28765,20 @@ export namespace Prisma {
     update?: categoriesUpdateWithWhereUniqueWithoutProvidersInput | categoriesUpdateWithWhereUniqueWithoutProvidersInput[]
     updateMany?: categoriesUpdateManyWithWhereWithoutProvidersInput | categoriesUpdateManyWithWhereWithoutProvidersInput[]
     deleteMany?: categoriesScalarWhereInput | categoriesScalarWhereInput[]
+  }
+
+  export type marcaUpdateManyWithoutProvidersNestedInput = {
+    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
+    upsert?: marcaUpsertWithWhereUniqueWithoutProvidersInput | marcaUpsertWithWhereUniqueWithoutProvidersInput[]
+    createMany?: marcaCreateManyProvidersInputEnvelope
+    set?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    disconnect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    delete?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    update?: marcaUpdateWithWhereUniqueWithoutProvidersInput | marcaUpdateWithWhereUniqueWithoutProvidersInput[]
+    updateMany?: marcaUpdateManyWithWhereWithoutProvidersInput | marcaUpdateManyWithWhereWithoutProvidersInput[]
+    deleteMany?: marcaScalarWhereInput | marcaScalarWhereInput[]
   }
 
   export type productsUpdateManyWithoutProvidersNestedInput = {
@@ -28416,6 +28807,20 @@ export namespace Prisma {
     update?: categoriesUpdateWithWhereUniqueWithoutProvidersInput | categoriesUpdateWithWhereUniqueWithoutProvidersInput[]
     updateMany?: categoriesUpdateManyWithWhereWithoutProvidersInput | categoriesUpdateManyWithWhereWithoutProvidersInput[]
     deleteMany?: categoriesScalarWhereInput | categoriesScalarWhereInput[]
+  }
+
+  export type marcaUncheckedUpdateManyWithoutProvidersNestedInput = {
+    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
+    upsert?: marcaUpsertWithWhereUniqueWithoutProvidersInput | marcaUpsertWithWhereUniqueWithoutProvidersInput[]
+    createMany?: marcaCreateManyProvidersInputEnvelope
+    set?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    disconnect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    delete?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+    update?: marcaUpdateWithWhereUniqueWithoutProvidersInput | marcaUpdateWithWhereUniqueWithoutProvidersInput[]
+    updateMany?: marcaUpdateManyWithWhereWithoutProvidersInput | marcaUpdateManyWithWhereWithoutProvidersInput[]
+    deleteMany?: marcaScalarWhereInput | marcaScalarWhereInput[]
   }
 
   export type productsUncheckedUpdateManyWithoutProvidersNestedInput = {
@@ -29056,6 +29461,64 @@ export namespace Prisma {
 
   export type NullableEnumtransfers_statusFieldUpdateOperationsInput = {
     set?: $Enums.transfers_status | null
+  }
+
+  export type providersCreateNestedOneWithoutMarcaInput = {
+    create?: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
+    connectOrCreate?: providersCreateOrConnectWithoutMarcaInput
+    connect?: providersWhereUniqueInput
+  }
+
+  export type productsCreateNestedManyWithoutMarcaInput = {
+    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
+    createMany?: productsCreateManyMarcaInputEnvelope
+    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+  }
+
+  export type productsUncheckedCreateNestedManyWithoutMarcaInput = {
+    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
+    createMany?: productsCreateManyMarcaInputEnvelope
+    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+  }
+
+  export type providersUpdateOneWithoutMarcaNestedInput = {
+    create?: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
+    connectOrCreate?: providersCreateOrConnectWithoutMarcaInput
+    upsert?: providersUpsertWithoutMarcaInput
+    disconnect?: providersWhereInput | boolean
+    delete?: providersWhereInput | boolean
+    connect?: providersWhereUniqueInput
+    update?: XOR<XOR<providersUpdateToOneWithWhereWithoutMarcaInput, providersUpdateWithoutMarcaInput>, providersUncheckedUpdateWithoutMarcaInput>
+  }
+
+  export type productsUpdateManyWithoutMarcaNestedInput = {
+    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
+    upsert?: productsUpsertWithWhereUniqueWithoutMarcaInput | productsUpsertWithWhereUniqueWithoutMarcaInput[]
+    createMany?: productsCreateManyMarcaInputEnvelope
+    set?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    disconnect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    delete?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    update?: productsUpdateWithWhereUniqueWithoutMarcaInput | productsUpdateWithWhereUniqueWithoutMarcaInput[]
+    updateMany?: productsUpdateManyWithWhereWithoutMarcaInput | productsUpdateManyWithWhereWithoutMarcaInput[]
+    deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
+  }
+
+  export type productsUncheckedUpdateManyWithoutMarcaNestedInput = {
+    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
+    upsert?: productsUpsertWithWhereUniqueWithoutMarcaInput | productsUpsertWithWhereUniqueWithoutMarcaInput[]
+    createMany?: productsCreateManyMarcaInputEnvelope
+    set?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    disconnect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    delete?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+    update?: productsUpdateWithWhereUniqueWithoutMarcaInput | productsUpdateWithWhereUniqueWithoutMarcaInput[]
+    updateMany?: productsUpdateManyWithWhereWithoutMarcaInput | productsUpdateManyWithWhereWithoutMarcaInput[]
+    deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
   }
 
   export type orderCreateNestedOneWithoutSalesInput = {
@@ -30007,10 +30470,12 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories: categoriesCreateNestedOneWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -30027,8 +30492,10 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
@@ -30088,10 +30555,12 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -30108,8 +30577,10 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
@@ -30270,6 +30741,7 @@ export namespace Prisma {
     contactEmail?: string | null
     phone?: string | null
     address?: string | null
+    marca?: marcaCreateNestedManyWithoutProvidersInput
     products?: productsCreateNestedManyWithoutProvidersInput
   }
 
@@ -30279,6 +30751,7 @@ export namespace Prisma {
     contactEmail?: string | null
     phone?: string | null
     address?: string | null
+    marca?: marcaUncheckedCreateNestedManyWithoutProvidersInput
     products?: productsUncheckedCreateNestedManyWithoutProvidersInput
   }
 
@@ -30298,10 +30771,12 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -30318,7 +30793,9 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
@@ -30354,6 +30831,7 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    marca?: marcaUpdateManyWithoutProvidersNestedInput
     products?: productsUpdateManyWithoutProvidersNestedInput
   }
 
@@ -30363,6 +30841,7 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
+    marca?: marcaUncheckedUpdateManyWithoutProvidersNestedInput
     products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
   }
 
@@ -30396,8 +30875,10 @@ export namespace Prisma {
     sku?: StringNullableFilter<"products"> | string | null
     rating?: FloatNullableFilter<"products"> | number | null
     image_url?: JsonNullableFilter<"products">
-    categoryId?: BigIntFilter<"products"> | bigint | number
+    categoryId?: BigIntNullableFilter<"products"> | bigint | number | null
+    marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     providerId?: BigIntFilter<"products"> | bigint | number
+    isPC?: IntNullableFilter<"products"> | number | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
   }
@@ -30554,10 +31035,12 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
-    categories: categoriesCreateNestedOneWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -30574,8 +31057,10 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
@@ -30661,10 +31146,12 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -30681,8 +31168,10 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -30755,6 +31244,25 @@ export namespace Prisma {
     create: XOR<categoriesCreateWithoutProductsInput, categoriesUncheckedCreateWithoutProductsInput>
   }
 
+  export type marcaCreateWithoutProductsInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+    providers?: providersCreateNestedOneWithoutMarcaInput
+  }
+
+  export type marcaUncheckedCreateWithoutProductsInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+    providerId?: bigint | number | null
+  }
+
+  export type marcaCreateOrConnectWithoutProductsInput = {
+    where: marcaWhereUniqueInput
+    create: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
+  }
+
   export type providersCreateWithoutProductsInput = {
     idProvider?: bigint | number
     companyName: string
@@ -30762,6 +31270,7 @@ export namespace Prisma {
     phone?: string | null
     address?: string | null
     categories?: categoriesCreateNestedManyWithoutProvidersInput
+    marca?: marcaCreateNestedManyWithoutProvidersInput
   }
 
   export type providersUncheckedCreateWithoutProductsInput = {
@@ -30771,6 +31280,7 @@ export namespace Prisma {
     phone?: string | null
     address?: string | null
     categories?: categoriesUncheckedCreateNestedManyWithoutProvidersInput
+    marca?: marcaUncheckedCreateNestedManyWithoutProvidersInput
   }
 
   export type providersCreateOrConnectWithoutProductsInput = {
@@ -30904,6 +31414,31 @@ export namespace Prisma {
     providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
+  export type marcaUpsertWithoutProductsInput = {
+    update: XOR<marcaUpdateWithoutProductsInput, marcaUncheckedUpdateWithoutProductsInput>
+    create: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
+    where?: marcaWhereInput
+  }
+
+  export type marcaUpdateToOneWithWhereWithoutProductsInput = {
+    where?: marcaWhereInput
+    data: XOR<marcaUpdateWithoutProductsInput, marcaUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type marcaUpdateWithoutProductsInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    providers?: providersUpdateOneWithoutMarcaNestedInput
+  }
+
+  export type marcaUncheckedUpdateWithoutProductsInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  }
+
   export type providersUpsertWithoutProductsInput = {
     update: XOR<providersUpdateWithoutProductsInput, providersUncheckedUpdateWithoutProductsInput>
     create: XOR<providersCreateWithoutProductsInput, providersUncheckedCreateWithoutProductsInput>
@@ -30922,6 +31457,7 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     categories?: categoriesUpdateManyWithoutProvidersNestedInput
+    marca?: marcaUpdateManyWithoutProvidersNestedInput
   }
 
   export type providersUncheckedUpdateWithoutProductsInput = {
@@ -30931,6 +31467,7 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     categories?: categoriesUncheckedUpdateManyWithoutProvidersNestedInput
+    marca?: marcaUncheckedUpdateManyWithoutProvidersNestedInput
   }
 
   export type reviewsUpsertWithWhereUniqueWithoutProductsInput = {
@@ -31015,6 +31552,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type marcaCreateWithoutProvidersInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+    products?: productsCreateNestedManyWithoutMarcaInput
+  }
+
+  export type marcaUncheckedCreateWithoutProvidersInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+    products?: productsUncheckedCreateNestedManyWithoutMarcaInput
+  }
+
+  export type marcaCreateOrConnectWithoutProvidersInput = {
+    where: marcaWhereUniqueInput
+    create: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput>
+  }
+
+  export type marcaCreateManyProvidersInputEnvelope = {
+    data: marcaCreateManyProvidersInput | marcaCreateManyProvidersInput[]
+    skipDuplicates?: boolean
+  }
+
   export type productsCreateWithoutProvidersInput = {
     idProduct?: bigint | number
     idProductExt?: string | null
@@ -31026,11 +31587,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories: categoriesCreateNestedOneWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
   }
@@ -31046,7 +31609,9 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
@@ -31088,6 +31653,32 @@ export namespace Prisma {
     idCategorie?: BigIntFilter<"categories"> | bigint | number
     name?: StringFilter<"categories"> | string
     providerId?: BigIntNullableFilter<"categories"> | bigint | number | null
+  }
+
+  export type marcaUpsertWithWhereUniqueWithoutProvidersInput = {
+    where: marcaWhereUniqueInput
+    update: XOR<marcaUpdateWithoutProvidersInput, marcaUncheckedUpdateWithoutProvidersInput>
+    create: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput>
+  }
+
+  export type marcaUpdateWithWhereUniqueWithoutProvidersInput = {
+    where: marcaWhereUniqueInput
+    data: XOR<marcaUpdateWithoutProvidersInput, marcaUncheckedUpdateWithoutProvidersInput>
+  }
+
+  export type marcaUpdateManyWithWhereWithoutProvidersInput = {
+    where: marcaScalarWhereInput
+    data: XOR<marcaUpdateManyMutationInput, marcaUncheckedUpdateManyWithoutProvidersInput>
+  }
+
+  export type marcaScalarWhereInput = {
+    AND?: marcaScalarWhereInput | marcaScalarWhereInput[]
+    OR?: marcaScalarWhereInput[]
+    NOT?: marcaScalarWhereInput | marcaScalarWhereInput[]
+    idMarca?: BigIntFilter<"marca"> | bigint | number
+    name?: StringNullableFilter<"marca"> | string | null
+    description?: StringNullableFilter<"marca"> | string | null
+    providerId?: BigIntNullableFilter<"marca"> | bigint | number | null
   }
 
   export type productsUpsertWithWhereUniqueWithoutProvidersInput = {
@@ -31213,11 +31804,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories: categoriesCreateNestedOneWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
   }
@@ -31233,8 +31826,10 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
@@ -31269,11 +31864,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
   }
@@ -31289,8 +31886,10 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -31502,6 +32101,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -31520,6 +32120,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -31798,6 +32399,7 @@ export namespace Prisma {
     pay_method?: Enumorder_pay_methodNullableFilter<"order"> | $Enums.order_pay_method | null
     oxxo_reference?: StringNullableFilter<"order"> | string | null
     gatewayPaymentId?: StringNullableFilter<"order"> | string | null
+    payment_plan?: IntNullableFilter<"order"> | number | null
     createdAt?: DateTimeNullableFilter<"order"> | Date | string | null
     updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableFilter<"order"> | number | null
@@ -32107,6 +32709,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -32126,6 +32729,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -32200,6 +32804,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -32219,6 +32824,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -32283,6 +32889,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -32302,6 +32909,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -32335,6 +32943,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -32354,11 +32963,138 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type providersCreateWithoutMarcaInput = {
+    idProvider?: bigint | number
+    companyName: string
+    contactEmail?: string | null
+    phone?: string | null
+    address?: string | null
+    categories?: categoriesCreateNestedManyWithoutProvidersInput
+    products?: productsCreateNestedManyWithoutProvidersInput
+  }
+
+  export type providersUncheckedCreateWithoutMarcaInput = {
+    idProvider?: bigint | number
+    companyName: string
+    contactEmail?: string | null
+    phone?: string | null
+    address?: string | null
+    categories?: categoriesUncheckedCreateNestedManyWithoutProvidersInput
+    products?: productsUncheckedCreateNestedManyWithoutProvidersInput
+  }
+
+  export type providersCreateOrConnectWithoutMarcaInput = {
+    where: providersWhereUniqueInput
+    create: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
+  }
+
+  export type productsCreateWithoutMarcaInput = {
+    idProduct?: bigint | number
+    idProductExt?: string | null
+    name: string
+    description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
+    price: Decimal | DecimalJsLike | number | string
+    stock: number
+    sku?: string | null
+    rating?: number | null
+    image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
+    createdAt?: Date | string | null
+    active?: number | null
+    cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
+    favorites?: favoritesCreateNestedManyWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    providers: providersCreateNestedOneWithoutProductsInput
+    reviews?: reviewsCreateNestedManyWithoutProductsInput
+    sales?: salesCreateNestedManyWithoutProductsInput
+  }
+
+  export type productsUncheckedCreateWithoutMarcaInput = {
+    idProduct?: bigint | number
+    idProductExt?: string | null
+    name: string
+    description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
+    price: Decimal | DecimalJsLike | number | string
+    stock: number
+    sku?: string | null
+    rating?: number | null
+    image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    providerId: bigint | number
+    isPC?: number | null
+    createdAt?: Date | string | null
+    active?: number | null
+    cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
+    favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
+    reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
+    sales?: salesUncheckedCreateNestedManyWithoutProductsInput
+  }
+
+  export type productsCreateOrConnectWithoutMarcaInput = {
+    where: productsWhereUniqueInput
+    create: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput>
+  }
+
+  export type productsCreateManyMarcaInputEnvelope = {
+    data: productsCreateManyMarcaInput | productsCreateManyMarcaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type providersUpsertWithoutMarcaInput = {
+    update: XOR<providersUpdateWithoutMarcaInput, providersUncheckedUpdateWithoutMarcaInput>
+    create: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
+    where?: providersWhereInput
+  }
+
+  export type providersUpdateToOneWithWhereWithoutMarcaInput = {
+    where?: providersWhereInput
+    data: XOR<providersUpdateWithoutMarcaInput, providersUncheckedUpdateWithoutMarcaInput>
+  }
+
+  export type providersUpdateWithoutMarcaInput = {
+    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
+    companyName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    categories?: categoriesUpdateManyWithoutProvidersNestedInput
+    products?: productsUpdateManyWithoutProvidersNestedInput
+  }
+
+  export type providersUncheckedUpdateWithoutMarcaInput = {
+    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
+    companyName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    categories?: categoriesUncheckedUpdateManyWithoutProvidersNestedInput
+    products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
+  }
+
+  export type productsUpsertWithWhereUniqueWithoutMarcaInput = {
+    where: productsWhereUniqueInput
+    update: XOR<productsUpdateWithoutMarcaInput, productsUncheckedUpdateWithoutMarcaInput>
+    create: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput>
+  }
+
+  export type productsUpdateWithWhereUniqueWithoutMarcaInput = {
+    where: productsWhereUniqueInput
+    data: XOR<productsUpdateWithoutMarcaInput, productsUncheckedUpdateWithoutMarcaInput>
+  }
+
+  export type productsUpdateManyWithWhereWithoutMarcaInput = {
+    where: productsScalarWhereInput
+    data: XOR<productsUpdateManyMutationInput, productsUncheckedUpdateManyWithoutMarcaInput>
   }
 
   export type orderCreateWithoutSalesInput = {
@@ -32371,6 +33107,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -32390,6 +33127,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -32413,11 +33151,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories: categoriesCreateNestedOneWithoutProductsInput
+    categories?: categoriesCreateNestedOneWithoutProductsInput
+    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
   }
@@ -32433,8 +33173,10 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
@@ -32513,6 +33255,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -32532,6 +33275,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -32561,11 +33305,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
   }
@@ -32581,8 +33327,10 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -32724,7 +33472,9 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    marcaId?: bigint | number | null
     providerId: bigint | number
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -32740,10 +33490,12 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -32760,7 +33512,9 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -32780,7 +33534,9 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -32926,6 +33682,12 @@ export namespace Prisma {
     name: string
   }
 
+  export type marcaCreateManyProvidersInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+  }
+
   export type productsCreateManyProvidersInput = {
     idProduct?: bigint | number
     idProductExt?: string | null
@@ -32937,7 +33699,9 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId: bigint | number
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
+    isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -32959,6 +33723,26 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
   }
 
+  export type marcaUpdateWithoutProvidersInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: productsUpdateManyWithoutMarcaNestedInput
+  }
+
+  export type marcaUncheckedUpdateWithoutProvidersInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: productsUncheckedUpdateManyWithoutMarcaNestedInput
+  }
+
+  export type marcaUncheckedUpdateManyWithoutProvidersInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type productsUpdateWithoutProvidersInput = {
     idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
     idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
@@ -32970,11 +33754,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneRequiredWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    marca?: marcaUpdateOneWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
   }
@@ -32990,7 +33776,9 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -33010,7 +33798,9 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: BigIntFieldUpdateOperationsInput | bigint | number
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -33090,6 +33880,7 @@ export namespace Prisma {
     pay_method?: $Enums.order_pay_method | null
     oxxo_reference?: string | null
     gatewayPaymentId?: string | null
+    payment_plan?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     requiredFactura?: number | null
@@ -33322,6 +34113,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -33340,6 +34132,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -33358,6 +34151,7 @@ export namespace Prisma {
     pay_method?: NullableEnumorder_pay_methodFieldUpdateOperationsInput | $Enums.order_pay_method | null
     oxxo_reference?: NullableStringFieldUpdateOperationsInput | string | null
     gatewayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    payment_plan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
@@ -33539,6 +34333,86 @@ export namespace Prisma {
     lastUpdated?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type productsCreateManyMarcaInput = {
+    idProduct?: bigint | number
+    idProductExt?: string | null
+    name: string
+    description?: string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
+    price: Decimal | DecimalJsLike | number | string
+    stock: number
+    sku?: string | null
+    rating?: number | null
+    image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    providerId: bigint | number
+    isPC?: number | null
+    createdAt?: Date | string | null
+    active?: number | null
+  }
+
+  export type productsUpdateWithoutMarcaInput = {
+    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
+    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock?: IntFieldUpdateOperationsInput | number
+    sku?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    image_url?: NullableJsonNullValueInput | InputJsonValue
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
+    cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
+    favorites?: favoritesUpdateManyWithoutProductsNestedInput
+    categories?: categoriesUpdateOneWithoutProductsNestedInput
+    providers?: providersUpdateOneRequiredWithoutProductsNestedInput
+    reviews?: reviewsUpdateManyWithoutProductsNestedInput
+    sales?: salesUpdateManyWithoutProductsNestedInput
+  }
+
+  export type productsUncheckedUpdateWithoutMarcaInput = {
+    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
+    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock?: IntFieldUpdateOperationsInput | number
+    sku?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
+    cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
+    favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
+    reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
+    sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
+  }
+
+  export type productsUncheckedUpdateManyWithoutMarcaInput = {
+    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
+    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock?: IntFieldUpdateOperationsInput | number
+    sku?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
 
