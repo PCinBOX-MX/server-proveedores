@@ -217,7 +217,9 @@ exports.Prisma.ProductsScalarFieldEnum = {
   rating: 'rating',
   image_url: 'image_url',
   categoryId: 'categoryId',
+  marcaId: 'marcaId',
   providerId: 'providerId',
+  isPC: 'isPC',
   createdAt: 'createdAt',
   active: 'active'
 };
