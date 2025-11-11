@@ -41,6 +41,8 @@ const io = new socket_io_1.Server(server, {
         origin: allowedOrigins,
         credentials: true,
     },
+    pingInterval: 25000,
+    pingTimeout: 60000,
 });
 app.set("socketio", io);
 (0, socket_handler_1.setupSocket)(io);
