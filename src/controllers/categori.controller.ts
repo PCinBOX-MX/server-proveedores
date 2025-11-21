@@ -2,8 +2,6 @@ import { Request, Response } from "express";
 import { prismaInventario } from "../db/prismaInventario";
 import { prismaPrincipal } from "../db/prismaPrincipal";
 
-import { processFrontEndData } from "./../services/webhook";
-
 export const newCategori = async (req: Request, res: Response) => {
   try {
     const { name, description } = req.body;
@@ -67,7 +65,6 @@ export const getAllCategoriPrincipal = async (req: Request, res: Response) => {
         data: recordCategori.map((categori) => ({
           ...categori,
           idCategorie: Number(categori.idCategorie),
-          providerId: Number(categori.providerId),
         })),
       },
     });

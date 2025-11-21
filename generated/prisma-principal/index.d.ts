@@ -108,6 +108,16 @@ export type marca = $Result.DefaultSelection<Prisma.$marcaPayload>
  * 
  */
 export type sales = $Result.DefaultSelection<Prisma.$salesPayload>
+/**
+ * Model categoriamapeo
+ * 
+ */
+export type categoriamapeo = $Result.DefaultSelection<Prisma.$categoriamapeoPayload>
+/**
+ * Model marcamapeo
+ * 
+ */
+export type marcamapeo = $Result.DefaultSelection<Prisma.$marcamapeoPayload>
 
 /**
  * Enums
@@ -577,6 +587,26 @@ export class PrismaClient<
     * ```
     */
   get sales(): Prisma.salesDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.categoriamapeo`: Exposes CRUD operations for the **categoriamapeo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Categoriamapeos
+    * const categoriamapeos = await prisma.categoriamapeo.findMany()
+    * ```
+    */
+  get categoriamapeo(): Prisma.categoriamapeoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.marcamapeo`: Exposes CRUD operations for the **marcamapeo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Marcamapeos
+    * const marcamapeos = await prisma.marcamapeo.findMany()
+    * ```
+    */
+  get marcamapeo(): Prisma.marcamapeoDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1035,7 +1065,9 @@ export namespace Prisma {
     refunds: 'refunds',
     transfers: 'transfers',
     marca: 'marca',
-    sales: 'sales'
+    sales: 'sales',
+    categoriamapeo: 'categoriamapeo',
+    marcamapeo: 'marcamapeo'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1054,7 +1086,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "addresses" | "billing" | "cards" | "cart_items" | "carts" | "categories" | "changepassword" | "favorites" | "products" | "providers" | "resetpassword" | "reviews" | "users" | "order" | "shipments" | "refunds" | "transfers" | "marca" | "sales"
+      modelProps: "addresses" | "billing" | "cards" | "cart_items" | "carts" | "categories" | "changepassword" | "favorites" | "products" | "providers" | "resetpassword" | "reviews" | "users" | "order" | "shipments" | "refunds" | "transfers" | "marca" | "sales" | "categoriamapeo" | "marcamapeo"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2312,6 +2344,138 @@ export namespace Prisma {
           }
         }
       }
+      categoriamapeo: {
+        payload: Prisma.$categoriamapeoPayload<ExtArgs>
+        fields: Prisma.categoriamapeoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.categoriamapeoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.categoriamapeoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>
+          }
+          findFirst: {
+            args: Prisma.categoriamapeoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.categoriamapeoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>
+          }
+          findMany: {
+            args: Prisma.categoriamapeoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>[]
+          }
+          create: {
+            args: Prisma.categoriamapeoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>
+          }
+          createMany: {
+            args: Prisma.categoriamapeoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.categoriamapeoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>
+          }
+          update: {
+            args: Prisma.categoriamapeoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>
+          }
+          deleteMany: {
+            args: Prisma.categoriamapeoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.categoriamapeoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.categoriamapeoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$categoriamapeoPayload>
+          }
+          aggregate: {
+            args: Prisma.CategoriamapeoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCategoriamapeo>
+          }
+          groupBy: {
+            args: Prisma.categoriamapeoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CategoriamapeoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.categoriamapeoCountArgs<ExtArgs>
+            result: $Utils.Optional<CategoriamapeoCountAggregateOutputType> | number
+          }
+        }
+      }
+      marcamapeo: {
+        payload: Prisma.$marcamapeoPayload<ExtArgs>
+        fields: Prisma.marcamapeoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.marcamapeoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.marcamapeoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>
+          }
+          findFirst: {
+            args: Prisma.marcamapeoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.marcamapeoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>
+          }
+          findMany: {
+            args: Prisma.marcamapeoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>[]
+          }
+          create: {
+            args: Prisma.marcamapeoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>
+          }
+          createMany: {
+            args: Prisma.marcamapeoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.marcamapeoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>
+          }
+          update: {
+            args: Prisma.marcamapeoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>
+          }
+          deleteMany: {
+            args: Prisma.marcamapeoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.marcamapeoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.marcamapeoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$marcamapeoPayload>
+          }
+          aggregate: {
+            args: Prisma.MarcamapeoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarcamapeo>
+          }
+          groupBy: {
+            args: Prisma.marcamapeoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarcamapeoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.marcamapeoCountArgs<ExtArgs>
+            result: $Utils.Optional<MarcamapeoCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2423,6 +2587,8 @@ export namespace Prisma {
     transfers?: transfersOmit
     marca?: marcaOmit
     sales?: salesOmit
+    categoriamapeo?: categoriamapeoOmit
+    marcamapeo?: marcamapeoOmit
   }
 
   /* Types for Logging */
@@ -2565,11 +2731,11 @@ export namespace Prisma {
    */
 
   export type CategoriesCountOutputType = {
-    products: number
+    categoriamapeo: number
   }
 
   export type CategoriesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    products?: boolean | CategoriesCountOutputTypeCountProductsArgs
+    categoriamapeo?: boolean | CategoriesCountOutputTypeCountCategoriamapeoArgs
   }
 
   // Custom InputTypes
@@ -2586,8 +2752,8 @@ export namespace Prisma {
   /**
    * CategoriesCountOutputType without action
    */
-  export type CategoriesCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: productsWhereInput
+  export type CategoriesCountOutputTypeCountCategoriamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: categoriamapeoWhereInput
   }
 
 
@@ -2654,14 +2820,14 @@ export namespace Prisma {
    */
 
   export type ProvidersCountOutputType = {
-    categories: number
-    marca: number
+    categoriamapeo: number
+    marcamapeo: number
     products: number
   }
 
   export type ProvidersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    categories?: boolean | ProvidersCountOutputTypeCountCategoriesArgs
-    marca?: boolean | ProvidersCountOutputTypeCountMarcaArgs
+    categoriamapeo?: boolean | ProvidersCountOutputTypeCountCategoriamapeoArgs
+    marcamapeo?: boolean | ProvidersCountOutputTypeCountMarcamapeoArgs
     products?: boolean | ProvidersCountOutputTypeCountProductsArgs
   }
 
@@ -2679,15 +2845,15 @@ export namespace Prisma {
   /**
    * ProvidersCountOutputType without action
    */
-  export type ProvidersCountOutputTypeCountCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: categoriesWhereInput
+  export type ProvidersCountOutputTypeCountCategoriamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: categoriamapeoWhereInput
   }
 
   /**
    * ProvidersCountOutputType without action
    */
-  export type ProvidersCountOutputTypeCountMarcaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: marcaWhereInput
+  export type ProvidersCountOutputTypeCountMarcamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: marcamapeoWhereInput
   }
 
   /**
@@ -2855,11 +3021,11 @@ export namespace Prisma {
    */
 
   export type MarcaCountOutputType = {
-    products: number
+    marcamapeo: number
   }
 
   export type MarcaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    products?: boolean | MarcaCountOutputTypeCountProductsArgs
+    marcamapeo?: boolean | MarcaCountOutputTypeCountMarcamapeoArgs
   }
 
   // Custom InputTypes
@@ -2876,8 +3042,8 @@ export namespace Prisma {
   /**
    * MarcaCountOutputType without action
    */
-  export type MarcaCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: productsWhereInput
+  export type MarcaCountOutputTypeCountMarcamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: marcamapeoWhereInput
   }
 
 
@@ -8120,60 +8286,50 @@ export namespace Prisma {
 
   export type CategoriesAvgAggregateOutputType = {
     idCategorie: number | null
-    providerId: number | null
   }
 
   export type CategoriesSumAggregateOutputType = {
     idCategorie: bigint | null
-    providerId: bigint | null
   }
 
   export type CategoriesMinAggregateOutputType = {
     idCategorie: bigint | null
     name: string | null
-    providerId: bigint | null
   }
 
   export type CategoriesMaxAggregateOutputType = {
     idCategorie: bigint | null
     name: string | null
-    providerId: bigint | null
   }
 
   export type CategoriesCountAggregateOutputType = {
     idCategorie: number
     name: number
-    providerId: number
     _all: number
   }
 
 
   export type CategoriesAvgAggregateInputType = {
     idCategorie?: true
-    providerId?: true
   }
 
   export type CategoriesSumAggregateInputType = {
     idCategorie?: true
-    providerId?: true
   }
 
   export type CategoriesMinAggregateInputType = {
     idCategorie?: true
     name?: true
-    providerId?: true
   }
 
   export type CategoriesMaxAggregateInputType = {
     idCategorie?: true
     name?: true
-    providerId?: true
   }
 
   export type CategoriesCountAggregateInputType = {
     idCategorie?: true
     name?: true
-    providerId?: true
     _all?: true
   }
 
@@ -8266,7 +8422,6 @@ export namespace Prisma {
   export type CategoriesGroupByOutputType = {
     idCategorie: bigint
     name: string
-    providerId: bigint | null
     _count: CategoriesCountAggregateOutputType | null
     _avg: CategoriesAvgAggregateOutputType | null
     _sum: CategoriesSumAggregateOutputType | null
@@ -8291,9 +8446,7 @@ export namespace Prisma {
   export type categoriesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     idCategorie?: boolean
     name?: boolean
-    providerId?: boolean
-    providers?: boolean | categories$providersArgs<ExtArgs>
-    products?: boolean | categories$productsArgs<ExtArgs>
+    categoriamapeo?: boolean | categories$categoriamapeoArgs<ExtArgs>
     _count?: boolean | CategoriesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["categories"]>
 
@@ -8302,26 +8455,22 @@ export namespace Prisma {
   export type categoriesSelectScalar = {
     idCategorie?: boolean
     name?: boolean
-    providerId?: boolean
   }
 
-  export type categoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idCategorie" | "name" | "providerId", ExtArgs["result"]["categories"]>
+  export type categoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idCategorie" | "name", ExtArgs["result"]["categories"]>
   export type categoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    providers?: boolean | categories$providersArgs<ExtArgs>
-    products?: boolean | categories$productsArgs<ExtArgs>
+    categoriamapeo?: boolean | categories$categoriamapeoArgs<ExtArgs>
     _count?: boolean | CategoriesCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $categoriesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "categories"
     objects: {
-      providers: Prisma.$providersPayload<ExtArgs> | null
-      products: Prisma.$productsPayload<ExtArgs>[]
+      categoriamapeo: Prisma.$categoriamapeoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       idCategorie: bigint
       name: string
-      providerId: bigint | null
     }, ExtArgs["result"]["categories"]>
     composites: {}
   }
@@ -8662,8 +8811,7 @@ export namespace Prisma {
    */
   export interface Prisma__categoriesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    providers<T extends categories$providersArgs<ExtArgs> = {}>(args?: Subset<T, categories$providersArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    products<T extends categories$productsArgs<ExtArgs> = {}>(args?: Subset<T, categories$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    categoriamapeo<T extends categories$categoriamapeoArgs<ExtArgs> = {}>(args?: Subset<T, categories$categoriamapeoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8695,7 +8843,6 @@ export namespace Prisma {
   interface categoriesFieldRefs {
     readonly idCategorie: FieldRef<"categories", 'BigInt'>
     readonly name: FieldRef<"categories", 'String'>
-    readonly providerId: FieldRef<"categories", 'BigInt'>
   }
     
 
@@ -9039,46 +9186,27 @@ export namespace Prisma {
   }
 
   /**
-   * categories.providers
+   * categories.categoriamapeo
    */
-  export type categories$providersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type categories$categoriamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the providers
+     * Select specific fields to fetch from the categoriamapeo
      */
-    select?: providersSelect<ExtArgs> | null
+    select?: categoriamapeoSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the providers
+     * Omit specific fields from the categoriamapeo
      */
-    omit?: providersOmit<ExtArgs> | null
+    omit?: categoriamapeoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: providersInclude<ExtArgs> | null
-    where?: providersWhereInput
-  }
-
-  /**
-   * categories.products
-   */
-  export type categories$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the products
-     */
-    select?: productsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the products
-     */
-    omit?: productsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: productsInclude<ExtArgs> | null
-    where?: productsWhereInput
-    orderBy?: productsOrderByWithRelationInput | productsOrderByWithRelationInput[]
-    cursor?: productsWhereUniqueInput
+    include?: categoriamapeoInclude<ExtArgs> | null
+    where?: categoriamapeoWhereInput
+    orderBy?: categoriamapeoOrderByWithRelationInput | categoriamapeoOrderByWithRelationInput[]
+    cursor?: categoriamapeoWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ProductsScalarFieldEnum | ProductsScalarFieldEnum[]
+    distinct?: CategoriamapeoScalarFieldEnum | CategoriamapeoScalarFieldEnum[]
   }
 
   /**
@@ -11336,8 +11464,6 @@ export namespace Prisma {
     active?: boolean
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
-    categories?: boolean | products$categoriesArgs<ExtArgs>
-    marca?: boolean | products$marcaArgs<ExtArgs>
     providers?: boolean | providersDefaultArgs<ExtArgs>
     reviews?: boolean | products$reviewsArgs<ExtArgs>
     sales?: boolean | products$salesArgs<ExtArgs>
@@ -11369,8 +11495,6 @@ export namespace Prisma {
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cart_items?: boolean | products$cart_itemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
-    categories?: boolean | products$categoriesArgs<ExtArgs>
-    marca?: boolean | products$marcaArgs<ExtArgs>
     providers?: boolean | providersDefaultArgs<ExtArgs>
     reviews?: boolean | products$reviewsArgs<ExtArgs>
     sales?: boolean | products$salesArgs<ExtArgs>
@@ -11382,8 +11506,6 @@ export namespace Prisma {
     objects: {
       cart_items: Prisma.$cart_itemsPayload<ExtArgs>[]
       favorites: Prisma.$favoritesPayload<ExtArgs>[]
-      categories: Prisma.$categoriesPayload<ExtArgs> | null
-      marca: Prisma.$marcaPayload<ExtArgs> | null
       providers: Prisma.$providersPayload<ExtArgs>
       reviews: Prisma.$reviewsPayload<ExtArgs>[]
       sales: Prisma.$salesPayload<ExtArgs>[]
@@ -11747,8 +11869,6 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     cart_items<T extends products$cart_itemsArgs<ExtArgs> = {}>(args?: Subset<T, products$cart_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$cart_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     favorites<T extends products$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, products$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$favoritesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    categories<T extends products$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, products$categoriesArgs<ExtArgs>>): Prisma__categoriesClient<$Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    marca<T extends products$marcaArgs<ExtArgs> = {}>(args?: Subset<T, products$marcaArgs<ExtArgs>>): Prisma__marcaClient<$Result.GetResult<Prisma.$marcaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     providers<T extends providersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, providersDefaultArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reviews<T extends products$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, products$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sales<T extends products$salesArgs<ExtArgs> = {}>(args?: Subset<T, products$salesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$salesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12188,44 +12308,6 @@ export namespace Prisma {
   }
 
   /**
-   * products.categories
-   */
-  export type products$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the categories
-     */
-    select?: categoriesSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the categories
-     */
-    omit?: categoriesOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: categoriesInclude<ExtArgs> | null
-    where?: categoriesWhereInput
-  }
-
-  /**
-   * products.marca
-   */
-  export type products$marcaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the marca
-     */
-    select?: marcaSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the marca
-     */
-    omit?: marcaOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: marcaInclude<ExtArgs> | null
-    where?: marcaWhereInput
-  }
-
-  /**
    * products.reviews
    */
   export type products$reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12490,8 +12572,8 @@ export namespace Prisma {
     contactEmail?: boolean
     phone?: boolean
     address?: boolean
-    categories?: boolean | providers$categoriesArgs<ExtArgs>
-    marca?: boolean | providers$marcaArgs<ExtArgs>
+    categoriamapeo?: boolean | providers$categoriamapeoArgs<ExtArgs>
+    marcamapeo?: boolean | providers$marcamapeoArgs<ExtArgs>
     products?: boolean | providers$productsArgs<ExtArgs>
     _count?: boolean | ProvidersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["providers"]>
@@ -12508,8 +12590,8 @@ export namespace Prisma {
 
   export type providersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProvider" | "companyName" | "contactEmail" | "phone" | "address", ExtArgs["result"]["providers"]>
   export type providersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    categories?: boolean | providers$categoriesArgs<ExtArgs>
-    marca?: boolean | providers$marcaArgs<ExtArgs>
+    categoriamapeo?: boolean | providers$categoriamapeoArgs<ExtArgs>
+    marcamapeo?: boolean | providers$marcamapeoArgs<ExtArgs>
     products?: boolean | providers$productsArgs<ExtArgs>
     _count?: boolean | ProvidersCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -12517,8 +12599,8 @@ export namespace Prisma {
   export type $providersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "providers"
     objects: {
-      categories: Prisma.$categoriesPayload<ExtArgs>[]
-      marca: Prisma.$marcaPayload<ExtArgs>[]
+      categoriamapeo: Prisma.$categoriamapeoPayload<ExtArgs>[]
+      marcamapeo: Prisma.$marcamapeoPayload<ExtArgs>[]
       products: Prisma.$productsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -12867,8 +12949,8 @@ export namespace Prisma {
    */
   export interface Prisma__providersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    categories<T extends providers$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, providers$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    marca<T extends providers$marcaArgs<ExtArgs> = {}>(args?: Subset<T, providers$marcaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$marcaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    categoriamapeo<T extends providers$categoriamapeoArgs<ExtArgs> = {}>(args?: Subset<T, providers$categoriamapeoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    marcamapeo<T extends providers$marcamapeoArgs<ExtArgs> = {}>(args?: Subset<T, providers$marcamapeoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     products<T extends providers$productsArgs<ExtArgs> = {}>(args?: Subset<T, providers$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -13247,51 +13329,51 @@ export namespace Prisma {
   }
 
   /**
-   * providers.categories
+   * providers.categoriamapeo
    */
-  export type providers$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type providers$categoriamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the categories
+     * Select specific fields to fetch from the categoriamapeo
      */
-    select?: categoriesSelect<ExtArgs> | null
+    select?: categoriamapeoSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the categories
+     * Omit specific fields from the categoriamapeo
      */
-    omit?: categoriesOmit<ExtArgs> | null
+    omit?: categoriamapeoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: categoriesInclude<ExtArgs> | null
-    where?: categoriesWhereInput
-    orderBy?: categoriesOrderByWithRelationInput | categoriesOrderByWithRelationInput[]
-    cursor?: categoriesWhereUniqueInput
+    include?: categoriamapeoInclude<ExtArgs> | null
+    where?: categoriamapeoWhereInput
+    orderBy?: categoriamapeoOrderByWithRelationInput | categoriamapeoOrderByWithRelationInput[]
+    cursor?: categoriamapeoWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: CategoriesScalarFieldEnum | CategoriesScalarFieldEnum[]
+    distinct?: CategoriamapeoScalarFieldEnum | CategoriamapeoScalarFieldEnum[]
   }
 
   /**
-   * providers.marca
+   * providers.marcamapeo
    */
-  export type providers$marcaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type providers$marcamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the marca
+     * Select specific fields to fetch from the marcamapeo
      */
-    select?: marcaSelect<ExtArgs> | null
+    select?: marcamapeoSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the marca
+     * Omit specific fields from the marcamapeo
      */
-    omit?: marcaOmit<ExtArgs> | null
+    omit?: marcamapeoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: marcaInclude<ExtArgs> | null
-    where?: marcaWhereInput
-    orderBy?: marcaOrderByWithRelationInput | marcaOrderByWithRelationInput[]
-    cursor?: marcaWhereUniqueInput
+    include?: marcamapeoInclude<ExtArgs> | null
+    where?: marcamapeoWhereInput
+    orderBy?: marcamapeoOrderByWithRelationInput | marcamapeoOrderByWithRelationInput[]
+    cursor?: marcamapeoWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: MarcaScalarFieldEnum | MarcaScalarFieldEnum[]
+    distinct?: MarcamapeoScalarFieldEnum | MarcamapeoScalarFieldEnum[]
   }
 
   /**
@@ -20788,66 +20870,56 @@ export namespace Prisma {
 
   export type MarcaAvgAggregateOutputType = {
     idMarca: number | null
-    providerId: number | null
   }
 
   export type MarcaSumAggregateOutputType = {
     idMarca: bigint | null
-    providerId: bigint | null
   }
 
   export type MarcaMinAggregateOutputType = {
     idMarca: bigint | null
     name: string | null
     description: string | null
-    providerId: bigint | null
   }
 
   export type MarcaMaxAggregateOutputType = {
     idMarca: bigint | null
     name: string | null
     description: string | null
-    providerId: bigint | null
   }
 
   export type MarcaCountAggregateOutputType = {
     idMarca: number
     name: number
     description: number
-    providerId: number
     _all: number
   }
 
 
   export type MarcaAvgAggregateInputType = {
     idMarca?: true
-    providerId?: true
   }
 
   export type MarcaSumAggregateInputType = {
     idMarca?: true
-    providerId?: true
   }
 
   export type MarcaMinAggregateInputType = {
     idMarca?: true
     name?: true
     description?: true
-    providerId?: true
   }
 
   export type MarcaMaxAggregateInputType = {
     idMarca?: true
     name?: true
     description?: true
-    providerId?: true
   }
 
   export type MarcaCountAggregateInputType = {
     idMarca?: true
     name?: true
     description?: true
-    providerId?: true
     _all?: true
   }
 
@@ -20941,7 +21013,6 @@ export namespace Prisma {
     idMarca: bigint
     name: string | null
     description: string | null
-    providerId: bigint | null
     _count: MarcaCountAggregateOutputType | null
     _avg: MarcaAvgAggregateOutputType | null
     _sum: MarcaSumAggregateOutputType | null
@@ -20967,9 +21038,7 @@ export namespace Prisma {
     idMarca?: boolean
     name?: boolean
     description?: boolean
-    providerId?: boolean
-    providers?: boolean | marca$providersArgs<ExtArgs>
-    products?: boolean | marca$productsArgs<ExtArgs>
+    marcamapeo?: boolean | marca$marcamapeoArgs<ExtArgs>
     _count?: boolean | MarcaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["marca"]>
 
@@ -20979,27 +21048,23 @@ export namespace Prisma {
     idMarca?: boolean
     name?: boolean
     description?: boolean
-    providerId?: boolean
   }
 
-  export type marcaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idMarca" | "name" | "description" | "providerId", ExtArgs["result"]["marca"]>
+  export type marcaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idMarca" | "name" | "description", ExtArgs["result"]["marca"]>
   export type marcaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    providers?: boolean | marca$providersArgs<ExtArgs>
-    products?: boolean | marca$productsArgs<ExtArgs>
+    marcamapeo?: boolean | marca$marcamapeoArgs<ExtArgs>
     _count?: boolean | MarcaCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $marcaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "marca"
     objects: {
-      providers: Prisma.$providersPayload<ExtArgs> | null
-      products: Prisma.$productsPayload<ExtArgs>[]
+      marcamapeo: Prisma.$marcamapeoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       idMarca: bigint
       name: string | null
       description: string | null
-      providerId: bigint | null
     }, ExtArgs["result"]["marca"]>
     composites: {}
   }
@@ -21340,8 +21405,7 @@ export namespace Prisma {
    */
   export interface Prisma__marcaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    providers<T extends marca$providersArgs<ExtArgs> = {}>(args?: Subset<T, marca$providersArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    products<T extends marca$productsArgs<ExtArgs> = {}>(args?: Subset<T, marca$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$productsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    marcamapeo<T extends marca$marcamapeoArgs<ExtArgs> = {}>(args?: Subset<T, marca$marcamapeoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21374,7 +21438,6 @@ export namespace Prisma {
     readonly idMarca: FieldRef<"marca", 'BigInt'>
     readonly name: FieldRef<"marca", 'String'>
     readonly description: FieldRef<"marca", 'String'>
-    readonly providerId: FieldRef<"marca", 'BigInt'>
   }
     
 
@@ -21718,46 +21781,27 @@ export namespace Prisma {
   }
 
   /**
-   * marca.providers
+   * marca.marcamapeo
    */
-  export type marca$providersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type marca$marcamapeoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the providers
+     * Select specific fields to fetch from the marcamapeo
      */
-    select?: providersSelect<ExtArgs> | null
+    select?: marcamapeoSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the providers
+     * Omit specific fields from the marcamapeo
      */
-    omit?: providersOmit<ExtArgs> | null
+    omit?: marcamapeoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: providersInclude<ExtArgs> | null
-    where?: providersWhereInput
-  }
-
-  /**
-   * marca.products
-   */
-  export type marca$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the products
-     */
-    select?: productsSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the products
-     */
-    omit?: productsOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: productsInclude<ExtArgs> | null
-    where?: productsWhereInput
-    orderBy?: productsOrderByWithRelationInput | productsOrderByWithRelationInput[]
-    cursor?: productsWhereUniqueInput
+    include?: marcamapeoInclude<ExtArgs> | null
+    where?: marcamapeoWhereInput
+    orderBy?: marcamapeoOrderByWithRelationInput | marcamapeoOrderByWithRelationInput[]
+    cursor?: marcamapeoWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ProductsScalarFieldEnum | ProductsScalarFieldEnum[]
+    distinct?: MarcamapeoScalarFieldEnum | MarcamapeoScalarFieldEnum[]
   }
 
   /**
@@ -22804,6 +22848,1994 @@ export namespace Prisma {
 
 
   /**
+   * Model categoriamapeo
+   */
+
+  export type AggregateCategoriamapeo = {
+    _count: CategoriamapeoCountAggregateOutputType | null
+    _avg: CategoriamapeoAvgAggregateOutputType | null
+    _sum: CategoriamapeoSumAggregateOutputType | null
+    _min: CategoriamapeoMinAggregateOutputType | null
+    _max: CategoriamapeoMaxAggregateOutputType | null
+  }
+
+  export type CategoriamapeoAvgAggregateOutputType = {
+    idCategoriaMapeo: number | null
+    providerId: number | null
+    categoriaLocalId: number | null
+  }
+
+  export type CategoriamapeoSumAggregateOutputType = {
+    idCategoriaMapeo: bigint | null
+    providerId: bigint | null
+    categoriaLocalId: bigint | null
+  }
+
+  export type CategoriamapeoMinAggregateOutputType = {
+    idCategoriaMapeo: bigint | null
+    nameExt: string | null
+    providerId: bigint | null
+    categoriaLocalId: bigint | null
+    createdAt: Date | null
+  }
+
+  export type CategoriamapeoMaxAggregateOutputType = {
+    idCategoriaMapeo: bigint | null
+    nameExt: string | null
+    providerId: bigint | null
+    categoriaLocalId: bigint | null
+    createdAt: Date | null
+  }
+
+  export type CategoriamapeoCountAggregateOutputType = {
+    idCategoriaMapeo: number
+    nameExt: number
+    providerId: number
+    categoriaLocalId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CategoriamapeoAvgAggregateInputType = {
+    idCategoriaMapeo?: true
+    providerId?: true
+    categoriaLocalId?: true
+  }
+
+  export type CategoriamapeoSumAggregateInputType = {
+    idCategoriaMapeo?: true
+    providerId?: true
+    categoriaLocalId?: true
+  }
+
+  export type CategoriamapeoMinAggregateInputType = {
+    idCategoriaMapeo?: true
+    nameExt?: true
+    providerId?: true
+    categoriaLocalId?: true
+    createdAt?: true
+  }
+
+  export type CategoriamapeoMaxAggregateInputType = {
+    idCategoriaMapeo?: true
+    nameExt?: true
+    providerId?: true
+    categoriaLocalId?: true
+    createdAt?: true
+  }
+
+  export type CategoriamapeoCountAggregateInputType = {
+    idCategoriaMapeo?: true
+    nameExt?: true
+    providerId?: true
+    categoriaLocalId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CategoriamapeoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which categoriamapeo to aggregate.
+     */
+    where?: categoriamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of categoriamapeos to fetch.
+     */
+    orderBy?: categoriamapeoOrderByWithRelationInput | categoriamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: categoriamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` categoriamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` categoriamapeos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned categoriamapeos
+    **/
+    _count?: true | CategoriamapeoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CategoriamapeoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CategoriamapeoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CategoriamapeoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CategoriamapeoMaxAggregateInputType
+  }
+
+  export type GetCategoriamapeoAggregateType<T extends CategoriamapeoAggregateArgs> = {
+        [P in keyof T & keyof AggregateCategoriamapeo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCategoriamapeo[P]>
+      : GetScalarType<T[P], AggregateCategoriamapeo[P]>
+  }
+
+
+
+
+  export type categoriamapeoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: categoriamapeoWhereInput
+    orderBy?: categoriamapeoOrderByWithAggregationInput | categoriamapeoOrderByWithAggregationInput[]
+    by: CategoriamapeoScalarFieldEnum[] | CategoriamapeoScalarFieldEnum
+    having?: categoriamapeoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CategoriamapeoCountAggregateInputType | true
+    _avg?: CategoriamapeoAvgAggregateInputType
+    _sum?: CategoriamapeoSumAggregateInputType
+    _min?: CategoriamapeoMinAggregateInputType
+    _max?: CategoriamapeoMaxAggregateInputType
+  }
+
+  export type CategoriamapeoGroupByOutputType = {
+    idCategoriaMapeo: bigint
+    nameExt: string
+    providerId: bigint | null
+    categoriaLocalId: bigint | null
+    createdAt: Date | null
+    _count: CategoriamapeoCountAggregateOutputType | null
+    _avg: CategoriamapeoAvgAggregateOutputType | null
+    _sum: CategoriamapeoSumAggregateOutputType | null
+    _min: CategoriamapeoMinAggregateOutputType | null
+    _max: CategoriamapeoMaxAggregateOutputType | null
+  }
+
+  type GetCategoriamapeoGroupByPayload<T extends categoriamapeoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CategoriamapeoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CategoriamapeoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CategoriamapeoGroupByOutputType[P]>
+            : GetScalarType<T[P], CategoriamapeoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type categoriamapeoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idCategoriaMapeo?: boolean
+    nameExt?: boolean
+    providerId?: boolean
+    categoriaLocalId?: boolean
+    createdAt?: boolean
+    categories?: boolean | categoriamapeo$categoriesArgs<ExtArgs>
+    providers?: boolean | categoriamapeo$providersArgs<ExtArgs>
+  }, ExtArgs["result"]["categoriamapeo"]>
+
+
+
+  export type categoriamapeoSelectScalar = {
+    idCategoriaMapeo?: boolean
+    nameExt?: boolean
+    providerId?: boolean
+    categoriaLocalId?: boolean
+    createdAt?: boolean
+  }
+
+  export type categoriamapeoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idCategoriaMapeo" | "nameExt" | "providerId" | "categoriaLocalId" | "createdAt", ExtArgs["result"]["categoriamapeo"]>
+  export type categoriamapeoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    categories?: boolean | categoriamapeo$categoriesArgs<ExtArgs>
+    providers?: boolean | categoriamapeo$providersArgs<ExtArgs>
+  }
+
+  export type $categoriamapeoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "categoriamapeo"
+    objects: {
+      categories: Prisma.$categoriesPayload<ExtArgs> | null
+      providers: Prisma.$providersPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idCategoriaMapeo: bigint
+      nameExt: string
+      providerId: bigint | null
+      categoriaLocalId: bigint | null
+      createdAt: Date | null
+    }, ExtArgs["result"]["categoriamapeo"]>
+    composites: {}
+  }
+
+  type categoriamapeoGetPayload<S extends boolean | null | undefined | categoriamapeoDefaultArgs> = $Result.GetResult<Prisma.$categoriamapeoPayload, S>
+
+  type categoriamapeoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<categoriamapeoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CategoriamapeoCountAggregateInputType | true
+    }
+
+  export interface categoriamapeoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['categoriamapeo'], meta: { name: 'categoriamapeo' } }
+    /**
+     * Find zero or one Categoriamapeo that matches the filter.
+     * @param {categoriamapeoFindUniqueArgs} args - Arguments to find a Categoriamapeo
+     * @example
+     * // Get one Categoriamapeo
+     * const categoriamapeo = await prisma.categoriamapeo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends categoriamapeoFindUniqueArgs>(args: SelectSubset<T, categoriamapeoFindUniqueArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Categoriamapeo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {categoriamapeoFindUniqueOrThrowArgs} args - Arguments to find a Categoriamapeo
+     * @example
+     * // Get one Categoriamapeo
+     * const categoriamapeo = await prisma.categoriamapeo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends categoriamapeoFindUniqueOrThrowArgs>(args: SelectSubset<T, categoriamapeoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Categoriamapeo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {categoriamapeoFindFirstArgs} args - Arguments to find a Categoriamapeo
+     * @example
+     * // Get one Categoriamapeo
+     * const categoriamapeo = await prisma.categoriamapeo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends categoriamapeoFindFirstArgs>(args?: SelectSubset<T, categoriamapeoFindFirstArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Categoriamapeo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {categoriamapeoFindFirstOrThrowArgs} args - Arguments to find a Categoriamapeo
+     * @example
+     * // Get one Categoriamapeo
+     * const categoriamapeo = await prisma.categoriamapeo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends categoriamapeoFindFirstOrThrowArgs>(args?: SelectSubset<T, categoriamapeoFindFirstOrThrowArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Categoriamapeos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {categoriamapeoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Categoriamapeos
+     * const categoriamapeos = await prisma.categoriamapeo.findMany()
+     * 
+     * // Get first 10 Categoriamapeos
+     * const categoriamapeos = await prisma.categoriamapeo.findMany({ take: 10 })
+     * 
+     * // Only select the `idCategoriaMapeo`
+     * const categoriamapeoWithIdCategoriaMapeoOnly = await prisma.categoriamapeo.findMany({ select: { idCategoriaMapeo: true } })
+     * 
+     */
+    findMany<T extends categoriamapeoFindManyArgs>(args?: SelectSubset<T, categoriamapeoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Categoriamapeo.
+     * @param {categoriamapeoCreateArgs} args - Arguments to create a Categoriamapeo.
+     * @example
+     * // Create one Categoriamapeo
+     * const Categoriamapeo = await prisma.categoriamapeo.create({
+     *   data: {
+     *     // ... data to create a Categoriamapeo
+     *   }
+     * })
+     * 
+     */
+    create<T extends categoriamapeoCreateArgs>(args: SelectSubset<T, categoriamapeoCreateArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Categoriamapeos.
+     * @param {categoriamapeoCreateManyArgs} args - Arguments to create many Categoriamapeos.
+     * @example
+     * // Create many Categoriamapeos
+     * const categoriamapeo = await prisma.categoriamapeo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends categoriamapeoCreateManyArgs>(args?: SelectSubset<T, categoriamapeoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Categoriamapeo.
+     * @param {categoriamapeoDeleteArgs} args - Arguments to delete one Categoriamapeo.
+     * @example
+     * // Delete one Categoriamapeo
+     * const Categoriamapeo = await prisma.categoriamapeo.delete({
+     *   where: {
+     *     // ... filter to delete one Categoriamapeo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends categoriamapeoDeleteArgs>(args: SelectSubset<T, categoriamapeoDeleteArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Categoriamapeo.
+     * @param {categoriamapeoUpdateArgs} args - Arguments to update one Categoriamapeo.
+     * @example
+     * // Update one Categoriamapeo
+     * const categoriamapeo = await prisma.categoriamapeo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends categoriamapeoUpdateArgs>(args: SelectSubset<T, categoriamapeoUpdateArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Categoriamapeos.
+     * @param {categoriamapeoDeleteManyArgs} args - Arguments to filter Categoriamapeos to delete.
+     * @example
+     * // Delete a few Categoriamapeos
+     * const { count } = await prisma.categoriamapeo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends categoriamapeoDeleteManyArgs>(args?: SelectSubset<T, categoriamapeoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Categoriamapeos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {categoriamapeoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Categoriamapeos
+     * const categoriamapeo = await prisma.categoriamapeo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends categoriamapeoUpdateManyArgs>(args: SelectSubset<T, categoriamapeoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Categoriamapeo.
+     * @param {categoriamapeoUpsertArgs} args - Arguments to update or create a Categoriamapeo.
+     * @example
+     * // Update or create a Categoriamapeo
+     * const categoriamapeo = await prisma.categoriamapeo.upsert({
+     *   create: {
+     *     // ... data to create a Categoriamapeo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Categoriamapeo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends categoriamapeoUpsertArgs>(args: SelectSubset<T, categoriamapeoUpsertArgs<ExtArgs>>): Prisma__categoriamapeoClient<$Result.GetResult<Prisma.$categoriamapeoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Categoriamapeos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {categoriamapeoCountArgs} args - Arguments to filter Categoriamapeos to count.
+     * @example
+     * // Count the number of Categoriamapeos
+     * const count = await prisma.categoriamapeo.count({
+     *   where: {
+     *     // ... the filter for the Categoriamapeos we want to count
+     *   }
+     * })
+    **/
+    count<T extends categoriamapeoCountArgs>(
+      args?: Subset<T, categoriamapeoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CategoriamapeoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Categoriamapeo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriamapeoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CategoriamapeoAggregateArgs>(args: Subset<T, CategoriamapeoAggregateArgs>): Prisma.PrismaPromise<GetCategoriamapeoAggregateType<T>>
+
+    /**
+     * Group by Categoriamapeo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {categoriamapeoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends categoriamapeoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: categoriamapeoGroupByArgs['orderBy'] }
+        : { orderBy?: categoriamapeoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, categoriamapeoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCategoriamapeoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the categoriamapeo model
+   */
+  readonly fields: categoriamapeoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for categoriamapeo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__categoriamapeoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    categories<T extends categoriamapeo$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, categoriamapeo$categoriesArgs<ExtArgs>>): Prisma__categoriesClient<$Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    providers<T extends categoriamapeo$providersArgs<ExtArgs> = {}>(args?: Subset<T, categoriamapeo$providersArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the categoriamapeo model
+   */
+  interface categoriamapeoFieldRefs {
+    readonly idCategoriaMapeo: FieldRef<"categoriamapeo", 'BigInt'>
+    readonly nameExt: FieldRef<"categoriamapeo", 'String'>
+    readonly providerId: FieldRef<"categoriamapeo", 'BigInt'>
+    readonly categoriaLocalId: FieldRef<"categoriamapeo", 'BigInt'>
+    readonly createdAt: FieldRef<"categoriamapeo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * categoriamapeo findUnique
+   */
+  export type categoriamapeoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which categoriamapeo to fetch.
+     */
+    where: categoriamapeoWhereUniqueInput
+  }
+
+  /**
+   * categoriamapeo findUniqueOrThrow
+   */
+  export type categoriamapeoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which categoriamapeo to fetch.
+     */
+    where: categoriamapeoWhereUniqueInput
+  }
+
+  /**
+   * categoriamapeo findFirst
+   */
+  export type categoriamapeoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which categoriamapeo to fetch.
+     */
+    where?: categoriamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of categoriamapeos to fetch.
+     */
+    orderBy?: categoriamapeoOrderByWithRelationInput | categoriamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for categoriamapeos.
+     */
+    cursor?: categoriamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` categoriamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` categoriamapeos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of categoriamapeos.
+     */
+    distinct?: CategoriamapeoScalarFieldEnum | CategoriamapeoScalarFieldEnum[]
+  }
+
+  /**
+   * categoriamapeo findFirstOrThrow
+   */
+  export type categoriamapeoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which categoriamapeo to fetch.
+     */
+    where?: categoriamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of categoriamapeos to fetch.
+     */
+    orderBy?: categoriamapeoOrderByWithRelationInput | categoriamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for categoriamapeos.
+     */
+    cursor?: categoriamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` categoriamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` categoriamapeos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of categoriamapeos.
+     */
+    distinct?: CategoriamapeoScalarFieldEnum | CategoriamapeoScalarFieldEnum[]
+  }
+
+  /**
+   * categoriamapeo findMany
+   */
+  export type categoriamapeoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which categoriamapeos to fetch.
+     */
+    where?: categoriamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of categoriamapeos to fetch.
+     */
+    orderBy?: categoriamapeoOrderByWithRelationInput | categoriamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing categoriamapeos.
+     */
+    cursor?: categoriamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` categoriamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` categoriamapeos.
+     */
+    skip?: number
+    distinct?: CategoriamapeoScalarFieldEnum | CategoriamapeoScalarFieldEnum[]
+  }
+
+  /**
+   * categoriamapeo create
+   */
+  export type categoriamapeoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a categoriamapeo.
+     */
+    data: XOR<categoriamapeoCreateInput, categoriamapeoUncheckedCreateInput>
+  }
+
+  /**
+   * categoriamapeo createMany
+   */
+  export type categoriamapeoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many categoriamapeos.
+     */
+    data: categoriamapeoCreateManyInput | categoriamapeoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * categoriamapeo update
+   */
+  export type categoriamapeoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a categoriamapeo.
+     */
+    data: XOR<categoriamapeoUpdateInput, categoriamapeoUncheckedUpdateInput>
+    /**
+     * Choose, which categoriamapeo to update.
+     */
+    where: categoriamapeoWhereUniqueInput
+  }
+
+  /**
+   * categoriamapeo updateMany
+   */
+  export type categoriamapeoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update categoriamapeos.
+     */
+    data: XOR<categoriamapeoUpdateManyMutationInput, categoriamapeoUncheckedUpdateManyInput>
+    /**
+     * Filter which categoriamapeos to update
+     */
+    where?: categoriamapeoWhereInput
+    /**
+     * Limit how many categoriamapeos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * categoriamapeo upsert
+   */
+  export type categoriamapeoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the categoriamapeo to update in case it exists.
+     */
+    where: categoriamapeoWhereUniqueInput
+    /**
+     * In case the categoriamapeo found by the `where` argument doesn't exist, create a new categoriamapeo with this data.
+     */
+    create: XOR<categoriamapeoCreateInput, categoriamapeoUncheckedCreateInput>
+    /**
+     * In case the categoriamapeo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<categoriamapeoUpdateInput, categoriamapeoUncheckedUpdateInput>
+  }
+
+  /**
+   * categoriamapeo delete
+   */
+  export type categoriamapeoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+    /**
+     * Filter which categoriamapeo to delete.
+     */
+    where: categoriamapeoWhereUniqueInput
+  }
+
+  /**
+   * categoriamapeo deleteMany
+   */
+  export type categoriamapeoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which categoriamapeos to delete
+     */
+    where?: categoriamapeoWhereInput
+    /**
+     * Limit how many categoriamapeos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * categoriamapeo.categories
+   */
+  export type categoriamapeo$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categories
+     */
+    select?: categoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categories
+     */
+    omit?: categoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriesInclude<ExtArgs> | null
+    where?: categoriesWhereInput
+  }
+
+  /**
+   * categoriamapeo.providers
+   */
+  export type categoriamapeo$providersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the providers
+     */
+    select?: providersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the providers
+     */
+    omit?: providersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: providersInclude<ExtArgs> | null
+    where?: providersWhereInput
+  }
+
+  /**
+   * categoriamapeo without action
+   */
+  export type categoriamapeoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the categoriamapeo
+     */
+    select?: categoriamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the categoriamapeo
+     */
+    omit?: categoriamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: categoriamapeoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model marcamapeo
+   */
+
+  export type AggregateMarcamapeo = {
+    _count: MarcamapeoCountAggregateOutputType | null
+    _avg: MarcamapeoAvgAggregateOutputType | null
+    _sum: MarcamapeoSumAggregateOutputType | null
+    _min: MarcamapeoMinAggregateOutputType | null
+    _max: MarcamapeoMaxAggregateOutputType | null
+  }
+
+  export type MarcamapeoAvgAggregateOutputType = {
+    idMarcaMapeo: number | null
+    providerId: number | null
+    marcaLocalId: number | null
+  }
+
+  export type MarcamapeoSumAggregateOutputType = {
+    idMarcaMapeo: bigint | null
+    providerId: bigint | null
+    marcaLocalId: bigint | null
+  }
+
+  export type MarcamapeoMinAggregateOutputType = {
+    idMarcaMapeo: bigint | null
+    nameExt: string | null
+    providerId: bigint | null
+    marcaLocalId: bigint | null
+    createdAt: Date | null
+  }
+
+  export type MarcamapeoMaxAggregateOutputType = {
+    idMarcaMapeo: bigint | null
+    nameExt: string | null
+    providerId: bigint | null
+    marcaLocalId: bigint | null
+    createdAt: Date | null
+  }
+
+  export type MarcamapeoCountAggregateOutputType = {
+    idMarcaMapeo: number
+    nameExt: number
+    providerId: number
+    marcaLocalId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MarcamapeoAvgAggregateInputType = {
+    idMarcaMapeo?: true
+    providerId?: true
+    marcaLocalId?: true
+  }
+
+  export type MarcamapeoSumAggregateInputType = {
+    idMarcaMapeo?: true
+    providerId?: true
+    marcaLocalId?: true
+  }
+
+  export type MarcamapeoMinAggregateInputType = {
+    idMarcaMapeo?: true
+    nameExt?: true
+    providerId?: true
+    marcaLocalId?: true
+    createdAt?: true
+  }
+
+  export type MarcamapeoMaxAggregateInputType = {
+    idMarcaMapeo?: true
+    nameExt?: true
+    providerId?: true
+    marcaLocalId?: true
+    createdAt?: true
+  }
+
+  export type MarcamapeoCountAggregateInputType = {
+    idMarcaMapeo?: true
+    nameExt?: true
+    providerId?: true
+    marcaLocalId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MarcamapeoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which marcamapeo to aggregate.
+     */
+    where?: marcamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of marcamapeos to fetch.
+     */
+    orderBy?: marcamapeoOrderByWithRelationInput | marcamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: marcamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` marcamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` marcamapeos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned marcamapeos
+    **/
+    _count?: true | MarcamapeoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarcamapeoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarcamapeoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarcamapeoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarcamapeoMaxAggregateInputType
+  }
+
+  export type GetMarcamapeoAggregateType<T extends MarcamapeoAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarcamapeo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarcamapeo[P]>
+      : GetScalarType<T[P], AggregateMarcamapeo[P]>
+  }
+
+
+
+
+  export type marcamapeoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: marcamapeoWhereInput
+    orderBy?: marcamapeoOrderByWithAggregationInput | marcamapeoOrderByWithAggregationInput[]
+    by: MarcamapeoScalarFieldEnum[] | MarcamapeoScalarFieldEnum
+    having?: marcamapeoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarcamapeoCountAggregateInputType | true
+    _avg?: MarcamapeoAvgAggregateInputType
+    _sum?: MarcamapeoSumAggregateInputType
+    _min?: MarcamapeoMinAggregateInputType
+    _max?: MarcamapeoMaxAggregateInputType
+  }
+
+  export type MarcamapeoGroupByOutputType = {
+    idMarcaMapeo: bigint
+    nameExt: string
+    providerId: bigint
+    marcaLocalId: bigint
+    createdAt: Date
+    _count: MarcamapeoCountAggregateOutputType | null
+    _avg: MarcamapeoAvgAggregateOutputType | null
+    _sum: MarcamapeoSumAggregateOutputType | null
+    _min: MarcamapeoMinAggregateOutputType | null
+    _max: MarcamapeoMaxAggregateOutputType | null
+  }
+
+  type GetMarcamapeoGroupByPayload<T extends marcamapeoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarcamapeoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarcamapeoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarcamapeoGroupByOutputType[P]>
+            : GetScalarType<T[P], MarcamapeoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type marcamapeoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idMarcaMapeo?: boolean
+    nameExt?: boolean
+    providerId?: boolean
+    marcaLocalId?: boolean
+    createdAt?: boolean
+    marca?: boolean | marcaDefaultArgs<ExtArgs>
+    providers?: boolean | providersDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marcamapeo"]>
+
+
+
+  export type marcamapeoSelectScalar = {
+    idMarcaMapeo?: boolean
+    nameExt?: boolean
+    providerId?: boolean
+    marcaLocalId?: boolean
+    createdAt?: boolean
+  }
+
+  export type marcamapeoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idMarcaMapeo" | "nameExt" | "providerId" | "marcaLocalId" | "createdAt", ExtArgs["result"]["marcamapeo"]>
+  export type marcamapeoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    marca?: boolean | marcaDefaultArgs<ExtArgs>
+    providers?: boolean | providersDefaultArgs<ExtArgs>
+  }
+
+  export type $marcamapeoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "marcamapeo"
+    objects: {
+      marca: Prisma.$marcaPayload<ExtArgs>
+      providers: Prisma.$providersPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idMarcaMapeo: bigint
+      nameExt: string
+      providerId: bigint
+      marcaLocalId: bigint
+      createdAt: Date
+    }, ExtArgs["result"]["marcamapeo"]>
+    composites: {}
+  }
+
+  type marcamapeoGetPayload<S extends boolean | null | undefined | marcamapeoDefaultArgs> = $Result.GetResult<Prisma.$marcamapeoPayload, S>
+
+  type marcamapeoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<marcamapeoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MarcamapeoCountAggregateInputType | true
+    }
+
+  export interface marcamapeoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['marcamapeo'], meta: { name: 'marcamapeo' } }
+    /**
+     * Find zero or one Marcamapeo that matches the filter.
+     * @param {marcamapeoFindUniqueArgs} args - Arguments to find a Marcamapeo
+     * @example
+     * // Get one Marcamapeo
+     * const marcamapeo = await prisma.marcamapeo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends marcamapeoFindUniqueArgs>(args: SelectSubset<T, marcamapeoFindUniqueArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Marcamapeo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {marcamapeoFindUniqueOrThrowArgs} args - Arguments to find a Marcamapeo
+     * @example
+     * // Get one Marcamapeo
+     * const marcamapeo = await prisma.marcamapeo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends marcamapeoFindUniqueOrThrowArgs>(args: SelectSubset<T, marcamapeoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Marcamapeo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {marcamapeoFindFirstArgs} args - Arguments to find a Marcamapeo
+     * @example
+     * // Get one Marcamapeo
+     * const marcamapeo = await prisma.marcamapeo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends marcamapeoFindFirstArgs>(args?: SelectSubset<T, marcamapeoFindFirstArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Marcamapeo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {marcamapeoFindFirstOrThrowArgs} args - Arguments to find a Marcamapeo
+     * @example
+     * // Get one Marcamapeo
+     * const marcamapeo = await prisma.marcamapeo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends marcamapeoFindFirstOrThrowArgs>(args?: SelectSubset<T, marcamapeoFindFirstOrThrowArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Marcamapeos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {marcamapeoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Marcamapeos
+     * const marcamapeos = await prisma.marcamapeo.findMany()
+     * 
+     * // Get first 10 Marcamapeos
+     * const marcamapeos = await prisma.marcamapeo.findMany({ take: 10 })
+     * 
+     * // Only select the `idMarcaMapeo`
+     * const marcamapeoWithIdMarcaMapeoOnly = await prisma.marcamapeo.findMany({ select: { idMarcaMapeo: true } })
+     * 
+     */
+    findMany<T extends marcamapeoFindManyArgs>(args?: SelectSubset<T, marcamapeoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Marcamapeo.
+     * @param {marcamapeoCreateArgs} args - Arguments to create a Marcamapeo.
+     * @example
+     * // Create one Marcamapeo
+     * const Marcamapeo = await prisma.marcamapeo.create({
+     *   data: {
+     *     // ... data to create a Marcamapeo
+     *   }
+     * })
+     * 
+     */
+    create<T extends marcamapeoCreateArgs>(args: SelectSubset<T, marcamapeoCreateArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Marcamapeos.
+     * @param {marcamapeoCreateManyArgs} args - Arguments to create many Marcamapeos.
+     * @example
+     * // Create many Marcamapeos
+     * const marcamapeo = await prisma.marcamapeo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends marcamapeoCreateManyArgs>(args?: SelectSubset<T, marcamapeoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Marcamapeo.
+     * @param {marcamapeoDeleteArgs} args - Arguments to delete one Marcamapeo.
+     * @example
+     * // Delete one Marcamapeo
+     * const Marcamapeo = await prisma.marcamapeo.delete({
+     *   where: {
+     *     // ... filter to delete one Marcamapeo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends marcamapeoDeleteArgs>(args: SelectSubset<T, marcamapeoDeleteArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Marcamapeo.
+     * @param {marcamapeoUpdateArgs} args - Arguments to update one Marcamapeo.
+     * @example
+     * // Update one Marcamapeo
+     * const marcamapeo = await prisma.marcamapeo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends marcamapeoUpdateArgs>(args: SelectSubset<T, marcamapeoUpdateArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Marcamapeos.
+     * @param {marcamapeoDeleteManyArgs} args - Arguments to filter Marcamapeos to delete.
+     * @example
+     * // Delete a few Marcamapeos
+     * const { count } = await prisma.marcamapeo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends marcamapeoDeleteManyArgs>(args?: SelectSubset<T, marcamapeoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Marcamapeos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {marcamapeoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Marcamapeos
+     * const marcamapeo = await prisma.marcamapeo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends marcamapeoUpdateManyArgs>(args: SelectSubset<T, marcamapeoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Marcamapeo.
+     * @param {marcamapeoUpsertArgs} args - Arguments to update or create a Marcamapeo.
+     * @example
+     * // Update or create a Marcamapeo
+     * const marcamapeo = await prisma.marcamapeo.upsert({
+     *   create: {
+     *     // ... data to create a Marcamapeo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Marcamapeo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends marcamapeoUpsertArgs>(args: SelectSubset<T, marcamapeoUpsertArgs<ExtArgs>>): Prisma__marcamapeoClient<$Result.GetResult<Prisma.$marcamapeoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Marcamapeos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {marcamapeoCountArgs} args - Arguments to filter Marcamapeos to count.
+     * @example
+     * // Count the number of Marcamapeos
+     * const count = await prisma.marcamapeo.count({
+     *   where: {
+     *     // ... the filter for the Marcamapeos we want to count
+     *   }
+     * })
+    **/
+    count<T extends marcamapeoCountArgs>(
+      args?: Subset<T, marcamapeoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarcamapeoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Marcamapeo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarcamapeoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarcamapeoAggregateArgs>(args: Subset<T, MarcamapeoAggregateArgs>): Prisma.PrismaPromise<GetMarcamapeoAggregateType<T>>
+
+    /**
+     * Group by Marcamapeo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {marcamapeoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends marcamapeoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: marcamapeoGroupByArgs['orderBy'] }
+        : { orderBy?: marcamapeoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, marcamapeoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarcamapeoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the marcamapeo model
+   */
+  readonly fields: marcamapeoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for marcamapeo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__marcamapeoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    marca<T extends marcaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, marcaDefaultArgs<ExtArgs>>): Prisma__marcaClient<$Result.GetResult<Prisma.$marcaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    providers<T extends providersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, providersDefaultArgs<ExtArgs>>): Prisma__providersClient<$Result.GetResult<Prisma.$providersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the marcamapeo model
+   */
+  interface marcamapeoFieldRefs {
+    readonly idMarcaMapeo: FieldRef<"marcamapeo", 'BigInt'>
+    readonly nameExt: FieldRef<"marcamapeo", 'String'>
+    readonly providerId: FieldRef<"marcamapeo", 'BigInt'>
+    readonly marcaLocalId: FieldRef<"marcamapeo", 'BigInt'>
+    readonly createdAt: FieldRef<"marcamapeo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * marcamapeo findUnique
+   */
+  export type marcamapeoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which marcamapeo to fetch.
+     */
+    where: marcamapeoWhereUniqueInput
+  }
+
+  /**
+   * marcamapeo findUniqueOrThrow
+   */
+  export type marcamapeoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which marcamapeo to fetch.
+     */
+    where: marcamapeoWhereUniqueInput
+  }
+
+  /**
+   * marcamapeo findFirst
+   */
+  export type marcamapeoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which marcamapeo to fetch.
+     */
+    where?: marcamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of marcamapeos to fetch.
+     */
+    orderBy?: marcamapeoOrderByWithRelationInput | marcamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for marcamapeos.
+     */
+    cursor?: marcamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` marcamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` marcamapeos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of marcamapeos.
+     */
+    distinct?: MarcamapeoScalarFieldEnum | MarcamapeoScalarFieldEnum[]
+  }
+
+  /**
+   * marcamapeo findFirstOrThrow
+   */
+  export type marcamapeoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which marcamapeo to fetch.
+     */
+    where?: marcamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of marcamapeos to fetch.
+     */
+    orderBy?: marcamapeoOrderByWithRelationInput | marcamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for marcamapeos.
+     */
+    cursor?: marcamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` marcamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` marcamapeos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of marcamapeos.
+     */
+    distinct?: MarcamapeoScalarFieldEnum | MarcamapeoScalarFieldEnum[]
+  }
+
+  /**
+   * marcamapeo findMany
+   */
+  export type marcamapeoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * Filter, which marcamapeos to fetch.
+     */
+    where?: marcamapeoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of marcamapeos to fetch.
+     */
+    orderBy?: marcamapeoOrderByWithRelationInput | marcamapeoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing marcamapeos.
+     */
+    cursor?: marcamapeoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` marcamapeos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` marcamapeos.
+     */
+    skip?: number
+    distinct?: MarcamapeoScalarFieldEnum | MarcamapeoScalarFieldEnum[]
+  }
+
+  /**
+   * marcamapeo create
+   */
+  export type marcamapeoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a marcamapeo.
+     */
+    data: XOR<marcamapeoCreateInput, marcamapeoUncheckedCreateInput>
+  }
+
+  /**
+   * marcamapeo createMany
+   */
+  export type marcamapeoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many marcamapeos.
+     */
+    data: marcamapeoCreateManyInput | marcamapeoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * marcamapeo update
+   */
+  export type marcamapeoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a marcamapeo.
+     */
+    data: XOR<marcamapeoUpdateInput, marcamapeoUncheckedUpdateInput>
+    /**
+     * Choose, which marcamapeo to update.
+     */
+    where: marcamapeoWhereUniqueInput
+  }
+
+  /**
+   * marcamapeo updateMany
+   */
+  export type marcamapeoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update marcamapeos.
+     */
+    data: XOR<marcamapeoUpdateManyMutationInput, marcamapeoUncheckedUpdateManyInput>
+    /**
+     * Filter which marcamapeos to update
+     */
+    where?: marcamapeoWhereInput
+    /**
+     * Limit how many marcamapeos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * marcamapeo upsert
+   */
+  export type marcamapeoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the marcamapeo to update in case it exists.
+     */
+    where: marcamapeoWhereUniqueInput
+    /**
+     * In case the marcamapeo found by the `where` argument doesn't exist, create a new marcamapeo with this data.
+     */
+    create: XOR<marcamapeoCreateInput, marcamapeoUncheckedCreateInput>
+    /**
+     * In case the marcamapeo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<marcamapeoUpdateInput, marcamapeoUncheckedUpdateInput>
+  }
+
+  /**
+   * marcamapeo delete
+   */
+  export type marcamapeoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+    /**
+     * Filter which marcamapeo to delete.
+     */
+    where: marcamapeoWhereUniqueInput
+  }
+
+  /**
+   * marcamapeo deleteMany
+   */
+  export type marcamapeoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which marcamapeos to delete
+     */
+    where?: marcamapeoWhereInput
+    /**
+     * Limit how many marcamapeos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * marcamapeo without action
+   */
+  export type marcamapeoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the marcamapeo
+     */
+    select?: marcamapeoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the marcamapeo
+     */
+    omit?: marcamapeoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: marcamapeoInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -22899,8 +24931,7 @@ export namespace Prisma {
 
   export const CategoriesScalarFieldEnum: {
     idCategorie: 'idCategorie',
-    name: 'name',
-    providerId: 'providerId'
+    name: 'name'
   };
 
   export type CategoriesScalarFieldEnum = (typeof CategoriesScalarFieldEnum)[keyof typeof CategoriesScalarFieldEnum]
@@ -23065,8 +25096,7 @@ export namespace Prisma {
   export const MarcaScalarFieldEnum: {
     idMarca: 'idMarca',
     name: 'name',
-    description: 'description',
-    providerId: 'providerId'
+    description: 'description'
   };
 
   export type MarcaScalarFieldEnum = (typeof MarcaScalarFieldEnum)[keyof typeof MarcaScalarFieldEnum]
@@ -23084,6 +25114,28 @@ export namespace Prisma {
   };
 
   export type SalesScalarFieldEnum = (typeof SalesScalarFieldEnum)[keyof typeof SalesScalarFieldEnum]
+
+
+  export const CategoriamapeoScalarFieldEnum: {
+    idCategoriaMapeo: 'idCategoriaMapeo',
+    nameExt: 'nameExt',
+    providerId: 'providerId',
+    categoriaLocalId: 'categoriaLocalId',
+    createdAt: 'createdAt'
+  };
+
+  export type CategoriamapeoScalarFieldEnum = (typeof CategoriamapeoScalarFieldEnum)[keyof typeof CategoriamapeoScalarFieldEnum]
+
+
+  export const MarcamapeoScalarFieldEnum: {
+    idMarcaMapeo: 'idMarcaMapeo',
+    nameExt: 'nameExt',
+    providerId: 'providerId',
+    marcaLocalId: 'marcaLocalId',
+    createdAt: 'createdAt'
+  };
+
+  export type MarcamapeoScalarFieldEnum = (typeof MarcamapeoScalarFieldEnum)[keyof typeof MarcamapeoScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -23265,6 +25317,20 @@ export namespace Prisma {
   };
 
   export type marcaOrderByRelevanceFieldEnum = (typeof marcaOrderByRelevanceFieldEnum)[keyof typeof marcaOrderByRelevanceFieldEnum]
+
+
+  export const categoriamapeoOrderByRelevanceFieldEnum: {
+    nameExt: 'nameExt'
+  };
+
+  export type categoriamapeoOrderByRelevanceFieldEnum = (typeof categoriamapeoOrderByRelevanceFieldEnum)[keyof typeof categoriamapeoOrderByRelevanceFieldEnum]
+
+
+  export const marcamapeoOrderByRelevanceFieldEnum: {
+    nameExt: 'nameExt'
+  };
+
+  export type marcamapeoOrderByRelevanceFieldEnum = (typeof marcamapeoOrderByRelevanceFieldEnum)[keyof typeof marcamapeoOrderByRelevanceFieldEnum]
 
 
   /**
@@ -23843,17 +25909,13 @@ export namespace Prisma {
     NOT?: categoriesWhereInput | categoriesWhereInput[]
     idCategorie?: BigIntFilter<"categories"> | bigint | number
     name?: StringFilter<"categories"> | string
-    providerId?: BigIntNullableFilter<"categories"> | bigint | number | null
-    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
-    products?: ProductsListRelationFilter
+    categoriamapeo?: CategoriamapeoListRelationFilter
   }
 
   export type categoriesOrderByWithRelationInput = {
     idCategorie?: SortOrder
     name?: SortOrder
-    providerId?: SortOrderInput | SortOrder
-    providers?: providersOrderByWithRelationInput
-    products?: productsOrderByRelationAggregateInput
+    categoriamapeo?: categoriamapeoOrderByRelationAggregateInput
     _relevance?: categoriesOrderByRelevanceInput
   }
 
@@ -23863,15 +25925,12 @@ export namespace Prisma {
     OR?: categoriesWhereInput[]
     NOT?: categoriesWhereInput | categoriesWhereInput[]
     name?: StringFilter<"categories"> | string
-    providerId?: BigIntNullableFilter<"categories"> | bigint | number | null
-    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
-    products?: ProductsListRelationFilter
+    categoriamapeo?: CategoriamapeoListRelationFilter
   }, "idCategorie">
 
   export type categoriesOrderByWithAggregationInput = {
     idCategorie?: SortOrder
     name?: SortOrder
-    providerId?: SortOrderInput | SortOrder
     _count?: categoriesCountOrderByAggregateInput
     _avg?: categoriesAvgOrderByAggregateInput
     _max?: categoriesMaxOrderByAggregateInput
@@ -23885,7 +25944,6 @@ export namespace Prisma {
     NOT?: categoriesScalarWhereWithAggregatesInput | categoriesScalarWhereWithAggregatesInput[]
     idCategorie?: BigIntWithAggregatesFilter<"categories"> | bigint | number
     name?: StringWithAggregatesFilter<"categories"> | string
-    providerId?: BigIntNullableWithAggregatesFilter<"categories"> | bigint | number | null
   }
 
   export type changepasswordWhereInput = {
@@ -24017,8 +26075,6 @@ export namespace Prisma {
     active?: IntNullableFilter<"products"> | number | null
     cart_items?: Cart_itemsListRelationFilter
     favorites?: FavoritesListRelationFilter
-    categories?: XOR<CategoriesNullableScalarRelationFilter, categoriesWhereInput> | null
-    marca?: XOR<MarcaNullableScalarRelationFilter, marcaWhereInput> | null
     providers?: XOR<ProvidersScalarRelationFilter, providersWhereInput>
     reviews?: ReviewsListRelationFilter
     sales?: SalesListRelationFilter
@@ -24043,8 +26099,6 @@ export namespace Prisma {
     active?: SortOrderInput | SortOrder
     cart_items?: cart_itemsOrderByRelationAggregateInput
     favorites?: favoritesOrderByRelationAggregateInput
-    categories?: categoriesOrderByWithRelationInput
-    marca?: marcaOrderByWithRelationInput
     providers?: providersOrderByWithRelationInput
     reviews?: reviewsOrderByRelationAggregateInput
     sales?: salesOrderByRelationAggregateInput
@@ -24073,8 +26127,6 @@ export namespace Prisma {
     active?: IntNullableFilter<"products"> | number | null
     cart_items?: Cart_itemsListRelationFilter
     favorites?: FavoritesListRelationFilter
-    categories?: XOR<CategoriesNullableScalarRelationFilter, categoriesWhereInput> | null
-    marca?: XOR<MarcaNullableScalarRelationFilter, marcaWhereInput> | null
     providers?: XOR<ProvidersScalarRelationFilter, providersWhereInput>
     reviews?: ReviewsListRelationFilter
     sales?: SalesListRelationFilter
@@ -24135,8 +26187,8 @@ export namespace Prisma {
     contactEmail?: StringNullableFilter<"providers"> | string | null
     phone?: StringNullableFilter<"providers"> | string | null
     address?: StringNullableFilter<"providers"> | string | null
-    categories?: CategoriesListRelationFilter
-    marca?: MarcaListRelationFilter
+    categoriamapeo?: CategoriamapeoListRelationFilter
+    marcamapeo?: MarcamapeoListRelationFilter
     products?: ProductsListRelationFilter
   }
 
@@ -24146,8 +26198,8 @@ export namespace Prisma {
     contactEmail?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
-    categories?: categoriesOrderByRelationAggregateInput
-    marca?: marcaOrderByRelationAggregateInput
+    categoriamapeo?: categoriamapeoOrderByRelationAggregateInput
+    marcamapeo?: marcamapeoOrderByRelationAggregateInput
     products?: productsOrderByRelationAggregateInput
     _relevance?: providersOrderByRelevanceInput
   }
@@ -24161,8 +26213,8 @@ export namespace Prisma {
     contactEmail?: StringNullableFilter<"providers"> | string | null
     phone?: StringNullableFilter<"providers"> | string | null
     address?: StringNullableFilter<"providers"> | string | null
-    categories?: CategoriesListRelationFilter
-    marca?: MarcaListRelationFilter
+    categoriamapeo?: CategoriamapeoListRelationFilter
+    marcamapeo?: MarcamapeoListRelationFilter
     products?: ProductsListRelationFilter
   }, "idProvider">
 
@@ -24766,18 +26818,14 @@ export namespace Prisma {
     idMarca?: BigIntFilter<"marca"> | bigint | number
     name?: StringNullableFilter<"marca"> | string | null
     description?: StringNullableFilter<"marca"> | string | null
-    providerId?: BigIntNullableFilter<"marca"> | bigint | number | null
-    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
-    products?: ProductsListRelationFilter
+    marcamapeo?: MarcamapeoListRelationFilter
   }
 
   export type marcaOrderByWithRelationInput = {
     idMarca?: SortOrder
     name?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
-    providerId?: SortOrderInput | SortOrder
-    providers?: providersOrderByWithRelationInput
-    products?: productsOrderByRelationAggregateInput
+    marcamapeo?: marcamapeoOrderByRelationAggregateInput
     _relevance?: marcaOrderByRelevanceInput
   }
 
@@ -24788,16 +26836,13 @@ export namespace Prisma {
     NOT?: marcaWhereInput | marcaWhereInput[]
     name?: StringNullableFilter<"marca"> | string | null
     description?: StringNullableFilter<"marca"> | string | null
-    providerId?: BigIntNullableFilter<"marca"> | bigint | number | null
-    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
-    products?: ProductsListRelationFilter
+    marcamapeo?: MarcamapeoListRelationFilter
   }, "idMarca">
 
   export type marcaOrderByWithAggregationInput = {
     idMarca?: SortOrder
     name?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
-    providerId?: SortOrderInput | SortOrder
     _count?: marcaCountOrderByAggregateInput
     _avg?: marcaAvgOrderByAggregateInput
     _max?: marcaMaxOrderByAggregateInput
@@ -24812,7 +26857,6 @@ export namespace Prisma {
     idMarca?: BigIntWithAggregatesFilter<"marca"> | bigint | number
     name?: StringNullableWithAggregatesFilter<"marca"> | string | null
     description?: StringNullableWithAggregatesFilter<"marca"> | string | null
-    providerId?: BigIntNullableWithAggregatesFilter<"marca"> | bigint | number | null
   }
 
   export type salesWhereInput = {
@@ -24891,6 +26935,128 @@ export namespace Prisma {
     total?: DecimalNullableWithAggregatesFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableWithAggregatesFilter<"sales"> | $Enums.sales_status | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"sales"> | Date | string | null
+  }
+
+  export type categoriamapeoWhereInput = {
+    AND?: categoriamapeoWhereInput | categoriamapeoWhereInput[]
+    OR?: categoriamapeoWhereInput[]
+    NOT?: categoriamapeoWhereInput | categoriamapeoWhereInput[]
+    idCategoriaMapeo?: BigIntFilter<"categoriamapeo"> | bigint | number
+    nameExt?: StringFilter<"categoriamapeo"> | string
+    providerId?: BigIntNullableFilter<"categoriamapeo"> | bigint | number | null
+    categoriaLocalId?: BigIntNullableFilter<"categoriamapeo"> | bigint | number | null
+    createdAt?: DateTimeNullableFilter<"categoriamapeo"> | Date | string | null
+    categories?: XOR<CategoriesNullableScalarRelationFilter, categoriesWhereInput> | null
+    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
+  }
+
+  export type categoriamapeoOrderByWithRelationInput = {
+    idCategoriaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrderInput | SortOrder
+    categoriaLocalId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    categories?: categoriesOrderByWithRelationInput
+    providers?: providersOrderByWithRelationInput
+    _relevance?: categoriamapeoOrderByRelevanceInput
+  }
+
+  export type categoriamapeoWhereUniqueInput = Prisma.AtLeast<{
+    idCategoriaMapeo?: bigint | number
+    AND?: categoriamapeoWhereInput | categoriamapeoWhereInput[]
+    OR?: categoriamapeoWhereInput[]
+    NOT?: categoriamapeoWhereInput | categoriamapeoWhereInput[]
+    nameExt?: StringFilter<"categoriamapeo"> | string
+    providerId?: BigIntNullableFilter<"categoriamapeo"> | bigint | number | null
+    categoriaLocalId?: BigIntNullableFilter<"categoriamapeo"> | bigint | number | null
+    createdAt?: DateTimeNullableFilter<"categoriamapeo"> | Date | string | null
+    categories?: XOR<CategoriesNullableScalarRelationFilter, categoriesWhereInput> | null
+    providers?: XOR<ProvidersNullableScalarRelationFilter, providersWhereInput> | null
+  }, "idCategoriaMapeo">
+
+  export type categoriamapeoOrderByWithAggregationInput = {
+    idCategoriaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrderInput | SortOrder
+    categoriaLocalId?: SortOrderInput | SortOrder
+    createdAt?: SortOrderInput | SortOrder
+    _count?: categoriamapeoCountOrderByAggregateInput
+    _avg?: categoriamapeoAvgOrderByAggregateInput
+    _max?: categoriamapeoMaxOrderByAggregateInput
+    _min?: categoriamapeoMinOrderByAggregateInput
+    _sum?: categoriamapeoSumOrderByAggregateInput
+  }
+
+  export type categoriamapeoScalarWhereWithAggregatesInput = {
+    AND?: categoriamapeoScalarWhereWithAggregatesInput | categoriamapeoScalarWhereWithAggregatesInput[]
+    OR?: categoriamapeoScalarWhereWithAggregatesInput[]
+    NOT?: categoriamapeoScalarWhereWithAggregatesInput | categoriamapeoScalarWhereWithAggregatesInput[]
+    idCategoriaMapeo?: BigIntWithAggregatesFilter<"categoriamapeo"> | bigint | number
+    nameExt?: StringWithAggregatesFilter<"categoriamapeo"> | string
+    providerId?: BigIntNullableWithAggregatesFilter<"categoriamapeo"> | bigint | number | null
+    categoriaLocalId?: BigIntNullableWithAggregatesFilter<"categoriamapeo"> | bigint | number | null
+    createdAt?: DateTimeNullableWithAggregatesFilter<"categoriamapeo"> | Date | string | null
+  }
+
+  export type marcamapeoWhereInput = {
+    AND?: marcamapeoWhereInput | marcamapeoWhereInput[]
+    OR?: marcamapeoWhereInput[]
+    NOT?: marcamapeoWhereInput | marcamapeoWhereInput[]
+    idMarcaMapeo?: BigIntFilter<"marcamapeo"> | bigint | number
+    nameExt?: StringFilter<"marcamapeo"> | string
+    providerId?: BigIntFilter<"marcamapeo"> | bigint | number
+    marcaLocalId?: BigIntFilter<"marcamapeo"> | bigint | number
+    createdAt?: DateTimeFilter<"marcamapeo"> | Date | string
+    marca?: XOR<MarcaScalarRelationFilter, marcaWhereInput>
+    providers?: XOR<ProvidersScalarRelationFilter, providersWhereInput>
+  }
+
+  export type marcamapeoOrderByWithRelationInput = {
+    idMarcaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+    createdAt?: SortOrder
+    marca?: marcaOrderByWithRelationInput
+    providers?: providersOrderByWithRelationInput
+    _relevance?: marcamapeoOrderByRelevanceInput
+  }
+
+  export type marcamapeoWhereUniqueInput = Prisma.AtLeast<{
+    idMarcaMapeo?: bigint | number
+    AND?: marcamapeoWhereInput | marcamapeoWhereInput[]
+    OR?: marcamapeoWhereInput[]
+    NOT?: marcamapeoWhereInput | marcamapeoWhereInput[]
+    nameExt?: StringFilter<"marcamapeo"> | string
+    providerId?: BigIntFilter<"marcamapeo"> | bigint | number
+    marcaLocalId?: BigIntFilter<"marcamapeo"> | bigint | number
+    createdAt?: DateTimeFilter<"marcamapeo"> | Date | string
+    marca?: XOR<MarcaScalarRelationFilter, marcaWhereInput>
+    providers?: XOR<ProvidersScalarRelationFilter, providersWhereInput>
+  }, "idMarcaMapeo">
+
+  export type marcamapeoOrderByWithAggregationInput = {
+    idMarcaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+    createdAt?: SortOrder
+    _count?: marcamapeoCountOrderByAggregateInput
+    _avg?: marcamapeoAvgOrderByAggregateInput
+    _max?: marcamapeoMaxOrderByAggregateInput
+    _min?: marcamapeoMinOrderByAggregateInput
+    _sum?: marcamapeoSumOrderByAggregateInput
+  }
+
+  export type marcamapeoScalarWhereWithAggregatesInput = {
+    AND?: marcamapeoScalarWhereWithAggregatesInput | marcamapeoScalarWhereWithAggregatesInput[]
+    OR?: marcamapeoScalarWhereWithAggregatesInput[]
+    NOT?: marcamapeoScalarWhereWithAggregatesInput | marcamapeoScalarWhereWithAggregatesInput[]
+    idMarcaMapeo?: BigIntWithAggregatesFilter<"marcamapeo"> | bigint | number
+    nameExt?: StringWithAggregatesFilter<"marcamapeo"> | string
+    providerId?: BigIntWithAggregatesFilter<"marcamapeo"> | bigint | number
+    marcaLocalId?: BigIntWithAggregatesFilter<"marcamapeo"> | bigint | number
+    createdAt?: DateTimeWithAggregatesFilter<"marcamapeo"> | Date | string
   }
 
   export type addressesCreateInput = {
@@ -25353,35 +27519,30 @@ export namespace Prisma {
   export type categoriesCreateInput = {
     idCategorie?: bigint | number
     name: string
-    providers?: providersCreateNestedOneWithoutCategoriesInput
-    products?: productsCreateNestedManyWithoutCategoriesInput
+    categoriamapeo?: categoriamapeoCreateNestedManyWithoutCategoriesInput
   }
 
   export type categoriesUncheckedCreateInput = {
     idCategorie?: bigint | number
     name: string
-    providerId?: bigint | number | null
-    products?: productsUncheckedCreateNestedManyWithoutCategoriesInput
+    categoriamapeo?: categoriamapeoUncheckedCreateNestedManyWithoutCategoriesInput
   }
 
   export type categoriesUpdateInput = {
     idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: StringFieldUpdateOperationsInput | string
-    providers?: providersUpdateOneWithoutCategoriesNestedInput
-    products?: productsUpdateManyWithoutCategoriesNestedInput
+    categoriamapeo?: categoriamapeoUpdateManyWithoutCategoriesNestedInput
   }
 
   export type categoriesUncheckedUpdateInput = {
     idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: StringFieldUpdateOperationsInput | string
-    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    products?: productsUncheckedUpdateManyWithoutCategoriesNestedInput
+    categoriamapeo?: categoriamapeoUncheckedUpdateManyWithoutCategoriesNestedInput
   }
 
   export type categoriesCreateManyInput = {
     idCategorie?: bigint | number
     name: string
-    providerId?: bigint | number | null
   }
 
   export type categoriesUpdateManyMutationInput = {
@@ -25392,7 +27553,6 @@ export namespace Prisma {
   export type categoriesUncheckedUpdateManyInput = {
     idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: StringFieldUpdateOperationsInput | string
-    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type changepasswordCreateInput = {
@@ -25501,13 +27661,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -25547,13 +27707,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -25612,6 +27772,8 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
@@ -25642,8 +27804,8 @@ export namespace Prisma {
     contactEmail?: string | null
     phone?: string | null
     address?: string | null
-    categories?: categoriesCreateNestedManyWithoutProvidersInput
-    marca?: marcaCreateNestedManyWithoutProvidersInput
+    categoriamapeo?: categoriamapeoCreateNestedManyWithoutProvidersInput
+    marcamapeo?: marcamapeoCreateNestedManyWithoutProvidersInput
     products?: productsCreateNestedManyWithoutProvidersInput
   }
 
@@ -25653,8 +27815,8 @@ export namespace Prisma {
     contactEmail?: string | null
     phone?: string | null
     address?: string | null
-    categories?: categoriesUncheckedCreateNestedManyWithoutProvidersInput
-    marca?: marcaUncheckedCreateNestedManyWithoutProvidersInput
+    categoriamapeo?: categoriamapeoUncheckedCreateNestedManyWithoutProvidersInput
+    marcamapeo?: marcamapeoUncheckedCreateNestedManyWithoutProvidersInput
     products?: productsUncheckedCreateNestedManyWithoutProvidersInput
   }
 
@@ -25664,8 +27826,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
-    categories?: categoriesUpdateManyWithoutProvidersNestedInput
-    marca?: marcaUpdateManyWithoutProvidersNestedInput
+    categoriamapeo?: categoriamapeoUpdateManyWithoutProvidersNestedInput
+    marcamapeo?: marcamapeoUpdateManyWithoutProvidersNestedInput
     products?: productsUpdateManyWithoutProvidersNestedInput
   }
 
@@ -25675,8 +27837,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
-    categories?: categoriesUncheckedUpdateManyWithoutProvidersNestedInput
-    marca?: marcaUncheckedUpdateManyWithoutProvidersNestedInput
+    categoriamapeo?: categoriamapeoUncheckedUpdateManyWithoutProvidersNestedInput
+    marcamapeo?: marcamapeoUncheckedUpdateManyWithoutProvidersNestedInput
     products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
   }
 
@@ -26324,39 +28486,34 @@ export namespace Prisma {
     idMarca?: bigint | number
     name?: string | null
     description?: string | null
-    providers?: providersCreateNestedOneWithoutMarcaInput
-    products?: productsCreateNestedManyWithoutMarcaInput
+    marcamapeo?: marcamapeoCreateNestedManyWithoutMarcaInput
   }
 
   export type marcaUncheckedCreateInput = {
     idMarca?: bigint | number
     name?: string | null
     description?: string | null
-    providerId?: bigint | number | null
-    products?: productsUncheckedCreateNestedManyWithoutMarcaInput
+    marcamapeo?: marcamapeoUncheckedCreateNestedManyWithoutMarcaInput
   }
 
   export type marcaUpdateInput = {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    providers?: providersUpdateOneWithoutMarcaNestedInput
-    products?: productsUpdateManyWithoutMarcaNestedInput
+    marcamapeo?: marcamapeoUpdateManyWithoutMarcaNestedInput
   }
 
   export type marcaUncheckedUpdateInput = {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    products?: productsUncheckedUpdateManyWithoutMarcaNestedInput
+    marcamapeo?: marcamapeoUncheckedUpdateManyWithoutMarcaNestedInput
   }
 
   export type marcaCreateManyInput = {
     idMarca?: bigint | number
     name?: string | null
     description?: string | null
-    providerId?: bigint | number | null
   }
 
   export type marcaUpdateManyMutationInput = {
@@ -26369,7 +28526,6 @@ export namespace Prisma {
     idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   }
 
   export type salesCreateInput = {
@@ -26444,6 +28600,114 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type categoriamapeoCreateInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    createdAt?: Date | string | null
+    categories?: categoriesCreateNestedOneWithoutCategoriamapeoInput
+    providers?: providersCreateNestedOneWithoutCategoriamapeoInput
+  }
+
+  export type categoriamapeoUncheckedCreateInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    providerId?: bigint | number | null
+    categoriaLocalId?: bigint | number | null
+    createdAt?: Date | string | null
+  }
+
+  export type categoriamapeoUpdateInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    categories?: categoriesUpdateOneWithoutCategoriamapeoNestedInput
+    providers?: providersUpdateOneWithoutCategoriamapeoNestedInput
+  }
+
+  export type categoriamapeoUncheckedUpdateInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    categoriaLocalId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type categoriamapeoCreateManyInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    providerId?: bigint | number | null
+    categoriaLocalId?: bigint | number | null
+    createdAt?: Date | string | null
+  }
+
+  export type categoriamapeoUpdateManyMutationInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type categoriamapeoUncheckedUpdateManyInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    categoriaLocalId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type marcamapeoCreateInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    createdAt?: Date | string
+    marca: marcaCreateNestedOneWithoutMarcamapeoInput
+    providers: providersCreateNestedOneWithoutMarcamapeoInput
+  }
+
+  export type marcamapeoUncheckedCreateInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    providerId: bigint | number
+    marcaLocalId: bigint | number
+    createdAt?: Date | string
+  }
+
+  export type marcamapeoUpdateInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    marca?: marcaUpdateOneRequiredWithoutMarcamapeoNestedInput
+    providers?: providersUpdateOneRequiredWithoutMarcamapeoNestedInput
+  }
+
+  export type marcamapeoUncheckedUpdateInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    marcaLocalId?: BigIntFieldUpdateOperationsInput | bigint | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type marcamapeoCreateManyInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    providerId: bigint | number
+    marcaLocalId: bigint | number
+    createdAt?: Date | string
+  }
+
+  export type marcamapeoUpdateManyMutationInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type marcamapeoUncheckedUpdateManyInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    providerId?: BigIntFieldUpdateOperationsInput | bigint | number
+    marcaLocalId?: BigIntFieldUpdateOperationsInput | bigint | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BigIntFilter<$PrismaModel = never> = {
@@ -26991,18 +29255,13 @@ export namespace Prisma {
     _max?: NestedEnumcarts_statusNullableFilter<$PrismaModel>
   }
 
-  export type ProvidersNullableScalarRelationFilter = {
-    is?: providersWhereInput | null
-    isNot?: providersWhereInput | null
+  export type CategoriamapeoListRelationFilter = {
+    every?: categoriamapeoWhereInput
+    some?: categoriamapeoWhereInput
+    none?: categoriamapeoWhereInput
   }
 
-  export type ProductsListRelationFilter = {
-    every?: productsWhereInput
-    some?: productsWhereInput
-    none?: productsWhereInput
-  }
-
-  export type productsOrderByRelationAggregateInput = {
+  export type categoriamapeoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -27015,29 +29274,24 @@ export namespace Prisma {
   export type categoriesCountOrderByAggregateInput = {
     idCategorie?: SortOrder
     name?: SortOrder
-    providerId?: SortOrder
   }
 
   export type categoriesAvgOrderByAggregateInput = {
     idCategorie?: SortOrder
-    providerId?: SortOrder
   }
 
   export type categoriesMaxOrderByAggregateInput = {
     idCategorie?: SortOrder
     name?: SortOrder
-    providerId?: SortOrder
   }
 
   export type categoriesMinOrderByAggregateInput = {
     idCategorie?: SortOrder
     name?: SortOrder
-    providerId?: SortOrder
   }
 
   export type categoriesSumOrderByAggregateInput = {
     idCategorie?: SortOrder
-    providerId?: SortOrder
   }
 
   export type changepasswordCountOrderByAggregateInput = {
@@ -27166,16 +29420,6 @@ export namespace Prisma {
     every?: favoritesWhereInput
     some?: favoritesWhereInput
     none?: favoritesWhereInput
-  }
-
-  export type CategoriesNullableScalarRelationFilter = {
-    is?: categoriesWhereInput | null
-    isNot?: categoriesWhereInput | null
-  }
-
-  export type MarcaNullableScalarRelationFilter = {
-    is?: marcaWhereInput | null
-    isNot?: marcaWhereInput | null
   }
 
   export type ProvidersScalarRelationFilter = {
@@ -27364,23 +29608,23 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
-  export type CategoriesListRelationFilter = {
-    every?: categoriesWhereInput
-    some?: categoriesWhereInput
-    none?: categoriesWhereInput
+  export type MarcamapeoListRelationFilter = {
+    every?: marcamapeoWhereInput
+    some?: marcamapeoWhereInput
+    none?: marcamapeoWhereInput
   }
 
-  export type MarcaListRelationFilter = {
-    every?: marcaWhereInput
-    some?: marcaWhereInput
-    none?: marcaWhereInput
+  export type ProductsListRelationFilter = {
+    every?: productsWhereInput
+    some?: productsWhereInput
+    none?: productsWhereInput
   }
 
-  export type categoriesOrderByRelationAggregateInput = {
+  export type marcamapeoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type marcaOrderByRelationAggregateInput = {
+  export type productsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -28028,31 +30272,26 @@ export namespace Prisma {
     idMarca?: SortOrder
     name?: SortOrder
     description?: SortOrder
-    providerId?: SortOrder
   }
 
   export type marcaAvgOrderByAggregateInput = {
     idMarca?: SortOrder
-    providerId?: SortOrder
   }
 
   export type marcaMaxOrderByAggregateInput = {
     idMarca?: SortOrder
     name?: SortOrder
     description?: SortOrder
-    providerId?: SortOrder
   }
 
   export type marcaMinOrderByAggregateInput = {
     idMarca?: SortOrder
     name?: SortOrder
     description?: SortOrder
-    providerId?: SortOrder
   }
 
   export type marcaSumOrderByAggregateInput = {
     idMarca?: SortOrder
-    providerId?: SortOrder
   }
 
   export type DecimalNullableFilter<$PrismaModel = never> = {
@@ -28153,6 +30392,130 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumsales_statusNullableFilter<$PrismaModel>
     _max?: NestedEnumsales_statusNullableFilter<$PrismaModel>
+  }
+
+  export type CategoriesNullableScalarRelationFilter = {
+    is?: categoriesWhereInput | null
+    isNot?: categoriesWhereInput | null
+  }
+
+  export type ProvidersNullableScalarRelationFilter = {
+    is?: providersWhereInput | null
+    isNot?: providersWhereInput | null
+  }
+
+  export type categoriamapeoOrderByRelevanceInput = {
+    fields: categoriamapeoOrderByRelevanceFieldEnum | categoriamapeoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type categoriamapeoCountOrderByAggregateInput = {
+    idCategoriaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    categoriaLocalId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type categoriamapeoAvgOrderByAggregateInput = {
+    idCategoriaMapeo?: SortOrder
+    providerId?: SortOrder
+    categoriaLocalId?: SortOrder
+  }
+
+  export type categoriamapeoMaxOrderByAggregateInput = {
+    idCategoriaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    categoriaLocalId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type categoriamapeoMinOrderByAggregateInput = {
+    idCategoriaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    categoriaLocalId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type categoriamapeoSumOrderByAggregateInput = {
+    idCategoriaMapeo?: SortOrder
+    providerId?: SortOrder
+    categoriaLocalId?: SortOrder
+  }
+
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type MarcaScalarRelationFilter = {
+    is?: marcaWhereInput
+    isNot?: marcaWhereInput
+  }
+
+  export type marcamapeoOrderByRelevanceInput = {
+    fields: marcamapeoOrderByRelevanceFieldEnum | marcamapeoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type marcamapeoCountOrderByAggregateInput = {
+    idMarcaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type marcamapeoAvgOrderByAggregateInput = {
+    idMarcaMapeo?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+  }
+
+  export type marcamapeoMaxOrderByAggregateInput = {
+    idMarcaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type marcamapeoMinOrderByAggregateInput = {
+    idMarcaMapeo?: SortOrder
+    nameExt?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type marcamapeoSumOrderByAggregateInput = {
+    idMarcaMapeo?: SortOrder
+    providerId?: SortOrder
+    marcaLocalId?: SortOrder
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type usersCreateNestedOneWithoutAddressesInput = {
@@ -28373,62 +30736,46 @@ export namespace Prisma {
     deleteMany?: cart_itemsScalarWhereInput | cart_itemsScalarWhereInput[]
   }
 
-  export type providersCreateNestedOneWithoutCategoriesInput = {
-    create?: XOR<providersCreateWithoutCategoriesInput, providersUncheckedCreateWithoutCategoriesInput>
-    connectOrCreate?: providersCreateOrConnectWithoutCategoriesInput
-    connect?: providersWhereUniqueInput
+  export type categoriamapeoCreateNestedManyWithoutCategoriesInput = {
+    create?: XOR<categoriamapeoCreateWithoutCategoriesInput, categoriamapeoUncheckedCreateWithoutCategoriesInput> | categoriamapeoCreateWithoutCategoriesInput[] | categoriamapeoUncheckedCreateWithoutCategoriesInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutCategoriesInput | categoriamapeoCreateOrConnectWithoutCategoriesInput[]
+    createMany?: categoriamapeoCreateManyCategoriesInputEnvelope
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
   }
 
-  export type productsCreateNestedManyWithoutCategoriesInput = {
-    create?: XOR<productsCreateWithoutCategoriesInput, productsUncheckedCreateWithoutCategoriesInput> | productsCreateWithoutCategoriesInput[] | productsUncheckedCreateWithoutCategoriesInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutCategoriesInput | productsCreateOrConnectWithoutCategoriesInput[]
-    createMany?: productsCreateManyCategoriesInputEnvelope
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+  export type categoriamapeoUncheckedCreateNestedManyWithoutCategoriesInput = {
+    create?: XOR<categoriamapeoCreateWithoutCategoriesInput, categoriamapeoUncheckedCreateWithoutCategoriesInput> | categoriamapeoCreateWithoutCategoriesInput[] | categoriamapeoUncheckedCreateWithoutCategoriesInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutCategoriesInput | categoriamapeoCreateOrConnectWithoutCategoriesInput[]
+    createMany?: categoriamapeoCreateManyCategoriesInputEnvelope
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
   }
 
-  export type productsUncheckedCreateNestedManyWithoutCategoriesInput = {
-    create?: XOR<productsCreateWithoutCategoriesInput, productsUncheckedCreateWithoutCategoriesInput> | productsCreateWithoutCategoriesInput[] | productsUncheckedCreateWithoutCategoriesInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutCategoriesInput | productsCreateOrConnectWithoutCategoriesInput[]
-    createMany?: productsCreateManyCategoriesInputEnvelope
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+  export type categoriamapeoUpdateManyWithoutCategoriesNestedInput = {
+    create?: XOR<categoriamapeoCreateWithoutCategoriesInput, categoriamapeoUncheckedCreateWithoutCategoriesInput> | categoriamapeoCreateWithoutCategoriesInput[] | categoriamapeoUncheckedCreateWithoutCategoriesInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutCategoriesInput | categoriamapeoCreateOrConnectWithoutCategoriesInput[]
+    upsert?: categoriamapeoUpsertWithWhereUniqueWithoutCategoriesInput | categoriamapeoUpsertWithWhereUniqueWithoutCategoriesInput[]
+    createMany?: categoriamapeoCreateManyCategoriesInputEnvelope
+    set?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    disconnect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    delete?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    update?: categoriamapeoUpdateWithWhereUniqueWithoutCategoriesInput | categoriamapeoUpdateWithWhereUniqueWithoutCategoriesInput[]
+    updateMany?: categoriamapeoUpdateManyWithWhereWithoutCategoriesInput | categoriamapeoUpdateManyWithWhereWithoutCategoriesInput[]
+    deleteMany?: categoriamapeoScalarWhereInput | categoriamapeoScalarWhereInput[]
   }
 
-  export type providersUpdateOneWithoutCategoriesNestedInput = {
-    create?: XOR<providersCreateWithoutCategoriesInput, providersUncheckedCreateWithoutCategoriesInput>
-    connectOrCreate?: providersCreateOrConnectWithoutCategoriesInput
-    upsert?: providersUpsertWithoutCategoriesInput
-    disconnect?: providersWhereInput | boolean
-    delete?: providersWhereInput | boolean
-    connect?: providersWhereUniqueInput
-    update?: XOR<XOR<providersUpdateToOneWithWhereWithoutCategoriesInput, providersUpdateWithoutCategoriesInput>, providersUncheckedUpdateWithoutCategoriesInput>
-  }
-
-  export type productsUpdateManyWithoutCategoriesNestedInput = {
-    create?: XOR<productsCreateWithoutCategoriesInput, productsUncheckedCreateWithoutCategoriesInput> | productsCreateWithoutCategoriesInput[] | productsUncheckedCreateWithoutCategoriesInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutCategoriesInput | productsCreateOrConnectWithoutCategoriesInput[]
-    upsert?: productsUpsertWithWhereUniqueWithoutCategoriesInput | productsUpsertWithWhereUniqueWithoutCategoriesInput[]
-    createMany?: productsCreateManyCategoriesInputEnvelope
-    set?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    disconnect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    delete?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    update?: productsUpdateWithWhereUniqueWithoutCategoriesInput | productsUpdateWithWhereUniqueWithoutCategoriesInput[]
-    updateMany?: productsUpdateManyWithWhereWithoutCategoriesInput | productsUpdateManyWithWhereWithoutCategoriesInput[]
-    deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
-  }
-
-  export type productsUncheckedUpdateManyWithoutCategoriesNestedInput = {
-    create?: XOR<productsCreateWithoutCategoriesInput, productsUncheckedCreateWithoutCategoriesInput> | productsCreateWithoutCategoriesInput[] | productsUncheckedCreateWithoutCategoriesInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutCategoriesInput | productsCreateOrConnectWithoutCategoriesInput[]
-    upsert?: productsUpsertWithWhereUniqueWithoutCategoriesInput | productsUpsertWithWhereUniqueWithoutCategoriesInput[]
-    createMany?: productsCreateManyCategoriesInputEnvelope
-    set?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    disconnect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    delete?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    update?: productsUpdateWithWhereUniqueWithoutCategoriesInput | productsUpdateWithWhereUniqueWithoutCategoriesInput[]
-    updateMany?: productsUpdateManyWithWhereWithoutCategoriesInput | productsUpdateManyWithWhereWithoutCategoriesInput[]
-    deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
+  export type categoriamapeoUncheckedUpdateManyWithoutCategoriesNestedInput = {
+    create?: XOR<categoriamapeoCreateWithoutCategoriesInput, categoriamapeoUncheckedCreateWithoutCategoriesInput> | categoriamapeoCreateWithoutCategoriesInput[] | categoriamapeoUncheckedCreateWithoutCategoriesInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutCategoriesInput | categoriamapeoCreateOrConnectWithoutCategoriesInput[]
+    upsert?: categoriamapeoUpsertWithWhereUniqueWithoutCategoriesInput | categoriamapeoUpsertWithWhereUniqueWithoutCategoriesInput[]
+    createMany?: categoriamapeoCreateManyCategoriesInputEnvelope
+    set?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    disconnect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    delete?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    update?: categoriamapeoUpdateWithWhereUniqueWithoutCategoriesInput | categoriamapeoUpdateWithWhereUniqueWithoutCategoriesInput[]
+    updateMany?: categoriamapeoUpdateManyWithWhereWithoutCategoriesInput | categoriamapeoUpdateManyWithWhereWithoutCategoriesInput[]
+    deleteMany?: categoriamapeoScalarWhereInput | categoriamapeoScalarWhereInput[]
   }
 
   export type usersCreateNestedOneWithoutChangepasswordInput = {
@@ -28485,18 +30832,6 @@ export namespace Prisma {
     connectOrCreate?: favoritesCreateOrConnectWithoutProductsInput | favoritesCreateOrConnectWithoutProductsInput[]
     createMany?: favoritesCreateManyProductsInputEnvelope
     connect?: favoritesWhereUniqueInput | favoritesWhereUniqueInput[]
-  }
-
-  export type categoriesCreateNestedOneWithoutProductsInput = {
-    create?: XOR<categoriesCreateWithoutProductsInput, categoriesUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: categoriesCreateOrConnectWithoutProductsInput
-    connect?: categoriesWhereUniqueInput
-  }
-
-  export type marcaCreateNestedOneWithoutProductsInput = {
-    create?: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: marcaCreateOrConnectWithoutProductsInput
-    connect?: marcaWhereUniqueInput
   }
 
   export type providersCreateNestedOneWithoutProductsInput = {
@@ -28599,26 +30934,6 @@ export namespace Prisma {
     deleteMany?: favoritesScalarWhereInput | favoritesScalarWhereInput[]
   }
 
-  export type categoriesUpdateOneWithoutProductsNestedInput = {
-    create?: XOR<categoriesCreateWithoutProductsInput, categoriesUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: categoriesCreateOrConnectWithoutProductsInput
-    upsert?: categoriesUpsertWithoutProductsInput
-    disconnect?: categoriesWhereInput | boolean
-    delete?: categoriesWhereInput | boolean
-    connect?: categoriesWhereUniqueInput
-    update?: XOR<XOR<categoriesUpdateToOneWithWhereWithoutProductsInput, categoriesUpdateWithoutProductsInput>, categoriesUncheckedUpdateWithoutProductsInput>
-  }
-
-  export type marcaUpdateOneWithoutProductsNestedInput = {
-    create?: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: marcaCreateOrConnectWithoutProductsInput
-    upsert?: marcaUpsertWithoutProductsInput
-    disconnect?: marcaWhereInput | boolean
-    delete?: marcaWhereInput | boolean
-    connect?: marcaWhereUniqueInput
-    update?: XOR<XOR<marcaUpdateToOneWithWhereWithoutProductsInput, marcaUpdateWithoutProductsInput>, marcaUncheckedUpdateWithoutProductsInput>
-  }
-
   export type providersUpdateOneRequiredWithoutProductsNestedInput = {
     create?: XOR<providersCreateWithoutProductsInput, providersUncheckedCreateWithoutProductsInput>
     connectOrCreate?: providersCreateOrConnectWithoutProductsInput
@@ -28711,18 +31026,18 @@ export namespace Prisma {
     deleteMany?: salesScalarWhereInput | salesScalarWhereInput[]
   }
 
-  export type categoriesCreateNestedManyWithoutProvidersInput = {
-    create?: XOR<categoriesCreateWithoutProvidersInput, categoriesUncheckedCreateWithoutProvidersInput> | categoriesCreateWithoutProvidersInput[] | categoriesUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: categoriesCreateOrConnectWithoutProvidersInput | categoriesCreateOrConnectWithoutProvidersInput[]
-    createMany?: categoriesCreateManyProvidersInputEnvelope
-    connect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
+  export type categoriamapeoCreateNestedManyWithoutProvidersInput = {
+    create?: XOR<categoriamapeoCreateWithoutProvidersInput, categoriamapeoUncheckedCreateWithoutProvidersInput> | categoriamapeoCreateWithoutProvidersInput[] | categoriamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutProvidersInput | categoriamapeoCreateOrConnectWithoutProvidersInput[]
+    createMany?: categoriamapeoCreateManyProvidersInputEnvelope
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
   }
 
-  export type marcaCreateNestedManyWithoutProvidersInput = {
-    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
-    createMany?: marcaCreateManyProvidersInputEnvelope
-    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+  export type marcamapeoCreateNestedManyWithoutProvidersInput = {
+    create?: XOR<marcamapeoCreateWithoutProvidersInput, marcamapeoUncheckedCreateWithoutProvidersInput> | marcamapeoCreateWithoutProvidersInput[] | marcamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutProvidersInput | marcamapeoCreateOrConnectWithoutProvidersInput[]
+    createMany?: marcamapeoCreateManyProvidersInputEnvelope
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
   }
 
   export type productsCreateNestedManyWithoutProvidersInput = {
@@ -28732,18 +31047,18 @@ export namespace Prisma {
     connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
   }
 
-  export type categoriesUncheckedCreateNestedManyWithoutProvidersInput = {
-    create?: XOR<categoriesCreateWithoutProvidersInput, categoriesUncheckedCreateWithoutProvidersInput> | categoriesCreateWithoutProvidersInput[] | categoriesUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: categoriesCreateOrConnectWithoutProvidersInput | categoriesCreateOrConnectWithoutProvidersInput[]
-    createMany?: categoriesCreateManyProvidersInputEnvelope
-    connect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
+  export type categoriamapeoUncheckedCreateNestedManyWithoutProvidersInput = {
+    create?: XOR<categoriamapeoCreateWithoutProvidersInput, categoriamapeoUncheckedCreateWithoutProvidersInput> | categoriamapeoCreateWithoutProvidersInput[] | categoriamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutProvidersInput | categoriamapeoCreateOrConnectWithoutProvidersInput[]
+    createMany?: categoriamapeoCreateManyProvidersInputEnvelope
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
   }
 
-  export type marcaUncheckedCreateNestedManyWithoutProvidersInput = {
-    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
-    createMany?: marcaCreateManyProvidersInputEnvelope
-    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
+  export type marcamapeoUncheckedCreateNestedManyWithoutProvidersInput = {
+    create?: XOR<marcamapeoCreateWithoutProvidersInput, marcamapeoUncheckedCreateWithoutProvidersInput> | marcamapeoCreateWithoutProvidersInput[] | marcamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutProvidersInput | marcamapeoCreateOrConnectWithoutProvidersInput[]
+    createMany?: marcamapeoCreateManyProvidersInputEnvelope
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
   }
 
   export type productsUncheckedCreateNestedManyWithoutProvidersInput = {
@@ -28753,32 +31068,32 @@ export namespace Prisma {
     connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
   }
 
-  export type categoriesUpdateManyWithoutProvidersNestedInput = {
-    create?: XOR<categoriesCreateWithoutProvidersInput, categoriesUncheckedCreateWithoutProvidersInput> | categoriesCreateWithoutProvidersInput[] | categoriesUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: categoriesCreateOrConnectWithoutProvidersInput | categoriesCreateOrConnectWithoutProvidersInput[]
-    upsert?: categoriesUpsertWithWhereUniqueWithoutProvidersInput | categoriesUpsertWithWhereUniqueWithoutProvidersInput[]
-    createMany?: categoriesCreateManyProvidersInputEnvelope
-    set?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    disconnect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    delete?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    connect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    update?: categoriesUpdateWithWhereUniqueWithoutProvidersInput | categoriesUpdateWithWhereUniqueWithoutProvidersInput[]
-    updateMany?: categoriesUpdateManyWithWhereWithoutProvidersInput | categoriesUpdateManyWithWhereWithoutProvidersInput[]
-    deleteMany?: categoriesScalarWhereInput | categoriesScalarWhereInput[]
+  export type categoriamapeoUpdateManyWithoutProvidersNestedInput = {
+    create?: XOR<categoriamapeoCreateWithoutProvidersInput, categoriamapeoUncheckedCreateWithoutProvidersInput> | categoriamapeoCreateWithoutProvidersInput[] | categoriamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutProvidersInput | categoriamapeoCreateOrConnectWithoutProvidersInput[]
+    upsert?: categoriamapeoUpsertWithWhereUniqueWithoutProvidersInput | categoriamapeoUpsertWithWhereUniqueWithoutProvidersInput[]
+    createMany?: categoriamapeoCreateManyProvidersInputEnvelope
+    set?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    disconnect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    delete?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    update?: categoriamapeoUpdateWithWhereUniqueWithoutProvidersInput | categoriamapeoUpdateWithWhereUniqueWithoutProvidersInput[]
+    updateMany?: categoriamapeoUpdateManyWithWhereWithoutProvidersInput | categoriamapeoUpdateManyWithWhereWithoutProvidersInput[]
+    deleteMany?: categoriamapeoScalarWhereInput | categoriamapeoScalarWhereInput[]
   }
 
-  export type marcaUpdateManyWithoutProvidersNestedInput = {
-    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
-    upsert?: marcaUpsertWithWhereUniqueWithoutProvidersInput | marcaUpsertWithWhereUniqueWithoutProvidersInput[]
-    createMany?: marcaCreateManyProvidersInputEnvelope
-    set?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    disconnect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    delete?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    update?: marcaUpdateWithWhereUniqueWithoutProvidersInput | marcaUpdateWithWhereUniqueWithoutProvidersInput[]
-    updateMany?: marcaUpdateManyWithWhereWithoutProvidersInput | marcaUpdateManyWithWhereWithoutProvidersInput[]
-    deleteMany?: marcaScalarWhereInput | marcaScalarWhereInput[]
+  export type marcamapeoUpdateManyWithoutProvidersNestedInput = {
+    create?: XOR<marcamapeoCreateWithoutProvidersInput, marcamapeoUncheckedCreateWithoutProvidersInput> | marcamapeoCreateWithoutProvidersInput[] | marcamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutProvidersInput | marcamapeoCreateOrConnectWithoutProvidersInput[]
+    upsert?: marcamapeoUpsertWithWhereUniqueWithoutProvidersInput | marcamapeoUpsertWithWhereUniqueWithoutProvidersInput[]
+    createMany?: marcamapeoCreateManyProvidersInputEnvelope
+    set?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    disconnect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    delete?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    update?: marcamapeoUpdateWithWhereUniqueWithoutProvidersInput | marcamapeoUpdateWithWhereUniqueWithoutProvidersInput[]
+    updateMany?: marcamapeoUpdateManyWithWhereWithoutProvidersInput | marcamapeoUpdateManyWithWhereWithoutProvidersInput[]
+    deleteMany?: marcamapeoScalarWhereInput | marcamapeoScalarWhereInput[]
   }
 
   export type productsUpdateManyWithoutProvidersNestedInput = {
@@ -28795,32 +31110,32 @@ export namespace Prisma {
     deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
   }
 
-  export type categoriesUncheckedUpdateManyWithoutProvidersNestedInput = {
-    create?: XOR<categoriesCreateWithoutProvidersInput, categoriesUncheckedCreateWithoutProvidersInput> | categoriesCreateWithoutProvidersInput[] | categoriesUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: categoriesCreateOrConnectWithoutProvidersInput | categoriesCreateOrConnectWithoutProvidersInput[]
-    upsert?: categoriesUpsertWithWhereUniqueWithoutProvidersInput | categoriesUpsertWithWhereUniqueWithoutProvidersInput[]
-    createMany?: categoriesCreateManyProvidersInputEnvelope
-    set?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    disconnect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    delete?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    connect?: categoriesWhereUniqueInput | categoriesWhereUniqueInput[]
-    update?: categoriesUpdateWithWhereUniqueWithoutProvidersInput | categoriesUpdateWithWhereUniqueWithoutProvidersInput[]
-    updateMany?: categoriesUpdateManyWithWhereWithoutProvidersInput | categoriesUpdateManyWithWhereWithoutProvidersInput[]
-    deleteMany?: categoriesScalarWhereInput | categoriesScalarWhereInput[]
+  export type categoriamapeoUncheckedUpdateManyWithoutProvidersNestedInput = {
+    create?: XOR<categoriamapeoCreateWithoutProvidersInput, categoriamapeoUncheckedCreateWithoutProvidersInput> | categoriamapeoCreateWithoutProvidersInput[] | categoriamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: categoriamapeoCreateOrConnectWithoutProvidersInput | categoriamapeoCreateOrConnectWithoutProvidersInput[]
+    upsert?: categoriamapeoUpsertWithWhereUniqueWithoutProvidersInput | categoriamapeoUpsertWithWhereUniqueWithoutProvidersInput[]
+    createMany?: categoriamapeoCreateManyProvidersInputEnvelope
+    set?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    disconnect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    delete?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    connect?: categoriamapeoWhereUniqueInput | categoriamapeoWhereUniqueInput[]
+    update?: categoriamapeoUpdateWithWhereUniqueWithoutProvidersInput | categoriamapeoUpdateWithWhereUniqueWithoutProvidersInput[]
+    updateMany?: categoriamapeoUpdateManyWithWhereWithoutProvidersInput | categoriamapeoUpdateManyWithWhereWithoutProvidersInput[]
+    deleteMany?: categoriamapeoScalarWhereInput | categoriamapeoScalarWhereInput[]
   }
 
-  export type marcaUncheckedUpdateManyWithoutProvidersNestedInput = {
-    create?: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput> | marcaCreateWithoutProvidersInput[] | marcaUncheckedCreateWithoutProvidersInput[]
-    connectOrCreate?: marcaCreateOrConnectWithoutProvidersInput | marcaCreateOrConnectWithoutProvidersInput[]
-    upsert?: marcaUpsertWithWhereUniqueWithoutProvidersInput | marcaUpsertWithWhereUniqueWithoutProvidersInput[]
-    createMany?: marcaCreateManyProvidersInputEnvelope
-    set?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    disconnect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    delete?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    connect?: marcaWhereUniqueInput | marcaWhereUniqueInput[]
-    update?: marcaUpdateWithWhereUniqueWithoutProvidersInput | marcaUpdateWithWhereUniqueWithoutProvidersInput[]
-    updateMany?: marcaUpdateManyWithWhereWithoutProvidersInput | marcaUpdateManyWithWhereWithoutProvidersInput[]
-    deleteMany?: marcaScalarWhereInput | marcaScalarWhereInput[]
+  export type marcamapeoUncheckedUpdateManyWithoutProvidersNestedInput = {
+    create?: XOR<marcamapeoCreateWithoutProvidersInput, marcamapeoUncheckedCreateWithoutProvidersInput> | marcamapeoCreateWithoutProvidersInput[] | marcamapeoUncheckedCreateWithoutProvidersInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutProvidersInput | marcamapeoCreateOrConnectWithoutProvidersInput[]
+    upsert?: marcamapeoUpsertWithWhereUniqueWithoutProvidersInput | marcamapeoUpsertWithWhereUniqueWithoutProvidersInput[]
+    createMany?: marcamapeoCreateManyProvidersInputEnvelope
+    set?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    disconnect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    delete?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    update?: marcamapeoUpdateWithWhereUniqueWithoutProvidersInput | marcamapeoUpdateWithWhereUniqueWithoutProvidersInput[]
+    updateMany?: marcamapeoUpdateManyWithWhereWithoutProvidersInput | marcamapeoUpdateManyWithWhereWithoutProvidersInput[]
+    deleteMany?: marcamapeoScalarWhereInput | marcamapeoScalarWhereInput[]
   }
 
   export type productsUncheckedUpdateManyWithoutProvidersNestedInput = {
@@ -29463,62 +31778,46 @@ export namespace Prisma {
     set?: $Enums.transfers_status | null
   }
 
-  export type providersCreateNestedOneWithoutMarcaInput = {
-    create?: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
-    connectOrCreate?: providersCreateOrConnectWithoutMarcaInput
-    connect?: providersWhereUniqueInput
+  export type marcamapeoCreateNestedManyWithoutMarcaInput = {
+    create?: XOR<marcamapeoCreateWithoutMarcaInput, marcamapeoUncheckedCreateWithoutMarcaInput> | marcamapeoCreateWithoutMarcaInput[] | marcamapeoUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutMarcaInput | marcamapeoCreateOrConnectWithoutMarcaInput[]
+    createMany?: marcamapeoCreateManyMarcaInputEnvelope
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
   }
 
-  export type productsCreateNestedManyWithoutMarcaInput = {
-    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
-    createMany?: productsCreateManyMarcaInputEnvelope
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+  export type marcamapeoUncheckedCreateNestedManyWithoutMarcaInput = {
+    create?: XOR<marcamapeoCreateWithoutMarcaInput, marcamapeoUncheckedCreateWithoutMarcaInput> | marcamapeoCreateWithoutMarcaInput[] | marcamapeoUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutMarcaInput | marcamapeoCreateOrConnectWithoutMarcaInput[]
+    createMany?: marcamapeoCreateManyMarcaInputEnvelope
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
   }
 
-  export type productsUncheckedCreateNestedManyWithoutMarcaInput = {
-    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
-    createMany?: productsCreateManyMarcaInputEnvelope
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
+  export type marcamapeoUpdateManyWithoutMarcaNestedInput = {
+    create?: XOR<marcamapeoCreateWithoutMarcaInput, marcamapeoUncheckedCreateWithoutMarcaInput> | marcamapeoCreateWithoutMarcaInput[] | marcamapeoUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutMarcaInput | marcamapeoCreateOrConnectWithoutMarcaInput[]
+    upsert?: marcamapeoUpsertWithWhereUniqueWithoutMarcaInput | marcamapeoUpsertWithWhereUniqueWithoutMarcaInput[]
+    createMany?: marcamapeoCreateManyMarcaInputEnvelope
+    set?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    disconnect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    delete?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    update?: marcamapeoUpdateWithWhereUniqueWithoutMarcaInput | marcamapeoUpdateWithWhereUniqueWithoutMarcaInput[]
+    updateMany?: marcamapeoUpdateManyWithWhereWithoutMarcaInput | marcamapeoUpdateManyWithWhereWithoutMarcaInput[]
+    deleteMany?: marcamapeoScalarWhereInput | marcamapeoScalarWhereInput[]
   }
 
-  export type providersUpdateOneWithoutMarcaNestedInput = {
-    create?: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
-    connectOrCreate?: providersCreateOrConnectWithoutMarcaInput
-    upsert?: providersUpsertWithoutMarcaInput
-    disconnect?: providersWhereInput | boolean
-    delete?: providersWhereInput | boolean
-    connect?: providersWhereUniqueInput
-    update?: XOR<XOR<providersUpdateToOneWithWhereWithoutMarcaInput, providersUpdateWithoutMarcaInput>, providersUncheckedUpdateWithoutMarcaInput>
-  }
-
-  export type productsUpdateManyWithoutMarcaNestedInput = {
-    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
-    upsert?: productsUpsertWithWhereUniqueWithoutMarcaInput | productsUpsertWithWhereUniqueWithoutMarcaInput[]
-    createMany?: productsCreateManyMarcaInputEnvelope
-    set?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    disconnect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    delete?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    update?: productsUpdateWithWhereUniqueWithoutMarcaInput | productsUpdateWithWhereUniqueWithoutMarcaInput[]
-    updateMany?: productsUpdateManyWithWhereWithoutMarcaInput | productsUpdateManyWithWhereWithoutMarcaInput[]
-    deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
-  }
-
-  export type productsUncheckedUpdateManyWithoutMarcaNestedInput = {
-    create?: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput> | productsCreateWithoutMarcaInput[] | productsUncheckedCreateWithoutMarcaInput[]
-    connectOrCreate?: productsCreateOrConnectWithoutMarcaInput | productsCreateOrConnectWithoutMarcaInput[]
-    upsert?: productsUpsertWithWhereUniqueWithoutMarcaInput | productsUpsertWithWhereUniqueWithoutMarcaInput[]
-    createMany?: productsCreateManyMarcaInputEnvelope
-    set?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    disconnect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    delete?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    connect?: productsWhereUniqueInput | productsWhereUniqueInput[]
-    update?: productsUpdateWithWhereUniqueWithoutMarcaInput | productsUpdateWithWhereUniqueWithoutMarcaInput[]
-    updateMany?: productsUpdateManyWithWhereWithoutMarcaInput | productsUpdateManyWithWhereWithoutMarcaInput[]
-    deleteMany?: productsScalarWhereInput | productsScalarWhereInput[]
+  export type marcamapeoUncheckedUpdateManyWithoutMarcaNestedInput = {
+    create?: XOR<marcamapeoCreateWithoutMarcaInput, marcamapeoUncheckedCreateWithoutMarcaInput> | marcamapeoCreateWithoutMarcaInput[] | marcamapeoUncheckedCreateWithoutMarcaInput[]
+    connectOrCreate?: marcamapeoCreateOrConnectWithoutMarcaInput | marcamapeoCreateOrConnectWithoutMarcaInput[]
+    upsert?: marcamapeoUpsertWithWhereUniqueWithoutMarcaInput | marcamapeoUpsertWithWhereUniqueWithoutMarcaInput[]
+    createMany?: marcamapeoCreateManyMarcaInputEnvelope
+    set?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    disconnect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    delete?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    connect?: marcamapeoWhereUniqueInput | marcamapeoWhereUniqueInput[]
+    update?: marcamapeoUpdateWithWhereUniqueWithoutMarcaInput | marcamapeoUpdateWithWhereUniqueWithoutMarcaInput[]
+    updateMany?: marcamapeoUpdateManyWithWhereWithoutMarcaInput | marcamapeoUpdateManyWithWhereWithoutMarcaInput[]
+    deleteMany?: marcamapeoScalarWhereInput | marcamapeoScalarWhereInput[]
   }
 
   export type orderCreateNestedOneWithoutSalesInput = {
@@ -29573,6 +31872,70 @@ export namespace Prisma {
     upsert?: usersUpsertWithoutSalesInput
     connect?: usersWhereUniqueInput
     update?: XOR<XOR<usersUpdateToOneWithWhereWithoutSalesInput, usersUpdateWithoutSalesInput>, usersUncheckedUpdateWithoutSalesInput>
+  }
+
+  export type categoriesCreateNestedOneWithoutCategoriamapeoInput = {
+    create?: XOR<categoriesCreateWithoutCategoriamapeoInput, categoriesUncheckedCreateWithoutCategoriamapeoInput>
+    connectOrCreate?: categoriesCreateOrConnectWithoutCategoriamapeoInput
+    connect?: categoriesWhereUniqueInput
+  }
+
+  export type providersCreateNestedOneWithoutCategoriamapeoInput = {
+    create?: XOR<providersCreateWithoutCategoriamapeoInput, providersUncheckedCreateWithoutCategoriamapeoInput>
+    connectOrCreate?: providersCreateOrConnectWithoutCategoriamapeoInput
+    connect?: providersWhereUniqueInput
+  }
+
+  export type categoriesUpdateOneWithoutCategoriamapeoNestedInput = {
+    create?: XOR<categoriesCreateWithoutCategoriamapeoInput, categoriesUncheckedCreateWithoutCategoriamapeoInput>
+    connectOrCreate?: categoriesCreateOrConnectWithoutCategoriamapeoInput
+    upsert?: categoriesUpsertWithoutCategoriamapeoInput
+    disconnect?: categoriesWhereInput | boolean
+    delete?: categoriesWhereInput | boolean
+    connect?: categoriesWhereUniqueInput
+    update?: XOR<XOR<categoriesUpdateToOneWithWhereWithoutCategoriamapeoInput, categoriesUpdateWithoutCategoriamapeoInput>, categoriesUncheckedUpdateWithoutCategoriamapeoInput>
+  }
+
+  export type providersUpdateOneWithoutCategoriamapeoNestedInput = {
+    create?: XOR<providersCreateWithoutCategoriamapeoInput, providersUncheckedCreateWithoutCategoriamapeoInput>
+    connectOrCreate?: providersCreateOrConnectWithoutCategoriamapeoInput
+    upsert?: providersUpsertWithoutCategoriamapeoInput
+    disconnect?: providersWhereInput | boolean
+    delete?: providersWhereInput | boolean
+    connect?: providersWhereUniqueInput
+    update?: XOR<XOR<providersUpdateToOneWithWhereWithoutCategoriamapeoInput, providersUpdateWithoutCategoriamapeoInput>, providersUncheckedUpdateWithoutCategoriamapeoInput>
+  }
+
+  export type marcaCreateNestedOneWithoutMarcamapeoInput = {
+    create?: XOR<marcaCreateWithoutMarcamapeoInput, marcaUncheckedCreateWithoutMarcamapeoInput>
+    connectOrCreate?: marcaCreateOrConnectWithoutMarcamapeoInput
+    connect?: marcaWhereUniqueInput
+  }
+
+  export type providersCreateNestedOneWithoutMarcamapeoInput = {
+    create?: XOR<providersCreateWithoutMarcamapeoInput, providersUncheckedCreateWithoutMarcamapeoInput>
+    connectOrCreate?: providersCreateOrConnectWithoutMarcamapeoInput
+    connect?: providersWhereUniqueInput
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type marcaUpdateOneRequiredWithoutMarcamapeoNestedInput = {
+    create?: XOR<marcaCreateWithoutMarcamapeoInput, marcaUncheckedCreateWithoutMarcamapeoInput>
+    connectOrCreate?: marcaCreateOrConnectWithoutMarcamapeoInput
+    upsert?: marcaUpsertWithoutMarcamapeoInput
+    connect?: marcaWhereUniqueInput
+    update?: XOR<XOR<marcaUpdateToOneWithWhereWithoutMarcamapeoInput, marcaUpdateWithoutMarcamapeoInput>, marcaUncheckedUpdateWithoutMarcamapeoInput>
+  }
+
+  export type providersUpdateOneRequiredWithoutMarcamapeoNestedInput = {
+    create?: XOR<providersCreateWithoutMarcamapeoInput, providersUncheckedCreateWithoutMarcamapeoInput>
+    connectOrCreate?: providersCreateOrConnectWithoutMarcamapeoInput
+    upsert?: providersUpsertWithoutMarcamapeoInput
+    connect?: providersWhereUniqueInput
+    update?: XOR<XOR<providersUpdateToOneWithWhereWithoutMarcamapeoInput, providersUpdateWithoutMarcamapeoInput>, providersUncheckedUpdateWithoutMarcamapeoInput>
   }
 
   export type NestedBigIntFilter<$PrismaModel = never> = {
@@ -30089,6 +32452,31 @@ export namespace Prisma {
     _max?: NestedEnumsales_statusNullableFilter<$PrismaModel>
   }
 
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
   export type usersCreateWithoutAddressesInput = {
     idUser?: bigint | number
     name: string
@@ -30470,12 +32858,12 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -30555,12 +32943,12 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -30735,152 +33123,55 @@ export namespace Prisma {
     sales?: salesUncheckedUpdateManyWithoutUsersNestedInput
   }
 
-  export type providersCreateWithoutCategoriesInput = {
-    idProvider?: bigint | number
-    companyName: string
-    contactEmail?: string | null
-    phone?: string | null
-    address?: string | null
-    marca?: marcaCreateNestedManyWithoutProvidersInput
-    products?: productsCreateNestedManyWithoutProvidersInput
-  }
-
-  export type providersUncheckedCreateWithoutCategoriesInput = {
-    idProvider?: bigint | number
-    companyName: string
-    contactEmail?: string | null
-    phone?: string | null
-    address?: string | null
-    marca?: marcaUncheckedCreateNestedManyWithoutProvidersInput
-    products?: productsUncheckedCreateNestedManyWithoutProvidersInput
-  }
-
-  export type providersCreateOrConnectWithoutCategoriesInput = {
-    where: providersWhereUniqueInput
-    create: XOR<providersCreateWithoutCategoriesInput, providersUncheckedCreateWithoutCategoriesInput>
-  }
-
-  export type productsCreateWithoutCategoriesInput = {
-    idProduct?: bigint | number
-    idProductExt?: string | null
-    name: string
-    description?: string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price: Decimal | DecimalJsLike | number | string
-    stock: number
-    sku?: string | null
-    rating?: number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    isPC?: number | null
+  export type categoriamapeoCreateWithoutCategoriesInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
     createdAt?: Date | string | null
-    active?: number | null
-    cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
-    favorites?: favoritesCreateNestedManyWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
-    providers: providersCreateNestedOneWithoutProductsInput
-    reviews?: reviewsCreateNestedManyWithoutProductsInput
-    sales?: salesCreateNestedManyWithoutProductsInput
+    providers?: providersCreateNestedOneWithoutCategoriamapeoInput
   }
 
-  export type productsUncheckedCreateWithoutCategoriesInput = {
-    idProduct?: bigint | number
-    idProductExt?: string | null
-    name: string
-    description?: string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price: Decimal | DecimalJsLike | number | string
-    stock: number
-    sku?: string | null
-    rating?: number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    marcaId?: bigint | number | null
-    providerId: bigint | number
-    isPC?: number | null
+  export type categoriamapeoUncheckedCreateWithoutCategoriesInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    providerId?: bigint | number | null
     createdAt?: Date | string | null
-    active?: number | null
-    cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
-    favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
-    reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
-    sales?: salesUncheckedCreateNestedManyWithoutProductsInput
   }
 
-  export type productsCreateOrConnectWithoutCategoriesInput = {
-    where: productsWhereUniqueInput
-    create: XOR<productsCreateWithoutCategoriesInput, productsUncheckedCreateWithoutCategoriesInput>
+  export type categoriamapeoCreateOrConnectWithoutCategoriesInput = {
+    where: categoriamapeoWhereUniqueInput
+    create: XOR<categoriamapeoCreateWithoutCategoriesInput, categoriamapeoUncheckedCreateWithoutCategoriesInput>
   }
 
-  export type productsCreateManyCategoriesInputEnvelope = {
-    data: productsCreateManyCategoriesInput | productsCreateManyCategoriesInput[]
+  export type categoriamapeoCreateManyCategoriesInputEnvelope = {
+    data: categoriamapeoCreateManyCategoriesInput | categoriamapeoCreateManyCategoriesInput[]
     skipDuplicates?: boolean
   }
 
-  export type providersUpsertWithoutCategoriesInput = {
-    update: XOR<providersUpdateWithoutCategoriesInput, providersUncheckedUpdateWithoutCategoriesInput>
-    create: XOR<providersCreateWithoutCategoriesInput, providersUncheckedCreateWithoutCategoriesInput>
-    where?: providersWhereInput
+  export type categoriamapeoUpsertWithWhereUniqueWithoutCategoriesInput = {
+    where: categoriamapeoWhereUniqueInput
+    update: XOR<categoriamapeoUpdateWithoutCategoriesInput, categoriamapeoUncheckedUpdateWithoutCategoriesInput>
+    create: XOR<categoriamapeoCreateWithoutCategoriesInput, categoriamapeoUncheckedCreateWithoutCategoriesInput>
   }
 
-  export type providersUpdateToOneWithWhereWithoutCategoriesInput = {
-    where?: providersWhereInput
-    data: XOR<providersUpdateWithoutCategoriesInput, providersUncheckedUpdateWithoutCategoriesInput>
+  export type categoriamapeoUpdateWithWhereUniqueWithoutCategoriesInput = {
+    where: categoriamapeoWhereUniqueInput
+    data: XOR<categoriamapeoUpdateWithoutCategoriesInput, categoriamapeoUncheckedUpdateWithoutCategoriesInput>
   }
 
-  export type providersUpdateWithoutCategoriesInput = {
-    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
-    companyName?: StringFieldUpdateOperationsInput | string
-    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    marca?: marcaUpdateManyWithoutProvidersNestedInput
-    products?: productsUpdateManyWithoutProvidersNestedInput
+  export type categoriamapeoUpdateManyWithWhereWithoutCategoriesInput = {
+    where: categoriamapeoScalarWhereInput
+    data: XOR<categoriamapeoUpdateManyMutationInput, categoriamapeoUncheckedUpdateManyWithoutCategoriesInput>
   }
 
-  export type providersUncheckedUpdateWithoutCategoriesInput = {
-    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
-    companyName?: StringFieldUpdateOperationsInput | string
-    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    marca?: marcaUncheckedUpdateManyWithoutProvidersNestedInput
-    products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
-  }
-
-  export type productsUpsertWithWhereUniqueWithoutCategoriesInput = {
-    where: productsWhereUniqueInput
-    update: XOR<productsUpdateWithoutCategoriesInput, productsUncheckedUpdateWithoutCategoriesInput>
-    create: XOR<productsCreateWithoutCategoriesInput, productsUncheckedCreateWithoutCategoriesInput>
-  }
-
-  export type productsUpdateWithWhereUniqueWithoutCategoriesInput = {
-    where: productsWhereUniqueInput
-    data: XOR<productsUpdateWithoutCategoriesInput, productsUncheckedUpdateWithoutCategoriesInput>
-  }
-
-  export type productsUpdateManyWithWhereWithoutCategoriesInput = {
-    where: productsScalarWhereInput
-    data: XOR<productsUpdateManyMutationInput, productsUncheckedUpdateManyWithoutCategoriesInput>
-  }
-
-  export type productsScalarWhereInput = {
-    AND?: productsScalarWhereInput | productsScalarWhereInput[]
-    OR?: productsScalarWhereInput[]
-    NOT?: productsScalarWhereInput | productsScalarWhereInput[]
-    idProduct?: BigIntFilter<"products"> | bigint | number
-    idProductExt?: StringNullableFilter<"products"> | string | null
-    name?: StringFilter<"products"> | string
-    description?: StringNullableFilter<"products"> | string | null
-    caracteristicas?: JsonNullableFilter<"products">
-    price?: DecimalFilter<"products"> | Decimal | DecimalJsLike | number | string
-    stock?: IntFilter<"products"> | number
-    sku?: StringNullableFilter<"products"> | string | null
-    rating?: FloatNullableFilter<"products"> | number | null
-    image_url?: JsonNullableFilter<"products">
-    categoryId?: BigIntNullableFilter<"products"> | bigint | number | null
-    marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
-    providerId?: BigIntFilter<"products"> | bigint | number
-    isPC?: IntNullableFilter<"products"> | number | null
-    createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
-    active?: IntNullableFilter<"products"> | number | null
+  export type categoriamapeoScalarWhereInput = {
+    AND?: categoriamapeoScalarWhereInput | categoriamapeoScalarWhereInput[]
+    OR?: categoriamapeoScalarWhereInput[]
+    NOT?: categoriamapeoScalarWhereInput | categoriamapeoScalarWhereInput[]
+    idCategoriaMapeo?: BigIntFilter<"categoriamapeo"> | bigint | number
+    nameExt?: StringFilter<"categoriamapeo"> | string
+    providerId?: BigIntNullableFilter<"categoriamapeo"> | bigint | number | null
+    categoriaLocalId?: BigIntNullableFilter<"categoriamapeo"> | bigint | number | null
+    createdAt?: DateTimeNullableFilter<"categoriamapeo"> | Date | string | null
   }
 
   export type usersCreateWithoutChangepasswordInput = {
@@ -31035,12 +33326,12 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
@@ -31146,12 +33437,12 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
@@ -31227,50 +33518,14 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type categoriesCreateWithoutProductsInput = {
-    idCategorie?: bigint | number
-    name: string
-    providers?: providersCreateNestedOneWithoutCategoriesInput
-  }
-
-  export type categoriesUncheckedCreateWithoutProductsInput = {
-    idCategorie?: bigint | number
-    name: string
-    providerId?: bigint | number | null
-  }
-
-  export type categoriesCreateOrConnectWithoutProductsInput = {
-    where: categoriesWhereUniqueInput
-    create: XOR<categoriesCreateWithoutProductsInput, categoriesUncheckedCreateWithoutProductsInput>
-  }
-
-  export type marcaCreateWithoutProductsInput = {
-    idMarca?: bigint | number
-    name?: string | null
-    description?: string | null
-    providers?: providersCreateNestedOneWithoutMarcaInput
-  }
-
-  export type marcaUncheckedCreateWithoutProductsInput = {
-    idMarca?: bigint | number
-    name?: string | null
-    description?: string | null
-    providerId?: bigint | number | null
-  }
-
-  export type marcaCreateOrConnectWithoutProductsInput = {
-    where: marcaWhereUniqueInput
-    create: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
-  }
-
   export type providersCreateWithoutProductsInput = {
     idProvider?: bigint | number
     companyName: string
     contactEmail?: string | null
     phone?: string | null
     address?: string | null
-    categories?: categoriesCreateNestedManyWithoutProvidersInput
-    marca?: marcaCreateNestedManyWithoutProvidersInput
+    categoriamapeo?: categoriamapeoCreateNestedManyWithoutProvidersInput
+    marcamapeo?: marcamapeoCreateNestedManyWithoutProvidersInput
   }
 
   export type providersUncheckedCreateWithoutProductsInput = {
@@ -31279,8 +33534,8 @@ export namespace Prisma {
     contactEmail?: string | null
     phone?: string | null
     address?: string | null
-    categories?: categoriesUncheckedCreateNestedManyWithoutProvidersInput
-    marca?: marcaUncheckedCreateNestedManyWithoutProvidersInput
+    categoriamapeo?: categoriamapeoUncheckedCreateNestedManyWithoutProvidersInput
+    marcamapeo?: marcamapeoUncheckedCreateNestedManyWithoutProvidersInput
   }
 
   export type providersCreateOrConnectWithoutProductsInput = {
@@ -31391,54 +33646,6 @@ export namespace Prisma {
     active?: IntNullableFilter<"favorites"> | number | null
   }
 
-  export type categoriesUpsertWithoutProductsInput = {
-    update: XOR<categoriesUpdateWithoutProductsInput, categoriesUncheckedUpdateWithoutProductsInput>
-    create: XOR<categoriesCreateWithoutProductsInput, categoriesUncheckedCreateWithoutProductsInput>
-    where?: categoriesWhereInput
-  }
-
-  export type categoriesUpdateToOneWithWhereWithoutProductsInput = {
-    where?: categoriesWhereInput
-    data: XOR<categoriesUpdateWithoutProductsInput, categoriesUncheckedUpdateWithoutProductsInput>
-  }
-
-  export type categoriesUpdateWithoutProductsInput = {
-    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
-    providers?: providersUpdateOneWithoutCategoriesNestedInput
-  }
-
-  export type categoriesUncheckedUpdateWithoutProductsInput = {
-    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
-    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  }
-
-  export type marcaUpsertWithoutProductsInput = {
-    update: XOR<marcaUpdateWithoutProductsInput, marcaUncheckedUpdateWithoutProductsInput>
-    create: XOR<marcaCreateWithoutProductsInput, marcaUncheckedCreateWithoutProductsInput>
-    where?: marcaWhereInput
-  }
-
-  export type marcaUpdateToOneWithWhereWithoutProductsInput = {
-    where?: marcaWhereInput
-    data: XOR<marcaUpdateWithoutProductsInput, marcaUncheckedUpdateWithoutProductsInput>
-  }
-
-  export type marcaUpdateWithoutProductsInput = {
-    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    providers?: providersUpdateOneWithoutMarcaNestedInput
-  }
-
-  export type marcaUncheckedUpdateWithoutProductsInput = {
-    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  }
-
   export type providersUpsertWithoutProductsInput = {
     update: XOR<providersUpdateWithoutProductsInput, providersUncheckedUpdateWithoutProductsInput>
     create: XOR<providersCreateWithoutProductsInput, providersUncheckedCreateWithoutProductsInput>
@@ -31456,8 +33663,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
-    categories?: categoriesUpdateManyWithoutProvidersNestedInput
-    marca?: marcaUpdateManyWithoutProvidersNestedInput
+    categoriamapeo?: categoriamapeoUpdateManyWithoutProvidersNestedInput
+    marcamapeo?: marcamapeoUpdateManyWithoutProvidersNestedInput
   }
 
   export type providersUncheckedUpdateWithoutProductsInput = {
@@ -31466,8 +33673,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
-    categories?: categoriesUncheckedUpdateManyWithoutProvidersNestedInput
-    marca?: marcaUncheckedUpdateManyWithoutProvidersNestedInput
+    categoriamapeo?: categoriamapeoUncheckedUpdateManyWithoutProvidersNestedInput
+    marcamapeo?: marcamapeoUncheckedUpdateManyWithoutProvidersNestedInput
   }
 
   export type reviewsUpsertWithWhereUniqueWithoutProductsInput = {
@@ -31530,49 +33737,51 @@ export namespace Prisma {
     createdAt?: DateTimeNullableFilter<"sales"> | Date | string | null
   }
 
-  export type categoriesCreateWithoutProvidersInput = {
-    idCategorie?: bigint | number
-    name: string
-    products?: productsCreateNestedManyWithoutCategoriesInput
+  export type categoriamapeoCreateWithoutProvidersInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    createdAt?: Date | string | null
+    categories?: categoriesCreateNestedOneWithoutCategoriamapeoInput
   }
 
-  export type categoriesUncheckedCreateWithoutProvidersInput = {
-    idCategorie?: bigint | number
-    name: string
-    products?: productsUncheckedCreateNestedManyWithoutCategoriesInput
+  export type categoriamapeoUncheckedCreateWithoutProvidersInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    categoriaLocalId?: bigint | number | null
+    createdAt?: Date | string | null
   }
 
-  export type categoriesCreateOrConnectWithoutProvidersInput = {
-    where: categoriesWhereUniqueInput
-    create: XOR<categoriesCreateWithoutProvidersInput, categoriesUncheckedCreateWithoutProvidersInput>
+  export type categoriamapeoCreateOrConnectWithoutProvidersInput = {
+    where: categoriamapeoWhereUniqueInput
+    create: XOR<categoriamapeoCreateWithoutProvidersInput, categoriamapeoUncheckedCreateWithoutProvidersInput>
   }
 
-  export type categoriesCreateManyProvidersInputEnvelope = {
-    data: categoriesCreateManyProvidersInput | categoriesCreateManyProvidersInput[]
+  export type categoriamapeoCreateManyProvidersInputEnvelope = {
+    data: categoriamapeoCreateManyProvidersInput | categoriamapeoCreateManyProvidersInput[]
     skipDuplicates?: boolean
   }
 
-  export type marcaCreateWithoutProvidersInput = {
-    idMarca?: bigint | number
-    name?: string | null
-    description?: string | null
-    products?: productsCreateNestedManyWithoutMarcaInput
+  export type marcamapeoCreateWithoutProvidersInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    createdAt?: Date | string
+    marca: marcaCreateNestedOneWithoutMarcamapeoInput
   }
 
-  export type marcaUncheckedCreateWithoutProvidersInput = {
-    idMarca?: bigint | number
-    name?: string | null
-    description?: string | null
-    products?: productsUncheckedCreateNestedManyWithoutMarcaInput
+  export type marcamapeoUncheckedCreateWithoutProvidersInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    marcaLocalId: bigint | number
+    createdAt?: Date | string
   }
 
-  export type marcaCreateOrConnectWithoutProvidersInput = {
-    where: marcaWhereUniqueInput
-    create: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput>
+  export type marcamapeoCreateOrConnectWithoutProvidersInput = {
+    where: marcamapeoWhereUniqueInput
+    create: XOR<marcamapeoCreateWithoutProvidersInput, marcamapeoUncheckedCreateWithoutProvidersInput>
   }
 
-  export type marcaCreateManyProvidersInputEnvelope = {
-    data: marcaCreateManyProvidersInput | marcaCreateManyProvidersInput[]
+  export type marcamapeoCreateManyProvidersInputEnvelope = {
+    data: marcamapeoCreateManyProvidersInput | marcamapeoCreateManyProvidersInput[]
     skipDuplicates?: boolean
   }
 
@@ -31587,13 +33796,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
   }
@@ -31630,55 +33839,47 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type categoriesUpsertWithWhereUniqueWithoutProvidersInput = {
-    where: categoriesWhereUniqueInput
-    update: XOR<categoriesUpdateWithoutProvidersInput, categoriesUncheckedUpdateWithoutProvidersInput>
-    create: XOR<categoriesCreateWithoutProvidersInput, categoriesUncheckedCreateWithoutProvidersInput>
+  export type categoriamapeoUpsertWithWhereUniqueWithoutProvidersInput = {
+    where: categoriamapeoWhereUniqueInput
+    update: XOR<categoriamapeoUpdateWithoutProvidersInput, categoriamapeoUncheckedUpdateWithoutProvidersInput>
+    create: XOR<categoriamapeoCreateWithoutProvidersInput, categoriamapeoUncheckedCreateWithoutProvidersInput>
   }
 
-  export type categoriesUpdateWithWhereUniqueWithoutProvidersInput = {
-    where: categoriesWhereUniqueInput
-    data: XOR<categoriesUpdateWithoutProvidersInput, categoriesUncheckedUpdateWithoutProvidersInput>
+  export type categoriamapeoUpdateWithWhereUniqueWithoutProvidersInput = {
+    where: categoriamapeoWhereUniqueInput
+    data: XOR<categoriamapeoUpdateWithoutProvidersInput, categoriamapeoUncheckedUpdateWithoutProvidersInput>
   }
 
-  export type categoriesUpdateManyWithWhereWithoutProvidersInput = {
-    where: categoriesScalarWhereInput
-    data: XOR<categoriesUpdateManyMutationInput, categoriesUncheckedUpdateManyWithoutProvidersInput>
+  export type categoriamapeoUpdateManyWithWhereWithoutProvidersInput = {
+    where: categoriamapeoScalarWhereInput
+    data: XOR<categoriamapeoUpdateManyMutationInput, categoriamapeoUncheckedUpdateManyWithoutProvidersInput>
   }
 
-  export type categoriesScalarWhereInput = {
-    AND?: categoriesScalarWhereInput | categoriesScalarWhereInput[]
-    OR?: categoriesScalarWhereInput[]
-    NOT?: categoriesScalarWhereInput | categoriesScalarWhereInput[]
-    idCategorie?: BigIntFilter<"categories"> | bigint | number
-    name?: StringFilter<"categories"> | string
-    providerId?: BigIntNullableFilter<"categories"> | bigint | number | null
+  export type marcamapeoUpsertWithWhereUniqueWithoutProvidersInput = {
+    where: marcamapeoWhereUniqueInput
+    update: XOR<marcamapeoUpdateWithoutProvidersInput, marcamapeoUncheckedUpdateWithoutProvidersInput>
+    create: XOR<marcamapeoCreateWithoutProvidersInput, marcamapeoUncheckedCreateWithoutProvidersInput>
   }
 
-  export type marcaUpsertWithWhereUniqueWithoutProvidersInput = {
-    where: marcaWhereUniqueInput
-    update: XOR<marcaUpdateWithoutProvidersInput, marcaUncheckedUpdateWithoutProvidersInput>
-    create: XOR<marcaCreateWithoutProvidersInput, marcaUncheckedCreateWithoutProvidersInput>
+  export type marcamapeoUpdateWithWhereUniqueWithoutProvidersInput = {
+    where: marcamapeoWhereUniqueInput
+    data: XOR<marcamapeoUpdateWithoutProvidersInput, marcamapeoUncheckedUpdateWithoutProvidersInput>
   }
 
-  export type marcaUpdateWithWhereUniqueWithoutProvidersInput = {
-    where: marcaWhereUniqueInput
-    data: XOR<marcaUpdateWithoutProvidersInput, marcaUncheckedUpdateWithoutProvidersInput>
+  export type marcamapeoUpdateManyWithWhereWithoutProvidersInput = {
+    where: marcamapeoScalarWhereInput
+    data: XOR<marcamapeoUpdateManyMutationInput, marcamapeoUncheckedUpdateManyWithoutProvidersInput>
   }
 
-  export type marcaUpdateManyWithWhereWithoutProvidersInput = {
-    where: marcaScalarWhereInput
-    data: XOR<marcaUpdateManyMutationInput, marcaUncheckedUpdateManyWithoutProvidersInput>
-  }
-
-  export type marcaScalarWhereInput = {
-    AND?: marcaScalarWhereInput | marcaScalarWhereInput[]
-    OR?: marcaScalarWhereInput[]
-    NOT?: marcaScalarWhereInput | marcaScalarWhereInput[]
-    idMarca?: BigIntFilter<"marca"> | bigint | number
-    name?: StringNullableFilter<"marca"> | string | null
-    description?: StringNullableFilter<"marca"> | string | null
-    providerId?: BigIntNullableFilter<"marca"> | bigint | number | null
+  export type marcamapeoScalarWhereInput = {
+    AND?: marcamapeoScalarWhereInput | marcamapeoScalarWhereInput[]
+    OR?: marcamapeoScalarWhereInput[]
+    NOT?: marcamapeoScalarWhereInput | marcamapeoScalarWhereInput[]
+    idMarcaMapeo?: BigIntFilter<"marcamapeo"> | bigint | number
+    nameExt?: StringFilter<"marcamapeo"> | string
+    providerId?: BigIntFilter<"marcamapeo"> | bigint | number
+    marcaLocalId?: BigIntFilter<"marcamapeo"> | bigint | number
+    createdAt?: DateTimeFilter<"marcamapeo"> | Date | string
   }
 
   export type productsUpsertWithWhereUniqueWithoutProvidersInput = {
@@ -31695,6 +33896,28 @@ export namespace Prisma {
   export type productsUpdateManyWithWhereWithoutProvidersInput = {
     where: productsScalarWhereInput
     data: XOR<productsUpdateManyMutationInput, productsUncheckedUpdateManyWithoutProvidersInput>
+  }
+
+  export type productsScalarWhereInput = {
+    AND?: productsScalarWhereInput | productsScalarWhereInput[]
+    OR?: productsScalarWhereInput[]
+    NOT?: productsScalarWhereInput | productsScalarWhereInput[]
+    idProduct?: BigIntFilter<"products"> | bigint | number
+    idProductExt?: StringNullableFilter<"products"> | string | null
+    name?: StringFilter<"products"> | string
+    description?: StringNullableFilter<"products"> | string | null
+    caracteristicas?: JsonNullableFilter<"products">
+    price?: DecimalFilter<"products"> | Decimal | DecimalJsLike | number | string
+    stock?: IntFilter<"products"> | number
+    sku?: StringNullableFilter<"products"> | string | null
+    rating?: FloatNullableFilter<"products"> | number | null
+    image_url?: JsonNullableFilter<"products">
+    categoryId?: BigIntNullableFilter<"products"> | bigint | number | null
+    marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
+    providerId?: BigIntFilter<"products"> | bigint | number
+    isPC?: IntNullableFilter<"products"> | number | null
+    createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
+    active?: IntNullableFilter<"products"> | number | null
   }
 
   export type usersCreateWithoutResetpasswordInput = {
@@ -31804,13 +34027,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     sales?: salesCreateNestedManyWithoutProductsInput
   }
@@ -31864,13 +34087,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
   }
@@ -32971,130 +35194,44 @@ export namespace Prisma {
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
   }
 
-  export type providersCreateWithoutMarcaInput = {
-    idProvider?: bigint | number
-    companyName: string
-    contactEmail?: string | null
-    phone?: string | null
-    address?: string | null
-    categories?: categoriesCreateNestedManyWithoutProvidersInput
-    products?: productsCreateNestedManyWithoutProvidersInput
+  export type marcamapeoCreateWithoutMarcaInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    createdAt?: Date | string
+    providers: providersCreateNestedOneWithoutMarcamapeoInput
   }
 
-  export type providersUncheckedCreateWithoutMarcaInput = {
-    idProvider?: bigint | number
-    companyName: string
-    contactEmail?: string | null
-    phone?: string | null
-    address?: string | null
-    categories?: categoriesUncheckedCreateNestedManyWithoutProvidersInput
-    products?: productsUncheckedCreateNestedManyWithoutProvidersInput
-  }
-
-  export type providersCreateOrConnectWithoutMarcaInput = {
-    where: providersWhereUniqueInput
-    create: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
-  }
-
-  export type productsCreateWithoutMarcaInput = {
-    idProduct?: bigint | number
-    idProductExt?: string | null
-    name: string
-    description?: string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price: Decimal | DecimalJsLike | number | string
-    stock: number
-    sku?: string | null
-    rating?: number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    isPC?: number | null
-    createdAt?: Date | string | null
-    active?: number | null
-    cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
-    favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    providers: providersCreateNestedOneWithoutProductsInput
-    reviews?: reviewsCreateNestedManyWithoutProductsInput
-    sales?: salesCreateNestedManyWithoutProductsInput
-  }
-
-  export type productsUncheckedCreateWithoutMarcaInput = {
-    idProduct?: bigint | number
-    idProductExt?: string | null
-    name: string
-    description?: string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price: Decimal | DecimalJsLike | number | string
-    stock: number
-    sku?: string | null
-    rating?: number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: bigint | number | null
+  export type marcamapeoUncheckedCreateWithoutMarcaInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
     providerId: bigint | number
-    isPC?: number | null
-    createdAt?: Date | string | null
-    active?: number | null
-    cart_items?: cart_itemsUncheckedCreateNestedManyWithoutProductsInput
-    favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
-    reviews?: reviewsUncheckedCreateNestedManyWithoutProductsInput
-    sales?: salesUncheckedCreateNestedManyWithoutProductsInput
+    createdAt?: Date | string
   }
 
-  export type productsCreateOrConnectWithoutMarcaInput = {
-    where: productsWhereUniqueInput
-    create: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput>
+  export type marcamapeoCreateOrConnectWithoutMarcaInput = {
+    where: marcamapeoWhereUniqueInput
+    create: XOR<marcamapeoCreateWithoutMarcaInput, marcamapeoUncheckedCreateWithoutMarcaInput>
   }
 
-  export type productsCreateManyMarcaInputEnvelope = {
-    data: productsCreateManyMarcaInput | productsCreateManyMarcaInput[]
+  export type marcamapeoCreateManyMarcaInputEnvelope = {
+    data: marcamapeoCreateManyMarcaInput | marcamapeoCreateManyMarcaInput[]
     skipDuplicates?: boolean
   }
 
-  export type providersUpsertWithoutMarcaInput = {
-    update: XOR<providersUpdateWithoutMarcaInput, providersUncheckedUpdateWithoutMarcaInput>
-    create: XOR<providersCreateWithoutMarcaInput, providersUncheckedCreateWithoutMarcaInput>
-    where?: providersWhereInput
+  export type marcamapeoUpsertWithWhereUniqueWithoutMarcaInput = {
+    where: marcamapeoWhereUniqueInput
+    update: XOR<marcamapeoUpdateWithoutMarcaInput, marcamapeoUncheckedUpdateWithoutMarcaInput>
+    create: XOR<marcamapeoCreateWithoutMarcaInput, marcamapeoUncheckedCreateWithoutMarcaInput>
   }
 
-  export type providersUpdateToOneWithWhereWithoutMarcaInput = {
-    where?: providersWhereInput
-    data: XOR<providersUpdateWithoutMarcaInput, providersUncheckedUpdateWithoutMarcaInput>
+  export type marcamapeoUpdateWithWhereUniqueWithoutMarcaInput = {
+    where: marcamapeoWhereUniqueInput
+    data: XOR<marcamapeoUpdateWithoutMarcaInput, marcamapeoUncheckedUpdateWithoutMarcaInput>
   }
 
-  export type providersUpdateWithoutMarcaInput = {
-    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
-    companyName?: StringFieldUpdateOperationsInput | string
-    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    categories?: categoriesUpdateManyWithoutProvidersNestedInput
-    products?: productsUpdateManyWithoutProvidersNestedInput
-  }
-
-  export type providersUncheckedUpdateWithoutMarcaInput = {
-    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
-    companyName?: StringFieldUpdateOperationsInput | string
-    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    categories?: categoriesUncheckedUpdateManyWithoutProvidersNestedInput
-    products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
-  }
-
-  export type productsUpsertWithWhereUniqueWithoutMarcaInput = {
-    where: productsWhereUniqueInput
-    update: XOR<productsUpdateWithoutMarcaInput, productsUncheckedUpdateWithoutMarcaInput>
-    create: XOR<productsCreateWithoutMarcaInput, productsUncheckedCreateWithoutMarcaInput>
-  }
-
-  export type productsUpdateWithWhereUniqueWithoutMarcaInput = {
-    where: productsWhereUniqueInput
-    data: XOR<productsUpdateWithoutMarcaInput, productsUncheckedUpdateWithoutMarcaInput>
-  }
-
-  export type productsUpdateManyWithWhereWithoutMarcaInput = {
-    where: productsScalarWhereInput
-    data: XOR<productsUpdateManyMutationInput, productsUncheckedUpdateManyWithoutMarcaInput>
+  export type marcamapeoUpdateManyWithWhereWithoutMarcaInput = {
+    where: marcamapeoScalarWhereInput
+    data: XOR<marcamapeoUpdateManyMutationInput, marcamapeoUncheckedUpdateManyWithoutMarcaInput>
   }
 
   export type orderCreateWithoutSalesInput = {
@@ -33151,13 +35288,13 @@ export namespace Prisma {
     sku?: string | null
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: bigint | number | null
+    marcaId?: bigint | number | null
     isPC?: number | null
     createdAt?: Date | string | null
     active?: number | null
     cart_items?: cart_itemsCreateNestedManyWithoutProductsInput
     favorites?: favoritesCreateNestedManyWithoutProductsInput
-    categories?: categoriesCreateNestedOneWithoutProductsInput
-    marca?: marcaCreateNestedOneWithoutProductsInput
     providers: providersCreateNestedOneWithoutProductsInput
     reviews?: reviewsCreateNestedManyWithoutProductsInput
   }
@@ -33305,13 +35442,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
     providers?: providersUpdateOneRequiredWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
   }
@@ -33389,6 +35526,194 @@ export namespace Prisma {
     resetpassword?: resetpasswordUncheckedUpdateManyWithoutUsersNestedInput
   }
 
+  export type categoriesCreateWithoutCategoriamapeoInput = {
+    idCategorie?: bigint | number
+    name: string
+  }
+
+  export type categoriesUncheckedCreateWithoutCategoriamapeoInput = {
+    idCategorie?: bigint | number
+    name: string
+  }
+
+  export type categoriesCreateOrConnectWithoutCategoriamapeoInput = {
+    where: categoriesWhereUniqueInput
+    create: XOR<categoriesCreateWithoutCategoriamapeoInput, categoriesUncheckedCreateWithoutCategoriamapeoInput>
+  }
+
+  export type providersCreateWithoutCategoriamapeoInput = {
+    idProvider?: bigint | number
+    companyName: string
+    contactEmail?: string | null
+    phone?: string | null
+    address?: string | null
+    marcamapeo?: marcamapeoCreateNestedManyWithoutProvidersInput
+    products?: productsCreateNestedManyWithoutProvidersInput
+  }
+
+  export type providersUncheckedCreateWithoutCategoriamapeoInput = {
+    idProvider?: bigint | number
+    companyName: string
+    contactEmail?: string | null
+    phone?: string | null
+    address?: string | null
+    marcamapeo?: marcamapeoUncheckedCreateNestedManyWithoutProvidersInput
+    products?: productsUncheckedCreateNestedManyWithoutProvidersInput
+  }
+
+  export type providersCreateOrConnectWithoutCategoriamapeoInput = {
+    where: providersWhereUniqueInput
+    create: XOR<providersCreateWithoutCategoriamapeoInput, providersUncheckedCreateWithoutCategoriamapeoInput>
+  }
+
+  export type categoriesUpsertWithoutCategoriamapeoInput = {
+    update: XOR<categoriesUpdateWithoutCategoriamapeoInput, categoriesUncheckedUpdateWithoutCategoriamapeoInput>
+    create: XOR<categoriesCreateWithoutCategoriamapeoInput, categoriesUncheckedCreateWithoutCategoriamapeoInput>
+    where?: categoriesWhereInput
+  }
+
+  export type categoriesUpdateToOneWithWhereWithoutCategoriamapeoInput = {
+    where?: categoriesWhereInput
+    data: XOR<categoriesUpdateWithoutCategoriamapeoInput, categoriesUncheckedUpdateWithoutCategoriamapeoInput>
+  }
+
+  export type categoriesUpdateWithoutCategoriamapeoInput = {
+    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type categoriesUncheckedUpdateWithoutCategoriamapeoInput = {
+    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type providersUpsertWithoutCategoriamapeoInput = {
+    update: XOR<providersUpdateWithoutCategoriamapeoInput, providersUncheckedUpdateWithoutCategoriamapeoInput>
+    create: XOR<providersCreateWithoutCategoriamapeoInput, providersUncheckedCreateWithoutCategoriamapeoInput>
+    where?: providersWhereInput
+  }
+
+  export type providersUpdateToOneWithWhereWithoutCategoriamapeoInput = {
+    where?: providersWhereInput
+    data: XOR<providersUpdateWithoutCategoriamapeoInput, providersUncheckedUpdateWithoutCategoriamapeoInput>
+  }
+
+  export type providersUpdateWithoutCategoriamapeoInput = {
+    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
+    companyName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    marcamapeo?: marcamapeoUpdateManyWithoutProvidersNestedInput
+    products?: productsUpdateManyWithoutProvidersNestedInput
+  }
+
+  export type providersUncheckedUpdateWithoutCategoriamapeoInput = {
+    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
+    companyName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    marcamapeo?: marcamapeoUncheckedUpdateManyWithoutProvidersNestedInput
+    products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
+  }
+
+  export type marcaCreateWithoutMarcamapeoInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+  }
+
+  export type marcaUncheckedCreateWithoutMarcamapeoInput = {
+    idMarca?: bigint | number
+    name?: string | null
+    description?: string | null
+  }
+
+  export type marcaCreateOrConnectWithoutMarcamapeoInput = {
+    where: marcaWhereUniqueInput
+    create: XOR<marcaCreateWithoutMarcamapeoInput, marcaUncheckedCreateWithoutMarcamapeoInput>
+  }
+
+  export type providersCreateWithoutMarcamapeoInput = {
+    idProvider?: bigint | number
+    companyName: string
+    contactEmail?: string | null
+    phone?: string | null
+    address?: string | null
+    categoriamapeo?: categoriamapeoCreateNestedManyWithoutProvidersInput
+    products?: productsCreateNestedManyWithoutProvidersInput
+  }
+
+  export type providersUncheckedCreateWithoutMarcamapeoInput = {
+    idProvider?: bigint | number
+    companyName: string
+    contactEmail?: string | null
+    phone?: string | null
+    address?: string | null
+    categoriamapeo?: categoriamapeoUncheckedCreateNestedManyWithoutProvidersInput
+    products?: productsUncheckedCreateNestedManyWithoutProvidersInput
+  }
+
+  export type providersCreateOrConnectWithoutMarcamapeoInput = {
+    where: providersWhereUniqueInput
+    create: XOR<providersCreateWithoutMarcamapeoInput, providersUncheckedCreateWithoutMarcamapeoInput>
+  }
+
+  export type marcaUpsertWithoutMarcamapeoInput = {
+    update: XOR<marcaUpdateWithoutMarcamapeoInput, marcaUncheckedUpdateWithoutMarcamapeoInput>
+    create: XOR<marcaCreateWithoutMarcamapeoInput, marcaUncheckedCreateWithoutMarcamapeoInput>
+    where?: marcaWhereInput
+  }
+
+  export type marcaUpdateToOneWithWhereWithoutMarcamapeoInput = {
+    where?: marcaWhereInput
+    data: XOR<marcaUpdateWithoutMarcamapeoInput, marcaUncheckedUpdateWithoutMarcamapeoInput>
+  }
+
+  export type marcaUpdateWithoutMarcamapeoInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type marcaUncheckedUpdateWithoutMarcamapeoInput = {
+    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type providersUpsertWithoutMarcamapeoInput = {
+    update: XOR<providersUpdateWithoutMarcamapeoInput, providersUncheckedUpdateWithoutMarcamapeoInput>
+    create: XOR<providersCreateWithoutMarcamapeoInput, providersUncheckedCreateWithoutMarcamapeoInput>
+    where?: providersWhereInput
+  }
+
+  export type providersUpdateToOneWithWhereWithoutMarcamapeoInput = {
+    where?: providersWhereInput
+    data: XOR<providersUpdateWithoutMarcamapeoInput, providersUncheckedUpdateWithoutMarcamapeoInput>
+  }
+
+  export type providersUpdateWithoutMarcamapeoInput = {
+    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
+    companyName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriamapeo?: categoriamapeoUpdateManyWithoutProvidersNestedInput
+    products?: productsUpdateManyWithoutProvidersNestedInput
+  }
+
+  export type providersUncheckedUpdateWithoutMarcamapeoInput = {
+    idProvider?: BigIntFieldUpdateOperationsInput | bigint | number
+    companyName?: StringFieldUpdateOperationsInput | string
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriamapeo?: categoriamapeoUncheckedUpdateManyWithoutProvidersNestedInput
+    products?: productsUncheckedUpdateManyWithoutProvidersNestedInput
+  }
+
   export type shipmentsCreateManyAddressesInput = {
     idShipment?: bigint | number
     orderId?: bigint | number | null
@@ -33461,84 +35786,32 @@ export namespace Prisma {
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type productsCreateManyCategoriesInput = {
-    idProduct?: bigint | number
-    idProductExt?: string | null
-    name: string
-    description?: string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price: Decimal | DecimalJsLike | number | string
-    stock: number
-    sku?: string | null
-    rating?: number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    marcaId?: bigint | number | null
-    providerId: bigint | number
-    isPC?: number | null
+  export type categoriamapeoCreateManyCategoriesInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    providerId?: bigint | number | null
     createdAt?: Date | string | null
-    active?: number | null
   }
 
-  export type productsUpdateWithoutCategoriesInput = {
-    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
-    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stock?: IntFieldUpdateOperationsInput | number
-    sku?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    isPC?: NullableIntFieldUpdateOperationsInput | number | null
+  export type categoriamapeoUpdateWithoutCategoriesInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    active?: NullableIntFieldUpdateOperationsInput | number | null
-    cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
-    favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
-    providers?: providersUpdateOneRequiredWithoutProductsNestedInput
-    reviews?: reviewsUpdateManyWithoutProductsNestedInput
-    sales?: salesUpdateManyWithoutProductsNestedInput
+    providers?: providersUpdateOneWithoutCategoriamapeoNestedInput
   }
 
-  export type productsUncheckedUpdateWithoutCategoriesInput = {
-    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
-    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stock?: IntFieldUpdateOperationsInput | number
-    sku?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    providerId?: BigIntFieldUpdateOperationsInput | bigint | number
-    isPC?: NullableIntFieldUpdateOperationsInput | number | null
+  export type categoriamapeoUncheckedUpdateWithoutCategoriesInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    active?: NullableIntFieldUpdateOperationsInput | number | null
-    cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
-    favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
-    reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
-    sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
   }
 
-  export type productsUncheckedUpdateManyWithoutCategoriesInput = {
-    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
-    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stock?: IntFieldUpdateOperationsInput | number
-    sku?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-    providerId?: BigIntFieldUpdateOperationsInput | bigint | number
-    isPC?: NullableIntFieldUpdateOperationsInput | number | null
+  export type categoriamapeoUncheckedUpdateManyWithoutCategoriesInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    active?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type cart_itemsCreateManyProductsInput = {
@@ -33677,15 +35950,18 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type categoriesCreateManyProvidersInput = {
-    idCategorie?: bigint | number
-    name: string
+  export type categoriamapeoCreateManyProvidersInput = {
+    idCategoriaMapeo?: bigint | number
+    nameExt: string
+    categoriaLocalId?: bigint | number | null
+    createdAt?: Date | string | null
   }
 
-  export type marcaCreateManyProvidersInput = {
-    idMarca?: bigint | number
-    name?: string | null
-    description?: string | null
+  export type marcamapeoCreateManyProvidersInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
+    marcaLocalId: bigint | number
+    createdAt?: Date | string
   }
 
   export type productsCreateManyProvidersInput = {
@@ -33706,41 +35982,46 @@ export namespace Prisma {
     active?: number | null
   }
 
-  export type categoriesUpdateWithoutProvidersInput = {
-    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
-    products?: productsUpdateManyWithoutCategoriesNestedInput
+  export type categoriamapeoUpdateWithoutProvidersInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    categories?: categoriesUpdateOneWithoutCategoriamapeoNestedInput
   }
 
-  export type categoriesUncheckedUpdateWithoutProvidersInput = {
-    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
-    products?: productsUncheckedUpdateManyWithoutCategoriesNestedInput
+  export type categoriamapeoUncheckedUpdateWithoutProvidersInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    categoriaLocalId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type categoriesUncheckedUpdateManyWithoutProvidersInput = {
-    idCategorie?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: StringFieldUpdateOperationsInput | string
+  export type categoriamapeoUncheckedUpdateManyWithoutProvidersInput = {
+    idCategoriaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    categoriaLocalId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type marcaUpdateWithoutProvidersInput = {
-    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    products?: productsUpdateManyWithoutMarcaNestedInput
+  export type marcamapeoUpdateWithoutProvidersInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    marca?: marcaUpdateOneRequiredWithoutMarcamapeoNestedInput
   }
 
-  export type marcaUncheckedUpdateWithoutProvidersInput = {
-    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    products?: productsUncheckedUpdateManyWithoutMarcaNestedInput
+  export type marcamapeoUncheckedUpdateWithoutProvidersInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    marcaLocalId?: BigIntFieldUpdateOperationsInput | bigint | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type marcaUncheckedUpdateManyWithoutProvidersInput = {
-    idMarca?: BigIntFieldUpdateOperationsInput | bigint | number
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+  export type marcamapeoUncheckedUpdateManyWithoutProvidersInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    marcaLocalId?: BigIntFieldUpdateOperationsInput | bigint | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type productsUpdateWithoutProvidersInput = {
@@ -33754,13 +36035,13 @@ export namespace Prisma {
     sku?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
+    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    marca?: marcaUpdateOneWithoutProductsNestedInput
     reviews?: reviewsUpdateManyWithoutProductsNestedInput
     sales?: salesUpdateManyWithoutProductsNestedInput
   }
@@ -34335,84 +36616,32 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type productsCreateManyMarcaInput = {
-    idProduct?: bigint | number
-    idProductExt?: string | null
-    name: string
-    description?: string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price: Decimal | DecimalJsLike | number | string
-    stock: number
-    sku?: string | null
-    rating?: number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: bigint | number | null
+  export type marcamapeoCreateManyMarcaInput = {
+    idMarcaMapeo?: bigint | number
+    nameExt: string
     providerId: bigint | number
-    isPC?: number | null
-    createdAt?: Date | string | null
-    active?: number | null
+    createdAt?: Date | string
   }
 
-  export type productsUpdateWithoutMarcaInput = {
-    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
-    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stock?: IntFieldUpdateOperationsInput | number
-    sku?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    isPC?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    active?: NullableIntFieldUpdateOperationsInput | number | null
-    cart_items?: cart_itemsUpdateManyWithoutProductsNestedInput
-    favorites?: favoritesUpdateManyWithoutProductsNestedInput
-    categories?: categoriesUpdateOneWithoutProductsNestedInput
-    providers?: providersUpdateOneRequiredWithoutProductsNestedInput
-    reviews?: reviewsUpdateManyWithoutProductsNestedInput
-    sales?: salesUpdateManyWithoutProductsNestedInput
+  export type marcamapeoUpdateWithoutMarcaInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    providers?: providersUpdateOneRequiredWithoutMarcamapeoNestedInput
   }
 
-  export type productsUncheckedUpdateWithoutMarcaInput = {
-    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
-    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stock?: IntFieldUpdateOperationsInput | number
-    sku?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  export type marcamapeoUncheckedUpdateWithoutMarcaInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
-    isPC?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    active?: NullableIntFieldUpdateOperationsInput | number | null
-    cart_items?: cart_itemsUncheckedUpdateManyWithoutProductsNestedInput
-    favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
-    reviews?: reviewsUncheckedUpdateManyWithoutProductsNestedInput
-    sales?: salesUncheckedUpdateManyWithoutProductsNestedInput
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type productsUncheckedUpdateManyWithoutMarcaInput = {
-    idProduct?: BigIntFieldUpdateOperationsInput | bigint | number
-    idProductExt?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    caracteristicas?: NullableJsonNullValueInput | InputJsonValue
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    stock?: IntFieldUpdateOperationsInput | number
-    sku?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    image_url?: NullableJsonNullValueInput | InputJsonValue
-    categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  export type marcamapeoUncheckedUpdateManyWithoutMarcaInput = {
+    idMarcaMapeo?: BigIntFieldUpdateOperationsInput | bigint | number
+    nameExt?: StringFieldUpdateOperationsInput | string
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
-    isPC?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    active?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

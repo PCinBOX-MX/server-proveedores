@@ -65,6 +65,7 @@ export const getAllMarcaPrincipal = async (req: Request, res: Response) => {
       data: {
         data: recordMarca.map((item) => ({
           ...item,
+
           idMarca: Number(item.idMarca),
         })),
       },
