@@ -542,7 +542,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
 
     const recordProduct = await prismaPrincipal.products.findFirst({
       where: {
-        OR: [{ idProduct: Number(idProduct) }, { idProductExt: idProductExt }],
+        idProduct: Number(idProduct),
       },
     });
     if (!recordProduct) {
@@ -557,40 +557,42 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
         idProduct: Number(idProduct),
       },
       data: {
-        name,
-        description,
+        // name,
+        // description,
         price: Number(price),
-        sku,
+        // sku,
         stock: Number(stock),
-        categoryId,
-        marcaId,
+        // categoryId,
+        // marcaId,
       },
     });
 
-    processFrontEndData(
-      {
-        idProduct: Number(updateProduct.idProduct),
-        idProductExt: updateProduct.idProductExt,
-        name: updateProduct.name,
-        description: updateProduct.description,
-        caracteristicas: updateProduct.caracteristicas,
-        price: updateProduct.price,
-        stock: updateProduct.stock,
-        sku: updateProduct.sku,
-        rating: updateProduct.rating,
-        image_url: updateProduct.image_url,
-        categoryId: Number(updateProduct.categoryId),
-        providerId: Number(updateProduct.providerId),
-        createdAt: updateProduct.createdAt,
-        active: updateProduct.active,
-      },
-      "updateProduct"
-    );
+    if (updateProduct) {
+      processFrontEndData(
+        {
+          idProduct: Number(updateProduct.idProduct),
+          idProductExt: updateProduct.idProductExt,
+          name: updateProduct.name,
+          description: updateProduct.description,
+          caracteristicas: updateProduct.caracteristicas,
+          price: updateProduct.price,
+          stock: updateProduct.stock,
+          sku: updateProduct.sku,
+          rating: updateProduct.rating,
+          image_url: updateProduct.image_url,
+          categoryId: Number(updateProduct.categoryId),
+          providerId: Number(updateProduct.providerId),
+          createdAt: updateProduct.createdAt,
+          active: updateProduct.active,
+        },
+        "updateProduct"
+      );
 
-    return res.status(200).json({
-      ok: true,
-      message: "Producto actualizado correctamente",
-    });
+      return res.status(200).json({
+        ok: true,
+        message: "Producto actualizado correctamente",
+      });
+    }
   } catch (error: any) {
     return res.status(500).json({
       ok: false,
@@ -602,9 +604,9 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
 
 export const removeProductPcinbox = async (req: Request, res: Response) => {
   try {
-    const { idProduct, idProductExt } = req.body;
+    const { idProduct } = req.body;
 
-    if (!idProduct || !idProductExt) {
+    if (!idProduct) {
       return res.status(400).json({
         ok: false,
         message: "Faltan campos por enviar",
@@ -613,14 +615,14 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
 
     const slcProduct = await prismaPrincipal.products.findFirst({
       where: {
-        OR: [{ idProduct: Number(idProduct) }, { idProductExt: idProductExt }],
+        idProduct: Number(idProduct),
       },
     });
 
     if (!slcProduct) {
       return res.status(400).json({
         ok: false,
-        message: `Producto no encontrado idProduct=${idProduct} idProductExt=${idProductExt}`,
+        message: `Producto no encontrado idProduct=${idProduct}`,
       });
     }
 
@@ -636,7 +638,7 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
         active: 0,
       },
       where: {
-        OR: [{ idProduct: Number(idProduct) }, { idProductExt: idProductExt }],
+        idProduct: Number(idProduct),
       },
     });
 
