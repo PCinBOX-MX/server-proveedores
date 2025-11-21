@@ -13,5 +13,7 @@ router.get("/getProduct/:idProduct", products_controller_1.getProduct);
 router.get("/getAllProduct", products_controller_1.getAllProduct);
 router.post("/newProductPcinbox", upload.array("files", 5), products_controller_1.newProductPcinbox);
 router.post("/editProductPcinbox", products_controller_1.editProductPcinbox);
+router.post("/removeProductPcinbox", products_controller_1.removeProductPcinbox);
+router.post("/getProductByCategoryId", products_controller_1.getProductByCategoryId);
 exports.default = router;
 //# sourceMappingURL=products.route.js.map

@@ -61,7 +61,6 @@ const getAllCategoriPrincipal = async (req, res) => {
                 data: recordCategori.map((categori) => ({
                     ...categori,
                     idCategorie: Number(categori.idCategorie),
-                    providerId: Number(categori.providerId),
                 })),
             },
         });
