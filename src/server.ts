@@ -9,6 +9,7 @@ import routesCategori from "./routes/categori.route";
 import routesMarca from "./routes/marca.route";
 import routesProveedores from "./routes/proveedores.route";
 import routesSales from "./routes/sales.route";
+import routesTechSmart from "./routes/techsmart/product.route";
 // import { asyncProducts } from "./controllers/products.controller";
 import { setupSocket } from "./socket/socket.handler";
 
@@ -56,6 +57,7 @@ app.use("/api/v1", [
   routesMarca,
   routesProveedores,
   routesSales,
+  routesTechSmart,
 ]);
 
 // async function init() {
@@ -75,6 +77,7 @@ app.use("/api/v1", [
 // }
 
 // init();
+// initConFTP();
 
 server.listen(process.env.PORT, () => {
   console.log(`Server de proveedor running in the port ${process.env.PORT}`);

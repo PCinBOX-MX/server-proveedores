@@ -3,7 +3,9 @@ import {
   editProductPcinbox,
   getAllProduct,
   getProduct,
+  getProductByCategoryId,
   newProductPcinbox,
+  removeProductPcinbox,
 } from "./../controllers/products.controller";
 
 import multer from "multer";
@@ -16,5 +18,7 @@ router.get("/getProduct/:idProduct", getProduct);
 router.get("/getAllProduct", getAllProduct);
 router.post("/newProductPcinbox", upload.array("files", 5), newProductPcinbox);
 router.post("/editProductPcinbox", editProductPcinbox);
+router.post("/removeProductPcinbox", removeProductPcinbox);
+router.post("/getProductByCategoryId", getProductByCategoryId);
 
 export default router;

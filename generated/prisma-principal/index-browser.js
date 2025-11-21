@@ -187,8 +187,7 @@ exports.Prisma.CartsScalarFieldEnum = {
 
 exports.Prisma.CategoriesScalarFieldEnum = {
   idCategorie: 'idCategorie',
-  name: 'name',
-  providerId: 'providerId'
+  name: 'name'
 };
 
 exports.Prisma.ChangepasswordScalarFieldEnum = {
@@ -317,8 +316,7 @@ exports.Prisma.TransfersScalarFieldEnum = {
 exports.Prisma.MarcaScalarFieldEnum = {
   idMarca: 'idMarca',
   name: 'name',
-  description: 'description',
-  providerId: 'providerId'
+  description: 'description'
 };
 
 exports.Prisma.SalesScalarFieldEnum = {
@@ -329,6 +327,22 @@ exports.Prisma.SalesScalarFieldEnum = {
   quantity: 'quantity',
   total: 'total',
   status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CategoriamapeoScalarFieldEnum = {
+  idCategoriaMapeo: 'idCategoriaMapeo',
+  nameExt: 'nameExt',
+  providerId: 'providerId',
+  categoriaLocalId: 'categoriaLocalId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MarcamapeoScalarFieldEnum = {
+  idMarcaMapeo: 'idMarcaMapeo',
+  nameExt: 'nameExt',
+  providerId: 'providerId',
+  marcaLocalId: 'marcaLocalId',
   createdAt: 'createdAt'
 };
 
@@ -455,6 +469,14 @@ exports.Prisma.marcaOrderByRelevanceFieldEnum = {
   name: 'name',
   description: 'description'
 };
+
+exports.Prisma.categoriamapeoOrderByRelevanceFieldEnum = {
+  nameExt: 'nameExt'
+};
+
+exports.Prisma.marcamapeoOrderByRelevanceFieldEnum = {
+  nameExt: 'nameExt'
+};
 exports.billing_methodPay = exports.$Enums.billing_methodPay = {
   Efectivo: 'Efectivo',
   Tarjeta_de_Credito: 'Tarjeta_de_Credito',
@@ -553,7 +575,9 @@ exports.Prisma.ModelName = {
   refunds: 'refunds',
   transfers: 'transfers',
   marca: 'marca',
-  sales: 'sales'
+  sales: 'sales',
+  categoriamapeo: 'categoriamapeo',
+  marcamapeo: 'marcamapeo'
 };
 
 /**
