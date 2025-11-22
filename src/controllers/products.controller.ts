@@ -315,10 +315,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       providerId,
       nameMarca,
       nameCategory,
-      isManual,
+      isPc,
+      caracteristicas,
     } = req.body;
 
-    if (!name || !price || !sku || !stock || !providerId || !idProductExt) {
+    if (!name || !price || !sku || !stock || !providerId) {
       return res.status(400).json({
         ok: false,
         message: "Faltan campos por enviar en el body",
@@ -331,7 +332,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
-    if (isManual == false || isManual == "false") {
+    // if (isManual == false || isManual == "false") {
+    if (idProductExt) {
       const existProductIdExt = await prismaPrincipal.products.findFirst({
         where: {
           idProductExt,
@@ -345,7 +347,89 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           message: `El producto ${existProductIdExt?.name} ya existe`,
         });
       }
+    }
 
+    if (isPc == true || isPc == "true") {
+      const insertProduct = await prismaPrincipal.products.create({
+        data: {
+          name,
+          price: Number(price),
+          stock: Number(stock),
+          categoryId: null,
+          marcaId: null,
+          rating: 0,
+          sku,
+          description,
+          image_url: [],
+          providerId: Number(providerId),
+          idProductExt,
+          caracteristicas: caracteristicas,
+          isPC: 1,
+        },
+      });
+
+      if (insertProduct) {
+        const uploadPromises = files.map((file) =>
+          imageKit.upload({
+            file: file.buffer,
+            fileName: file.originalname,
+            folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+          })
+        );
+        const results = await Promise.all(uploadPromises);
+        const imageUrls = results.map((img) => img.url);
+        await prismaPrincipal.products.update({
+          where: {
+            idProduct: insertProduct.idProduct,
+          },
+          data: {
+            image_url: imageUrls,
+          },
+        });
+        processFrontEndData(
+          {
+            idProduct: Number(insertProduct.idProduct),
+            idProductExt: insertProduct.idProductExt,
+            name: insertProduct.name,
+            description: insertProduct.description,
+            price: insertProduct.price,
+            stock: insertProduct.stock,
+            sku: insertProduct.sku,
+            rating: insertProduct.rating,
+            imageUrl: imageUrls,
+            createdAt: insertProduct.createdAt,
+            categoryId: Number(insertProduct.categoryId),
+            providerId: Number(insertProduct.providerId),
+            caracteristicas: insertProduct.caracteristicas,
+          },
+          "newProduct"
+        );
+        const recordProductsProveedor = await prismaPrincipal.products.findMany(
+          {
+            where: {
+              providerId: Number(providerId),
+              active: 1,
+            },
+            orderBy: {
+              idProduct: "desc",
+            },
+          }
+        );
+        return res.status(200).json({
+          ok: true,
+          message: "OK!",
+          data: {
+            data: recordProductsProveedor.map((product) => ({
+              ...product,
+              categoryId: Number(product.categoryId),
+              idProduct: Number(product.idProduct),
+              providerId: Number(product.providerId),
+              marcaId: Number(product.marcaId),
+            })),
+          },
+        });
+      }
+    } else {
       const marcaId = await getOrCreateMarcaId(nameMarca, providerId, res);
       const categoryId = await getOrCreateCategoryId(
         nameCategory,
@@ -377,7 +461,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             imageKit.upload({
               file: file.buffer,
               fileName: file.originalname,
-              folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+              folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
             })
           );
           const results = await Promise.all(uploadPromises);
@@ -434,6 +518,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         }
       }
     }
+
+    //}
   } catch (error: any) {
     return res.status(500).json({
       ok: false,
