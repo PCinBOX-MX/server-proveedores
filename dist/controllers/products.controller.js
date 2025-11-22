@@ -308,8 +308,8 @@ exports.getAllProduct = getAllProduct;
 // };
 const newProductPcinbox = async (req, res) => {
     try {
-        const { idProductExt, name, description, price, sku, stock, providerId, nameMarca, nameCategory, isManual, } = req.body;
-        if (!name || !price || !sku || !stock || !providerId || !idProductExt) {
+        const { idProductExt, name, description, price, sku, stock, providerId, nameMarca, nameCategory, isPc, caracteristicas, } = req.body;
+        if (!name || !price || !sku || !stock || !providerId) {
             return res.status(400).json({
                 ok: false,
                 message: "Faltan campos por enviar en el body",
@@ -319,7 +319,8 @@ const newProductPcinbox = async (req, res) => {
         if (!files || files.length === 0) {
             return res.status(400).json({ message: "No se enviaron imágenes." });
         }
-        if (isManual == false || isManual == "false") {
+        // if (isManual == false || isManual == "false") {
+        if (idProductExt) {
             const existProductIdExt = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
                 where: {
                     idProductExt,
@@ -332,6 +333,81 @@ const newProductPcinbox = async (req, res) => {
                     message: `El producto ${existProductIdExt?.name} ya existe`,
                 });
             }
+        }
+        if (isPc == true || isPc == "true") {
+            const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
+                data: {
+                    name,
+                    price: Number(price),
+                    stock: Number(stock),
+                    categoryId: null,
+                    marcaId: null,
+                    rating: 0,
+                    sku,
+                    description,
+                    image_url: [],
+                    providerId: Number(providerId),
+                    idProductExt,
+                    caracteristicas: caracteristicas,
+                    isPC: 1,
+                },
+            });
+            if (insertProduct) {
+                const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
+                    file: file.buffer,
+                    fileName: file.originalname,
+                    folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                }));
+                const results = await Promise.all(uploadPromises);
+                const imageUrls = results.map((img) => img.url);
+                await prismaPrincipal_1.prismaPrincipal.products.update({
+                    where: {
+                        idProduct: insertProduct.idProduct,
+                    },
+                    data: {
+                        image_url: imageUrls,
+                    },
+                });
+                (0, webhook_1.processFrontEndData)({
+                    idProduct: Number(insertProduct.idProduct),
+                    idProductExt: insertProduct.idProductExt,
+                    name: insertProduct.name,
+                    description: insertProduct.description,
+                    price: insertProduct.price,
+                    stock: insertProduct.stock,
+                    sku: insertProduct.sku,
+                    rating: insertProduct.rating,
+                    imageUrl: imageUrls,
+                    createdAt: insertProduct.createdAt,
+                    categoryId: Number(insertProduct.categoryId),
+                    providerId: Number(insertProduct.providerId),
+                    caracteristicas: insertProduct.caracteristicas,
+                }, "newProduct");
+                const recordProductsProveedor = await prismaPrincipal_1.prismaPrincipal.products.findMany({
+                    where: {
+                        providerId: Number(providerId),
+                        active: 1,
+                    },
+                    orderBy: {
+                        idProduct: "desc",
+                    },
+                });
+                return res.status(200).json({
+                    ok: true,
+                    message: "OK!",
+                    data: {
+                        data: recordProductsProveedor.map((product) => ({
+                            ...product,
+                            categoryId: Number(product.categoryId),
+                            idProduct: Number(product.idProduct),
+                            providerId: Number(product.providerId),
+                            marcaId: Number(product.marcaId),
+                        })),
+                    },
+                });
+            }
+        }
+        else {
             const marcaId = await getOrCreateMarcaId(nameMarca, providerId, res);
             const categoryId = await getOrCreateCategoryId(nameCategory, providerId, res);
             if (marcaId && categoryId) {
@@ -356,7 +432,7 @@ const newProductPcinbox = async (req, res) => {
                     const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                         file: file.buffer,
                         fileName: file.originalname,
-                        folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                        folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                     }));
                     const results = await Promise.all(uploadPromises);
                     const imageUrls = results.map((img) => img.url);
@@ -408,6 +484,7 @@ const newProductPcinbox = async (req, res) => {
                 }
             }
         }
+        //}
     }
     catch (error) {
         return res.status(500).json({
