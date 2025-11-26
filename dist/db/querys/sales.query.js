@@ -14,7 +14,9 @@ const querySales = () => {
         JSON_OBJECT(
             'productName', p.name,
             'description', p.description,
-            'quantity', s.quantity
+            'quantity', s.quantity,
+            'upc', p.upc,
+            'sku', p.sku
         )
     ) AS products,
     s.total AS totalAmount,
