@@ -213,6 +213,7 @@ exports.Prisma.ProductsScalarFieldEnum = {
   price: 'price',
   stock: 'stock',
   sku: 'sku',
+  upc: 'upc',
   rating: 'rating',
   image_url: 'image_url',
   categoryId: 'categoryId',
@@ -414,7 +415,8 @@ exports.Prisma.productsOrderByRelevanceFieldEnum = {
   idProductExt: 'idProductExt',
   name: 'name',
   description: 'description',
-  sku: 'sku'
+  sku: 'sku',
+  upc: 'upc'
 };
 
 exports.Prisma.providersOrderByRelevanceFieldEnum = {

@@ -3,7 +3,7 @@ import {
   editProductPcinbox,
   getAllProduct,
   getProduct,
-  getProductByCategoryId,
+  getProductByCategoryIdAndIdProduct,
   newProductPcinbox,
   removeProductPcinbox,
 } from "./../controllers/products.controller";
@@ -19,6 +19,9 @@ router.get("/getAllProduct", getAllProduct);
 router.post("/newProductPcinbox", upload.array("files", 5), newProductPcinbox);
 router.post("/editProductPcinbox", editProductPcinbox);
 router.post("/removeProductPcinbox", removeProductPcinbox);
-router.post("/getProductByCategoryId", getProductByCategoryId);
+router.post(
+  "/getProductByCategoryIdAndIdProduct",
+  getProductByCategoryIdAndIdProduct
+);
 
 export default router;
