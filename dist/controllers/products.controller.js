@@ -36,7 +36,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getProductByCategoryId = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
+exports.getProductByCategoryIdAndIdProduct = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
 const prismaPrincipal_1 = require("../db/prismaPrincipal");
 const webhook_1 = require("./../services/webhook");
 const stringSimilarity = __importStar(require("string-similarity"));
@@ -308,7 +308,7 @@ exports.getAllProduct = getAllProduct;
 // };
 const newProductPcinbox = async (req, res) => {
     try {
-        const { idProductExt, name, description, price, sku, stock, providerId, nameMarca, nameCategory, isPc, caracteristicas, } = req.body;
+        const { idProductExt, name, description, price, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, } = req.body;
         if (!name || !price || !sku || !stock || !providerId) {
             return res.status(400).json({
                 ok: false,
@@ -424,15 +424,16 @@ const newProductPcinbox = async (req, res) => {
                         image_url: [],
                         providerId: Number(providerId),
                         idProductExt,
-                        caracteristicas: [],
+                        caracteristicas: caracteristicas,
                         isPC: 0,
+                        upc: upc,
                     },
                 });
                 if (insertProduct) {
                     const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                         file: file.buffer,
                         fileName: file.originalname,
-                        folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                        folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                     }));
                     const results = await Promise.all(uploadPromises);
                     const imageUrls = results.map((img) => img.url);
@@ -682,52 +683,131 @@ const removeProductPcinbox = async (req, res) => {
     }
 };
 exports.removeProductPcinbox = removeProductPcinbox;
-const getProductByCategoryId = async (req, res) => {
+const getProductByCategoryIdAndIdProduct = async (req, res) => {
+    const { idProduct, categoryId, name } = req.body;
     try {
-        const { categoryId } = req.body;
-        if (!categoryId) {
-            return res.status(400).json({
-                ok: false,
-                message: "Falta el campo categoryId en el body",
+        // Convertimos "null" strings a null reales
+        const parsedIdProduct = idProduct === "null" ? null : Number(idProduct);
+        const parsedCategoryId = categoryId === "null" ? null : Number(categoryId);
+        const parsedName = name === "null" ? null : name;
+        // Caso: todos los filtros vacíos => retornar array vacío
+        if (!parsedIdProduct && !parsedCategoryId && !parsedName) {
+            return res.status(200).json({
+                ok: true,
+                message: "OK!",
+                data: { data: [] },
             });
         }
-        const recordProductsByCategoryId = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-            where: {
-                categoryId: categoryId,
-                active: 1,
+        // Función para mapear productos de forma consistente
+        const formatProducts = (products) => products.map((item) => ({
+            ...item,
+            idProduct: Number(item.idProduct),
+            categoryId: Number(item.categoryId),
+            marcaId: Number(item.marcaId),
+            providerId: Number(item.providerId),
+            marca: {
+                idMarca: Number(item.marca?.idMarca),
+                name: item.marca?.name,
             },
-            include: {
-                reviews: true,
+            categories: {
+                idCategorie: Number(item.categories?.idCategorie),
+                name: item.categories?.name,
             },
+            nameCategoria: item.categories?.name,
+            nameMarca: item.marca?.name,
+            reviews: item.reviews?.map((r) => ({
+                ...r,
+                idReview: Number(r.idReview), // convertir BigInt
+                idProduct: Number(r.idProduct),
+                rating: r.rating, // si es BigInt
+            })),
+        }));
+        let products = [];
+        if (parsedIdProduct) {
+            // Buscar por ID de producto
+            const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+                where: { idProduct: parsedIdProduct, active: 1 },
+            });
+            if (!product) {
+                return res
+                    .status(200)
+                    .json({ ok: true, message: "OK!", data: { data: [] } });
+            }
+            // Traer todos los productos de la misma categoría
+            products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
+                where: { categoryId: product.categoryId, active: 1 },
+                include: {
+                    reviews: true,
+                    marca: { select: { idMarca: true, name: true } },
+                    categories: { select: { idCategorie: true, name: true } },
+                },
+            });
+        }
+        else if (parsedName) {
+            // Buscar por nombre (contiene)
+            const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+                where: { name: { contains: parsedName }, active: 1 },
+            });
+            if (!product) {
+                return res
+                    .status(200)
+                    .json({ ok: true, message: "OK!", data: { data: [] } });
+            }
+            products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
+                where: { categoryId: product.categoryId, active: 1 },
+                include: {
+                    reviews: true,
+                    marca: { select: { idMarca: true, name: true } },
+                    categories: { select: { idCategorie: true, name: true } },
+                },
+            });
+        }
+        else if (parsedCategoryId) {
+            // Buscar por categoría
+            products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
+                where: { categoryId: parsedCategoryId, active: 1 },
+                include: {
+                    reviews: true,
+                    marca: { select: { idMarca: true, name: true } },
+                    categories: { select: { idCategorie: true, name: true } },
+                },
+            });
+        }
+        // Traer todas las marcas
+        const allMarcas = await prismaPrincipal_1.prismaPrincipal.marca.findMany();
+        // Ordenamos para que el idProduct buscado aparezca primero si aplica
+        const sortedProducts = bigIntToNumber(formatProducts(products)).sort((a, b) => {
+            if (parsedIdProduct) {
+                if (a.idProduct === parsedIdProduct)
+                    return -1;
+                if (b.idProduct === parsedIdProduct)
+                    return 1;
+            }
+            return 0;
         });
-        const findNameCategory = await prismaPrincipal_1.prismaPrincipal.categories.findFirst({
-            where: {
-                idCategorie: categoryId,
-            },
-        });
+        const marcas = bigIntToNumber(allMarcas.map((marca) => ({
+            ...marca,
+            description: marca.description,
+            name: marca.name,
+        })));
         return res.status(200).json({
             ok: true,
             message: "OK!",
             data: {
-                data: recordProductsByCategoryId.map((item) => ({
-                    ...item,
-                    idProduct: Number(item.idProduct),
-                    categoryId: Number(item.categoryId),
-                    marcaId: Number(item.marcaId),
-                    providerId: Number(item.providerId),
-                    nameCategoria: findNameCategory?.name,
-                })),
+                data: sortedProducts,
+                marcas: marcas,
             },
         });
     }
     catch (error) {
+        console.log(error.message);
         return res.status(500).json({
             ok: false,
-            message: "Ocurrio un error inesperado",
+            message: "Ocurrió un error inesperado",
         });
     }
 };
-exports.getProductByCategoryId = getProductByCategoryId;
+exports.getProductByCategoryIdAndIdProduct = getProductByCategoryIdAndIdProduct;
 const getOrCreateCategoryId = async (nameExtProp, proveedorIdProp, res) => {
     try {
         // Buscar mapeo existente
@@ -847,4 +927,19 @@ const findMarcaSimilar = async (nombreExterno, umbral = 0.6) => {
     }
     return null;
 };
+// Convierte recursivamente BigInt a Number
+function bigIntToNumber(obj) {
+    if (typeof obj === "bigint")
+        return Number(obj);
+    if (Array.isArray(obj))
+        return obj.map(bigIntToNumber);
+    if (obj && typeof obj === "object") {
+        const newObj = {};
+        for (const key in obj) {
+            newObj[key] = bigIntToNumber(obj[key]);
+        }
+        return newObj;
+    }
+    return obj;
+}
 //# sourceMappingURL=products.controller.js.map
