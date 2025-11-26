@@ -312,6 +312,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       price,
       sku,
       stock,
+      upc,
       providerId,
       nameMarca,
       nameCategory,
@@ -451,8 +452,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             image_url: [],
             providerId: Number(providerId),
             idProductExt,
-            caracteristicas: [],
+            caracteristicas: caracteristicas,
             isPC: 0,
+            upc: upc,
           },
         });
 
@@ -461,7 +463,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             imageKit.upload({
               file: file.buffer,
               fileName: file.originalname,
-              folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+              folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
             })
           );
           const results = await Promise.all(uploadPromises);
@@ -740,51 +742,144 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
   }
 };
 
-export const getProductByCategoryId = async (req: Request, res: Response) => {
-  try {
-    const { categoryId } = req.body;
+export const getProductByCategoryIdAndIdProduct = async (
+  req: Request,
+  res: Response
+) => {
+  const { idProduct, categoryId, name } = req.body;
 
-    if (!categoryId) {
-      return res.status(400).json({
-        ok: false,
-        message: "Falta el campo categoryId en el body",
+  try {
+    // Convertimos "null" strings a null reales
+    const parsedIdProduct = idProduct === "null" ? null : Number(idProduct);
+    const parsedCategoryId = categoryId === "null" ? null : Number(categoryId);
+    const parsedName = name === "null" ? null : name;
+
+    // Caso: todos los filtros vacíos => retornar array vacío
+    if (!parsedIdProduct && !parsedCategoryId && !parsedName) {
+      return res.status(200).json({
+        ok: true,
+        message: "OK!",
+        data: { data: [] },
       });
     }
 
-    const recordProductsByCategoryId = await prismaPrincipal.products.findMany({
-      where: {
-        categoryId: categoryId,
-        active: 1,
-      },
-      include: {
-        reviews: true,
-      },
-    });
+    // Función para mapear productos de forma consistente
+    const formatProducts = (products: any[]) =>
+      products.map((item) => ({
+        ...item,
+        idProduct: Number(item.idProduct),
+        categoryId: Number(item.categoryId),
+        marcaId: Number(item.marcaId),
+        providerId: Number(item.providerId),
+        marca: {
+          idMarca: Number(item.marca?.idMarca),
+          name: item.marca?.name,
+        },
+        categories: {
+          idCategorie: Number(item.categories?.idCategorie),
+          name: item.categories?.name,
+        },
+        nameCategoria: item.categories?.name,
+        nameMarca: item.marca?.name,
+        reviews: item.reviews?.map((r: any) => ({
+          ...r,
+          idReview: Number(r.idReview), // convertir BigInt
+          idProduct: Number(r.idProduct),
+          rating: r.rating, // si es BigInt
+        })),
+      }));
 
-    const findNameCategory = await prismaPrincipal.categories.findFirst({
-      where: {
-        idCategorie: categoryId,
-      },
-    });
+    let products: any[] = [];
+
+    if (parsedIdProduct) {
+      // Buscar por ID de producto
+      const product = await prismaPrincipal.products.findFirst({
+        where: { idProduct: parsedIdProduct, active: 1 },
+      });
+
+      if (!product) {
+        return res
+          .status(200)
+          .json({ ok: true, message: "OK!", data: { data: [] } });
+      }
+
+      // Traer todos los productos de la misma categoría
+      products = await prismaPrincipal.products.findMany({
+        where: { categoryId: product.categoryId, active: 1 },
+        include: {
+          reviews: true,
+          marca: { select: { idMarca: true, name: true } },
+          categories: { select: { idCategorie: true, name: true } },
+        },
+      });
+    } else if (parsedName) {
+      // Buscar por nombre (contiene)
+      const product = await prismaPrincipal.products.findFirst({
+        where: { name: { contains: parsedName }, active: 1 },
+      });
+
+      if (!product) {
+        return res
+          .status(200)
+          .json({ ok: true, message: "OK!", data: { data: [] } });
+      }
+
+      products = await prismaPrincipal.products.findMany({
+        where: { categoryId: product.categoryId, active: 1 },
+        include: {
+          reviews: true,
+          marca: { select: { idMarca: true, name: true } },
+          categories: { select: { idCategorie: true, name: true } },
+        },
+      });
+    } else if (parsedCategoryId) {
+      // Buscar por categoría
+      products = await prismaPrincipal.products.findMany({
+        where: { categoryId: parsedCategoryId, active: 1 },
+        include: {
+          reviews: true,
+          marca: { select: { idMarca: true, name: true } },
+          categories: { select: { idCategorie: true, name: true } },
+        },
+      });
+    }
+
+    // Traer todas las marcas
+    const allMarcas = await prismaPrincipal.marca.findMany();
+
+    // Ordenamos para que el idProduct buscado aparezca primero si aplica
+
+    const sortedProducts = bigIntToNumber(formatProducts(products)).sort(
+      (a: any, b: any) => {
+        if (parsedIdProduct) {
+          if (a.idProduct === parsedIdProduct) return -1;
+          if (b.idProduct === parsedIdProduct) return 1;
+        }
+        return 0;
+      }
+    );
+
+    const marcas = bigIntToNumber(
+      allMarcas.map((marca) => ({
+        ...marca,
+        description: marca.description,
+        name: marca.name,
+      }))
+    );
 
     return res.status(200).json({
       ok: true,
       message: "OK!",
       data: {
-        data: recordProductsByCategoryId.map((item) => ({
-          ...item,
-          idProduct: Number(item.idProduct),
-          categoryId: Number(item.categoryId),
-          marcaId: Number(item.marcaId),
-          providerId: Number(item.providerId),
-          nameCategoria: findNameCategory?.name,
-        })),
+        data: sortedProducts,
+        marcas: marcas,
       },
     });
   } catch (error: any) {
+    console.log(error.message);
     return res.status(500).json({
       ok: false,
-      message: "Ocurrio un error inesperado",
+      message: "Ocurrió un error inesperado",
     });
   }
 };
@@ -946,3 +1041,17 @@ const findMarcaSimilar = async (
 
   return null;
 };
+
+// Convierte recursivamente BigInt a Number
+function bigIntToNumber(obj: any): any {
+  if (typeof obj === "bigint") return Number(obj);
+  if (Array.isArray(obj)) return obj.map(bigIntToNumber);
+  if (obj && typeof obj === "object") {
+    const newObj: any = {};
+    for (const key in obj) {
+      newObj[key] = bigIntToNumber(obj[key]);
+    }
+    return newObj;
+  }
+  return obj;
+}
