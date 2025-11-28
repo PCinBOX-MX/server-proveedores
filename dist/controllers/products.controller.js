@@ -356,7 +356,7 @@ const newProductPcinbox = async (req, res) => {
                 const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                     file: file.buffer,
                     fileName: file.originalname,
-                    folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                    folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                 }));
                 const results = await Promise.all(uploadPromises);
                 const imageUrls = results.map((img) => img.url);
@@ -572,7 +572,7 @@ const getProduct = async (req, res) => {
 exports.getProduct = getProduct;
 const editProductPcinbox = async (req, res) => {
     try {
-        const { idProduct, idProductExt, name, description, stock, price, sku, marcaId, categoryId, } = req.body;
+        const { idProduct, idProductExt, name, description, stock, price, sku, marcaId, categoryId, isPC, } = req.body;
         // if (!idProduct || !name || !description || !stock || !price || !sku) {
         //   return res.status(400).json({
         //     ok: false,
@@ -620,7 +620,12 @@ const editProductPcinbox = async (req, res) => {
                 providerId: Number(updateProduct.providerId),
                 createdAt: updateProduct.createdAt,
                 active: updateProduct.active,
-            }, "updateProduct");
+            }, isPC == null || isPC == 0 ? "updateProductComponent" : "updateProduct");
+            (0, webhook_1.processFrontEndData)({
+                idProduct: Number(updateProduct.idProduct),
+                price: updateProduct.price,
+                stock: updateProduct.stock,
+            }, "updateCart");
             return res.status(200).json({
                 ok: true,
                 message: "Producto actualizado correctamente",
