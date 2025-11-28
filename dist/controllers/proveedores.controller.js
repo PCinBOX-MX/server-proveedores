@@ -87,8 +87,7 @@ const getProductsByProveedor = async (req, res) => {
                                     items = [items];
                                 }
                                 if (items) {
-                                    items = items
-                                        .map((item) => {
+                                    items = items.map((item) => {
                                         let findProduct = getProductsProvider.find((f) => f.idProductExt == item.clave);
                                         return {
                                             idProduct: findProduct?.idProduct
@@ -132,42 +131,14 @@ const getProductsByProveedor = async (req, res) => {
                                             nameMarca: item.marca,
                                             nameCategory: item.categoria,
                                         };
-                                    })
-                                        .filter((itemFilter) => itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
-                                        itemFilter.name.includes("TARJETA DE VIDEO"));
+                                    });
+                                    // .filter(
+                                    //   (itemFilter: any) =>
+                                    //     itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
+                                    //     itemFilter.name.includes("TARJETA DE VIDEO")
+                                    // );
                                     resolve(items);
                                 }
-                                // items = items
-                                //   .map((item: any) => ({
-                                //     idProduct: new Date().getTime(),
-                                //     idProductExt: item.clave,
-                                //     name: item.descripcion,
-                                //     description: "",
-                                //     caracteristicas: [],
-                                //     price: item.precio,
-                                //     stock: item.disponible,
-                                //     sku: item.GSKU,
-                                //     rating: 0,
-                                //     image_url: [],
-                                //     categoryId: null,
-                                //     marcaId: null,
-                                //     providerId: 2,
-                                //     isPC: 0,
-                                //     createdAt: new Date(),
-                                //     active: 1,
-                                //     upc: item.codigoUPC,
-                                //     isManual: false,
-                                //     nameMarca: item.marca,
-                                //     nameCategory: item.categoria,
-                                //     // ...item,
-                                //     // imageUrls: item.imageUrls || [],
-                                //   }))
-                                //   .filter(
-                                //     (itemFilter: any) =>
-                                //       itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
-                                //       itemFilter.name.includes("TARJETA DE VIDEO")
-                                //   );
-                                // resolve(items);
                             }
                             catch (err) {
                                 reject(err);
