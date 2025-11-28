@@ -374,7 +374,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           imageKit.upload({
             file: file.buffer,
             fileName: file.originalname,
-            folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+            folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
           })
         );
         const results = await Promise.all(uploadPromises);
@@ -619,6 +619,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       sku,
       marcaId,
       categoryId,
+      isPC,
     } = req.body;
 
     // if (!idProduct || !name || !description || !stock || !price || !sku) {
@@ -673,7 +674,16 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
           createdAt: updateProduct.createdAt,
           active: updateProduct.active,
         },
-        "updateProduct"
+        isPC == null || isPC == 0 ? "updateProductComponent" : "updateProduct"
+      );
+
+      processFrontEndData(
+        {
+          idProduct: Number(updateProduct.idProduct),
+          price: updateProduct.price,
+          stock: updateProduct.stock,
+        },
+        "updateCart"
       );
 
       return res.status(200).json({
