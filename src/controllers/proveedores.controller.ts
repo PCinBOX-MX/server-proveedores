@@ -95,95 +95,61 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 }
 
                 if (items) {
-                  items = items
-                    .map((item: any) => {
-                      let findProduct = getProductsProvider.find(
-                        (f) => f.idProductExt == item.clave
-                      );
-
-                      return {
-                        idProduct: findProduct?.idProduct
-                          ? Number(findProduct.idProduct)
-                          : new Date().getTime(),
-                        idProductExt: findProduct?.idProductExt
-                          ? findProduct?.idProductExt
-                          : item.clave,
-                        name: findProduct?.name
-                          ? findProduct.name
-                          : item.descripcion,
-                        description: "",
-                        caracteristicas: [],
-                        price: findProduct?.price
-                          ? findProduct.price
-                          : item.moneda == "Dolares"
-                          ? item.precio * 18.34
-                          : item.price,
-                        stock: findProduct?.stock
-                          ? findProduct.stock
-                          : item.disponible,
-                        sku: findProduct?.sku ? findProduct.sku : item.GSKU,
-                        rating: 0,
-                        image_url: findProduct?.image_url
-                          ? findProduct.image_url
-                          : [],
-                        categoryId: findProduct?.categoryId
-                          ? Number(findProduct?.categoryId)
-                          : null,
-                        marcaId: findProduct?.marcaId
-                          ? Number(findProduct.marcaId)
-                          : null,
-                        providerId: 2,
-                        isPC: 0,
-                        createdAt: findProduct?.createdAt
-                          ? findProduct.createdAt
-                          : new Date(),
-                        active: findProduct?.active ? findProduct.active : 1,
-                        upc: item.codigoUPC,
-                        isManual: false,
-                        nameMarca: item.marca,
-                        nameCategory: item.categoria,
-                      };
-                    })
-                    .filter(
-                      (itemFilter: any) =>
-                        itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
-                        itemFilter.name.includes("TARJETA DE VIDEO")
+                  items = items.map((item: any) => {
+                    let findProduct = getProductsProvider.find(
+                      (f) => f.idProductExt == item.clave
                     );
+
+                    return {
+                      idProduct: findProduct?.idProduct
+                        ? Number(findProduct.idProduct)
+                        : new Date().getTime(),
+                      idProductExt: findProduct?.idProductExt
+                        ? findProduct?.idProductExt
+                        : item.clave,
+                      name: findProduct?.name
+                        ? findProduct.name
+                        : item.descripcion,
+                      description: "",
+                      caracteristicas: [],
+                      price: findProduct?.price
+                        ? findProduct.price
+                        : item.moneda == "Dolares"
+                        ? item.precio * 18.34
+                        : item.price,
+                      stock: findProduct?.stock
+                        ? findProduct.stock
+                        : item.disponible,
+                      sku: findProduct?.sku ? findProduct.sku : item.GSKU,
+                      rating: 0,
+                      image_url: findProduct?.image_url
+                        ? findProduct.image_url
+                        : [],
+                      categoryId: findProduct?.categoryId
+                        ? Number(findProduct?.categoryId)
+                        : null,
+                      marcaId: findProduct?.marcaId
+                        ? Number(findProduct.marcaId)
+                        : null,
+                      providerId: 2,
+                      isPC: 0,
+                      createdAt: findProduct?.createdAt
+                        ? findProduct.createdAt
+                        : new Date(),
+                      active: findProduct?.active ? findProduct.active : 1,
+                      upc: item.codigoUPC,
+                      isManual: false,
+                      nameMarca: item.marca,
+                      nameCategory: item.categoria,
+                    };
+                  });
+                  // .filter(
+                  //   (itemFilter: any) =>
+                  //     itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
+                  //     itemFilter.name.includes("TARJETA DE VIDEO")
+                  // );
                   resolve(items);
                 }
-
-                // items = items
-                //   .map((item: any) => ({
-                //     idProduct: new Date().getTime(),
-                //     idProductExt: item.clave,
-                //     name: item.descripcion,
-                //     description: "",
-                //     caracteristicas: [],
-                //     price: item.precio,
-                //     stock: item.disponible,
-                //     sku: item.GSKU,
-                //     rating: 0,
-                //     image_url: [],
-                //     categoryId: null,
-                //     marcaId: null,
-                //     providerId: 2,
-                //     isPC: 0,
-                //     createdAt: new Date(),
-                //     active: 1,
-                //     upc: item.codigoUPC,
-                //     isManual: false,
-                //     nameMarca: item.marca,
-                //     nameCategory: item.categoria,
-                //     // ...item,
-                //     // imageUrls: item.imageUrls || [],
-                //   }))
-                //   .filter(
-                //     (itemFilter: any) =>
-                //       itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
-                //       itemFilter.name.includes("TARJETA DE VIDEO")
-                //   );
-
-                // resolve(items);
               } catch (err) {
                 reject(err);
               } finally {
