@@ -790,11 +790,10 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             }
             return 0;
         });
-        const marcas = bigIntToNumber(allMarcas.map((marca) => ({
-            ...marca,
-            description: marca.description,
-            name: marca.name,
-        })));
+        const marcas = Array.from(new Map(sortedProducts.map((p) => [
+            p.marca.idMarca,
+            { idMarca: p.marca.idMarca, name: p.marca.name },
+        ])).values());
         return res.status(200).json({
             ok: true,
             message: "OK!",
