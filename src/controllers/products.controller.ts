@@ -934,8 +934,8 @@ export const getProductByCategoryIdAndIdProduct = async (
       });
     }
 
-    // Traer todas las marcas
-    const allMarcas = await prismaPrincipal.marca.findMany();
+    // // Traer todas las marcas
+    // const allMarcas = await prismaPrincipal.marca.findMany();
 
     // Ordenamos para que el idProduct buscado aparezca primero si aplica
 
@@ -949,12 +949,22 @@ export const getProductByCategoryIdAndIdProduct = async (
       }
     );
 
-    const marcas = bigIntToNumber(
-      allMarcas.map((marca) => ({
-        ...marca,
-        description: marca.description,
-        name: marca.name,
-      }))
+    // const marcas = bigIntToNumber(
+    //   allMarcas.map((marca) => ({
+    //     ...marca,
+    //     description: marca.description,
+    //     name: marca.name,
+    //   }))
+    // );
+
+    // Obtener marcas únicas de estos productos
+    const marcas = Array.from(
+      new Map(
+        sortedProducts.map((p: any) => [
+          p.marca.idMarca,
+          { idMarca: p.marca.idMarca, name: p.marca.name },
+        ])
+      ).values()
     );
 
     return res.status(200).json({
@@ -966,7 +976,6 @@ export const getProductByCategoryIdAndIdProduct = async (
       },
     });
   } catch (error: any) {
-    console.log(error.message);
     return res.status(500).json({
       ok: false,
       message: "Ocurrió un error inesperado",
