@@ -13,7 +13,6 @@ export const querySales = () => {
             'description', p.description,
             'quantity', s.quantity,
             'upc', p.upc,
-            'clave', p.idProductExt,
             'sku', p.sku
         )
     ) AS products,
@@ -61,8 +60,6 @@ INNER JOIN pcinbox_db.products p ON p.idProduct = s.productId
 INNER JOIN pcinbox_db.shipments sh ON s.orderId = sh.orderId
 LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress 
 LEFt JOIN pcinbox_db.billing b ON  o.userId = b.userId
-
-
 
 GROUP BY 
     o.idOrder, 
