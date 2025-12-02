@@ -214,10 +214,6 @@ exports.Prisma.ProductsScalarFieldEnum = {
   stock: 'stock',
   sku: 'sku',
   upc: 'upc',
-  width: 'width',
-  height: 'height',
-  largo: 'largo',
-  peso: 'peso',
   rating: 'rating',
   image_url: 'image_url',
   categoryId: 'categoryId',
@@ -349,20 +345,6 @@ exports.Prisma.MarcamapeoScalarFieldEnum = {
   providerId: 'providerId',
   marcaLocalId: 'marcaLocalId',
   createdAt: 'createdAt'
-};
-
-exports.Prisma.BranchesScalarFieldEnum = {
-  idBranche: 'idBranche',
-  name: 'name',
-  city: 'city',
-  providerId: 'providerId'
-};
-
-exports.Prisma.Product_stockScalarFieldEnum = {
-  idProductStock: 'idProductStock',
-  productId: 'productId',
-  branchId: 'branchId',
-  stock: 'stock'
 };
 
 exports.Prisma.SortOrder = {
@@ -497,11 +479,6 @@ exports.Prisma.categoriamapeoOrderByRelevanceFieldEnum = {
 exports.Prisma.marcamapeoOrderByRelevanceFieldEnum = {
   nameExt: 'nameExt'
 };
-
-exports.Prisma.branchesOrderByRelevanceFieldEnum = {
-  name: 'name',
-  city: 'city'
-};
 exports.billing_methodPay = exports.$Enums.billing_methodPay = {
   Efectivo: 'Efectivo',
   Tarjeta_de_Credito: 'Tarjeta_de_Credito',
@@ -602,9 +579,7 @@ exports.Prisma.ModelName = {
   marca: 'marca',
   sales: 'sales',
   categoriamapeo: 'categoriamapeo',
-  marcamapeo: 'marcamapeo',
-  branches: 'branches',
-  product_stock: 'product_stock'
+  marcamapeo: 'marcamapeo'
 };
 
 /**
