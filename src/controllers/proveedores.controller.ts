@@ -122,6 +122,16 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                         : item.disponible,
                       sku: findProduct?.sku ? findProduct.sku : item.GSKU,
                       rating: 0,
+                      width: findProduct?.width
+                        ? findProduct?.width
+                        : item.ancho,
+                      height: findProduct?.height
+                        ? findProduct?.height
+                        : item.alto,
+                      largo: findProduct?.largo
+                        ? findProduct?.largo
+                        : item.largo,
+                      peso: findProduct?.peso ? findProduct?.peso : item.peso,
                       image_url: findProduct?.image_url
                         ? findProduct.image_url
                         : [],
@@ -137,17 +147,14 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                         ? findProduct.createdAt
                         : new Date(),
                       active: findProduct?.active ? findProduct.active : 1,
-                      upc: item.codigoUPC,
+                      upc: item.codigoUPC.trim(),
                       isManual: false,
                       nameMarca: item.marca,
                       nameCategory: item.categoria,
+                      stockBranches: item.stock,
                     };
                   });
-                  // .filter(
-                  //   (itemFilter: any) =>
-                  //     itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
-                  //     itemFilter.name.includes("TARJETA DE VIDEO")
-                  // );
+
                   resolve(items);
                 }
               } catch (err) {
@@ -171,7 +178,6 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           password: process.env.PASSWORD_FTP,
         });
       });
-      //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
     }
 
     return res.status(200).json({
