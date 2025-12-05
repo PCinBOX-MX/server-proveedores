@@ -53,7 +53,8 @@ const querySales = () => {
         )
     ELSE JSON_ARRAY() 
 END AS billing,
-o.requiredFactura
+o.requiredFactura,
+o.createdAt
 
 FROM pcinbox_db.order o
 
