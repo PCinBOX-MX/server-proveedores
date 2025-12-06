@@ -8,7 +8,15 @@ const querySales = () => {
     u.email,
     sh.idShipment,
     o.idOrder,
-    CONCAT_WS(' ', u.name, u.lastname) AS name,
+     JSON_ARRAYAGG(
+        JSON_OBJECT(
+        'name', u.name,
+        'lastName', u.lastname,
+             'email', u.email,
+             'phone1', a.phone1,
+             'phone2', a.phone2
+        )
+    ) AS dataUser,
     o.pay_method AS method_pay,
     JSON_ARRAYAGG(
         JSON_OBJECT(
