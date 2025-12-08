@@ -45,264 +45,6 @@ export const getAllProduct = async (req: Request, res: Response) => {
   }
 };
 
-// export const newProductPcinbox = async (req: Request, res: Response) => {
-//   try {
-//     const {
-//       idProductExt,
-//       name,
-//       description,
-//       price,
-//       sku,
-//       stock,
-//       caracteristicas,
-//       providerId,
-//       categoryId,
-//       marcaId,
-//       isPc,
-//       isManual,
-//     } = req.body;
-
-//     if (
-//       !name ||
-//       // !description ||
-//       !price ||
-//       !sku ||
-//       // !rating ||
-//       // !categoryId ||
-//       // !marcaId ||
-//       !stock ||
-//       !providerId ||
-//       !idProductExt
-//     ) {
-//       return res.status(400).json({
-//         ok: false,
-//         message: "Faltan campos por enviar en el body",
-//       });
-//     }
-
-//     const files = req.files as Express.Multer.File[];
-
-//     if (!files || files.length === 0) {
-//       return res.status(400).json({ message: "No se enviaron imágenes." });
-//     }
-
-//     if (isManual == false) {
-//       let categoriaMaestraId = null;
-
-//       if (categoryId) {
-//         const mapeoCategoria = await prismaPrincipal.categoriamapeo.findFirst({
-//           where: {
-//             categoriaProviderId: Number(categoryId),
-//             providerId: Number(providerId),
-//           },
-//         });
-
-//         if (!mapeoCategoria) {
-//           const categoriaProv = await prismaPrincipal.categories.findFirst({
-//             where: { idCategorie: Number(categoryId) },
-//           });
-
-//           const nuevaCategoria = await prismaPrincipal.categoriasmaestra.create(
-//             {
-//               data: {
-//                 name: categoriaProv?.name ?? "Sin nombre",
-//               },
-//             }
-//           );
-
-//           await prismaPrincipal.categoriamapeo.create({
-//             data: {
-//               providerId: Number(providerId),
-//               categoriaProviderId: Number(categoryId),
-//               categoriaMaestraId: nuevaCategoria.idCategoryMaestra,
-//             },
-//           });
-
-//           categoriaMaestraId = nuevaCategoria.idCategoryMaestra;
-//         }
-//         categoriaMaestraId = mapeoCategoria!.categoriaMaestraId;
-//       }
-
-//       let marcaMaestraId = null;
-
-//       if (marcaId) {
-//         const mapeoMarca = await prismaPrincipal.marcamapeo.findFirst({
-//           where: {
-//             marcaProviderId: Number(marcaId),
-//             providerId: Number(providerId),
-//           },
-//         });
-
-//         if (!mapeoMarca) {
-//           const marcaProv = await prismaPrincipal.marca.findFirst({
-//             where: { idMarca: Number(marcaId) },
-//           });
-
-//           const nuevaMarca = await prismaPrincipal.marcamaestra.create({
-//             data: {
-//               name: marcaProv?.name ?? "Sin nombre",
-//             },
-//           });
-
-//           await prismaPrincipal.marcamapeo.create({
-//             data: {
-//               providerId: Number(providerId),
-//               marcaProviderId: Number(marcaId),
-//               marcaMaestraId: nuevaMarca.idMarcaMaestra,
-//             },
-//           });
-
-//           marcaMaestraId = nuevaMarca.idMarcaMaestra;
-//         }
-
-//         marcaMaestraId = mapeoMarca?.marcaMaestraId;
-//       }
-
-//       const insertProduct = await prismaPrincipal.products.create({
-//         data: {
-//           name,
-//           price: Number(price),
-//           stock: Number(stock),
-//           categoryId: Number(categoriaMaestraId),
-//           marcaId: Number(marcaMaestraId),
-//           rating: 0,
-//           sku,
-//           description,
-//           image_url: [],
-//           providerId: providerId,
-//           idProductExt,
-//           caracteristicas: [],
-//         },
-//       });
-
-//       const uploadPromises = files.map((file) =>
-//         imageKit.upload({
-//           file: file.buffer,
-//           fileName: file.originalname,
-//           folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
-//         })
-//       );
-
-//       const results = await Promise.all(uploadPromises);
-//       const imageUrls = results.map((i) => i.url);
-
-//       await prismaPrincipal.products.update({
-//         where: { idProduct: insertProduct.idProduct },
-//         data: {
-//           image_url: imageUrls,
-//         },
-//       });
-
-//       processFrontEndData(
-//         {
-//           ...insertProduct,
-//           imageUrl: imageUrls,
-//         },
-//         "newProduct"
-//       );
-
-//       return res.status(200).json({
-//         ok: true,
-//         message: "Producto creado correctamente",
-//         product: insertProduct,
-//       });
-
-//       // let insertProduct = await prismaPrincipal.products.create({
-//       //   data: {
-//       //     name,
-//       //     price: Number(price),
-//       //     stock: Number(stock),
-//       //     categoryId: 1,
-//       //     marcaId: 1,
-//       //     rating: Number(0),
-//       //     sku,
-//       //     description,
-//       //     image_url: [],
-//       //     providerId: providerId,
-//       //     caracteristicas: caracteristicas,
-//       //   },
-//       // });
-
-//       // if (insertProduct) {
-//       //   const uploadPromises = files.map((file) =>
-//       //     imageKit.upload({
-//       //       file: file.buffer,
-//       //       fileName: file.originalname,
-//       //       folder: `/local/proveedores/${
-//       //         providerId != 1 ? providerId : 1
-//       //       }/productos/${insertProduct.idProduct}`, // ruta en ImageKit
-//       //     })
-//       //   );
-
-//       //   const results = await Promise.all(uploadPromises);
-
-//       //   const imageUrls = results.map((img) => img.url);
-
-//       //   await prismaPrincipal.products.update({
-//       //     where: {
-//       //       idProduct: insertProduct.idProduct,
-//       //     },
-//       //     data: {
-//       //       image_url: imageUrls,
-//       //     },
-//       //   });
-
-//       //   //Mandar socket global con el evento newProduct
-//       //   processFrontEndData(
-//       //     {
-//       //       idProduct: Number(insertProduct.idProduct),
-//       //       idProductExt: insertProduct.idProductExt,
-//       //       name: insertProduct.name,
-//       //       description: insertProduct.description,
-//       //       price: insertProduct.price,
-//       //       stock: insertProduct.stock,
-//       //       sku: insertProduct.sku,
-//       //       rating: insertProduct.rating,
-//       //       imageUrl: imageUrls,
-//       //       createdAt: insertProduct.createdAt,
-//       //       categoryId: Number(insertProduct.categoryId),
-//       //       providerId: Number(insertProduct.providerId),
-//       //       caracteristicas: insertProduct.caracteristicas,
-//       //     },
-//       //     "newProduct"
-//       //   );
-
-//       //   //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
-//       //   const recordProductsProveedor = await prismaPrincipal.products.findMany(
-//       //     {
-//       //       where: {
-//       //         providerId: Number(1),
-//       //         active: 1,
-//       //       },
-//       //       orderBy: {
-//       //         idProduct: "desc",
-//       //       },
-//       //     }
-//       //   );
-
-//       //   return res.status(200).json({
-//       //     ok: true,
-//       //     message: "OK!",
-//       //     data: {
-//       //       data: recordProductsProveedor.map((product) => ({
-//       //         ...product,
-//       //         categoryId: Number(product.categoryId),
-//       //         idProduct: Number(product.idProduct),
-//       //         providerId: Number(product.providerId),
-//       //       })),
-//       //     },
-//       //   });
-//       // }
-//     }
-//   } catch (error: any) {
-//     return res.status(500).json({
-//       ok: true,
-//       message: "Error interno del servidor",
-//       error: error.message,
-//     });
-//   }
-// };
-
 export const newProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
@@ -398,6 +140,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             sku: insertProduct.sku,
             rating: insertProduct.rating,
             imageUrl: imageUrls,
+            upc: insertProduct.upc,
             createdAt: insertProduct.createdAt,
             categoryId: Number(insertProduct.categoryId),
             providerId: Number(insertProduct.providerId),
@@ -616,7 +359,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       stock,
       price,
       sku,
-      isPC,
+      isPc,
       caracteristicas,
       providerId,
       image_url,
@@ -666,7 +409,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
         price: Number(price),
         sku,
         stock: Number(stock),
-        caracteristicas: JSON.stringify(caracteristicas),
+        caracteristicas: caracteristicas,
         // image_url: uploadedUrls,
       },
     });
@@ -683,13 +426,13 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
           stock: updateProduct.stock,
           sku: updateProduct.sku,
           rating: updateProduct.rating,
-          image_url: updateProduct.image_url,
+          // image_url: updateProduct.image_url,
           categoryId: Number(updateProduct.categoryId),
           providerId: Number(updateProduct.providerId),
           createdAt: updateProduct.createdAt,
           active: updateProduct.active,
         },
-        isPC == null || isPC == 0 ? "updateProductComponent" : "updateProduct"
+        isPc == null || isPc == 0 ? "updateProductComponent" : "updateProduct"
       );
 
       processFrontEndData(
