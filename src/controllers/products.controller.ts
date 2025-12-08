@@ -374,7 +374,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           imageKit.upload({
             file: file.buffer,
             fileName: file.originalname,
-            folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+            folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
           })
         );
         const results = await Promise.all(uploadPromises);
@@ -611,23 +611,16 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
       idProduct,
-      idProductExt,
       name,
       description,
       stock,
       price,
       sku,
-      marcaId,
-      categoryId,
       isPC,
+      caracteristicas,
+      providerId,
+      image_url,
     } = req.body;
-
-    // if (!idProduct || !name || !description || !stock || !price || !sku) {
-    //   return res.status(400).json({
-    //     ok: false,
-    //     message: "Faltan campos por enviar en el body json",
-    //   });
-    // }
 
     const recordProduct = await prismaPrincipal.products.findFirst({
       where: {
@@ -641,18 +634,40 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       });
     }
 
+    // const uploadedUrls: string[] = [];
+
+    // for (let i = 0; i < image_url.length; i++) {
+    //   const file = image_url[i];
+
+    //   // Si es una URL de ImageKit, la dejamos tal cual
+    //   if (
+    //     typeof file === "string" &&
+    //     file.startsWith("https://ik.imagekit.io")
+    //   ) {
+    //     uploadedUrls.push(file);
+    //   } else {
+    //     // Subimos solo archivos locales (File o blob)
+    //     const uploadImagePromise = await imageKit.upload({
+    //       file, // File o blob
+    //       fileName: `Imagen${i}`,
+    //       folder: `/local/proveedores/${providerId}/productos/${recordProduct.idProduct}`,
+    //     });
+
+    //     uploadedUrls.push(uploadImagePromise.url);
+    //   }
+    // }
     const updateProduct = await prismaPrincipal.products.update({
       where: {
         idProduct: Number(idProduct),
       },
       data: {
-        // name,
-        // description,
+        name,
+        description,
         price: Number(price),
-        // sku,
+        sku,
         stock: Number(stock),
-        // categoryId,
-        // marcaId,
+        caracteristicas: JSON.stringify(caracteristicas),
+        // image_url: uploadedUrls,
       },
     });
 
