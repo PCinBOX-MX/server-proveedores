@@ -228,6 +228,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               price: insertProduct.price,
               stock: insertProduct.stock,
               sku: insertProduct.sku,
+              upc: insertProduct.upc,
               rating: insertProduct.rating,
               imageUrl: imageUrls,
               createdAt: insertProduct.createdAt,
