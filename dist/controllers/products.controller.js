@@ -129,7 +129,7 @@ const newProductPcinbox = async (req, res) => {
                 const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                     file: file.buffer,
                     fileName: file.originalname,
-                    folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                    folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                 }));
                 const results = await Promise.all(uploadPromises);
                 const imageUrls = results.map((img) => img.url);
