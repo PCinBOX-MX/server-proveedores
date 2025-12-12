@@ -146,7 +146,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             providerId: Number(insertProduct.providerId),
             caracteristicas: insertProduct.caracteristicas,
           },
-          "newProduct"
+          isPc == null || isPc == 0 ? "newProductComponent" : "newProduct"
         );
         const recordProductsProveedor = await prismaPrincipal.products.findMany(
           {
@@ -206,7 +206,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             imageKit.upload({
               file: file.buffer,
               fileName: file.originalname,
-              folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+              folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
             })
           );
           const results = await Promise.all(uploadPromises);
@@ -236,7 +236,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               providerId: Number(insertProduct.providerId),
               caracteristicas: insertProduct.caracteristicas,
             },
-            "newProduct"
+            isPc == null || isPc == 0 ? "newProductComponent" : "newProduct"
           );
           const recordProductsProveedor =
             await prismaPrincipal.products.findMany({
