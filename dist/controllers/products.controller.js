@@ -156,7 +156,7 @@ const newProductPcinbox = async (req, res) => {
                     categoryId: Number(insertProduct.categoryId),
                     providerId: Number(insertProduct.providerId),
                     caracteristicas: insertProduct.caracteristicas,
-                }, "newProduct");
+                }, isPc == null || isPc == 0 ? "newProductComponent" : "newProduct");
                 const recordProductsProveedor = await prismaPrincipal_1.prismaPrincipal.products.findMany({
                     where: {
                         providerId: Number(providerId),
@@ -207,7 +207,7 @@ const newProductPcinbox = async (req, res) => {
                     const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                         file: file.buffer,
                         fileName: file.originalname,
-                        folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                        folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                     }));
                     const results = await Promise.all(uploadPromises);
                     const imageUrls = results.map((img) => img.url);
@@ -234,7 +234,7 @@ const newProductPcinbox = async (req, res) => {
                         categoryId: Number(insertProduct.categoryId),
                         providerId: Number(insertProduct.providerId),
                         caracteristicas: insertProduct.caracteristicas,
-                    }, "newProduct");
+                    }, isPc == null || isPc == 0 ? "newProductComponent" : "newProduct");
                     const recordProductsProveedor = await prismaPrincipal_1.prismaPrincipal.products.findMany({
                         where: {
                             providerId: Number(providerId),

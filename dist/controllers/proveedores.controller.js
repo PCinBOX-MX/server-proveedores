@@ -39,6 +39,7 @@ const getProductsByProveedor = async (req, res) => {
     try {
         const { idProveedor } = req.body;
         let recordProductsProveedor = null;
+        let dataExist = null;
         if (!idProveedor) {
             return res.status(400).json({
                 ok: false,
@@ -160,6 +161,31 @@ const getProductsByProveedor = async (req, res) => {
                     password: process.env.PASSWORD_FTP,
                 });
             });
+            dataExist = getProductsProvider
+                .filter((getProductFilter) => Number(getProductFilter.providerId) == Number(2) &&
+                getProductFilter.active == 1)
+                .map((getProductMap) => ({
+                idProduct: Number(getProductMap.idProduct),
+                idProductExt: getProductMap.idProductExt,
+                name: getProductMap.name,
+                description: "",
+                caracteristicas: [],
+                price: getProductMap.price,
+                stock: getProductMap.stock,
+                sku: getProductMap.sku,
+                rating: 0,
+                image_url: getProductMap.image_url,
+                categoryId: Number(getProductMap.categoryId),
+                marcaId: Number(getProductMap.marcaId),
+                providerId: 2,
+                isPC: 0,
+                createdAt: getProductMap.createdAt,
+                active: getProductMap.active,
+                upc: getProductMap.upc,
+                isManual: false,
+                // nameMarca: getProductMap.marcaId,
+                // nameCategory: item.categoria,
+            }));
             //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
         }
         return res.status(200).json({
@@ -167,6 +193,7 @@ const getProductsByProveedor = async (req, res) => {
             message: "OK!",
             data: {
                 data: recordProductsProveedor,
+                dataExist: dataExist,
             },
         });
     }
