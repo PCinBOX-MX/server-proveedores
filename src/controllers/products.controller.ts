@@ -444,7 +444,6 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
         },
         "updateCart"
       );
-
       return res.status(200).json({
         ok: true,
         message: "Producto actualizado correctamente",
