@@ -113,7 +113,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                         ? findProduct.name
                         : item.descripcion,
                       description: "",
-                      caracteristicas: [],
+                      caracteristicas: findProduct?.caracteristicas,
                       price: findProduct?.price
                         ? findProduct.price
                         : item.moneda == "Dolares"
@@ -186,7 +186,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           idProductExt: getProductMap.idProductExt,
           name: getProductMap.name,
           description: "",
-          caracteristicas: [],
+          caracteristicas: getProductMap.caracteristicas,
           price: getProductMap.price,
           stock: getProductMap.stock,
           sku: getProductMap.sku,
