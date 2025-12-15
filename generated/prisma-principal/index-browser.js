@@ -214,6 +214,10 @@ exports.Prisma.ProductsScalarFieldEnum = {
   stock: 'stock',
   sku: 'sku',
   upc: 'upc',
+  width: 'width',
+  height: 'height',
+  largo: 'largo',
+  peso: 'peso',
   rating: 'rating',
   image_url: 'image_url',
   categoryId: 'categoryId',
@@ -258,6 +262,7 @@ exports.Prisma.UsersScalarFieldEnum = {
   lastname: 'lastname',
   email: 'email',
   password: 'password',
+  phone: 'phone',
   role: 'role',
   customerId: 'customerId',
   createdAT: 'createdAT',
@@ -278,7 +283,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   payment_plan: 'payment_plan',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  requiredFactura: 'requiredFactura'
+  requiredFactura: 'requiredFactura',
+  active: 'active'
 };
 
 exports.Prisma.ShipmentsScalarFieldEnum = {
@@ -345,6 +351,41 @@ exports.Prisma.MarcamapeoScalarFieldEnum = {
   providerId: 'providerId',
   marcaLocalId: 'marcaLocalId',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.BranchesScalarFieldEnum = {
+  idBranche: 'idBranche',
+  name: 'name',
+  city: 'city',
+  providerId: 'providerId'
+};
+
+exports.Prisma.Product_stockScalarFieldEnum = {
+  idProductStock: 'idProductStock',
+  productId: 'productId',
+  branchId: 'branchId',
+  stock: 'stock'
+};
+
+exports.Prisma.Products_providersScalarFieldEnum = {
+  idProductProvider: 'idProductProvider',
+  idProductExt: 'idProductExt',
+  providerId: 'providerId',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  stock: 'stock',
+  sku: 'sku',
+  image_url: 'image_url',
+  upc: 'upc',
+  width: 'width',
+  height: 'height',
+  largo: 'largo',
+  peso: 'peso',
+  caracteristicas: 'caracteristicas',
+  isPC: 'isPC',
+  active: 'active',
+  dolares: 'dolares'
 };
 
 exports.Prisma.SortOrder = {
@@ -442,6 +483,7 @@ exports.Prisma.usersOrderByRelevanceFieldEnum = {
   lastname: 'lastname',
   email: 'email',
   password: 'password',
+  phone: 'phone',
   customerId: 'customerId'
 };
 
@@ -478,6 +520,19 @@ exports.Prisma.categoriamapeoOrderByRelevanceFieldEnum = {
 
 exports.Prisma.marcamapeoOrderByRelevanceFieldEnum = {
   nameExt: 'nameExt'
+};
+
+exports.Prisma.branchesOrderByRelevanceFieldEnum = {
+  name: 'name',
+  city: 'city'
+};
+
+exports.Prisma.products_providersOrderByRelevanceFieldEnum = {
+  idProductExt: 'idProductExt',
+  name: 'name',
+  description: 'description',
+  sku: 'sku',
+  upc: 'upc'
 };
 exports.billing_methodPay = exports.$Enums.billing_methodPay = {
   Efectivo: 'Efectivo',
@@ -535,7 +590,8 @@ exports.shipments_status = exports.$Enums.shipments_status = {
   entregado: 'entregado',
   cancelado: 'cancelado',
   enviado: 'enviado',
-  procesando: 'procesando'
+  procesando: 'procesando',
+  disponible: 'disponible'
 };
 
 exports.refunds_status = exports.$Enums.refunds_status = {
@@ -579,7 +635,10 @@ exports.Prisma.ModelName = {
   marca: 'marca',
   sales: 'sales',
   categoriamapeo: 'categoriamapeo',
-  marcamapeo: 'marcamapeo'
+  marcamapeo: 'marcamapeo',
+  branches: 'branches',
+  product_stock: 'product_stock',
+  products_providers: 'products_providers'
 };
 
 /**
