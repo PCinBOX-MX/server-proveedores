@@ -83,63 +83,47 @@ const getProductsByProveedor = async (req, res) => {
                                 const result = await (0, xml2js_1.parseStringPromise)(contenido, {
                                     explicitArray: false,
                                 });
-                                let items = result.articulos.item;
+                                let items = result?.articulos?.item ?? [];
                                 if (!Array.isArray(items)) {
                                     items = [items];
                                 }
-                                if (items) {
-                                    items = items.map((item) => {
-                                        let findProduct = getProductsProvider.find((f) => f.idProductExt == item.clave);
-                                        return {
-                                            idProduct: findProduct?.idProduct
-                                                ? Number(findProduct.idProduct)
-                                                : new Date().getTime(),
-                                            idProductExt: findProduct?.idProductExt
-                                                ? findProduct?.idProductExt
-                                                : item.clave,
-                                            name: findProduct?.name
-                                                ? findProduct.name
-                                                : item.descripcion,
-                                            description: "",
-                                            caracteristicas: findProduct?.caracteristicas,
-                                            price: findProduct?.price
-                                                ? findProduct.price
-                                                : item.moneda == "Dolares"
-                                                    ? item.precio * 18.34
-                                                    : item.price,
-                                            stock: findProduct?.stock
-                                                ? findProduct.stock
-                                                : item.disponible,
-                                            sku: findProduct?.sku ? findProduct.sku : item.GSKU,
-                                            rating: 0,
-                                            image_url: findProduct?.image_url
-                                                ? findProduct.image_url
-                                                : [],
-                                            categoryId: findProduct?.categoryId
-                                                ? Number(findProduct?.categoryId)
-                                                : null,
-                                            marcaId: findProduct?.marcaId
-                                                ? Number(findProduct.marcaId)
-                                                : null,
-                                            providerId: 2,
-                                            isPC: 0,
-                                            createdAt: findProduct?.createdAt
-                                                ? findProduct.createdAt
-                                                : new Date(),
-                                            active: findProduct?.active ? findProduct.active : 1,
-                                            upc: item.codigoUPC,
-                                            isManual: false,
-                                            nameMarca: item.marca,
-                                            nameCategory: item.categoria,
-                                        };
-                                    });
-                                    // .filter(
-                                    //   (itemFilter: any) =>
-                                    //     itemFilter.nameCategory == "TARJETAS DE VIDEO" &&
-                                    //     itemFilter.name.includes("TARJETA DE VIDEO")
-                                    // );
-                                    resolve(items);
-                                }
+                                items = items.filter((item) => item !== null && typeof item === "object");
+                                items = items.map((item) => {
+                                    let findProduct = getProductsProvider.find(f => f.idProductExt == item.clave);
+                                    return {
+                                        idProduct: findProduct?.idProduct
+                                            ? Number(findProduct.idProduct)
+                                            : new Date().getTime(),
+                                        idProductExt: findProduct?.idProductExt ?? item.clave,
+                                        name: findProduct?.name ?? item.descripcion,
+                                        description: "",
+                                        caracteristicas: findProduct?.caracteristicas,
+                                        price: findProduct?.price
+                                            ? findProduct.price
+                                            : item.moneda == "Dolares"
+                                                ? item.precio * 18.34
+                                                : item.price,
+                                        stock: findProduct?.stock ?? item.disponible,
+                                        sku: findProduct?.sku ?? item.GSKU,
+                                        rating: 0,
+                                        image_url: findProduct?.image_url ?? [],
+                                        categoryId: findProduct?.categoryId
+                                            ? Number(findProduct.categoryId)
+                                            : null,
+                                        marcaId: findProduct?.marcaId
+                                            ? Number(findProduct.marcaId)
+                                            : null,
+                                        providerId: 2,
+                                        isPC: 0,
+                                        createdAt: findProduct?.createdAt ?? new Date(),
+                                        active: findProduct?.active ?? 1,
+                                        upc: item.codigoUPC,
+                                        isManual: false,
+                                        nameMarca: item.marca,
+                                        nameCategory: item.categoria,
+                                    };
+                                });
+                                resolve(items);
                             }
                             catch (err) {
                                 reject(err);
