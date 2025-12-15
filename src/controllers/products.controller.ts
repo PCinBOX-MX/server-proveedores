@@ -89,7 +89,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       if (existProductIdExt) {
         return res.status(400).json({
           ok: false,
-          message: `El producto ${existProductIdExt?.name} ya existe`,
+          message: `La clave ${clave || idProductExt} ya existe en el sistema.`,
         });
       }
     }
@@ -107,7 +107,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           description,
           image_url: [],
           providerId: Number(providerId),
-          idProductExt: clave,
+          idProductExt: idProductExt || "",
           caracteristicas: caracteristicas,
           isPC: 1,
         },
@@ -118,7 +118,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           imageKit.upload({
             file: file.buffer,
             fileName: file.originalname,
-            folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+            folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
           })
         );
         const results = await Promise.all(uploadPromises);
@@ -204,7 +204,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             description,
             image_url: [],
             providerId: Number(providerId),
-            idProductExt: idProductExt,
+            idProductExt: clave || "",
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
@@ -216,7 +216,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             imageKit.upload({
               file: file.buffer,
               fileName: file.originalname,
-              folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+              folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
             })
           );
           const results = await Promise.all(uploadPromises);
