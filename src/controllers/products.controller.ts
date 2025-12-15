@@ -48,6 +48,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
 export const newProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
+      idProductExt,
       name,
       description,
       price,
@@ -77,10 +78,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
-    if (clave) {
+    if (clave || idProductExt) {
       const existProductIdExt = await prismaPrincipal.products.findFirst({
         where: {
-          idProductExt: clave,
+          idProductExt: clave || idProductExt,
           active: 1,
         },
       });
@@ -203,7 +204,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             description,
             image_url: [],
             providerId: Number(providerId),
-            idProductExt: clave,
+            idProductExt: idProductExt,
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
