@@ -69,6 +69,8 @@ INNER JOIN pcinbox_db.shipments sh ON s.orderId = sh.orderId
 LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress 
 LEFt JOIN pcinbox_db.billing b ON  o.userId = b.userId
 
+WHERE o.active = 1
+
 GROUP BY 
     o.idOrder, 
     s.total,
