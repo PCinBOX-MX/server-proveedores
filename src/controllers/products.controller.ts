@@ -48,7 +48,6 @@ export const getAllProduct = async (req: Request, res: Response) => {
 export const newProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
-      idProductExt,
       name,
       description,
       price,
@@ -60,6 +59,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       nameCategory,
       isPc,
       caracteristicas,
+      clave,
+      categoryId,
+      marcaId,
     } = req.body;
 
     if (!name || !price || !sku || !stock || !providerId) {
@@ -75,11 +77,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
-    // if (isManual == false || isManual == "false") {
-    if (idProductExt) {
+    if (clave) {
       const existProductIdExt = await prismaPrincipal.products.findFirst({
         where: {
-          idProductExt,
+          idProductExt: clave,
           active: 1,
         },
       });
@@ -92,7 +93,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       }
     }
 
-    if (isPc == true || isPc == "true") {
+    if (isPc == "1") {
       const insertProduct = await prismaPrincipal.products.create({
         data: {
           name,
@@ -105,7 +106,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           description,
           image_url: [],
           providerId: Number(providerId),
-          idProductExt,
+          idProductExt: clave,
           caracteristicas: caracteristicas,
           isPC: 1,
         },
@@ -146,7 +147,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             providerId: Number(insertProduct.providerId),
             caracteristicas: insertProduct.caracteristicas,
           },
-          isPc == null || isPc == 0 ? "newProductComponent" : "newProduct"
+          isPc == null || isPc == "0" ? "newProductComponent" : "newProduct"
         );
         const recordProductsProveedor = await prismaPrincipal.products.findMany(
           {
@@ -174,27 +175,35 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         });
       }
     } else {
-      const marcaId = await getOrCreateMarcaId(nameMarca, providerId, res);
-      const categoryId = await getOrCreateCategoryId(
-        nameCategory,
-        providerId,
-        res
-      );
+      let marcaIdVar = null;
+      let categoryIdVar = null;
 
-      if (marcaId && categoryId) {
+      if (nameMarca && nameCategory) {
+        marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
+        categoryIdVar = await getOrCreateCategoryId(
+          nameCategory,
+          providerId,
+          res
+        );
+      }
+
+      marcaIdVar = marcaId;
+      categoryIdVar = categoryId;
+
+      if (marcaIdVar && categoryIdVar) {
         const insertProduct = await prismaPrincipal.products.create({
           data: {
             name,
             price: Number(price),
             stock: Number(stock),
-            categoryId: Number(categoryId),
-            marcaId: Number(marcaId),
+            categoryId: Number(categoryIdVar),
+            marcaId: Number(marcaIdVar),
             rating: 0,
             sku,
             description,
             image_url: [],
             providerId: Number(providerId),
-            idProductExt,
+            idProductExt: clave,
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
@@ -236,7 +245,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               providerId: Number(insertProduct.providerId),
               caracteristicas: insertProduct.caracteristicas,
             },
-            isPc == null || isPc == 0 ? "newProductComponent" : "newProduct"
+            isPc == null || isPc == "0" ? "newProductComponent" : "newProduct"
           );
           const recordProductsProveedor =
             await prismaPrincipal.products.findMany({
