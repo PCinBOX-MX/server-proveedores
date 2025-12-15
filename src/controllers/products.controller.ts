@@ -362,6 +362,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       sku,
       isPc,
       caracteristicas,
+      upc,
       providerId,
       image_url,
     } = req.body;
@@ -411,6 +412,8 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
         sku,
         stock: Number(stock),
         caracteristicas: caracteristicas,
+        upc,
+        providerId: Number(providerId),
         // image_url: uploadedUrls,
       },
     });
@@ -427,6 +430,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
           stock: updateProduct.stock,
           sku: updateProduct.sku,
           rating: updateProduct.rating,
+          upc: updateProduct.upc,
           // image_url: updateProduct.image_url,
           categoryId: Number(updateProduct.categoryId),
           providerId: Number(updateProduct.providerId),
