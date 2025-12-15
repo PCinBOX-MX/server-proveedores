@@ -347,7 +347,7 @@ const getProduct = async (req, res) => {
 exports.getProduct = getProduct;
 const editProductPcinbox = async (req, res) => {
     try {
-        const { idProduct, name, description, stock, price, sku, isPc, caracteristicas, providerId, image_url, } = req.body;
+        const { idProduct, name, description, stock, price, sku, isPc, caracteristicas, upc, providerId, image_url, } = req.body;
         const recordProduct = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
             where: {
                 idProduct: Number(idProduct),
@@ -389,6 +389,8 @@ const editProductPcinbox = async (req, res) => {
                 sku,
                 stock: Number(stock),
                 caracteristicas: caracteristicas,
+                upc,
+                providerId: Number(providerId),
                 // image_url: uploadedUrls,
             },
         });
@@ -403,6 +405,7 @@ const editProductPcinbox = async (req, res) => {
                 stock: updateProduct.stock,
                 sku: updateProduct.sku,
                 rating: updateProduct.rating,
+                upc: updateProduct.upc,
                 // image_url: updateProduct.image_url,
                 categoryId: Number(updateProduct.categoryId),
                 providerId: Number(updateProduct.providerId),
