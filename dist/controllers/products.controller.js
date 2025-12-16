@@ -74,7 +74,7 @@ const getAllProduct = async (req, res) => {
         });
         return res.status(200).json({
             ok: true,
-            data: product.map((item) => ({
+            data: bigIntToNumber(product.map((item) => ({
                 ...item,
                 // marcaId: Number(item.marcaId),
                 imageUrl: item.image_url,
@@ -88,7 +88,7 @@ const getAllProduct = async (req, res) => {
                     userId: Number(review.userId),
                     productId: Number(review.productId),
                 })),
-            })),
+            }))),
         });
     }
     catch (error) {
