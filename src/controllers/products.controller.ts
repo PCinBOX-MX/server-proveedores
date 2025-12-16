@@ -616,6 +616,9 @@ export const getProductByCategoryIdAndIdProduct = async (
 
       products = await prismaPrincipal.products.findMany({
         where: { categoryId: product.categoryId, active: 1 },
+        include: {
+          reviews: true,
+        },
       });
     } else if (parsedCategoryId) {
       // Buscar por categoría
