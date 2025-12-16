@@ -39,23 +39,25 @@ export const getAllProduct = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       ok: true,
-      data: product.map(
-        (item) =>
-          ({
-            ...item,
-            // marcaId: Number(item.marcaId),
-            imageUrl: item.image_url,
-            providerId: Number(item.providerId),
-            idProduct: Number(item.idProduct.toString()),
-            marcaId: item?.marcaId ? Number(item.marcaId) : null,
-            categoryId: item?.categoryId ? Number(item.categoryId) : null,
-            reviews: item.reviews.map((review) => ({
-              ...review,
-              idReview: Number(review.idReview),
-              userId: Number(review.userId),
-              productId: Number(review.productId),
-            })),
-          } as any)
+      data: bigIntToNumber(
+        product.map(
+          (item) =>
+            ({
+              ...item,
+              // marcaId: Number(item.marcaId),
+              imageUrl: item.image_url,
+              providerId: Number(item.providerId),
+              idProduct: Number(item.idProduct.toString()),
+              marcaId: item?.marcaId ? Number(item.marcaId) : null,
+              categoryId: item?.categoryId ? Number(item.categoryId) : null,
+              reviews: item.reviews.map((review) => ({
+                ...review,
+                idReview: Number(review.idReview),
+                userId: Number(review.userId),
+                productId: Number(review.productId),
+              })),
+            } as any)
+        )
       ),
     });
   } catch (error: any) {
