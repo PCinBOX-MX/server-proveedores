@@ -7,11 +7,33 @@ import imageKit from "../services/imagekit.service";
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
     const product = await prismaPrincipal.products.findMany({
-      include: {
-        reviews: true,
-      },
       where: {
         active: 1,
+      },
+
+      select: {
+        idProduct: true,
+        active: true,
+        idProductExt: true,
+        caracteristicas: true,
+        categoryId: true,
+        isPC: true,
+        createdAt: true,
+        marcaId: true,
+        name: true,
+        description: true,
+        price: true,
+        providerId: true,
+        image_url: true,
+        sku: true,
+        upc: true,
+        stock: true,
+        providers: true,
+        cart_items: true,
+        categories: true,
+        marca: true,
+        rating: true,
+        reviews: true,
       },
     });
 
@@ -159,6 +181,29 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             orderBy: {
               idProduct: "desc",
             },
+            select: {
+              idProduct: true,
+              active: true,
+              idProductExt: true,
+              caracteristicas: true,
+              categoryId: true,
+              isPC: true,
+              createdAt: true,
+              marcaId: true,
+              name: true,
+              description: true,
+              price: true,
+              providerId: true,
+              image_url: true,
+              sku: true,
+              upc: true,
+              stock: true,
+              providers: true,
+              cart_items: true,
+              categories: true,
+              marca: true,
+              rating: true,
+            },
           }
         );
         return res.status(200).json({
@@ -256,6 +301,30 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               },
               orderBy: {
                 idProduct: "desc",
+              },
+              select: {
+                idProduct: true,
+                active: true,
+                idProductExt: true,
+                caracteristicas: true,
+                categoryId: true,
+                isPC: true,
+                createdAt: true,
+                marcaId: true,
+                name: true,
+                description: true,
+                price: true,
+                providerId: true,
+                image_url: true,
+                sku: true,
+                upc: true,
+                stock: true,
+                providers: true,
+                cart_items: true,
+                categories: true,
+                marca: true,
+                rating: true,
+                reviews: true,
               },
             });
           return res.status(200).json({
@@ -588,10 +657,30 @@ export const getProductByCategoryIdAndIdProduct = async (
       // Traer todos los productos de la misma categoría
       products = await prismaPrincipal.products.findMany({
         where: { categoryId: product.categoryId, active: 1 },
-        include: {
+
+        select: {
+          idProduct: true,
+          active: true,
+          idProductExt: true,
+          caracteristicas: true,
+          categoryId: true,
+          isPC: true,
+          createdAt: true,
+          marcaId: true,
+          name: true,
+          description: true,
+          price: true,
+          providerId: true,
+          image_url: true,
+          sku: true,
+          upc: true,
+          stock: true,
+          providers: true,
+          cart_items: true,
+          categories: true,
+          marca: true,
+          rating: true,
           reviews: true,
-          marca: { select: { idMarca: true, name: true } },
-          categories: { select: { idCategorie: true, name: true } },
         },
       });
     } else if (parsedName) {
@@ -608,20 +697,34 @@ export const getProductByCategoryIdAndIdProduct = async (
 
       products = await prismaPrincipal.products.findMany({
         where: { categoryId: product.categoryId, active: 1 },
-        include: {
-          reviews: true,
-          marca: { select: { idMarca: true, name: true } },
-          categories: { select: { idCategorie: true, name: true } },
-        },
       });
     } else if (parsedCategoryId) {
       // Buscar por categoría
       products = await prismaPrincipal.products.findMany({
         where: { categoryId: parsedCategoryId, active: 1 },
-        include: {
+        select: {
+          idProduct: true,
+          active: true,
+          idProductExt: true,
+          caracteristicas: true,
+          categoryId: true,
+          isPC: true,
+          createdAt: true,
+          marcaId: true,
+          name: true,
+          description: true,
+          price: true,
+          providerId: true,
+          image_url: true,
+          sku: true,
+          upc: true,
+          stock: true,
+          providers: true,
+          cart_items: true,
+          categories: true,
+          marca: true,
+          rating: true,
           reviews: true,
-          marca: { select: { idMarca: true, name: true } },
-          categories: { select: { idCategorie: true, name: true } },
         },
       });
     }
