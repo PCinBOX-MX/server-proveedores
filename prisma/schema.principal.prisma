@@ -40,7 +40,6 @@ model products {
   providers       providers   @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_products")
   reviews         reviews[]
   sales           sales[]
-
   @@index([providerId], map: "fk_providerId_products_idx")
   @@index([marcaId], map: "fk_marcaId_products_idx")
   @@index([categoryId], map: "fk_categoriaId_products_idx")
