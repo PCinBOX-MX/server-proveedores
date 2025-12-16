@@ -245,8 +245,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       ok: true,
       message: "OK!",
       data: {
-        data: recordProductsProveedor,
-        dataExist: dataExist,
+        data: bigIntToNumber(recordProductsProveedor),
+        dataExist: bigIntToNumber(dataExist),
       },
     });
   } catch (error: any) {
@@ -313,3 +313,16 @@ export const registerProveedor = async (req: Request, res: Response) => {
     });
   }
 };
+
+function bigIntToNumber(obj: any): any {
+  if (typeof obj === "bigint") return Number(obj);
+  if (Array.isArray(obj)) return obj.map(bigIntToNumber);
+  if (obj && typeof obj === "object") {
+    const newObj: any = {};
+    for (const key in obj) {
+      newObj[key] = bigIntToNumber(obj[key]);
+    }
+    return newObj;
+  }
+  return obj;
+}
