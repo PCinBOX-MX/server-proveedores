@@ -65,6 +65,29 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           providerId: Number(idProveedor),
           active: 1,
         },
+        select: {
+          idProduct: true,
+          active: true,
+          idProductExt: true,
+          caracteristicas: true,
+          categoryId: true,
+          isPC: true,
+          createdAt: true,
+          marcaId: true,
+          name: true,
+          description: true,
+          price: true,
+          providerId: true,
+          image_url: true,
+          sku: true,
+          upc: true,
+          stock: true,
+          providers: true,
+          cart_items: true,
+          categories: true,
+          marca: true,
+          rating: true,
+        },
       });
 
       recordProductsProveedor = recordProducts.map((product) => ({
@@ -74,7 +97,31 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         providerId: Number(product.providerId),
       }));
     } else if (getIdProvider.id == 2) {
-      const getProductsProvider = await prismaPrincipal.products.findMany();
+      const getProductsProvider = await prismaPrincipal.products.findMany({
+        select: {
+          idProduct: true,
+          active: true,
+          idProductExt: true,
+          caracteristicas: true,
+          categoryId: true,
+          isPC: true,
+          createdAt: true,
+          marcaId: true,
+          name: true,
+          description: true,
+          price: true,
+          providerId: true,
+          image_url: true,
+          sku: true,
+          upc: true,
+          stock: true,
+          providers: true,
+          cart_items: true,
+          categories: true,
+          marca: true,
+          rating: true,
+        },
+      });
 
       const clientFTP = new FTP();
 
@@ -90,54 +137,55 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 const result = await parseStringPromise(contenido, {
                   explicitArray: false,
                 });
-              let items = result?.articulos?.item ?? [];
+                let items = result?.articulos?.item ?? [];
 
-if (!Array.isArray(items)) {
-  items = [items];
-}
+                if (!Array.isArray(items)) {
+                  items = [items];
+                }
 
-items = items.filter((item: any)=> item !== null && typeof item === "object");
+                items = items.filter(
+                  (item: any) => item !== null && typeof item === "object"
+                );
 
-items = items.map((item: any) => {
-  let findProduct = getProductsProvider.find(
-    f => f.idProductExt == item.clave
-  );
+                items = items.map((item: any) => {
+                  let findProduct = getProductsProvider.find(
+                    (f) => f.idProductExt == item.clave
+                  );
 
-  return {
-    idProduct: findProduct?.idProduct
-      ? Number(findProduct.idProduct)
-      : new Date().getTime(),
-    idProductExt: findProduct?.idProductExt ?? item.clave,
-    name: findProduct?.name ?? item.descripcion,
-    description: "",
-    caracteristicas: findProduct?.caracteristicas,
-    price: findProduct?.price
-      ? findProduct.price
-      : item.moneda == "Dolares"
-      ? item.precio * 18.34
-      : item.price,
-    stock: findProduct?.stock ?? item.disponible,
-    sku: findProduct?.sku ?? item.GSKU,
-    rating: 0,
-    image_url: findProduct?.image_url ?? [],
-    categoryId: findProduct?.categoryId
-      ? Number(findProduct.categoryId)
-      : null,
-    marcaId: findProduct?.marcaId
-      ? Number(findProduct.marcaId)
-      : null,
-    providerId: 2,
-    isPC: 0,
-    createdAt: findProduct?.createdAt ?? new Date(),
-    active: findProduct?.active ?? 1,
-    upc: item.codigoUPC,
-    isManual: false,
-    nameMarca: item.marca,
-    nameCategory: item.categoria,
-  };
-});
- resolve(items); 
-
+                  return {
+                    idProduct: findProduct?.idProduct
+                      ? Number(findProduct.idProduct)
+                      : new Date().getTime(),
+                    idProductExt: findProduct?.idProductExt ?? item.clave,
+                    name: findProduct?.name ?? item.descripcion,
+                    description: "",
+                    caracteristicas: findProduct?.caracteristicas,
+                    price: findProduct?.price
+                      ? findProduct.price
+                      : item.moneda == "Dolares"
+                      ? item.precio * 18.34
+                      : item.price,
+                    stock: findProduct?.stock ?? item.disponible,
+                    sku: findProduct?.sku ?? item.GSKU,
+                    rating: 0,
+                    image_url: findProduct?.image_url ?? [],
+                    categoryId: findProduct?.categoryId
+                      ? Number(findProduct.categoryId)
+                      : null,
+                    marcaId: findProduct?.marcaId
+                      ? Number(findProduct.marcaId)
+                      : null,
+                    providerId: 2,
+                    isPC: 0,
+                    createdAt: findProduct?.createdAt ?? new Date(),
+                    active: findProduct?.active ?? 1,
+                    upc: item.codigoUPC,
+                    isManual: false,
+                    nameMarca: item.marca,
+                    nameCategory: item.categoria,
+                  };
+                });
+                resolve(items);
               } catch (err) {
                 reject(err);
               } finally {
