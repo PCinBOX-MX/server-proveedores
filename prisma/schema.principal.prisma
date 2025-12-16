@@ -1,12 +1,127 @@
 generator client {
   provider      = "prisma-client-js"
-  output        = "../generated/prisma-principal"
   binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_PRINCIPAL_URL")
+  url      = env("DATABASE_URL")
+}
+
+model categories {
+  idCategorie    BigInt           @id @default(autoincrement())
+  name           String           @db.VarChar(100)
+  categoriamapeo categoriamapeo[]
+  products       products[]
+}
+
+model products {
+  idProduct       BigInt      @id @default(autoincrement())
+  idProductExt    String?     @db.VarChar(255)
+  name            String      @db.VarChar(150)
+  description     String?     @db.Text
+  caracteristicas Json?
+  price           Decimal     @db.Decimal(10, 2)
+  stock           Int
+  sku             String?     @db.VarChar(255)
+  upc             String?     @db.VarChar(255)
+  rating          Float?
+  image_url       Json?
+  categoryId      BigInt?
+  marcaId         BigInt?
+  providerId      BigInt
+  isPC            Int?        @db.TinyInt
+  createdAt       DateTime?   @default(now()) @db.DateTime(0)
+  active          Int?        @default(1) @db.TinyInt
+  cartItems       cartItems[]
+  favorites       favorites[]
+  categories      categories? @relation(fields: [categoryId], references: [idCategorie], onDelete: NoAction, onUpdate: NoAction, map: "fk_categorieId_products")
+  marca           marca?      @relation(fields: [marcaId], references: [idMarca], onDelete: NoAction, onUpdate: NoAction, map: "fk_marcaId_products")
+  providers       providers   @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_products")
+  reviews         reviews[]
+  sales           sales[]
+
+  @@index([providerId], map: "fk_providerId_products_idx")
+  @@index([marcaId], map: "fk_marcaId_products_idx")
+  @@index([categoryId], map: "fk_categoriaId_products_idx")
+}
+
+model providers {
+  idProvider     BigInt           @id @default(autoincrement())
+  companyName    String           @db.VarChar(100)
+  contactEmail   String?          @db.VarChar(100)
+  phone          String?          @db.VarChar(50)
+  address        String?          @db.Text
+  categoriamapeo categoriamapeo[]
+  marcamapeo     marcamapeo[]
+  products       products[]
+}
+
+model users {
+  idUser         BigInt           @id @default(autoincrement())
+  name           String           @db.VarChar(100)
+  lastname       String?          @db.VarChar(100)
+  email          String           @db.VarChar(100)
+  password       String?          @db.VarChar(255)
+  role           users_role       @default(customer)
+  customerId     String?          @db.VarChar(255)
+  createdAT      DateTime?        @default(now()) @db.DateTime(0)
+  active         Int?             @default(1) @db.TinyInt
+  addresses      addresses[]
+  billing        billing[]
+  cards          cards[]
+  carts          carts[]
+  changepassword changepassword[]
+  favorites      favorites[]
+  order          order[]
+  resetpassword  resetpassword[]
+  sales          sales[]
+}
+
+model resetpassword {
+  idResetPassword BigInt    @id @default(autoincrement())
+  idUser          BigInt
+  refreshToken    String    @db.VarChar(255)
+  expiryToken     String    @db.VarChar(255)
+  createdAT       DateTime? @default(now()) @db.DateTime(0)
+  active          Boolean   @default(true)
+  users           users     @relation(fields: [idUser], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "resetpassword_ibfk_1")
+
+  @@index([idUser], map: "idUser")
+}
+
+model cartItems {
+  idCartItem BigInt   @id @default(autoincrement())
+  carId      BigInt
+  productId  BigInt
+  quantity   Int?
+  active     Int?     @default(1) @db.TinyInt
+  carts      carts    @relation(fields: [carId], references: [idCart], onDelete: NoAction, onUpdate: NoAction, map: "fk_card_id_cart")
+  products   products @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_id_cart")
+
+  @@index([carId], map: "fk_card_id_cart_idx")
+  @@index([productId], map: "fk_product_id_cart_idx")
+  @@map("cart_items")
+}
+
+model carts {
+  idCart    BigInt        @id @default(autoincrement())
+  userId    BigInt
+  status    carts_status? @default(active)
+  createdAt DateTime?     @default(now()) @db.DateTime(0)
+  cartItems cartItems[]
+  users     users         @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_car")
+
+  @@index([userId], map: "fk_userId_car_idx")
+}
+
+model changepassword {
+  idChangePassword BigInt    @id @default(autoincrement())
+  userId           BigInt
+  createdAt        DateTime? @default(now()) @db.DateTime(0)
+  users            users     @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "changepassword_ibfk_1")
+
+  @@index([userId], map: "userId")
 }
 
 model addresses {
@@ -54,59 +169,18 @@ model billing {
   @@index([userId], map: "userId")
 }
 
-model cards {
-  idRegisterCard  BigInt    @id @default(autoincrement())
-  userId          BigInt?
-  cardId          String?   @db.VarChar(255)
-  lastFourDigits  String?   @db.VarChar(4)
-  brand           String?   @db.VarChar(250)
-  expirationMonth Int?
-  expirationYear  Int?
-  createdAt       DateTime? @default(now()) @db.Timestamp(0)
-  active          Int?      @default(1) @db.TinyInt
-  users           users?    @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "cards_ibfk_1")
+model reviews {
+  idReview     BigInt    @id @default(autoincrement())
+  productId    BigInt
+  rating       Float?
+  title        String?   @db.VarChar(255)
+  description  String?   @db.VarChar(255)
+  date         DateTime? @db.DateTime(0)
+  reviewerName String?   @db.VarChar(100)
+  userId       BigInt?
+  products     products  @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "reviews_ibfk_1")
 
-  @@index([userId], map: "userId")
-}
-
-model cart_items {
-  idCartItem BigInt   @id @default(autoincrement())
-  carId      BigInt
-  productId  BigInt
-  quantity   Int?
-  active     Int?     @default(1) @db.TinyInt
-  carts      carts    @relation(fields: [carId], references: [idCart], onDelete: NoAction, onUpdate: NoAction, map: "fk_card_id_cart")
-  products   products @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_id_cart")
-
-  @@index([carId], map: "fk_card_id_cart_idx")
-  @@index([productId], map: "fk_product_id_cart_idx")
-}
-
-model carts {
-  idCart     BigInt        @id @default(autoincrement())
-  userId     BigInt
-  status     carts_status? @default(active)
-  createdAt  DateTime?     @default(now()) @db.DateTime(0)
-  cart_items cart_items[]
-  users      users         @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_car")
-
-  @@index([userId], map: "fk_userId_car_idx")
-}
-
-model categories {
-  idCategorie    BigInt           @id @default(autoincrement())
-  name           String           @db.VarChar(100)
-  categoriamapeo categoriamapeo[]
-  products       products[]
-}
-
-model changepassword {
-  idChangePassword BigInt    @id @default(autoincrement())
-  userId           BigInt
-  createdAt        DateTime? @default(now()) @db.DateTime(0)
-  users            users     @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "changepassword_ibfk_1")
-
-  @@index([userId], map: "userId")
+  @@index([productId], map: "productId")
 }
 
 model favorites {
@@ -122,101 +196,19 @@ model favorites {
   @@index([userId], map: "userId")
 }
 
-model products {
-  idProduct       BigInt          @id @default(autoincrement())
-  idProductExt    String?         @db.VarChar(255)
-  name            String          @db.VarChar(150)
-  description     String?         @db.Text
-  caracteristicas Json?
-  price           Decimal         @db.Decimal(10, 2)
-  stock           Int
-  sku             String?         @db.VarChar(255)
-  upc             String?         @db.VarChar(255)
-  width           Float?
-  height          Float?
-  largo           Float?
-  peso            Float?
-  rating          Float?
-  image_url       Json?
-  categoryId      BigInt?
-  marcaId         BigInt?
-  providerId      BigInt
-  isPC            Int?            @db.TinyInt
-  createdAt       DateTime?       @default(now()) @db.DateTime(0)
-  active          Int?            @default(1) @db.TinyInt
-  cart_items      cart_items[]
-  favorites       favorites[]
-  product_stock   product_stock[]
-  categories      categories?     @relation(fields: [categoryId], references: [idCategorie], onDelete: NoAction, onUpdate: NoAction, map: "fk_categoriaId_products")
-  marca           marca?          @relation(fields: [marcaId], references: [idMarca], onDelete: NoAction, onUpdate: NoAction, map: "fk_marcaId_products")
-  providers       providers       @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_products")
-  reviews         reviews[]
-  sales           sales[]
+model cards {
+  idRegisterCard  BigInt    @id @default(autoincrement())
+  userId          BigInt?
+  cardId          String?   @db.VarChar(255)
+  lastFourDigits  String?   @db.VarChar(4)
+  brand           String?   @db.VarChar(250)
+  expirationMonth Int?
+  expirationYear  Int?
+  createdAt       DateTime? @default(now()) @db.Timestamp(0)
+  active          Int?      @default(1) @db.TinyInt
+  users           users?    @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "cards_ibfk_1")
 
-  @@index([providerId], map: "fk_providerId_products_idx")
-  @@index([marcaId], map: "fk_marcaId_products_idx")
-  @@index([categoryId], map: "fk_categoriaId_products_idx")
-}
-
-model providers {
-  idProvider         BigInt               @id @default(autoincrement())
-  companyName        String               @db.VarChar(100)
-  contactEmail       String?              @db.VarChar(100)
-  phone              String?              @db.VarChar(50)
-  address            String?              @db.Text
-  branches           branches[]
-  categoriamapeo     categoriamapeo[]
-  marcamapeo         marcamapeo[]
-  products           products[]
-  products_providers products_providers[]
-}
-
-model resetpassword {
-  idResetPassword BigInt    @id @default(autoincrement())
-  idUser          BigInt
-  refreshToken    String    @db.VarChar(255)
-  expiryToken     String    @db.VarChar(255)
-  createdAT       DateTime? @default(now()) @db.DateTime(0)
-  active          Boolean   @default(true)
-  users           users     @relation(fields: [idUser], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "resetpassword_ibfk_1")
-
-  @@index([idUser], map: "idUser")
-}
-
-model reviews {
-  idReview     BigInt    @id @default(autoincrement())
-  productId    BigInt
-  rating       Float?
-  title        String?   @db.VarChar(255)
-  description  String?   @db.VarChar(255)
-  date         DateTime? @db.DateTime(0)
-  reviewerName String?   @db.VarChar(100)
-  userId       BigInt?
-  products     products  @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "reviews_ibfk_1")
-
-  @@index([productId], map: "productId")
-}
-
-model users {
-  idUser         BigInt           @id @default(autoincrement())
-  name           String           @db.VarChar(100)
-  lastname       String?          @db.VarChar(100)
-  email          String           @db.VarChar(100)
-  password       String?          @db.VarChar(255)
-  phone          String?          @db.VarChar(45)
-  role           users_role       @default(customer)
-  customerId     String?          @db.VarChar(255)
-  createdAT      DateTime?        @default(now()) @db.DateTime(0)
-  active         Int?             @default(1) @db.TinyInt
-  addresses      addresses[]
-  billing        billing[]
-  cards          cards[]
-  carts          carts[]
-  changepassword changepassword[]
-  favorites      favorites[]
-  order          order[]
-  resetpassword  resetpassword[]
-  sales          sales[]
+  @@index([userId], map: "userId")
 }
 
 model order {
@@ -234,11 +226,11 @@ model order {
   createdAt             DateTime?              @db.DateTime(0)
   updatedAt             DateTime?              @db.DateTime(0)
   requiredFactura       Int?                   @db.TinyInt
-  active                Int?                   @default(1) @db.TinyInt
   users                 users                  @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_order")
   refunds               refunds[]
   sales                 sales[]
   shipments             shipments[]
+   active               Int?                   @default(1) @db.TinyInt
 
   @@index([userId], map: "fk_userId_order_idx")
 }
@@ -317,7 +309,7 @@ model categoriamapeo {
   categoriaLocalId BigInt?
   createdAt        DateTime?   @default(now()) @db.DateTime(0)
   categories       categories? @relation(fields: [categoriaLocalId], references: [idCategorie], onDelete: NoAction, onUpdate: NoAction, map: "fk_categoriamapeo_categoriasLocalId")
-  providers        providers?  @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_categoriaMapeo")
+  providers        providers?  @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_categoriamapeo_providerId")
 
   @@index([categoriaLocalId], map: "fk_categoriamapeo_categoriasLocalId_idx")
   @@index([providerId], map: "fk_categoriamapeo_providerId_idx")
@@ -330,68 +322,21 @@ model marcamapeo {
   marcaLocalId BigInt
   createdAt    DateTime  @default(now()) @db.DateTime(0)
   marca        marca     @relation(fields: [marcaLocalId], references: [idMarca], onDelete: NoAction, onUpdate: NoAction, map: "fk_marcamapeo_marcaLocalId")
-  providers    providers @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_marcaMapeo")
+  providers    providers @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_marcamapeo_providerId")
 
   @@index([providerId], map: "fk_maramapeo_providerId_idx")
   @@index([marcaLocalId], map: "fk_marcamapeo_marcaLocalId_idx")
-}
-
-model branches {
-  idBranche     BigInt          @id @default(autoincrement())
-  name          String?         @db.VarChar(255)
-  city          String?         @db.VarChar(255)
-  providerId    BigInt
-  providers     providers       @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_branches")
-  product_stock product_stock[]
-
-  @@index([providerId], map: "fk_providerId_branches_idx")
-}
-
-model product_stock {
-  idProductStock BigInt   @id @default(autoincrement())
-  productId      BigInt
-  branchId       BigInt
-  stock          Int?
-  branches       branches @relation(fields: [branchId], references: [idBranche], onDelete: NoAction, onUpdate: NoAction, map: "fk_branchId_product_stock")
-  products       products @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "fk_productId_product_stock")
-
-  @@index([branchId], map: "fk_branchId_product_stock_idx")
-  @@index([productId], map: "fk_productId_product_stock")
-}
-
-model products_providers {
-  idProductProvider BigInt    @id @default(autoincrement())
-  idProductExt      String    @unique(map: "idProductExt_UNIQUE") @db.VarChar(255)
-  providerId        BigInt
-  name              String?   @db.VarChar(255)
-  description       String?   @db.VarChar(255)
-  price             Decimal?  @db.Decimal(10, 2)
-  stock             Int?
-  sku               String?   @db.VarChar(255)
-  image_url         Json?
-  upc               String?   @db.VarChar(255)
-  width             Float?
-  height            Float?
-  largo             Float?
-  peso              Float?
-  caracteristicas   Json?
-  isPC              Int?      @db.TinyInt
-  active            Int?      @db.TinyInt
-  dolares           Int?      @db.TinyInt
-  providers         providers @relation(fields: [providerId], references: [idProvider], onDelete: NoAction, onUpdate: NoAction, map: "fk_providerId_products_providers")
-
-  @@index([providerId], map: "fk_providerId_products_providers_idx")
-}
-
-enum carts_status {
-  active
-  completed
 }
 
 enum users_role {
   customer
   provider
   admin
+}
+
+enum carts_status {
+  active
+  completed
 }
 
 enum billing_country {
@@ -405,12 +350,6 @@ enum transfers_status {
   failed
 }
 
-enum refunds_status {
-  succeeded
-  pending
-  failed
-}
-
 enum order_status {
   paid
   pending
@@ -421,11 +360,24 @@ enum order_status {
   charged_back
 }
 
+enum refunds_status {
+  succeeded
+  pending
+  failed
+}
+
 enum sales_status {
   paid
   pending
   failed
   cancelled
+}
+
+enum shipments_status {
+  entregado
+  cancelado
+  enviado
+  procesando
 }
 
 enum order_shipping_method {
@@ -453,12 +405,4 @@ enum billing_methodPay {
   Tarjeta_de_Debito      @map("Tarjeta de Debito")
   Mercado_Pago           @map("Mercado Pago")
   transferencia_bancaria
-}
-
-enum shipments_status {
-  entregado
-  cancelado
-  enviado
-  procesando
-  disponible
 }
