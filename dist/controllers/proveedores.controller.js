@@ -60,29 +60,6 @@ const getProductsByProveedor = async (req, res) => {
                     providerId: Number(idProveedor),
                     active: 1,
                 },
-                select: {
-                    idProduct: true,
-                    active: true,
-                    idProductExt: true,
-                    caracteristicas: true,
-                    categoryId: true,
-                    isPC: true,
-                    createdAt: true,
-                    marcaId: true,
-                    name: true,
-                    description: true,
-                    price: true,
-                    providerId: true,
-                    image_url: true,
-                    sku: true,
-                    upc: true,
-                    stock: true,
-                    providers: true,
-                    cart_items: true,
-                    categories: true,
-                    marca: true,
-                    rating: true,
-                },
             });
             recordProductsProveedor = recordProducts.map((product) => ({
                 ...product,
@@ -92,31 +69,7 @@ const getProductsByProveedor = async (req, res) => {
             }));
         }
         else if (getIdProvider.id == 2) {
-            const getProductsProvider = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-                select: {
-                    idProduct: true,
-                    active: true,
-                    idProductExt: true,
-                    caracteristicas: true,
-                    categoryId: true,
-                    isPC: true,
-                    createdAt: true,
-                    marcaId: true,
-                    name: true,
-                    description: true,
-                    price: true,
-                    providerId: true,
-                    image_url: true,
-                    sku: true,
-                    upc: true,
-                    stock: true,
-                    providers: true,
-                    cart_items: true,
-                    categories: true,
-                    marca: true,
-                    rating: true,
-                },
-            });
+            const getProductsProvider = await prismaPrincipal_1.prismaPrincipal.products.findMany();
             const clientFTP = new ftp_1.default();
             recordProductsProveedor = await new Promise((resolve, reject) => {
                 clientFTP.on("ready", () => {
