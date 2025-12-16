@@ -65,29 +65,6 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           providerId: Number(idProveedor),
           active: 1,
         },
-        select: {
-          idProduct: true,
-          active: true,
-          idProductExt: true,
-          caracteristicas: true,
-          categoryId: true,
-          isPC: true,
-          createdAt: true,
-          marcaId: true,
-          name: true,
-          description: true,
-          price: true,
-          providerId: true,
-          image_url: true,
-          sku: true,
-          upc: true,
-          stock: true,
-          providers: true,
-          cart_items: true,
-          categories: true,
-          marca: true,
-          rating: true,
-        },
       });
 
       recordProductsProveedor = recordProducts.map((product) => ({
@@ -97,31 +74,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         providerId: Number(product.providerId),
       }));
     } else if (getIdProvider.id == 2) {
-      const getProductsProvider = await prismaPrincipal.products.findMany({
-        select: {
-          idProduct: true,
-          active: true,
-          idProductExt: true,
-          caracteristicas: true,
-          categoryId: true,
-          isPC: true,
-          createdAt: true,
-          marcaId: true,
-          name: true,
-          description: true,
-          price: true,
-          providerId: true,
-          image_url: true,
-          sku: true,
-          upc: true,
-          stock: true,
-          providers: true,
-          cart_items: true,
-          categories: true,
-          marca: true,
-          rating: true,
-        },
-      });
+      const getProductsProvider = await prismaPrincipal.products.findMany();
 
       const clientFTP = new FTP();
 
