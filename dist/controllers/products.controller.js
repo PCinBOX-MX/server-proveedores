@@ -44,11 +44,32 @@ const imagekit_service_1 = __importDefault(require("../services/imagekit.service
 const getAllProduct = async (req, res) => {
     try {
         const product = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-            include: {
-                reviews: true,
-            },
             where: {
                 active: 1,
+            },
+            select: {
+                idProduct: true,
+                active: true,
+                idProductExt: true,
+                caracteristicas: true,
+                categoryId: true,
+                isPC: true,
+                createdAt: true,
+                marcaId: true,
+                name: true,
+                description: true,
+                price: true,
+                providerId: true,
+                image_url: true,
+                sku: true,
+                upc: true,
+                stock: true,
+                providers: true,
+                cart_items: true,
+                categories: true,
+                marca: true,
+                rating: true,
+                reviews: true,
             },
         });
         return res.status(200).json({
@@ -164,6 +185,29 @@ const newProductPcinbox = async (req, res) => {
                     orderBy: {
                         idProduct: "desc",
                     },
+                    select: {
+                        idProduct: true,
+                        active: true,
+                        idProductExt: true,
+                        caracteristicas: true,
+                        categoryId: true,
+                        isPC: true,
+                        createdAt: true,
+                        marcaId: true,
+                        name: true,
+                        description: true,
+                        price: true,
+                        providerId: true,
+                        image_url: true,
+                        sku: true,
+                        upc: true,
+                        stock: true,
+                        providers: true,
+                        cart_items: true,
+                        categories: true,
+                        marca: true,
+                        rating: true,
+                    },
                 });
                 return res.status(200).json({
                     ok: true,
@@ -247,6 +291,30 @@ const newProductPcinbox = async (req, res) => {
                         },
                         orderBy: {
                             idProduct: "desc",
+                        },
+                        select: {
+                            idProduct: true,
+                            active: true,
+                            idProductExt: true,
+                            caracteristicas: true,
+                            categoryId: true,
+                            isPC: true,
+                            createdAt: true,
+                            marcaId: true,
+                            name: true,
+                            description: true,
+                            price: true,
+                            providerId: true,
+                            image_url: true,
+                            sku: true,
+                            upc: true,
+                            stock: true,
+                            providers: true,
+                            cart_items: true,
+                            categories: true,
+                            marca: true,
+                            rating: true,
+                            reviews: true,
                         },
                     });
                     return res.status(200).json({
@@ -537,10 +605,29 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             // Traer todos los productos de la misma categoría
             products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
                 where: { categoryId: product.categoryId, active: 1 },
-                include: {
+                select: {
+                    idProduct: true,
+                    active: true,
+                    idProductExt: true,
+                    caracteristicas: true,
+                    categoryId: true,
+                    isPC: true,
+                    createdAt: true,
+                    marcaId: true,
+                    name: true,
+                    description: true,
+                    price: true,
+                    providerId: true,
+                    image_url: true,
+                    sku: true,
+                    upc: true,
+                    stock: true,
+                    providers: true,
+                    cart_items: true,
+                    categories: true,
+                    marca: true,
+                    rating: true,
                     reviews: true,
-                    marca: { select: { idMarca: true, name: true } },
-                    categories: { select: { idCategorie: true, name: true } },
                 },
             });
         }
@@ -556,21 +643,35 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             }
             products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
                 where: { categoryId: product.categoryId, active: 1 },
-                include: {
-                    reviews: true,
-                    marca: { select: { idMarca: true, name: true } },
-                    categories: { select: { idCategorie: true, name: true } },
-                },
             });
         }
         else if (parsedCategoryId) {
             // Buscar por categoría
             products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
                 where: { categoryId: parsedCategoryId, active: 1 },
-                include: {
+                select: {
+                    idProduct: true,
+                    active: true,
+                    idProductExt: true,
+                    caracteristicas: true,
+                    categoryId: true,
+                    isPC: true,
+                    createdAt: true,
+                    marcaId: true,
+                    name: true,
+                    description: true,
+                    price: true,
+                    providerId: true,
+                    image_url: true,
+                    sku: true,
+                    upc: true,
+                    stock: true,
+                    providers: true,
+                    cart_items: true,
+                    categories: true,
+                    marca: true,
+                    rating: true,
                     reviews: true,
-                    marca: { select: { idMarca: true, name: true } },
-                    categories: { select: { idCategorie: true, name: true } },
                 },
             });
         }
