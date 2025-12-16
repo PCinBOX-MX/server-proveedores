@@ -597,9 +597,10 @@ export const getProductByCategoryIdAndIdProduct = async (
       // Traer todos los productos de la misma categoría
       products = await prismaPrincipal.products.findMany({
         where: { categoryId: product.categoryId, active: 1 },
-
         include: {
           reviews: true,
+          marca: true,
+          categories: true,
         },
       });
     } else if (parsedName) {
@@ -618,6 +619,8 @@ export const getProductByCategoryIdAndIdProduct = async (
         where: { categoryId: product.categoryId, active: 1 },
         include: {
           reviews: true,
+          marca: true,
+          categories: true,
         },
       });
     } else if (parsedCategoryId) {
@@ -626,14 +629,11 @@ export const getProductByCategoryIdAndIdProduct = async (
         where: { categoryId: parsedCategoryId, active: 1 },
         include: {
           reviews: true,
+          marca: true,
+          categories: true,
         },
       });
     }
-
-    // Traer todas las marcas
-    const allMarcas = await prismaPrincipal.marca.findMany();
-
-    // Ordenamos para que el idProduct buscado aparezca primero si aplica
 
     const sortedProducts = bigIntToNumber(formatProducts(products)).sort(
       (a: any, b: any) => {
