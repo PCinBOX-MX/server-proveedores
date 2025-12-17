@@ -97,7 +97,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       }
     }
 
-    if (isPc == "1") {
+    if (isPc == "1" || isPc == "true") {
       const insertProduct = await prismaPrincipal.products.create({
         data: {
           name,
@@ -151,7 +151,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             providerId: Number(insertProduct.providerId),
             caracteristicas: insertProduct.caracteristicas,
           },
-          isPc == null || isPc == "0" ? "newProductComponent" : "newProduct"
+          isPc == null || isPc == "0" || isPc == "false"
+            ? "newProductComponent"
+            : "newProduct"
         );
         const recordProductsProveedor = await prismaPrincipal.products.findMany(
           {
@@ -252,7 +254,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               providerId: Number(insertProduct.providerId),
               caracteristicas: insertProduct.caracteristicas,
             },
-            isPc == null || isPc == "0" ? "newProductComponent" : "newProduct"
+            isPc == null || isPc == "0" || isPc == "false"
+              ? "newProductComponent"
+              : "newProduct"
           );
           const recordProductsProveedor =
             await prismaPrincipal.products.findMany({
