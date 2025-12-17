@@ -184,20 +184,20 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         });
       }
     } else {
-      let marcaIdVar = null;
-      let categoryIdVar = null;
+      let marcaIdVar = marcaId ?? null;
+      let categoryIdVar = categoryId ?? null;
 
-      if (nameMarca && nameCategory) {
+      if (!marcaIdVar && nameMarca) {
         marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
+      }
+
+      if (!categoryIdVar && nameCategory) {
         categoryIdVar = await getOrCreateCategoryId(
           nameCategory,
           providerId,
           res
         );
       }
-
-      marcaIdVar = marcaId;
-      categoryIdVar = categoryId;
 
       if (marcaIdVar && categoryIdVar) {
         const insertProduct = await prismaPrincipal.products.create({
