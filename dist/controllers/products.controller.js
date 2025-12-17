@@ -186,14 +186,14 @@ const newProductPcinbox = async (req, res) => {
             }
         }
         else {
-            let marcaIdVar = null;
-            let categoryIdVar = null;
-            if (nameMarca && nameCategory) {
+            let marcaIdVar = marcaId ?? null;
+            let categoryIdVar = categoryId ?? null;
+            if (!marcaIdVar && nameMarca) {
                 marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
+            }
+            if (!categoryIdVar && nameCategory) {
                 categoryIdVar = await getOrCreateCategoryId(nameCategory, providerId, res);
             }
-            marcaIdVar = marcaId;
-            categoryIdVar = categoryId;
             if (marcaIdVar && categoryIdVar) {
                 const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
                     data: {
