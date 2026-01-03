@@ -10,10 +10,6 @@ const router = Router();
 
 //Privadas
 router.post("/newCategori", MiddleAuthRoute, newCategori);
-router.get(
-  "/getAllCategoriPrincipal",
-  MiddleAuthRoute,
-  getAllCategoriPrincipal
-);
+router.get("/getAllCategoriPrincipal", getAllCategoriPrincipal);
 
 export default router;
