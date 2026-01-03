@@ -45,11 +45,9 @@ export const MiddleAuthRoute = async (
           },
         });
 
-        // if (slcUser?.role == "admin") {
         req.idUser = slcUser?.idUser;
         next();
         return;
-        //}
       }
     } else {
       return res.status(401).json({ message: "Token expirado o invalido" });
