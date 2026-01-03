@@ -25,20 +25,22 @@ const MiddleAuthRoute = async (req, res, next) => {
         const secret = process.env.KEY_JWT || "";
         const decoded = jsonwebtoken_1.default.verify(token, secret);
         if (decoded) {
-            if (decoded.idUser) {
+            if (!decoded.idUser) {
                 const slcUser = await prismaPrincipal_1.prismaPrincipal.users.findFirst({
                     where: {
                         email: decoded.email,
                     },
                     select: {
                         idUser: true,
-                        role: true,
                     },
                 });
                 req.idUser = slcUser?.idUser;
                 next();
                 return;
             }
+            req.idUser = decoded.idUser;
+            next();
+            return;
         }
         else {
             return res.status(401).json({ message: "Token expirado o invalido" });
