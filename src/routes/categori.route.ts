@@ -4,9 +4,16 @@ import {
   newCategori,
 } from "./../controllers/categori.controller";
 
+import { MiddleAuthRoute } from "../middleware/index.middleware";
+
 const router = Router();
 
-router.post("/newCategori", newCategori);
-router.get("/getAllCategoriPrincipal", getAllCategoriPrincipal);
+//Privadas
+router.post("/newCategori", MiddleAuthRoute, newCategori);
+router.get(
+  "/getAllCategoriPrincipal",
+  MiddleAuthRoute,
+  getAllCategoriPrincipal
+);
 
 export default router;

@@ -3,9 +3,7 @@ import { prismaPrincipal } from "./../db/prismaPrincipal";
 import proveedores from "../interfaces/providers/providers.interface";
 import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
-import axios from "axios";
 import dotenv from "dotenv";
-import { ProductsI } from "../interfaces/providers/products.interface";
 
 dotenv.config({ path: ".env.prod" });
 

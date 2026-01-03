@@ -4,9 +4,13 @@ import {
   newMarca,
 } from "./../controllers/marca.controller";
 
-const router = Router();
+import { MiddleAuthRoute } from "../middleware/index.middleware";
 
-router.post("/newMarca", newMarca);
+const router = Router();
+//Privadas
+router.post("/newMarca", MiddleAuthRoute, newMarca);
+
+//Publicas
 router.get("/getAllMarcaPrincipal", getAllMarcaPrincipal);
 
 export default router;
