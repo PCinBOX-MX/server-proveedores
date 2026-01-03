@@ -9,6 +9,7 @@ import {
 } from "./../controllers/products.controller";
 
 import multer from "multer";
+import { MiddleAuthRoute } from "../middleware/index.middleware";
 
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
@@ -16,9 +17,18 @@ const upload = multer({ storage });
 const router = Router();
 router.get("/getProduct/:idProduct", getProduct);
 router.get("/getAllProduct", getAllProduct);
-router.post("/newProductPcinbox", upload.array("files", 5), newProductPcinbox);
-router.post("/editProductPcinbox", editProductPcinbox);
-router.post("/removeProductPcinbox", removeProductPcinbox);
+
+//Privadas
+router.post(
+  "/newProductPcinbox",
+  MiddleAuthRoute,
+  upload.array("files", 5),
+  newProductPcinbox
+);
+router.post("/editProductPcinbox", MiddleAuthRoute, editProductPcinbox);
+router.post("/removeProductPcinbox", MiddleAuthRoute, removeProductPcinbox);
+
+//Publicas
 router.post(
   "/getProductByCategoryIdAndIdProduct",
   getProductByCategoryIdAndIdProduct
