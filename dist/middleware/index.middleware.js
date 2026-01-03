@@ -35,11 +35,9 @@ const MiddleAuthRoute = async (req, res, next) => {
                         role: true,
                     },
                 });
-                // if (slcUser?.role == "admin") {
                 req.idUser = slcUser?.idUser;
                 next();
                 return;
-                //}
             }
         }
         else {
