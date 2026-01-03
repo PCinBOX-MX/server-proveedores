@@ -5,10 +5,13 @@ import {
   registerProveedor,
 } from "./../controllers/proveedores.controller";
 
+import { MiddleAuthRoute } from "../middleware/index.middleware";
+
 const router = Router();
 
-router.get("/getAllProveedores", getAllProveedores);
-router.post("/getProductsByProveedor", getProductsByProveedor);
-router.post("/registerProveedor", registerProveedor);
+//Privadas
+router.get("/getAllProveedores", MiddleAuthRoute, getAllProveedores);
+router.post("/getProductsByProveedor", MiddleAuthRoute, getProductsByProveedor);
+router.post("/registerProveedor", MiddleAuthRoute, registerProveedor);
 
 export default router;

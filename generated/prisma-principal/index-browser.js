@@ -120,6 +120,86 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.CategoriesScalarFieldEnum = {
+  idCategorie: 'idCategorie',
+  name: 'name'
+};
+
+exports.Prisma.ProductsScalarFieldEnum = {
+  idProduct: 'idProduct',
+  idProductExt: 'idProductExt',
+  name: 'name',
+  description: 'description',
+  caracteristicas: 'caracteristicas',
+  price: 'price',
+  stock: 'stock',
+  sku: 'sku',
+  upc: 'upc',
+  width: 'width',
+  height: 'height',
+  largo: 'largo',
+  peso: 'peso',
+  rating: 'rating',
+  image_url: 'image_url',
+  categoryId: 'categoryId',
+  marcaId: 'marcaId',
+  providerId: 'providerId',
+  isPC: 'isPC',
+  createdAt: 'createdAt',
+  active: 'active'
+};
+
+exports.Prisma.ProvidersScalarFieldEnum = {
+  idProvider: 'idProvider',
+  companyName: 'companyName',
+  contactEmail: 'contactEmail',
+  phone: 'phone',
+  address: 'address'
+};
+
+exports.Prisma.UsersScalarFieldEnum = {
+  idUser: 'idUser',
+  name: 'name',
+  lastname: 'lastname',
+  email: 'email',
+  password: 'password',
+  phone: 'phone',
+  role: 'role',
+  customerId: 'customerId',
+  createdAT: 'createdAT',
+  active: 'active'
+};
+
+exports.Prisma.ResetpasswordScalarFieldEnum = {
+  idResetPassword: 'idResetPassword',
+  idUser: 'idUser',
+  refreshToken: 'refreshToken',
+  expiryToken: 'expiryToken',
+  createdAT: 'createdAT',
+  active: 'active'
+};
+
+exports.Prisma.CartItemsScalarFieldEnum = {
+  idCartItem: 'idCartItem',
+  carId: 'carId',
+  productId: 'productId',
+  quantity: 'quantity',
+  active: 'active'
+};
+
+exports.Prisma.CartsScalarFieldEnum = {
+  idCart: 'idCart',
+  userId: 'userId',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ChangepasswordScalarFieldEnum = {
+  idChangePassword: 'idChangePassword',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.AddressesScalarFieldEnum = {
   idAddress: 'idAddress',
   userId: 'userId',
@@ -158,93 +238,6 @@ exports.Prisma.BillingScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.CardsScalarFieldEnum = {
-  idRegisterCard: 'idRegisterCard',
-  userId: 'userId',
-  cardId: 'cardId',
-  lastFourDigits: 'lastFourDigits',
-  brand: 'brand',
-  expirationMonth: 'expirationMonth',
-  expirationYear: 'expirationYear',
-  createdAt: 'createdAt',
-  active: 'active'
-};
-
-exports.Prisma.Cart_itemsScalarFieldEnum = {
-  idCartItem: 'idCartItem',
-  carId: 'carId',
-  productId: 'productId',
-  quantity: 'quantity',
-  active: 'active'
-};
-
-exports.Prisma.CartsScalarFieldEnum = {
-  idCart: 'idCart',
-  userId: 'userId',
-  status: 'status',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.CategoriesScalarFieldEnum = {
-  idCategorie: 'idCategorie',
-  name: 'name'
-};
-
-exports.Prisma.ChangepasswordScalarFieldEnum = {
-  idChangePassword: 'idChangePassword',
-  userId: 'userId',
-  createdAt: 'createdAt'
-};
-
-exports.Prisma.FavoritesScalarFieldEnum = {
-  idFavorite: 'idFavorite',
-  userId: 'userId',
-  productId: 'productId',
-  favoritedAt: 'favoritedAt',
-  active: 'active'
-};
-
-exports.Prisma.ProductsScalarFieldEnum = {
-  idProduct: 'idProduct',
-  idProductExt: 'idProductExt',
-  name: 'name',
-  description: 'description',
-  caracteristicas: 'caracteristicas',
-  price: 'price',
-  stock: 'stock',
-  sku: 'sku',
-  upc: 'upc',
-  width: 'width',
-  height: 'height',
-  largo: 'largo',
-  peso: 'peso',
-  rating: 'rating',
-  image_url: 'image_url',
-  categoryId: 'categoryId',
-  marcaId: 'marcaId',
-  providerId: 'providerId',
-  isPC: 'isPC',
-  createdAt: 'createdAt',
-  active: 'active'
-};
-
-exports.Prisma.ProvidersScalarFieldEnum = {
-  idProvider: 'idProvider',
-  companyName: 'companyName',
-  contactEmail: 'contactEmail',
-  phone: 'phone',
-  address: 'address'
-};
-
-exports.Prisma.ResetpasswordScalarFieldEnum = {
-  idResetPassword: 'idResetPassword',
-  idUser: 'idUser',
-  refreshToken: 'refreshToken',
-  expiryToken: 'expiryToken',
-  createdAT: 'createdAT',
-  active: 'active'
-};
-
 exports.Prisma.ReviewsScalarFieldEnum = {
   idReview: 'idReview',
   productId: 'productId',
@@ -256,16 +249,23 @@ exports.Prisma.ReviewsScalarFieldEnum = {
   userId: 'userId'
 };
 
-exports.Prisma.UsersScalarFieldEnum = {
-  idUser: 'idUser',
-  name: 'name',
-  lastname: 'lastname',
-  email: 'email',
-  password: 'password',
-  phone: 'phone',
-  role: 'role',
-  customerId: 'customerId',
-  createdAT: 'createdAT',
+exports.Prisma.FavoritesScalarFieldEnum = {
+  idFavorite: 'idFavorite',
+  userId: 'userId',
+  productId: 'productId',
+  favoritedAt: 'favoritedAt',
+  active: 'active'
+};
+
+exports.Prisma.CardsScalarFieldEnum = {
+  idRegisterCard: 'idRegisterCard',
+  userId: 'userId',
+  cardId: 'cardId',
+  lastFourDigits: 'lastFourDigits',
+  brand: 'brand',
+  expirationMonth: 'expirationMonth',
+  expirationYear: 'expirationYear',
+  createdAt: 'createdAt',
   active: 'active'
 };
 
@@ -388,6 +388,38 @@ exports.Prisma.Products_providersScalarFieldEnum = {
   dolares: 'dolares'
 };
 
+exports.Prisma.Link_pagosScalarFieldEnum = {
+  idLinkPago: 'idLinkPago',
+  userId: 'userId',
+  email: 'email',
+  monto: 'monto',
+  description: 'description',
+  referencia: 'referencia',
+  name: 'name',
+  lastname: 'lastname',
+  customerId: 'customerId',
+  chargeId: 'chargeId',
+  products: 'products',
+  linkPago: 'linkPago',
+  status: 'status',
+  phone: 'phone',
+  newReferencia: 'newReferencia',
+  transaction: 'transaction',
+  pay_method: 'pay_method',
+  createdAt: 'createdAt',
+  expiredAt: 'expiredAt',
+  updatedAt: 'updatedAt',
+  statusShip: 'statusShip',
+  codeOxxo: 'codeOxxo'
+};
+
+exports.Prisma.ShippingbyzoneScalarFieldEnum = {
+  idShippingByZone: 'idShippingByZone',
+  name: 'name',
+  price: 'price',
+  active: 'active'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -398,9 +430,53 @@ exports.Prisma.NullableJsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
+exports.Prisma.categoriesOrderByRelevanceFieldEnum = {
+  name: 'name'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.productsOrderByRelevanceFieldEnum = {
+  idProductExt: 'idProductExt',
+  name: 'name',
+  description: 'description',
+  sku: 'sku',
+  upc: 'upc'
+};
+
+exports.Prisma.providersOrderByRelevanceFieldEnum = {
+  companyName: 'companyName',
+  contactEmail: 'contactEmail',
+  phone: 'phone',
+  address: 'address'
+};
+
+exports.Prisma.usersOrderByRelevanceFieldEnum = {
+  name: 'name',
+  lastname: 'lastname',
+  email: 'email',
+  password: 'password',
+  phone: 'phone',
+  customerId: 'customerId'
+};
+
+exports.Prisma.resetpasswordOrderByRelevanceFieldEnum = {
+  refreshToken: 'refreshToken',
+  expiryToken: 'expiryToken'
 };
 
 exports.Prisma.addressesOrderByRelevanceFieldEnum = {
@@ -431,60 +507,16 @@ exports.Prisma.billingOrderByRelevanceFieldEnum = {
   observations: 'observations'
 };
 
-exports.Prisma.cardsOrderByRelevanceFieldEnum = {
-  cardId: 'cardId',
-  lastFourDigits: 'lastFourDigits',
-  brand: 'brand'
-};
-
-exports.Prisma.categoriesOrderByRelevanceFieldEnum = {
-  name: 'name'
-};
-
-exports.Prisma.JsonNullValueFilter = {
-  DbNull: Prisma.DbNull,
-  JsonNull: Prisma.JsonNull,
-  AnyNull: Prisma.AnyNull
-};
-
-exports.Prisma.QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-};
-
-exports.Prisma.productsOrderByRelevanceFieldEnum = {
-  idProductExt: 'idProductExt',
-  name: 'name',
-  description: 'description',
-  sku: 'sku',
-  upc: 'upc'
-};
-
-exports.Prisma.providersOrderByRelevanceFieldEnum = {
-  companyName: 'companyName',
-  contactEmail: 'contactEmail',
-  phone: 'phone',
-  address: 'address'
-};
-
-exports.Prisma.resetpasswordOrderByRelevanceFieldEnum = {
-  refreshToken: 'refreshToken',
-  expiryToken: 'expiryToken'
-};
-
 exports.Prisma.reviewsOrderByRelevanceFieldEnum = {
   title: 'title',
   description: 'description',
   reviewerName: 'reviewerName'
 };
 
-exports.Prisma.usersOrderByRelevanceFieldEnum = {
-  name: 'name',
-  lastname: 'lastname',
-  email: 'email',
-  password: 'password',
-  phone: 'phone',
-  customerId: 'customerId'
+exports.Prisma.cardsOrderByRelevanceFieldEnum = {
+  cardId: 'cardId',
+  lastFourDigits: 'lastFourDigits',
+  brand: 'brand'
 };
 
 exports.Prisma.orderOrderByRelevanceFieldEnum = {
@@ -534,6 +566,36 @@ exports.Prisma.products_providersOrderByRelevanceFieldEnum = {
   sku: 'sku',
   upc: 'upc'
 };
+
+exports.Prisma.link_pagosOrderByRelevanceFieldEnum = {
+  email: 'email',
+  description: 'description',
+  referencia: 'referencia',
+  name: 'name',
+  lastname: 'lastname',
+  customerId: 'customerId',
+  chargeId: 'chargeId',
+  linkPago: 'linkPago',
+  phone: 'phone',
+  newReferencia: 'newReferencia',
+  transaction: 'transaction',
+  codeOxxo: 'codeOxxo'
+};
+
+exports.Prisma.shippingbyzoneOrderByRelevanceFieldEnum = {
+  name: 'name'
+};
+exports.users_role = exports.$Enums.users_role = {
+  customer: 'customer',
+  provider: 'provider',
+  admin: 'admin'
+};
+
+exports.carts_status = exports.$Enums.carts_status = {
+  active: 'active',
+  completed: 'completed'
+};
+
 exports.billing_methodPay = exports.$Enums.billing_methodPay = {
   Efectivo: 'Efectivo',
   Tarjeta_de_Credito: 'Tarjeta_de_Credito',
@@ -544,17 +606,6 @@ exports.billing_methodPay = exports.$Enums.billing_methodPay = {
 
 exports.billing_country = exports.$Enums.billing_country = {
   M_xico: 'M_xico'
-};
-
-exports.carts_status = exports.$Enums.carts_status = {
-  active: 'active',
-  completed: 'completed'
-};
-
-exports.users_role = exports.$Enums.users_role = {
-  customer: 'customer',
-  provider: 'provider',
-  admin: 'admin'
 };
 
 exports.order_status = exports.$Enums.order_status = {
@@ -614,20 +665,44 @@ exports.sales_status = exports.$Enums.sales_status = {
   cancelled: 'cancelled'
 };
 
+exports.link_pagos_status = exports.$Enums.link_pagos_status = {
+  paid: 'paid',
+  payment_pending: 'payment_pending',
+  failed: 'failed',
+  cancelled: 'cancelled',
+  expired: 'expired'
+};
+
+exports.link_pagos_pay_method = exports.$Enums.link_pagos_pay_method = {
+  tarjeta_de_credito: 'tarjeta_de_credito',
+  tarjeta_de_debito: 'tarjeta_de_debito',
+  transferencia_bancaria: 'transferencia_bancaria',
+  oxxo: 'oxxo',
+  esperando: 'esperando'
+};
+
+exports.link_pagos_statusShip = exports.$Enums.link_pagos_statusShip = {
+  entregado: 'entregado',
+  disponible: 'disponible',
+  enviado: 'enviado',
+  cancelado: 'cancelado',
+  procesando: 'procesando'
+};
+
 exports.Prisma.ModelName = {
-  addresses: 'addresses',
-  billing: 'billing',
-  cards: 'cards',
-  cart_items: 'cart_items',
-  carts: 'carts',
   categories: 'categories',
-  changepassword: 'changepassword',
-  favorites: 'favorites',
   products: 'products',
   providers: 'providers',
-  resetpassword: 'resetpassword',
-  reviews: 'reviews',
   users: 'users',
+  resetpassword: 'resetpassword',
+  cartItems: 'cartItems',
+  carts: 'carts',
+  changepassword: 'changepassword',
+  addresses: 'addresses',
+  billing: 'billing',
+  reviews: 'reviews',
+  favorites: 'favorites',
+  cards: 'cards',
   order: 'order',
   shipments: 'shipments',
   refunds: 'refunds',
@@ -638,7 +713,9 @@ exports.Prisma.ModelName = {
   marcamapeo: 'marcamapeo',
   branches: 'branches',
   product_stock: 'product_stock',
-  products_providers: 'products_providers'
+  products_providers: 'products_providers',
+  link_pagos: 'link_pagos',
+  shippingbyzone: 'shippingbyzone'
 };
 
 /**
