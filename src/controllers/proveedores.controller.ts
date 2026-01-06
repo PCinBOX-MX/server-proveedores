@@ -47,7 +47,11 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    const getIdProvider = proveedores[idProveedor];
+    const getIdProvider = await prismaPrincipal.providers.findUnique({
+      where: {
+        idProvider: Number(idProveedor),
+      },
+    });
 
     if (!getIdProvider) {
       return res.status(400).json({
@@ -56,7 +60,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    if (getIdProvider.id == 1) {
+    if (Number(getIdProvider.idProvider) == 1) {
       //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
       const recordProducts = await prismaPrincipal.products.findMany({
         where: {
@@ -71,7 +75,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         idProduct: Number(product.idProduct),
         providerId: Number(product.providerId),
       }));
-    } else if (getIdProvider.id == 2) {
+    } else if (Number(getIdProvider.idProvider) == 2) {
       const getProductsProvider = await prismaPrincipal.products.findMany();
 
       const clientFTP = new FTP();
@@ -190,6 +194,95 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         }));
 
       //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
+    } else if (Number(getIdProvider.idProvider) == 3) {
+      const clientFTP = new FTP();
+
+      recordProductsProveedor = await new Promise<any[]>((resolve, reject) => {
+        clientFTP.on("ready", () => {
+          clientFTP.get("productos.xml", (err, stream) => {
+            if (err) return reject(err);
+
+            let contenido = "";
+            stream.on("data", (chunk) => (contenido += chunk.toString()));
+            stream.on("end", async () => {
+              try {
+                const result = await parseStringPromise(contenido, {
+                  explicitArray: false,
+                });
+                let products = result?.ProductosEdson2013;
+                console.log(products);
+
+                // if (!Array.isArray(items)) {
+                //   items = [items];
+                // }
+
+                // items = items.filter(
+                //   (item: any) => item !== null && typeof item === "object"
+                // );
+
+                // items = items.map((item: any) => {
+                //   let findProduct = getProductsProvider.find(
+                //     (f) => f.idProductExt == item.clave
+                //   );
+
+                //   return {
+                //     idProduct: findProduct?.idProduct
+                //       ? Number(findProduct.idProduct)
+                //       : new Date().getTime(),
+                //     idProductExt: findProduct?.idProductExt ?? item.clave,
+                //     name: findProduct?.name ?? item.descripcion,
+                //     description: "",
+                //     caracteristicas: findProduct?.caracteristicas,
+                //     price: findProduct?.price
+                //       ? findProduct.price
+                //       : item.moneda == "Dolares"
+                //       ? item.precio * 18.34
+                //       : item.price,
+                //     stock: findProduct?.stock ?? item.disponible,
+                //     sku: findProduct?.sku ?? item.GSKU,
+                //     rating: 0,
+                //     image_url: findProduct?.image_url ?? [],
+                //     categoryId: findProduct?.categoryId
+                //       ? Number(findProduct.categoryId)
+                //       : null,
+                //     marcaId: findProduct?.marcaId
+                //       ? Number(findProduct.marcaId)
+                //       : null,
+                //     providerId: 2,
+                //     isPC: 0,
+                //     createdAt: findProduct?.createdAt ?? new Date(),
+                //     active: findProduct?.active ?? 1,
+                //     upc: item.codigoUPC,
+                //     isManual: false,
+                //     nameMarca: item.marca,
+                //     nameCategory: item.categoria,
+                //   };
+                // });
+                //resolve(items);
+              } catch (err) {
+                reject(err);
+              } finally {
+                clientFTP.end();
+              }
+            });
+            stream.on("error", (err) => {
+              clientFTP.end();
+              reject(err);
+            });
+          });
+        });
+
+        clientFTP.on("error", reject);
+
+        clientFTP.connect({
+          host: "ftp.zegucom.com.mx",
+          user: process.env.USER_FTP_DICOTECH || "",
+          password: process.env.PASSWORD_FTP_DICOTECH || "",
+          secureOptions: {
+            rejectUnauthorized: false,
+          },
+        });
+      });
     }
 
     return res.status(200).json({
@@ -201,6 +294,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       },
     });
   } catch (error: any) {
+    console.log(error);
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
