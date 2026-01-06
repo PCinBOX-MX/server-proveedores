@@ -18,3 +18,38 @@ export interface ProductsI {
   createdAt: any;
   active: number;
 }
+
+interface Disponibilidad {
+  Zacatecas: Tienda;
+  Arboledas: Tienda;
+  gdl: Tienda;
+  dicoags2: Tienda;
+  leon2: Tienda;
+  dicotech: Tienda;
+  leon: Tienda;
+  talentland: Tienda;
+  santafe: Tienda;
+  pn: Tienda;
+}
+
+interface Tienda {
+  id_store: number;
+  cantidad: number;
+}
+
+export interface ProductsDicoTechI {
+  Familia: string;
+  Subfamilia: string;
+  Clave: string;
+  NumeroDeParte: string;
+  UPC: string;
+  Descripcion: string;
+  Marca: string;
+  Precio: string;
+  length: string;
+  width: string;
+  height: string;
+  weight: string;
+  Moneda: string;
+  Disponibilidad: Disponibilidad;
+}

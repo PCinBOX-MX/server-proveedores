@@ -4,6 +4,7 @@ import proveedores from "../interfaces/providers/providers.interface";
 import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
 import dotenv from "dotenv";
+import { ProductsDicoTechI } from "../interfaces/providers/products.interface";
 
 dotenv.config({ path: ".env.prod" });
 
@@ -195,6 +196,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
       //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
     } else if (Number(getIdProvider.idProvider) == 3) {
+      const getProductsProvider = await prismaPrincipal.products.findMany();
+
       const clientFTP = new FTP();
 
       recordProductsProveedor = await new Promise<any[]>((resolve, reject) => {
@@ -209,56 +212,57 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 const result = await parseStringPromise(contenido, {
                   explicitArray: false,
                 });
-                let products = result?.ProductosEdson2013;
-                console.log(products);
+                let products = result?.ProductosEdson2013?.Product;
 
-                // if (!Array.isArray(items)) {
-                //   items = [items];
-                // }
+                if (!Array.isArray(products)) {
+                  products = [products];
+                }
 
                 // items = items.filter(
                 //   (item: any) => item !== null && typeof item === "object"
                 // );
 
-                // items = items.map((item: any) => {
-                //   let findProduct = getProductsProvider.find(
-                //     (f) => f.idProductExt == item.clave
-                //   );
+                products = products.map((product: ProductsDicoTechI) => {
+                  let findProduct = getProductsProvider.find(
+                    (f) => f.idProductExt == product?.Clave
+                  );
 
-                //   return {
-                //     idProduct: findProduct?.idProduct
-                //       ? Number(findProduct.idProduct)
-                //       : new Date().getTime(),
-                //     idProductExt: findProduct?.idProductExt ?? item.clave,
-                //     name: findProduct?.name ?? item.descripcion,
-                //     description: "",
-                //     caracteristicas: findProduct?.caracteristicas,
-                //     price: findProduct?.price
-                //       ? findProduct.price
-                //       : item.moneda == "Dolares"
-                //       ? item.precio * 18.34
-                //       : item.price,
-                //     stock: findProduct?.stock ?? item.disponible,
-                //     sku: findProduct?.sku ?? item.GSKU,
-                //     rating: 0,
-                //     image_url: findProduct?.image_url ?? [],
-                //     categoryId: findProduct?.categoryId
-                //       ? Number(findProduct.categoryId)
-                //       : null,
-                //     marcaId: findProduct?.marcaId
-                //       ? Number(findProduct.marcaId)
-                //       : null,
-                //     providerId: 2,
-                //     isPC: 0,
-                //     createdAt: findProduct?.createdAt ?? new Date(),
-                //     active: findProduct?.active ?? 1,
-                //     upc: item.codigoUPC,
-                //     isManual: false,
-                //     nameMarca: item.marca,
-                //     nameCategory: item.categoria,
-                //   };
-                // });
-                //resolve(items);
+                  return {
+                    idProduct: findProduct?.idProduct
+                      ? Number(findProduct.idProduct)
+                      : 0,
+                    idProductExt: findProduct?.idProductExt ?? product.Clave,
+                    name: findProduct?.name
+                      ? findProduct?.name
+                      : product.Descripcion,
+                    description: "",
+                    caracteristicas: findProduct?.caracteristicas || [],
+                    price: findProduct?.price
+                      ? findProduct?.price
+                      : product?.Precio,
+                    stock: findProduct?.stock
+                      ? findProduct?.stock
+                      : product.Disponibilidad?.leon.id_store,
+                    sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
+                    rating: 0,
+                    image_url: findProduct?.image_url ?? [],
+                    categoryId: findProduct?.categoryId
+                      ? Number(findProduct.categoryId)
+                      : null,
+                    marcaId: findProduct?.marcaId
+                      ? Number(findProduct.marcaId)
+                      : null,
+                    providerId: 3,
+                    isPC: 0,
+                    createdAt: findProduct?.createdAt ?? new Date(),
+                    active: findProduct?.active ?? 1,
+                    upc: product?.UPC,
+                    isManual: false,
+                    nameMarca: "",
+                    nameCategory: "",
+                  };
+                });
+                resolve(products);
               } catch (err) {
                 reject(err);
               } finally {
@@ -276,11 +280,12 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
         clientFTP.connect({
           host: "ftp.zegucom.com.mx",
-          user: process.env.USER_FTP_DICOTECH || "",
-          password: process.env.PASSWORD_FTP_DICOTECH || "",
-          secureOptions: {
-            rejectUnauthorized: false,
-          },
+          user: `${process.env.USER_FTP_DICOTECH?.trim()}`,
+          password: `${process.env.PASSWORD_FTP_DICOTECH?.trim()}`,
+          secure: false,
+          secureOptions: { rejectUnauthorized: false },
+          pasvTimeout: 10000,
+          keepalive: 10000,
         });
       });
     }
@@ -295,6 +300,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     console.log(error);
+
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
