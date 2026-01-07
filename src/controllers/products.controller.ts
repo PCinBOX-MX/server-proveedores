@@ -66,6 +66,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       clave,
       categoryId,
       marcaId,
+      width,
+      height,
+      length,
     } = req.body;
 
     if (!name || !price || !sku || !stock || !providerId) {
@@ -121,7 +124,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           imageKit.upload({
             file: file.buffer,
             fileName: file.originalname,
-            folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+            folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
           })
         );
         const results = await Promise.all(uploadPromises);
@@ -216,6 +219,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
+            width,
+            height,
+            largo: length,
           },
         });
 
@@ -224,7 +230,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             imageKit.upload({
               file: file.buffer,
               fileName: file.originalname,
-              folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+              folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
             })
           );
           const results = await Promise.all(uploadPromises);

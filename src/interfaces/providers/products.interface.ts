@@ -33,8 +33,10 @@ interface Disponibilidad {
 }
 
 interface Tienda {
-  id_store: number;
-  cantidad: number;
+  _: string;
+  $: {
+    id_store: string;
+  };
 }
 
 export interface ProductsDicoTechI {

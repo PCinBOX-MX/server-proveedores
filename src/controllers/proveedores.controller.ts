@@ -212,7 +212,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 const result = await parseStringPromise(contenido, {
                   explicitArray: false,
                 });
-                let products = result?.ProductosEdson2013?.Product;
+                let products = result?.ProductosEdson2013?.Producto;
 
                 if (!Array.isArray(products)) {
                   products = [products];
@@ -222,46 +222,51 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 //   (item: any) => item !== null && typeof item === "object"
                 // );
 
-                products = products.map((product: ProductsDicoTechI) => {
-                  let findProduct = getProductsProvider.find(
-                    (f) => f.idProductExt == product?.Clave
-                  );
+                products = products.map(
+                  (product: ProductsDicoTechI, index: number) => {
+                    let findProduct = getProductsProvider.find(
+                      (f) => f.idProductExt == product?.Clave
+                    );
 
-                  return {
-                    idProduct: findProduct?.idProduct
-                      ? Number(findProduct.idProduct)
-                      : 0,
-                    idProductExt: findProduct?.idProductExt ?? product.Clave,
-                    name: findProduct?.name
-                      ? findProduct?.name
-                      : product.Descripcion,
-                    description: "",
-                    caracteristicas: findProduct?.caracteristicas || [],
-                    price: findProduct?.price
-                      ? findProduct?.price
-                      : product?.Precio,
-                    stock: findProduct?.stock
-                      ? findProduct?.stock
-                      : product.Disponibilidad?.leon.id_store,
-                    sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
-                    rating: 0,
-                    image_url: findProduct?.image_url ?? [],
-                    categoryId: findProduct?.categoryId
-                      ? Number(findProduct.categoryId)
-                      : null,
-                    marcaId: findProduct?.marcaId
-                      ? Number(findProduct.marcaId)
-                      : null,
-                    providerId: 3,
-                    isPC: 0,
-                    createdAt: findProduct?.createdAt ?? new Date(),
-                    active: findProduct?.active ?? 1,
-                    upc: product?.UPC,
-                    isManual: false,
-                    nameMarca: "",
-                    nameCategory: "",
-                  };
-                });
+                    return {
+                      idProduct: findProduct?.idProduct
+                        ? Number(findProduct.idProduct)
+                        : 0,
+                      idProductExt: findProduct?.idProductExt ?? product.Clave,
+                      name: findProduct?.name
+                        ? findProduct?.name
+                        : product.Descripcion,
+                      description: "",
+                      caracteristicas: findProduct?.caracteristicas || [],
+                      price: findProduct?.price
+                        ? findProduct?.price
+                        : product?.Precio,
+                      stock: findProduct?.stock
+                        ? findProduct?.stock
+                        : product.Disponibilidad?.leon._,
+                      sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
+                      rating: 0,
+                      image_url: findProduct?.image_url ?? [],
+                      categoryId: findProduct?.categoryId
+                        ? Number(findProduct.categoryId)
+                        : null,
+                      marcaId: findProduct?.marcaId
+                        ? Number(findProduct.marcaId)
+                        : null,
+                      providerId: 3,
+                      isPC: 0,
+                      createdAt: findProduct?.createdAt ?? new Date(),
+                      active: findProduct?.active ?? 1,
+                      upc: product?.UPC,
+                      isManual: false,
+                      nameMarca: product?.Marca,
+                      nameCategory: product?.Familia,
+                      width: product?.width,
+                      height: product?.height,
+                      largo: product?.length,
+                    };
+                  }
+                );
                 resolve(products);
               } catch (err) {
                 reject(err);
@@ -278,10 +283,14 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
         clientFTP.on("error", reject);
 
+        //         SERVER_FTP_DICOTECH="ftp.zegucom.com.mx"
+        // USER_FTP_DICOTECH=edson2013@zegucom.com.mx
+        // PASSWORD_FTP_DICOTECH=*-?XKPpNdW4$6?C^
+
         clientFTP.connect({
           host: "ftp.zegucom.com.mx",
-          user: `${process.env.USER_FTP_DICOTECH?.trim()}`,
-          password: `${process.env.PASSWORD_FTP_DICOTECH?.trim()}`,
+          user: "edson2013@zegucom.com.mx",
+          password: "*-?XKPpNdW4$6?C^",
           secure: false,
           secureOptions: { rejectUnauthorized: false },
           pasvTimeout: 10000,
