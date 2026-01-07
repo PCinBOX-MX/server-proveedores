@@ -27,6 +27,7 @@ const allowedOrigins = [
   "http://localhost:3001",
   "https://www.pcinbox.com.mx",
   "https://pcinbox-admin.vercel.app",
+  "https://22c0209a8f30.ngrok-free.app",
 ];
 
 app.use(
