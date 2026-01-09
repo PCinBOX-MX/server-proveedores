@@ -13,6 +13,11 @@ export const getAllProduct = async (req: Request, res: Response) => {
 
       include: {
         reviews: true,
+        product_stock: {
+          include: {
+            branches: true,
+          },
+        },
       },
     });
 
@@ -24,6 +29,21 @@ export const getAllProduct = async (req: Request, res: Response) => {
             ({
               ...item,
               // marcaId: Number(item.marcaId),
+
+              product_stock: item.product_stock.map((productStock) => ({
+                ...productStock,
+                idProductStock: Number(productStock.idProductStock),
+                branchId: Number(productStock?.branchId),
+                productId: Number(productStock?.productId),
+                stock: Number(productStock?.stock),
+                branches: {
+                  ...productStock.branches,
+                  city: productStock?.branches?.city,
+                  idBranche: Number(productStock?.branches?.idBranche),
+                  name: productStock?.branches?.name,
+                  providerId: Number(productStock?.branches?.providerId),
+                },
+              })),
               imageUrl: item.image_url,
               providerId: Number(item.providerId),
               idProduct: Number(item.idProduct.toString()),
@@ -69,6 +89,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       width,
       height,
       length,
+      branches,
     } = req.body;
 
     if (!name || !price || !sku || !stock || !providerId) {
@@ -219,9 +240,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
-            width,
-            height,
-            largo: length,
+            width: Number(width),
+            height: Number(height),
+            largo: Number(length),
           },
         });
 
@@ -243,6 +264,62 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               image_url: imageUrls,
             },
           });
+
+          //Insertar sucursales de los proveedores Dico y Tech
+
+          for (const branche of JSON.parse(branches)) {
+            // 1️⃣ Buscar o crear sucursal
+            let branch = await prismaPrincipal.branches.findFirst({
+              where: { name: branche.tienda, providerId: Number(providerId) },
+            });
+
+            if (!branch) {
+              branch = await prismaPrincipal.branches.create({
+                data: {
+                  name: branche.tienda,
+                  providerId: Number(providerId),
+                },
+              });
+            }
+
+            // 2️⃣ Buscar producto
+            const product = await prismaPrincipal.products.findFirst({
+              where: {
+                idProduct: Number(insertProduct.idProduct),
+                active: 1,
+              },
+            });
+
+            if (!product) {
+              console.log("Producto no encontrado");
+              return;
+            }
+
+            // 3️⃣ Buscar stock
+            const stock = await prismaPrincipal.product_stock.findFirst({
+              where: {
+                productId: Number(product.idProduct),
+                branchId: Number(branch.idBranche),
+              },
+            });
+
+            // 4️⃣ Crear o actualizar stock
+            if (stock) {
+              await prismaPrincipal.product_stock.update({
+                where: { idProductStock: stock.idProductStock },
+                data: { stock: Number(branche.stock) },
+              });
+            } else {
+              await prismaPrincipal.product_stock.create({
+                data: {
+                  productId: Number(product.idProduct),
+                  branchId: Number(branch.idBranche),
+                  stock: Number(branche.stock),
+                },
+              });
+            }
+          }
+
           processFrontEndData(
             {
               idProduct: Number(insertProduct.idProduct),
@@ -588,6 +665,20 @@ export const getProductByCategoryIdAndIdProduct = async (
           idProduct: Number(r.idProduct),
           rating: r.rating, // si es BigInt
         })),
+        product_stock: item.product_stock.map((productStock: any) => ({
+          ...productStock,
+          idProductStock: Number(productStock.idProductStock),
+          branchId: Number(productStock?.branchId),
+          productId: Number(productStock?.productId),
+          stock: Number(productStock?.stock),
+          branches: {
+            ...productStock.branches,
+            city: productStock?.branches?.city,
+            idBranche: Number(productStock?.branches?.idBranche),
+            name: productStock?.branches?.name,
+            providerId: Number(productStock?.branches?.providerId),
+          },
+        })),
       }));
 
     let products: any[] = [];
@@ -596,6 +687,13 @@ export const getProductByCategoryIdAndIdProduct = async (
       // Buscar por ID de producto
       const product = await prismaPrincipal.products.findFirst({
         where: { idProduct: parsedIdProduct, active: 1 },
+        include: {
+          product_stock: {
+            include: {
+              branches: true,
+            },
+          },
+        },
       });
 
       if (!product) {
@@ -611,12 +709,24 @@ export const getProductByCategoryIdAndIdProduct = async (
           reviews: true,
           marca: true,
           categories: true,
+          product_stock: {
+            include: {
+              branches: true,
+            },
+          },
         },
       });
     } else if (parsedName) {
       // Buscar por nombre (contiene)
       const product = await prismaPrincipal.products.findFirst({
         where: { name: { contains: parsedName }, active: 1 },
+        include: {
+          product_stock: {
+            include: {
+              branches: true,
+            },
+          },
+        },
       });
 
       if (!product) {
@@ -631,6 +741,11 @@ export const getProductByCategoryIdAndIdProduct = async (
           reviews: true,
           marca: true,
           categories: true,
+          product_stock: {
+            include: {
+              branches: true,
+            },
+          },
         },
       });
     } else if (parsedCategoryId) {
@@ -641,6 +756,11 @@ export const getProductByCategoryIdAndIdProduct = async (
           reviews: true,
           marca: true,
           categories: true,
+          product_stock: {
+            include: {
+              branches: true,
+            },
+          },
         },
       });
     }

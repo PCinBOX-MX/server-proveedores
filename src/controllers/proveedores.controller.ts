@@ -222,51 +222,59 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 //   (item: any) => item !== null && typeof item === "object"
                 // );
 
-                products = products.map(
-                  (product: ProductsDicoTechI, index: number) => {
-                    let findProduct = getProductsProvider.find(
-                      (f) => f.idProductExt == product?.Clave
-                    );
+                products = products.map((product: ProductsDicoTechI) => {
+                  let findProduct = getProductsProvider.find(
+                    (f) => f.idProductExt == product?.Clave
+                  );
 
-                    return {
-                      idProduct: findProduct?.idProduct
-                        ? Number(findProduct.idProduct)
-                        : 0,
-                      idProductExt: findProduct?.idProductExt ?? product.Clave,
-                      name: findProduct?.name
-                        ? findProduct?.name
-                        : product.Descripcion,
-                      description: "",
-                      caracteristicas: findProduct?.caracteristicas || [],
-                      price: findProduct?.price
-                        ? findProduct?.price
-                        : product?.Precio,
-                      stock: findProduct?.stock
-                        ? findProduct?.stock
-                        : product.Disponibilidad?.leon._,
-                      sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
-                      rating: 0,
-                      image_url: findProduct?.image_url ?? [],
-                      categoryId: findProduct?.categoryId
-                        ? Number(findProduct.categoryId)
-                        : null,
-                      marcaId: findProduct?.marcaId
-                        ? Number(findProduct.marcaId)
-                        : null,
-                      providerId: 3,
-                      isPC: 0,
-                      createdAt: findProduct?.createdAt ?? new Date(),
-                      active: findProduct?.active ?? 1,
-                      upc: product?.UPC,
-                      isManual: false,
-                      nameMarca: product?.Marca,
-                      nameCategory: product?.Familia,
-                      width: product?.width,
-                      height: product?.height,
-                      largo: product?.length,
-                    };
-                  }
-                );
+                  return {
+                    idProduct: findProduct?.idProduct
+                      ? Number(findProduct.idProduct)
+                      : 0,
+                    idProductExt: findProduct?.idProductExt ?? product.Clave,
+                    name: findProduct?.name
+                      ? findProduct?.name
+                      : product.Descripcion,
+                    description: "",
+                    caracteristicas: findProduct?.caracteristicas || [],
+                    price: findProduct?.price
+                      ? findProduct?.price
+                      : product?.Precio,
+                    stock: findProduct?.stock
+                      ? findProduct?.stock
+                      : Number(product?.Disponibilidad?.gdl._) +
+                        Number(product?.Disponibilidad?.Arboledas._) +
+                        Number(product?.Disponibilidad?.leon._) +
+                        Number(product?.Disponibilidad?.santafe?._),
+                    sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
+                    rating: 0,
+                    image_url: findProduct?.image_url ?? [],
+                    categoryId: findProduct?.categoryId
+                      ? Number(findProduct.categoryId)
+                      : null,
+                    marcaId: findProduct?.marcaId
+                      ? Number(findProduct.marcaId)
+                      : null,
+                    providerId: 3,
+                    isPC: 0,
+                    createdAt: findProduct?.createdAt ?? new Date(),
+                    active: findProduct?.active ?? 1,
+                    upc: product?.UPC,
+                    isManual: false,
+                    nameMarca: product?.Marca,
+                    nameCategory: product?.Familia,
+                    width: product?.width,
+                    height: product?.height,
+                    largo: product?.length,
+                    branches: Object.entries(product?.Disponibilidad).map(
+                      ([nombre, data]) => ({
+                        tienda: nombre,
+                        stock: Number(data._),
+                        id_store: data.$.id_store,
+                      })
+                    ),
+                  };
+                });
                 resolve(products);
               } catch (err) {
                 reject(err);
