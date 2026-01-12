@@ -59,7 +59,8 @@ const querySales = () => {
     END AS billing,
 
     o.requiredFactura,
-    o.createdAt
+    o.createdAt,
+    o.updatedAt
 
 FROM pcinbox_db.order o
 INNER JOIN pcinbox_db.users u ON o.userId = u.idUser
