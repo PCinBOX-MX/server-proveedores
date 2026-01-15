@@ -1,14 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.querySales = void 0;
-const querySales = () => {
+const querySales = (page) => {
+    const pageSize = 25;
+    const currentPage = Number(page) > 0 ? Number(page) : 1;
+    const offset = (currentPage - 1) * pageSize;
     return `
-    SELECT 
+   SELECT 
     o.idOrder,
     u.idUser,
     u.email,
 
-    JSON_ARRAYAGG( JSON_OBJECT(
+    JSON_ARRAYAGG(JSON_OBJECT(
         'name', u.name,
         'lastName', u.lastname,
         'email', u.email,
@@ -18,7 +21,7 @@ const querySales = () => {
 
     o.pay_method AS method_pay,
 
-    JSON_ARRAYAGG( JSON_OBJECT(
+    JSON_ARRAYAGG(JSON_OBJECT(
         'productName', p.name,
         'description', p.description,
         'quantity', s.quantity,
@@ -28,7 +31,7 @@ const querySales = () => {
 
     o.totalAmount,
 
-    JSON_ARRAYAGG( JSON_OBJECT(
+    JSON_ARRAYAGG(JSON_OBJECT(
         'street', a.street,
         'noExt', a.noExt,
         'noInt', a.noInt,
@@ -43,7 +46,7 @@ const querySales = () => {
 
     CASE 
         WHEN o.requiredFactura = 1 THEN 
-            JSON_ARRAYAGG( JSON_OBJECT(
+            JSON_ARRAYAGG(JSON_OBJECT(
                 'orden', o.idOrder,
                 'email', u.email,
                 'companyName', b.companyName,
@@ -71,10 +74,9 @@ LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress
 LEFT JOIN pcinbox_db.billing b ON o.userId = b.userId
 
 WHERE o.active = 1
-
 GROUP BY o.idOrder
-
-ORDER BY o.idOrder DESC;
+ORDER BY o.idOrder DESC
+LIMIT 25 OFFSET ${offset};
 
 
     `;
