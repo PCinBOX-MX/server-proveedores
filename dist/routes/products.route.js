@@ -16,6 +16,7 @@ router.get("/getAllProduct", products_controller_1.getAllProduct);
 router.post("/newProductPcinbox", index_middleware_1.MiddleAuthRoute, upload.array("files", 5), products_controller_1.newProductPcinbox);
 router.post("/editProductPcinbox", index_middleware_1.MiddleAuthRoute, products_controller_1.editProductPcinbox);
 router.post("/removeProductPcinbox", index_middleware_1.MiddleAuthRoute, products_controller_1.removeProductPcinbox);
+// router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
 //Publicas
 router.post("/getProductByCategoryIdAndIdProduct", products_controller_1.getProductByCategoryIdAndIdProduct);
 exports.default = router;
