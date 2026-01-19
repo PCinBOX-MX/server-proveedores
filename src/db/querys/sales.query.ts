@@ -1,11 +1,16 @@
-export const querySales = () => {
+export const querySales = (page: number) => {
+  const pageSize = 25;
+  const currentPage = Number(page) > 0 ? Number(page) : 1;
+
+  const offset = (currentPage - 1) * pageSize;
+
   return `
-     SELECT 
+   SELECT 
     o.idOrder,
     u.idUser,
     u.email,
 
-    JSON_ARRAYAGG( JSON_OBJECT(
+    JSON_ARRAYAGG(JSON_OBJECT(
         'name', u.name,
         'lastName', u.lastname,
         'email', u.email,
@@ -15,7 +20,7 @@ export const querySales = () => {
 
     o.pay_method AS method_pay,
 
-    JSON_ARRAYAGG( JSON_OBJECT(
+    JSON_ARRAYAGG(JSON_OBJECT(
         'productName', p.name,
         'description', p.description,
         'quantity', s.quantity,
@@ -25,7 +30,7 @@ export const querySales = () => {
 
     o.totalAmount,
 
-    JSON_ARRAYAGG( JSON_OBJECT(
+    JSON_ARRAYAGG(JSON_OBJECT(
         'street', a.street,
         'noExt', a.noExt,
         'noInt', a.noInt,
@@ -40,7 +45,7 @@ export const querySales = () => {
 
     CASE 
         WHEN o.requiredFactura = 1 THEN 
-            JSON_ARRAYAGG( JSON_OBJECT(
+            JSON_ARRAYAGG(JSON_OBJECT(
                 'orden', o.idOrder,
                 'email', u.email,
                 'companyName', b.companyName,
@@ -56,7 +61,8 @@ export const querySales = () => {
     END AS billing,
 
     o.requiredFactura,
-    o.createdAt
+    o.createdAt,
+    o.updatedAt
 
 FROM pcinbox_db.order o
 INNER JOIN pcinbox_db.users u ON o.userId = u.idUser
@@ -67,10 +73,9 @@ LEFT JOIN pcinbox_db.addresses a ON sh.addressId = a.idAddress
 LEFT JOIN pcinbox_db.billing b ON o.userId = b.userId
 
 WHERE o.active = 1
-
 GROUP BY o.idOrder
-
-ORDER BY o.idOrder DESC;
+ORDER BY o.idOrder DESC
+LIMIT 25 OFFSET ${offset};
 
     `;
 };

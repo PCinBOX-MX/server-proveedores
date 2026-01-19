@@ -5,11 +5,14 @@ const prismaPrincipal_1 = require("./../db/prismaPrincipal");
 const sales_query_1 = require("./../db/querys/sales.query");
 const getAllSales = async (req, res) => {
     try {
-        const sales = await prismaPrincipal_1.prismaPrincipal.$queryRawUnsafe((0, sales_query_1.querySales)());
+        const { page } = req.query;
+        const sales = await prismaPrincipal_1.prismaPrincipal.$queryRawUnsafe((0, sales_query_1.querySales)(Number(page)));
+        const totalSales = await prismaPrincipal_1.prismaPrincipal?.order?.count();
         return res.status(200).json({
             ok: true,
             message: "OK!",
             data: {
+                totalSales: totalSales,
                 data: sales.map((item) => ({
                     ...item,
                     idUser: Number(item.idUser),

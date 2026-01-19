@@ -4,12 +4,19 @@ import { querySales } from "./../db/querys/sales.query";
 
 export const getAllSales = async (req: Request, res: Response) => {
   try {
-    const sales: any = await prismaPrincipal.$queryRawUnsafe(querySales());
+    const { page } = req.query;
+
+    const sales: any = await prismaPrincipal.$queryRawUnsafe(
+      querySales(Number(page))
+    );
+
+    const totalSales = await prismaPrincipal?.order?.count();
 
     return res.status(200).json({
       ok: true,
       message: "OK!",
       data: {
+        totalSales: totalSales,
         data: sales.map((item: any) => ({
           ...item,
           idUser: Number(item.idUser),
