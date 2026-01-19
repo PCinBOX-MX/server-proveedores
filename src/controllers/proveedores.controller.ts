@@ -4,6 +4,7 @@ import proveedores from "../interfaces/providers/providers.interface";
 import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
 import dotenv from "dotenv";
+import { ProductsDicoTechI } from "../interfaces/providers/products.interface";
 
 dotenv.config({ path: ".env.prod" });
 
@@ -47,7 +48,11 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    const getIdProvider = proveedores[idProveedor];
+    const getIdProvider = await prismaPrincipal.providers.findUnique({
+      where: {
+        idProvider: Number(idProveedor),
+      },
+    });
 
     if (!getIdProvider) {
       return res.status(400).json({
@@ -56,7 +61,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    if (getIdProvider.id == 1) {
+    if (Number(getIdProvider.idProvider) == 1) {
       //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
       const recordProducts = await prismaPrincipal.products.findMany({
         where: {
@@ -71,7 +76,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         idProduct: Number(product.idProduct),
         providerId: Number(product.providerId),
       }));
-    } else if (getIdProvider.id == 2) {
+    } else if (Number(getIdProvider.idProvider) == 2) {
       const getProductsProvider = await prismaPrincipal.products.findMany();
 
       const clientFTP = new FTP();
@@ -95,12 +100,12 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 }
 
                 items = items.filter(
-                  (item: any) => item !== null && typeof item === "object"
+                  (item: any) => item !== null && typeof item === "object",
                 );
 
                 items = items.map((item: any) => {
                   let findProduct = getProductsProvider.find(
-                    (f) => f.idProductExt == item.clave
+                    (f) => f.idProductExt == item.clave,
                   );
 
                   return {
@@ -114,8 +119,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     price: findProduct?.price
                       ? findProduct.price
                       : item.moneda == "Dolares"
-                      ? item.precio * 18.34
-                      : item.price,
+                        ? item.precio * 18.34
+                        : item.price,
                     stock: findProduct?.stock ?? item.disponible,
                     sku: findProduct?.sku ?? item.GSKU,
                     rating: 0,
@@ -163,7 +168,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         .filter(
           (getProductFilter) =>
             Number(getProductFilter.providerId) == Number(2) &&
-            getProductFilter.active == 1
+            getProductFilter.active == 1,
         )
         .map((getProductMap) => ({
           idProduct: Number(getProductMap.idProduct),
@@ -190,6 +195,117 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         }));
 
       //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
+    } else if (Number(getIdProvider.idProvider) == 3) {
+      const getProductsProvider = await prismaPrincipal.products.findMany();
+
+      const clientFTP = new FTP();
+
+      recordProductsProveedor = await new Promise<any[]>((resolve, reject) => {
+        clientFTP.on("ready", () => {
+          clientFTP.get("productos.xml", (err, stream) => {
+            if (err) return reject(err);
+
+            let contenido = "";
+            stream.on("data", (chunk) => (contenido += chunk.toString()));
+            stream.on("end", async () => {
+              try {
+                const result = await parseStringPromise(contenido, {
+                  explicitArray: false,
+                });
+                let products = result?.ProductosEdson2013?.Producto;
+
+                if (!Array.isArray(products)) {
+                  products = [products];
+                }
+
+                // items = items.filter(
+                //   (item: any) => item !== null && typeof item === "object"
+                // );
+
+                products = products.map((product: ProductsDicoTechI) => {
+                  let findProduct = getProductsProvider.find(
+                    (f) => f.idProductExt == product?.Clave,
+                  );
+
+                  return {
+                    idProduct: findProduct?.idProduct
+                      ? Number(findProduct.idProduct)
+                      : 0,
+                    idProductExt: findProduct?.idProductExt ?? product.Clave,
+                    name: findProduct?.name
+                      ? findProduct?.name
+                      : product.Descripcion,
+                    description: "",
+                    caracteristicas: findProduct?.caracteristicas || [],
+                    price: findProduct?.price
+                      ? findProduct?.price
+                      : product?.Precio,
+                    stock: findProduct?.stock
+                      ? findProduct?.stock
+                      : Number(product?.Disponibilidad?.gdl._) +
+                        Number(product?.Disponibilidad?.Arboledas._) +
+                        Number(product?.Disponibilidad?.leon._) +
+                        Number(product?.Disponibilidad?.santafe?._),
+                    sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
+                    rating: 0,
+                    image_url: findProduct?.image_url ?? [],
+                    categoryId: findProduct?.categoryId
+                      ? Number(findProduct.categoryId)
+                      : null,
+                    marcaId: findProduct?.marcaId
+                      ? Number(findProduct.marcaId)
+                      : null,
+                    providerId: 3,
+                    isPC: 0,
+                    isPc: 0,
+                    createdAt: findProduct?.createdAt ?? new Date(),
+                    active: findProduct?.active ?? 1,
+                    upc: product?.UPC,
+                    isManual: false,
+                    nameMarca: product?.Marca,
+                    nameCategory: product?.Familia,
+                    width: product?.width,
+                    height: product?.height,
+                    largo: product?.length,
+                    branches: Object.entries(product?.Disponibilidad).map(
+                      ([nombre, data]) => ({
+                        tienda: nombre,
+                        stock: Number(data._),
+                        id_store: data.$.id_store,
+                      }),
+                    ),
+                  };
+                });
+                resolve(products);
+              } catch (err) {
+                reject(err);
+              } finally {
+                clientFTP.end();
+              }
+            });
+            stream.on("error", (err) => {
+              clientFTP.end();
+              reject(err);
+            });
+          });
+        });
+
+        clientFTP.on("error", reject);
+
+        //         SERVER_FTP_DICOTECH="ftp.zegucom.com.mx"
+        // USER_FTP_DICOTECH=edson2013@zegucom.com.mx
+        // PASSWORD_FTP_DICOTECH=*-?XKPpNdW4$6?C^
+
+        clientFTP.connect({
+          host: "ftp.zegucom.com.mx",
+          user: "edson2013@zegucom.com.mx",
+          password: "*-?XKPpNdW4$6?C^",
+          secure: false,
+          secureOptions: { rejectUnauthorized: false },
+          pasvTimeout: 10000,
+          keepalive: 10000,
+        });
+      });
     }
 
     return res.status(200).json({
@@ -201,6 +317,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       },
     });
   } catch (error: any) {
+    console.log(error);
+
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
