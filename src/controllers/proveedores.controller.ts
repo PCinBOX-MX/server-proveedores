@@ -100,12 +100,12 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 }
 
                 items = items.filter(
-                  (item: any) => item !== null && typeof item === "object"
+                  (item: any) => item !== null && typeof item === "object",
                 );
 
                 items = items.map((item: any) => {
                   let findProduct = getProductsProvider.find(
-                    (f) => f.idProductExt == item.clave
+                    (f) => f.idProductExt == item.clave,
                   );
 
                   return {
@@ -119,8 +119,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     price: findProduct?.price
                       ? findProduct.price
                       : item.moneda == "Dolares"
-                      ? item.precio * 18.34
-                      : item.price,
+                        ? item.precio * 18.34
+                        : item.price,
                     stock: findProduct?.stock ?? item.disponible,
                     sku: findProduct?.sku ?? item.GSKU,
                     rating: 0,
@@ -168,7 +168,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         .filter(
           (getProductFilter) =>
             Number(getProductFilter.providerId) == Number(2) &&
-            getProductFilter.active == 1
+            getProductFilter.active == 1,
         )
         .map((getProductMap) => ({
           idProduct: Number(getProductMap.idProduct),
@@ -224,7 +224,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
                 products = products.map((product: ProductsDicoTechI) => {
                   let findProduct = getProductsProvider.find(
-                    (f) => f.idProductExt == product?.Clave
+                    (f) => f.idProductExt == product?.Clave,
                   );
 
                   return {
@@ -257,6 +257,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       : null,
                     providerId: 3,
                     isPC: 0,
+                    isPc: 0,
                     createdAt: findProduct?.createdAt ?? new Date(),
                     active: findProduct?.active ?? 1,
                     upc: product?.UPC,
@@ -271,7 +272,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                         tienda: nombre,
                         stock: Number(data._),
                         id_store: data.$.id_store,
-                      })
+                      }),
                     ),
                   };
                 });
