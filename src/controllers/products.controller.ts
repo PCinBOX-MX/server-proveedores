@@ -145,7 +145,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           imageKit.upload({
             file: file.buffer,
             fileName: file.originalname,
-            folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+            folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
           }),
         );
         const results = await Promise.all(uploadPromises);
@@ -245,7 +245,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             imageKit.upload({
               file: file.buffer,
               fileName: file.originalname,
-              folder: `/local/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+              folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
             }),
           );
           const results = await Promise.all(uploadPromises);
