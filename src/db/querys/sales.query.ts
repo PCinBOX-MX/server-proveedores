@@ -77,6 +77,5 @@ GROUP BY o.idOrder
 ORDER BY o.idOrder DESC
 LIMIT 25 OFFSET ${offset};
 
-
     `;
 };

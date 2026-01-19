@@ -9,7 +9,7 @@ import routesCategori from "./routes/categori.route";
 import routesMarca from "./routes/marca.route";
 import routesProveedores from "./routes/proveedores.route";
 import routesSales from "./routes/sales.route";
-import routesTechSmart from "./routes/techsmart/product.route";
+// import routesTechSmart from "./routes/techsmart/product.route";
 // import { asyncProducts } from "./controllers/products.controller";
 import { setupSocket } from "./socket/socket.handler";
 
@@ -27,6 +27,7 @@ const allowedOrigins = [
   "http://localhost:3001",
   "https://www.pcinbox.com.mx",
   "https://pcinbox-admin.vercel.app",
+  "https://22c0209a8f30.ngrok-free.app",
 ];
 
 app.use(
@@ -57,7 +58,7 @@ app.use("/api/v1", [
   routesMarca,
   routesProveedores,
   routesSales,
-  routesTechSmart,
+  // routesTechSmart,
 ]);
 
 server.listen(process.env.PORT, () => {

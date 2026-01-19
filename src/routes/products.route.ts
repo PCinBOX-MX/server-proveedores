@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   editProductPcinbox,
+  // generateCompraDico,
   getAllProduct,
   getProduct,
   getProductByCategoryIdAndIdProduct,
@@ -27,6 +28,7 @@ router.post(
 );
 router.post("/editProductPcinbox", MiddleAuthRoute, editProductPcinbox);
 router.post("/removeProductPcinbox", MiddleAuthRoute, removeProductPcinbox);
+// router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
 
 //Publicas
 router.post(
