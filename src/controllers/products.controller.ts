@@ -13,6 +13,11 @@ export const getAllProduct = async (req: Request, res: Response) => {
 
       include: {
         reviews: true,
+        providers: {
+          include: {
+            products_providers: true,
+          },
+        },
         product_stock: {
           include: {
             branches: true,
@@ -49,6 +54,15 @@ export const getAllProduct = async (req: Request, res: Response) => {
               idProduct: Number(item.idProduct.toString()),
               marcaId: item?.marcaId ? Number(item.marcaId) : null,
               categoryId: item?.categoryId ? Number(item.categoryId) : null,
+              profitMargin: Number(
+                item.providers.products_providers &&
+                  item?.providers?.products_providers?.length > 0
+                  ? (item?.providers?.products_providers?.find(
+                      (pp) => pp.idProductExt?.trim() === item?.idProductExt,
+                    )?.profitMargin ?? 0)
+                  : 0,
+              ),
+
               reviews: item.reviews.map((review) => ({
                 ...review,
                 idReview: Number(review.idReview),
