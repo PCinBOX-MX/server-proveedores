@@ -49,6 +49,11 @@ const getAllProduct = async (req, res) => {
             },
             include: {
                 reviews: true,
+                providers: {
+                    include: {
+                        products_providers: true,
+                    },
+                },
                 product_stock: {
                     include: {
                         branches: true,
@@ -80,6 +85,10 @@ const getAllProduct = async (req, res) => {
                 idProduct: Number(item.idProduct.toString()),
                 marcaId: item?.marcaId ? Number(item.marcaId) : null,
                 categoryId: item?.categoryId ? Number(item.categoryId) : null,
+                profitMargin: Number(item.providers.products_providers &&
+                    item?.providers?.products_providers?.length > 0
+                    ? (item?.providers?.products_providers?.find((pp) => pp.idProductExt?.trim() === item?.idProductExt)?.profitMargin ?? 0)
+                    : 0),
                 reviews: item.reviews.map((review) => ({
                     ...review,
                     idReview: Number(review.idReview),
@@ -100,8 +109,12 @@ const getAllProduct = async (req, res) => {
 exports.getAllProduct = getAllProduct;
 const newProductPcinbox = async (req, res) => {
     try {
-        const { idProductExt, name, description, price, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, clave, categoryId, marcaId, width, height, length, branches, } = req.body;
-        if (!name || !price || !sku || !stock || !providerId) {
+        const { idProductExt, name, description, newPrice, originPrice, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, clave, categoryId, marcaId, width, height, length, branches, profitMargin, peso, isDolares, } = req.body;
+        const r = (n) => Math.round(n * 100) / 100;
+        const IVA = 0.16;
+        const OPENPAY_PERCENT = 0.036;
+        const OPENPAY_BASE = 3;
+        if (!name || !sku || !stock || !providerId) {
             return res.status(400).json({
                 ok: false,
                 message: "Faltan campos por enviar en el body",
@@ -129,7 +142,7 @@ const newProductPcinbox = async (req, res) => {
             const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
                 data: {
                     name,
-                    price: Number(price),
+                    price: newPrice ? Number(newPrice) : 0,
                     stock: Number(stock),
                     categoryId: null,
                     marcaId: null,
@@ -141,6 +154,7 @@ const newProductPcinbox = async (req, res) => {
                     idProductExt: idProductExt || "",
                     caracteristicas: caracteristicas,
                     isPC: 1,
+                    peso: peso ? Number(peso) : null,
                 },
             });
             if (insertProduct) {
@@ -177,20 +191,6 @@ const newProductPcinbox = async (req, res) => {
                 }, isPc == null || isPc == "0" || isPc == "false"
                     ? "newProductComponent"
                     : "newProduct");
-                // const recordProductsProveedor = await prismaPrincipal.products.findMany(
-                //   {
-                //     where: {
-                //       providerId: Number(providerId),
-                //       active: 1,
-                //     },
-                //     orderBy: {
-                //       idProduct: "desc",
-                //     },
-                //     include: {
-                //       reviews: true,
-                //     },
-                //   },
-                // );
                 return res.status(200).json({
                     ok: true,
                     message: "OK!",
@@ -210,10 +210,47 @@ const newProductPcinbox = async (req, res) => {
                 categoryIdVar = await getOrCreateCategoryId(nameCategory, providerId, res);
             }
             if (marcaIdVar && categoryIdVar) {
+                await prismaPrincipal_1.prismaPrincipal?.products_providers.create({
+                    data: {
+                        idProductExt: Number(providerId) === 3 ? clave : "",
+                        providerId: Number(providerId),
+                        name: name,
+                        description: description || "",
+                        price: Math.round(Number(originPrice) * 1.16 * 100) / 100,
+                        peso: peso == "null" || peso == null ? null : Number(peso),
+                        active: 1,
+                        caracteristicas: [],
+                        dolares: Number(providerId) === 3
+                            ? 0
+                            : isDolares == "true" || isDolares == true
+                                ? 1
+                                : 0,
+                        height: Number(height),
+                        width: Number(width),
+                        isPC: 0,
+                        upc: upc,
+                        image_url: [],
+                        largo: Number(length),
+                        sku: sku,
+                        stock: Number(stock),
+                        profitMargin: Number(profitMargin),
+                    },
+                });
+                const precioProveedor = Number(originPrice) * (1 + IVA);
+                //  Precio con margen de utilidad
+                const precioConUtilidad = precioProveedor + Number(profitMargin);
+                // Comisión OpenPay (3.6%)
+                const comisionOpenPay = precioConUtilidad * OPENPAY_PERCENT;
+                // Precio final al cliente
+                const precioFinal = precioConUtilidad + comisionOpenPay + OPENPAY_BASE;
+                // Redondeo FINAL (2 decimales)
+                const precioFinalRedondeado = Math.round(precioFinal * 100) / 100;
                 const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
                     data: {
                         name,
-                        price: Number(price),
+                        price: Number(providerId) === 3
+                            ? Number(precioFinalRedondeado)
+                            : Number(newPrice),
                         stock: Number(stock),
                         categoryId: Number(categoryIdVar),
                         marcaId: Number(marcaIdVar),
@@ -222,13 +259,14 @@ const newProductPcinbox = async (req, res) => {
                         description,
                         image_url: [],
                         providerId: Number(providerId),
-                        idProductExt: clave || "",
+                        idProductExt: Number(providerId) === 3 ? clave : "",
                         caracteristicas: caracteristicas,
                         isPC: 0,
                         upc: upc,
                         width: Number(width),
                         height: Number(height),
                         largo: Number(length),
+                        peso: peso == "null" || peso == null ? null : Number(peso),
                     },
                 });
                 if (insertProduct) {
