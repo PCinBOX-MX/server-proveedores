@@ -196,7 +196,19 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
       //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
     } else if (Number(getIdProvider.idProvider) == 3) {
-      const getProductsProvider = await prismaPrincipal.products.findMany();
+      const getProductsProvider = await prismaPrincipal.products.findMany({
+        include: {
+          providers: {
+            include: {
+              products_providers: true,
+            },
+          },
+        },
+        where: {
+          providerId: Number(3),
+          idProductExt: { not: null },
+        },
+      });
 
       const clientFTP = new FTP();
 
@@ -267,6 +279,14 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     width: product?.width,
                     height: product?.height,
                     largo: product?.length,
+                    profitMargin: Number(
+                      findProduct?.providers?.products_providers?.length
+                        ? (findProduct.providers.products_providers.find(
+                            (pp) =>
+                              pp?.idProductExt === findProduct?.idProductExt,
+                          )?.profitMargin ?? 0)
+                        : 0,
+                    ),
                     branches: Object.entries(product?.Disponibilidad).map(
                       ([nombre, data]) => ({
                         tienda: nombre,
