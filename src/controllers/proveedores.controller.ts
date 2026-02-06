@@ -5,6 +5,10 @@ import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
 import dotenv from "dotenv";
 import { ProductsDicoTechI } from "../interfaces/providers/products.interface";
+import fs from "fs/promises";
+import xml2js from "xml2js";
+
+const parser = new xml2js.Parser();
 
 dotenv.config({ path: ".env.prod" });
 
@@ -196,25 +200,15 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
       //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
     } else if (Number(getIdProvider.idProvider) == 3) {
-      const getProductsProvider = await prismaPrincipal.products.findMany({
-        include: {
-          providers: {
-            include: {
-              products_providers: true,
-            },
-          },
-        },
-        where: {
-          providerId: Number(3),
-          idProductExt: { not: null },
-        },
-      });
+      const tblProducts = await prismaPrincipal.products.findMany();
+      const tblProductsProviders =
+        await prismaPrincipal?.products_providers.findMany();
 
       const clientFTP = new FTP();
 
       recordProductsProveedor = await new Promise<any[]>((resolve, reject) => {
         clientFTP.on("ready", () => {
-          clientFTP.get("productos.xml", (err, stream) => {
+          clientFTP.get("productosPruebas.xml", (err, stream) => {
             if (err) return reject(err);
 
             let contenido = "";
@@ -235,8 +229,15 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 // );
 
                 products = products.map((product: ProductsDicoTechI) => {
-                  let findProduct = getProductsProvider.find(
-                    (f) => f.idProductExt == product?.Clave,
+                  let findProduct = tblProducts.find(
+                    (f) =>
+                      f.idProductExt?.toString() == product?.Clave.toString(),
+                  );
+
+                  let findProfitMargin = tblProductsProviders.find(
+                    (pp) =>
+                      pp.idProductExt?.toString() ===
+                      product?.Clave?.toString(),
                   );
 
                   return {
@@ -254,7 +255,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       : product?.Precio,
                     stock: findProduct?.stock
                       ? findProduct?.stock
-                      : Number(product?.Disponibilidad?.gdl._) +
+                      : Number(product?.Disponibilidad?.dicoags2._) +
                         Number(product?.Disponibilidad?.Arboledas._) +
                         Number(product?.Disponibilidad?.leon._) +
                         Number(product?.Disponibilidad?.santafe?._),
@@ -279,14 +280,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     width: product?.width,
                     height: product?.height,
                     largo: product?.length,
-                    profitMargin: Number(
-                      findProduct?.providers?.products_providers?.length
-                        ? (findProduct.providers.products_providers.find(
-                            (pp) =>
-                              pp?.idProductExt === findProduct?.idProductExt,
-                          )?.profitMargin ?? 0)
-                        : 0,
-                    ),
+                    profitMargin: findProfitMargin?.profitMargin || null,
                     branches: Object.entries(product?.Disponibilidad).map(
                       ([nombre, data]) => ({
                         tienda: nombre,
@@ -312,7 +306,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
         clientFTP.on("error", reject);
 
-        //         SERVER_FTP_DICOTECH="ftp.zegucom.com.mx"
+        // SERVER_FTP_DICOTECH="ftp.zegucom.com.mx"
         // USER_FTP_DICOTECH=edson2013@zegucom.com.mx
         // PASSWORD_FTP_DICOTECH=*-?XKPpNdW4$6?C^
 
@@ -326,6 +320,71 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           keepalive: 10000,
         });
       });
+
+      // recordProductsProveedor = await fs.readFile(
+      //   "C:/Users/Desarrollo/Downloads/productosPruebas.xml",
+      //   "utf8",
+      // );
+
+      // recordProductsProveedor = await parseStringPromise(
+      //   recordProductsProveedor,
+      //   {
+      //     explicitArray: false,
+      //   },
+      // );
+
+      // recordProductsProveedor =
+      //   recordProductsProveedor?.ProductosFelixram?.Producto?.map(
+      //     (product: any) => {
+      //       let findProduct = getProductsProvider.find(
+      //         (f) => f.idProductExt == product?.Clave,
+      //       );
+      //       return {
+      //         idProduct: findProduct?.idProduct
+      //           ? Number(findProduct.idProduct)
+      //           : 0,
+      //         idProductExt: findProduct?.idProductExt ?? product.Clave,
+      //         name: findProduct?.name ? findProduct?.name : product.Descripcion,
+      //         description: "",
+      //         caracteristicas: findProduct?.caracteristicas || [],
+      //         price: findProduct?.price ? findProduct?.price : product?.Precio,
+      //         stock: findProduct?.stock
+      //           ? findProduct?.stock
+      //           : Number(product?.Disponibilidad?.dicoags2._) +
+      //             Number(product?.Disponibilidad?.Arboledas._) +
+      //             Number(product?.Disponibilidad?.leon._) +
+      //             Number(product?.Disponibilidad?.santafe?._),
+      //         sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
+      //         rating: 0,
+      //         image_url: findProduct?.image_url ?? [],
+      //         categoryId: findProduct?.categoryId
+      //           ? Number(findProduct.categoryId)
+      //           : null,
+      //         marcaId: findProduct?.marcaId
+      //           ? Number(findProduct.marcaId)
+      //           : null,
+      //         providerId: 3,
+      //         isPC: 0,
+      //         isPc: 0,
+      //         createdAt: findProduct?.createdAt ?? new Date(),
+      //         active: findProduct?.active ?? 1,
+      //         upc: product?.UPC,
+      //         isManual: false,
+      //         nameMarca: product?.Marca,
+      //         nameCategory: product?.Familia,
+      //         width: product?.width,
+      //         height: product?.height,
+      //         largo: product?.length,
+      //         branches: Object.entries(product?.Disponibilidad).map(
+      //           ([nombre, data]: any) => ({
+      //             tienda: nombre,
+      //             stock: Number(data._),
+      //             id_store: data.$.id_store,
+      //           }),
+      //         ),
+      //       };
+      //     },
+      //   );
     }
 
     return res.status(200).json({

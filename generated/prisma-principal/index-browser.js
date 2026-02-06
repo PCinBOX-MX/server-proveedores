@@ -301,7 +301,8 @@ exports.Prisma.ShipmentsScalarFieldEnum = {
   status: 'status',
   storeId: 'storeId',
   shipping_method: 'shipping_method',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  requireInsurance: 'requireInsurance'
 };
 
 exports.Prisma.RefundsScalarFieldEnum = {
@@ -669,7 +670,8 @@ exports.shipments_shipping_method = exports.$Enums.shipments_shipping_method = {
   paqueteexpress: 'paqueteexpress',
   dhl: 'dhl',
   estafeta: 'estafeta',
-  envioLeon: 'envioLeon'
+  envioLeon: 'envioLeon',
+  sucursalExt: 'sucursalExt'
 };
 
 exports.refunds_status = exports.$Enums.refunds_status = {
