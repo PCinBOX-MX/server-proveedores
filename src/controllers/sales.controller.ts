@@ -222,6 +222,7 @@ export const getAllSales = async (req: Request, res: Response) => {
 
       return {
         idOrder: Number(o.idOrder),
+        idUser: Number(o.userId),
         dataUser: {
           name: o.users.name,
           lastName: o.users.lastname,
