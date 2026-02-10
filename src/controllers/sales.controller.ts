@@ -173,23 +173,24 @@ export const getAllSales = async (req: Request, res: Response) => {
     const formattedSales = sales.map((o, indexO) => {
       const products: any[] = [];
 
-      o.sales.forEach((s) => {
-        let shipment = null;
+      o.sales.forEach((s, indexSale) => {
+        // let shipment = null;
 
-        if (s.shipmentId) {
-          shipment =
-            o.shipments.find(
-              (sh) => Number(sh.idShipment) === Number(s.shipmentId),
-            ) || null;
-        } else {
-          shipment =
-            o.shipments.find((sh) => sh.shipping_method === "sucursal") ||
-            o.shipments[0] ||
-            null;
-        }
+        // if (s.shipmentId) {
+        //   shipment =
+        //     o.shipments.find(
+        //       (sh) => Number(sh.idShipment) === Number(s.shipmentId),
+        //     ) || null;
+        // } else {
+        //   shipment =
+        //     o.shipments.find((sh) => sh.shipping_method === "sucursal") ||
+        //     o.shipments[0] ||
+        //     null;
+        // }
 
         const nameBranche = branches.find(
-          (br) => Number(br.idBranche) === Number(shipment?.storeId),
+          (br) =>
+            Number(br.idBranche) === Number(o.shipments[indexSale]?.storeId),
         );
 
         products.push({
@@ -198,22 +199,22 @@ export const getAllSales = async (req: Request, res: Response) => {
           quantity: s.quantity,
           upc: s.products.upc,
           sku: s.products.sku,
-          statusShip: shipment?.status || null,
-          idShipment: Number(s.shipmentId),
-          address: shipment
+          statusShip: o.shipments[indexSale]?.status || null,
+          idShipment: Number(o.shipments[indexSale]?.idShipment),
+          address: o.shipments[indexSale]?.addresses
             ? {
-                street: shipment.addresses?.street || null,
-                noExt: shipment.addresses?.noExt || null,
-                noInt: shipment.addresses?.noInt || null,
-                cologne: shipment.addresses?.cologne || null,
-                cp: shipment.addresses?.postalCode || null,
-                city: shipment.addresses?.city || null,
-                state: shipment.addresses?.state || null,
-                country: shipment.addresses?.country || null,
-                storeId: shipment.storeId,
-                shipping_method: shipment.shipping_method,
-                requireInsurance: shipment.requireInsurance,
-                trackingNumber: shipment.trackingNumber,
+                street: o.shipments[indexSale].addresses?.street || null,
+                noExt: o.shipments[indexSale].addresses?.noExt || null,
+                noInt: o.shipments[indexSale].addresses?.noInt || null,
+                cologne: o.shipments[indexSale].addresses?.cologne || null,
+                cp: o.shipments[indexSale].addresses?.postalCode || null,
+                city: o.shipments[indexSale].addresses?.city || null,
+                state: o.shipments[indexSale].addresses?.state || null,
+                country: o.shipments[indexSale].addresses?.country || null,
+                storeId: o.shipments[indexSale].storeId,
+                shipping_method: o.shipments[indexSale].shipping_method,
+                requireInsurance: o.shipments[indexSale].requireInsurance,
+                trackingNumber: o.shipments[indexSale].trackingNumber,
                 branche: nameBranche?.name || null,
               }
             : null,
