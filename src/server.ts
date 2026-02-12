@@ -28,6 +28,9 @@ const allowedOrigins = [
   "https://www.pcinbox.com.mx",
   "https://pcinbox-admin.vercel.app",
   "https://22c0209a8f30.ngrok-free.app",
+  "http://192.168.0.107:3000",
+  "https://colt-fierce-eugena.ngrok-free.dev",
+  "https://interpervasive-unbotanical-kinsley.ngrok-free.dev",
 ];
 
 app.use(
@@ -35,7 +38,7 @@ app.use(
     origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
-  })
+  }),
 );
 app.use(express.urlencoded({ extended: false }));
 app.use(bodyParser.json());
