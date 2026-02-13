@@ -208,7 +208,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
       recordProductsProveedor = await new Promise<any[]>((resolve, reject) => {
         clientFTP.on("ready", () => {
-          clientFTP.get("productosPruebas.xml", (err, stream) => {
+          clientFTP.get("productos.xml", (err, stream) => {
             if (err) return reject(err);
 
             let contenido = "";
