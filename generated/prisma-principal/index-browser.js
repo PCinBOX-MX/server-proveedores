@@ -301,7 +301,8 @@ exports.Prisma.ShipmentsScalarFieldEnum = {
   status: 'status',
   storeId: 'storeId',
   shipping_method: 'shipping_method',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  requireInsurance: 'requireInsurance'
 };
 
 exports.Prisma.RefundsScalarFieldEnum = {
@@ -337,6 +338,8 @@ exports.Prisma.SalesScalarFieldEnum = {
   shipmentId: 'shipmentId',
   productId: 'productId',
   userId: 'userId',
+  purchaseId: 'purchaseId',
+  invoiceNumber: 'invoiceNumber',
   quantity: 'quantity',
   total: 'total',
   status: 'status',
@@ -565,6 +568,11 @@ exports.Prisma.marcaOrderByRelevanceFieldEnum = {
   description: 'description'
 };
 
+exports.Prisma.salesOrderByRelevanceFieldEnum = {
+  purchaseId: 'purchaseId',
+  invoiceNumber: 'invoiceNumber'
+};
+
 exports.Prisma.categoriamapeoOrderByRelevanceFieldEnum = {
   nameExt: 'nameExt'
 };
@@ -669,7 +677,8 @@ exports.shipments_shipping_method = exports.$Enums.shipments_shipping_method = {
   paqueteexpress: 'paqueteexpress',
   dhl: 'dhl',
   estafeta: 'estafeta',
-  envioLeon: 'envioLeon'
+  envioLeon: 'envioLeon',
+  sucursalExt: 'sucursalExt'
 };
 
 exports.refunds_status = exports.$Enums.refunds_status = {
