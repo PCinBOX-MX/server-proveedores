@@ -302,19 +302,21 @@ model marca {
 }
 
 model sales {
-  idSale     BigInt        @id @default(autoincrement())
-  orderId    BigInt
-  shipmentId BigInt?
-  productId  BigInt
-  userId     BigInt
-  quantity   Int?
-  total      Decimal?      @db.Decimal(10, 2)
-  status     sales_status?
-  createdAt  DateTime?     @default(now()) @db.DateTime(0)
-  order      order         @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_orderId_sales")
-  products   products      @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "fk_productId_sales")
-  shipments  shipments?    @relation(fields: [shipmentId], references: [idShipment], onDelete: NoAction, onUpdate: NoAction, map: "fk_shipmentId_sales")
-  users      users         @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_sales")
+  idSale        BigInt        @id @default(autoincrement())
+  orderId       BigInt
+  shipmentId    BigInt?
+  productId     BigInt
+  userId        BigInt
+  purchaseId    String?       @db.VarChar(255)
+  invoiceNumber String?       @db.VarChar(255)
+  quantity      Int?
+  total         Decimal?      @db.Decimal(10, 2)
+  status        sales_status?
+  createdAt     DateTime?     @default(now()) @db.DateTime(0)
+  order         order         @relation(fields: [orderId], references: [idOrder], onDelete: NoAction, onUpdate: NoAction, map: "fk_orderId_sales")
+  products      products      @relation(fields: [productId], references: [idProduct], onDelete: NoAction, onUpdate: NoAction, map: "fk_productId_sales")
+  shipments     shipments?    @relation(fields: [shipmentId], references: [idShipment], onDelete: NoAction, onUpdate: NoAction, map: "fk_shipmentId_sales")
+  users         users         @relation(fields: [userId], references: [idUser], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_sales")
 
   @@index([orderId], map: "fk_orderId_sales_idx")
   @@index([productId], map: "fk_productId_sales")

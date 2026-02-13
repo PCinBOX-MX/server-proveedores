@@ -22956,6 +22956,8 @@ export namespace Prisma {
     shipmentId: bigint | null
     productId: bigint | null
     userId: bigint | null
+    purchaseId: string | null
+    invoiceNumber: string | null
     quantity: number | null
     total: Decimal | null
     status: $Enums.sales_status | null
@@ -22968,6 +22970,8 @@ export namespace Prisma {
     shipmentId: bigint | null
     productId: bigint | null
     userId: bigint | null
+    purchaseId: string | null
+    invoiceNumber: string | null
     quantity: number | null
     total: Decimal | null
     status: $Enums.sales_status | null
@@ -22980,6 +22984,8 @@ export namespace Prisma {
     shipmentId: number
     productId: number
     userId: number
+    purchaseId: number
+    invoiceNumber: number
     quantity: number
     total: number
     status: number
@@ -23014,6 +23020,8 @@ export namespace Prisma {
     shipmentId?: true
     productId?: true
     userId?: true
+    purchaseId?: true
+    invoiceNumber?: true
     quantity?: true
     total?: true
     status?: true
@@ -23026,6 +23034,8 @@ export namespace Prisma {
     shipmentId?: true
     productId?: true
     userId?: true
+    purchaseId?: true
+    invoiceNumber?: true
     quantity?: true
     total?: true
     status?: true
@@ -23038,6 +23048,8 @@ export namespace Prisma {
     shipmentId?: true
     productId?: true
     userId?: true
+    purchaseId?: true
+    invoiceNumber?: true
     quantity?: true
     total?: true
     status?: true
@@ -23137,6 +23149,8 @@ export namespace Prisma {
     shipmentId: bigint | null
     productId: bigint
     userId: bigint
+    purchaseId: string | null
+    invoiceNumber: string | null
     quantity: number | null
     total: Decimal | null
     status: $Enums.sales_status | null
@@ -23168,6 +23182,8 @@ export namespace Prisma {
     shipmentId?: boolean
     productId?: boolean
     userId?: boolean
+    purchaseId?: boolean
+    invoiceNumber?: boolean
     quantity?: boolean
     total?: boolean
     status?: boolean
@@ -23186,13 +23202,15 @@ export namespace Prisma {
     shipmentId?: boolean
     productId?: boolean
     userId?: boolean
+    purchaseId?: boolean
+    invoiceNumber?: boolean
     quantity?: boolean
     total?: boolean
     status?: boolean
     createdAt?: boolean
   }
 
-  export type salesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idSale" | "orderId" | "shipmentId" | "productId" | "userId" | "quantity" | "total" | "status" | "createdAt", ExtArgs["result"]["sales"]>
+  export type salesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idSale" | "orderId" | "shipmentId" | "productId" | "userId" | "purchaseId" | "invoiceNumber" | "quantity" | "total" | "status" | "createdAt", ExtArgs["result"]["sales"]>
   export type salesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | orderDefaultArgs<ExtArgs>
     products?: boolean | productsDefaultArgs<ExtArgs>
@@ -23214,6 +23232,8 @@ export namespace Prisma {
       shipmentId: bigint | null
       productId: bigint
       userId: bigint
+      purchaseId: string | null
+      invoiceNumber: string | null
       quantity: number | null
       total: Prisma.Decimal | null
       status: $Enums.sales_status | null
@@ -23596,6 +23616,8 @@ export namespace Prisma {
     readonly shipmentId: FieldRef<"sales", 'BigInt'>
     readonly productId: FieldRef<"sales", 'BigInt'>
     readonly userId: FieldRef<"sales", 'BigInt'>
+    readonly purchaseId: FieldRef<"sales", 'String'>
+    readonly invoiceNumber: FieldRef<"sales", 'String'>
     readonly quantity: FieldRef<"sales", 'Int'>
     readonly total: FieldRef<"sales", 'Decimal'>
     readonly status: FieldRef<"sales", 'sales_status'>
@@ -32397,6 +32419,8 @@ export namespace Prisma {
     shipmentId: 'shipmentId',
     productId: 'productId',
     userId: 'userId',
+    purchaseId: 'purchaseId',
+    invoiceNumber: 'invoiceNumber',
     quantity: 'quantity',
     total: 'total',
     status: 'status',
@@ -32707,6 +32731,14 @@ export namespace Prisma {
   };
 
   export type marcaOrderByRelevanceFieldEnum = (typeof marcaOrderByRelevanceFieldEnum)[keyof typeof marcaOrderByRelevanceFieldEnum]
+
+
+  export const salesOrderByRelevanceFieldEnum: {
+    purchaseId: 'purchaseId',
+    invoiceNumber: 'invoiceNumber'
+  };
+
+  export type salesOrderByRelevanceFieldEnum = (typeof salesOrderByRelevanceFieldEnum)[keyof typeof salesOrderByRelevanceFieldEnum]
 
 
   export const categoriamapeoOrderByRelevanceFieldEnum: {
@@ -34422,6 +34454,8 @@ export namespace Prisma {
     shipmentId?: BigIntNullableFilter<"sales"> | bigint | number | null
     productId?: BigIntFilter<"sales"> | bigint | number
     userId?: BigIntFilter<"sales"> | bigint | number
+    purchaseId?: StringNullableFilter<"sales"> | string | null
+    invoiceNumber?: StringNullableFilter<"sales"> | string | null
     quantity?: IntNullableFilter<"sales"> | number | null
     total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
@@ -34438,6 +34472,8 @@ export namespace Prisma {
     shipmentId?: SortOrderInput | SortOrder
     productId?: SortOrder
     userId?: SortOrder
+    purchaseId?: SortOrderInput | SortOrder
+    invoiceNumber?: SortOrderInput | SortOrder
     quantity?: SortOrderInput | SortOrder
     total?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
@@ -34446,6 +34482,7 @@ export namespace Prisma {
     products?: productsOrderByWithRelationInput
     shipments?: shipmentsOrderByWithRelationInput
     users?: usersOrderByWithRelationInput
+    _relevance?: salesOrderByRelevanceInput
   }
 
   export type salesWhereUniqueInput = Prisma.AtLeast<{
@@ -34457,6 +34494,8 @@ export namespace Prisma {
     shipmentId?: BigIntNullableFilter<"sales"> | bigint | number | null
     productId?: BigIntFilter<"sales"> | bigint | number
     userId?: BigIntFilter<"sales"> | bigint | number
+    purchaseId?: StringNullableFilter<"sales"> | string | null
+    invoiceNumber?: StringNullableFilter<"sales"> | string | null
     quantity?: IntNullableFilter<"sales"> | number | null
     total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
@@ -34473,6 +34512,8 @@ export namespace Prisma {
     shipmentId?: SortOrderInput | SortOrder
     productId?: SortOrder
     userId?: SortOrder
+    purchaseId?: SortOrderInput | SortOrder
+    invoiceNumber?: SortOrderInput | SortOrder
     quantity?: SortOrderInput | SortOrder
     total?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
@@ -34493,6 +34534,8 @@ export namespace Prisma {
     shipmentId?: BigIntNullableWithAggregatesFilter<"sales"> | bigint | number | null
     productId?: BigIntWithAggregatesFilter<"sales"> | bigint | number
     userId?: BigIntWithAggregatesFilter<"sales"> | bigint | number
+    purchaseId?: StringNullableWithAggregatesFilter<"sales"> | string | null
+    invoiceNumber?: StringNullableWithAggregatesFilter<"sales"> | string | null
     quantity?: IntNullableWithAggregatesFilter<"sales"> | number | null
     total?: DecimalNullableWithAggregatesFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableWithAggregatesFilter<"sales"> | $Enums.sales_status | null
@@ -36705,6 +36748,8 @@ export namespace Prisma {
 
   export type salesCreateInput = {
     idSale?: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -36721,6 +36766,8 @@ export namespace Prisma {
     shipmentId?: bigint | number | null
     productId: bigint | number
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -36729,6 +36776,8 @@ export namespace Prisma {
 
   export type salesUpdateInput = {
     idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -36745,6 +36794,8 @@ export namespace Prisma {
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -36757,6 +36808,8 @@ export namespace Prisma {
     shipmentId?: bigint | number | null
     productId: bigint | number
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -36765,6 +36818,8 @@ export namespace Prisma {
 
   export type salesUpdateManyMutationInput = {
     idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -36777,6 +36832,8 @@ export namespace Prisma {
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -39164,12 +39221,20 @@ export namespace Prisma {
     isNot?: shipmentsWhereInput | null
   }
 
+  export type salesOrderByRelevanceInput = {
+    fields: salesOrderByRelevanceFieldEnum | salesOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type salesCountOrderByAggregateInput = {
     idSale?: SortOrder
     orderId?: SortOrder
     shipmentId?: SortOrder
     productId?: SortOrder
     userId?: SortOrder
+    purchaseId?: SortOrder
+    invoiceNumber?: SortOrder
     quantity?: SortOrder
     total?: SortOrder
     status?: SortOrder
@@ -39192,6 +39257,8 @@ export namespace Prisma {
     shipmentId?: SortOrder
     productId?: SortOrder
     userId?: SortOrder
+    purchaseId?: SortOrder
+    invoiceNumber?: SortOrder
     quantity?: SortOrder
     total?: SortOrder
     status?: SortOrder
@@ -39204,6 +39271,8 @@ export namespace Prisma {
     shipmentId?: SortOrder
     productId?: SortOrder
     userId?: SortOrder
+    purchaseId?: SortOrder
+    invoiceNumber?: SortOrder
     quantity?: SortOrder
     total?: SortOrder
     status?: SortOrder
@@ -42644,6 +42713,8 @@ export namespace Prisma {
 
   export type salesCreateWithoutProductsInput = {
     idSale?: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -42658,6 +42729,8 @@ export namespace Prisma {
     orderId: bigint | number
     shipmentId?: bigint | number | null
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -42893,6 +42966,8 @@ export namespace Prisma {
     shipmentId?: BigIntNullableFilter<"sales"> | bigint | number | null
     productId?: BigIntFilter<"sales"> | bigint | number
     userId?: BigIntFilter<"sales"> | bigint | number
+    purchaseId?: StringNullableFilter<"sales"> | string | null
+    invoiceNumber?: StringNullableFilter<"sales"> | string | null
     quantity?: IntNullableFilter<"sales"> | number | null
     total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
@@ -43493,6 +43568,8 @@ export namespace Prisma {
 
   export type salesCreateWithoutUsersInput = {
     idSale?: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -43507,6 +43584,8 @@ export namespace Prisma {
     orderId: bigint | number
     shipmentId?: bigint | number | null
     productId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -45130,6 +45209,8 @@ export namespace Prisma {
 
   export type salesCreateWithoutOrderInput = {
     idSale?: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -45144,6 +45225,8 @@ export namespace Prisma {
     shipmentId?: bigint | number | null
     productId: bigint | number
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -45346,6 +45429,8 @@ export namespace Prisma {
 
   export type salesCreateWithoutShipmentsInput = {
     idSale?: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -45360,6 +45445,8 @@ export namespace Prisma {
     orderId: bigint | number
     productId: bigint | number
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -47054,6 +47141,8 @@ export namespace Prisma {
     orderId: bigint | number
     shipmentId?: bigint | number | null
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -47155,6 +47244,8 @@ export namespace Prisma {
 
   export type salesUpdateWithoutProductsInput = {
     idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -47169,6 +47260,8 @@ export namespace Prisma {
     orderId?: BigIntFieldUpdateOperationsInput | bigint | number
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -47180,6 +47273,8 @@ export namespace Prisma {
     orderId?: BigIntFieldUpdateOperationsInput | bigint | number
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -47551,6 +47646,8 @@ export namespace Prisma {
     orderId: bigint | number
     shipmentId?: bigint | number | null
     productId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -47847,6 +47944,8 @@ export namespace Prisma {
 
   export type salesUpdateWithoutUsersInput = {
     idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -47861,6 +47960,8 @@ export namespace Prisma {
     orderId?: BigIntFieldUpdateOperationsInput | bigint | number
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -47872,6 +47973,8 @@ export namespace Prisma {
     orderId?: BigIntFieldUpdateOperationsInput | bigint | number
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -47992,6 +48095,8 @@ export namespace Prisma {
     shipmentId?: bigint | number | null
     productId: bigint | number
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -48070,6 +48175,8 @@ export namespace Prisma {
 
   export type salesUpdateWithoutOrderInput = {
     idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -48084,6 +48191,8 @@ export namespace Prisma {
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -48095,6 +48204,8 @@ export namespace Prisma {
     shipmentId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -48150,6 +48261,8 @@ export namespace Prisma {
     orderId: bigint | number
     productId: bigint | number
     userId: bigint | number
+    purchaseId?: string | null
+    invoiceNumber?: string | null
     quantity?: number | null
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
@@ -48158,6 +48271,8 @@ export namespace Prisma {
 
   export type salesUpdateWithoutShipmentsInput = {
     idSale?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -48172,6 +48287,8 @@ export namespace Prisma {
     orderId?: BigIntFieldUpdateOperationsInput | bigint | number
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
@@ -48183,6 +48300,8 @@ export namespace Prisma {
     orderId?: BigIntFieldUpdateOperationsInput | bigint | number
     productId?: BigIntFieldUpdateOperationsInput | bigint | number
     userId?: BigIntFieldUpdateOperationsInput | bigint | number
+    purchaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceNumber?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: NullableIntFieldUpdateOperationsInput | number | null
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null

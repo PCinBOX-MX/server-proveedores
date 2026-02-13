@@ -338,6 +338,8 @@ exports.Prisma.SalesScalarFieldEnum = {
   shipmentId: 'shipmentId',
   productId: 'productId',
   userId: 'userId',
+  purchaseId: 'purchaseId',
+  invoiceNumber: 'invoiceNumber',
   quantity: 'quantity',
   total: 'total',
   status: 'status',
@@ -564,6 +566,11 @@ exports.Prisma.transfersOrderByRelevanceFieldEnum = {
 exports.Prisma.marcaOrderByRelevanceFieldEnum = {
   name: 'name',
   description: 'description'
+};
+
+exports.Prisma.salesOrderByRelevanceFieldEnum = {
+  purchaseId: 'purchaseId',
+  invoiceNumber: 'invoiceNumber'
 };
 
 exports.Prisma.categoriamapeoOrderByRelevanceFieldEnum = {
