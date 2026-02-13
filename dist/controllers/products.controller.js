@@ -403,28 +403,8 @@ const getProduct = async (req, res) => {
             where: {
                 idProduct: Number(idProduct),
             },
-            select: {
-                createdAt: true,
-                idProduct: true,
-                description: true,
-                name: true,
-                rating: true,
-                image_url: true,
-                price: true,
-                stock: true,
-                reviews: {
-                    select: {
-                        idReview: true,
-                        productId: true,
-                        rating: true,
-                        title: true,
-                        description: true,
-                        date: true,
-                        reviewerName: true,
-                        userId: true,
-                    },
-                },
-                caracteristicas: true,
+            include: {
+                reviews: true,
             },
         });
         return res.status(200).json({
@@ -432,6 +412,7 @@ const getProduct = async (req, res) => {
             message: "Data de producto",
             data: {
                 data: {
+                    ...findProduct,
                     createdAt: findProduct?.createdAt,
                     idProduct: Number(findProduct?.idProduct),
                     description: findProduct?.description,

@@ -8,6 +8,8 @@ const prismaPrincipal_1 = require("./../db/prismaPrincipal");
 const ftp_1 = __importDefault(require("ftp"));
 const xml2js_1 = require("xml2js");
 const dotenv_1 = __importDefault(require("dotenv"));
+const xml2js_2 = __importDefault(require("xml2js"));
+const parser = new xml2js_2.default.Parser();
 dotenv_1.default.config({ path: ".env.prod" });
 const getAllProveedores = async (req, res) => {
     try {
@@ -176,19 +178,8 @@ const getProductsByProveedor = async (req, res) => {
             //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
         }
         else if (Number(getIdProvider.idProvider) == 3) {
-            const getProductsProvider = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-                include: {
-                    providers: {
-                        include: {
-                            products_providers: true,
-                        },
-                    },
-                },
-                where: {
-                    providerId: Number(3),
-                    idProductExt: { not: null },
-                },
-            });
+            const tblProducts = await prismaPrincipal_1.prismaPrincipal.products.findMany();
+            const tblProductsProviders = await prismaPrincipal_1.prismaPrincipal?.products_providers.findMany();
             const clientFTP = new ftp_1.default();
             recordProductsProveedor = await new Promise((resolve, reject) => {
                 clientFTP.on("ready", () => {
@@ -210,7 +201,9 @@ const getProductsByProveedor = async (req, res) => {
                                 //   (item: any) => item !== null && typeof item === "object"
                                 // );
                                 products = products.map((product) => {
-                                    let findProduct = getProductsProvider.find((f) => f.idProductExt == product?.Clave);
+                                    let findProduct = tblProducts.find((f) => f.idProductExt?.toString() == product?.Clave.toString());
+                                    let findProfitMargin = tblProductsProviders.find((pp) => pp.idProductExt?.toString() ===
+                                        product?.Clave?.toString());
                                     return {
                                         idProduct: findProduct?.idProduct
                                             ? Number(findProduct.idProduct)
@@ -226,7 +219,7 @@ const getProductsByProveedor = async (req, res) => {
                                             : product?.Precio,
                                         stock: findProduct?.stock
                                             ? findProduct?.stock
-                                            : Number(product?.Disponibilidad?.gdl._) +
+                                            : Number(product?.Disponibilidad?.dicoags2._) +
                                                 Number(product?.Disponibilidad?.Arboledas._) +
                                                 Number(product?.Disponibilidad?.leon._) +
                                                 Number(product?.Disponibilidad?.santafe?._),
@@ -251,9 +244,7 @@ const getProductsByProveedor = async (req, res) => {
                                         width: product?.width,
                                         height: product?.height,
                                         largo: product?.length,
-                                        profitMargin: Number(findProduct?.providers?.products_providers?.length
-                                            ? (findProduct.providers.products_providers.find((pp) => pp?.idProductExt === findProduct?.idProductExt)?.profitMargin ?? 0)
-                                            : 0),
+                                        profitMargin: findProfitMargin?.profitMargin || null,
                                         branches: Object.entries(product?.Disponibilidad).map(([nombre, data]) => ({
                                             tienda: nombre,
                                             stock: Number(data._),
@@ -277,13 +268,10 @@ const getProductsByProveedor = async (req, res) => {
                     });
                 });
                 clientFTP.on("error", reject);
-                //         SERVER_FTP_DICOTECH="ftp.zegucom.com.mx"
-                // USER_FTP_DICOTECH=edson2013@zegucom.com.mx
-                // PASSWORD_FTP_DICOTECH=*-?XKPpNdW4$6?C^
                 clientFTP.connect({
-                    host: "ftp.zegucom.com.mx",
-                    user: "edson2013@zegucom.com.mx",
-                    password: "*-?XKPpNdW4$6?C^",
+                    host: "" + process?.env?.SERVER_FTP_DICOTECH + "",
+                    user: "" + process?.env?.USER_FTP_DICOTECH + "",
+                    password: "" + process?.env?.PASSWORD_FTP_DICOTECH + "",
                     secure: false,
                     secureOptions: { rejectUnauthorized: false },
                     pasvTimeout: 10000,
