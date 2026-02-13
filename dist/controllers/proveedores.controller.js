@@ -269,9 +269,9 @@ const getProductsByProveedor = async (req, res) => {
                 });
                 clientFTP.on("error", reject);
                 clientFTP.connect({
-                    host: "" + process?.env?.SERVER_FTP_DICOTECH + "",
-                    user: "" + process?.env?.USER_FTP_DICOTECH + "",
-                    password: "" + process?.env?.PASSWORD_FTP_DICOTECH + "",
+                    host: "ftp.zegucom.com.mx",
+                    user: "edson2013@zegucom.com.mx",
+                    password: "*-?XKPpNdW4\$6?C^",
                     secure: false,
                     secureOptions: { rejectUnauthorized: false },
                     pasvTimeout: 10000,
