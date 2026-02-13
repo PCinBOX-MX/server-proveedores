@@ -305,7 +305,6 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         });
 
         clientFTP.on("error", reject);
-
         clientFTP.connect({
           host: "ftp.zegucom.com.mx",
           user: "edson2013@zegucom.com.mx",
