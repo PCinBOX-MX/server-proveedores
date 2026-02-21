@@ -219,9 +219,7 @@ const getProductsByProveedor = async (req, res) => {
                                             : product?.Precio,
                                         stock: findProduct?.stock
                                             ? findProduct?.stock
-                                            : Number(product?.Disponibilidad?.dicoags2._) +
-                                                Number(product?.Disponibilidad?.Arboledas._) +
-                                                Number(product?.Disponibilidad?.leon._) +
+                                            : Number(product?.Disponibilidad?.leon2._) +
                                                 Number(product?.Disponibilidad?.santafe?._),
                                         sku: findProduct?.sku ? findProduct?.sku : product?.UPC,
                                         rating: 0,
