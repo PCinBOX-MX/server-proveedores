@@ -210,32 +210,47 @@ const newProductPcinbox = async (req, res) => {
                 categoryIdVar = await getOrCreateCategoryId(nameCategory, providerId, res);
             }
             if (marcaIdVar && categoryIdVar) {
-                await prismaPrincipal_1.prismaPrincipal?.products_providers.create({
-                    data: {
-                        idProductExt: Number(providerId) === 3 ? clave : "",
-                        providerId: Number(providerId),
-                        name: name,
-                        description: description || "",
-                        price: Math.round(Number(originPrice) * 1.16 * 100) / 100,
-                        peso: peso == "null" || peso == null ? null : Number(peso),
-                        active: 1,
-                        caracteristicas: [],
-                        dolares: Number(providerId) === 3
-                            ? 0
-                            : isDolares == "true" || isDolares == true
-                                ? 1
-                                : 0,
-                        height: Number(height),
-                        width: Number(width),
-                        isPC: 0,
-                        upc: upc,
-                        image_url: [],
-                        largo: Number(length),
-                        sku: sku,
-                        stock: Number(stock),
-                        profitMargin: Number(profitMargin),
-                    },
-                });
+                if (Number(providerId) !== 1) {
+                    let findIdProductExt = await prismaPrincipal_1.prismaPrincipal?.products_providers?.findFirst({
+                        where: {
+                            idProductExt: Number(providerId) === 3 ? clave : "",
+                        },
+                    });
+                    if (findIdProductExt) {
+                        return res
+                            .status(400)
+                            .json({
+                            ok: false,
+                            message: `La clave ${idProductExt} ya existe en la tabla products_providers`,
+                        });
+                    }
+                    await prismaPrincipal_1.prismaPrincipal?.products_providers.create({
+                        data: {
+                            idProductExt: Number(providerId) === 3 ? clave : "",
+                            providerId: Number(providerId),
+                            name: name,
+                            description: description || "",
+                            price: Math.round(Number(originPrice) * 1.16 * 100) / 100,
+                            peso: peso == "null" || peso == null ? null : Number(peso),
+                            active: 1,
+                            caracteristicas: [],
+                            dolares: Number(providerId) === 3
+                                ? 0
+                                : isDolares == "true" || isDolares == true
+                                    ? 1
+                                    : 0,
+                            height: Number(height),
+                            width: Number(width),
+                            isPC: 0,
+                            upc: upc,
+                            image_url: [],
+                            largo: Number(length),
+                            sku: sku,
+                            stock: Number(stock),
+                            profitMargin: Number(profitMargin),
+                        },
+                    });
+                }
                 const precioProveedor = Number(originPrice) * (1 + IVA);
                 //  Precio con margen de utilidad
                 const precioConUtilidad = precioProveedor + Number(profitMargin);
@@ -286,52 +301,54 @@ const newProductPcinbox = async (req, res) => {
                         },
                     });
                     //Insertar sucursales de los proveedores Dico y Tech
-                    for (const branche of JSON.parse(branches)) {
-                        // 1️⃣ Buscar o crear sucursal
-                        let branch = await prismaPrincipal_1.prismaPrincipal.branches.findFirst({
-                            where: { name: branche.tienda, providerId: Number(providerId) },
-                        });
-                        if (!branch) {
-                            branch = await prismaPrincipal_1.prismaPrincipal.branches.create({
-                                data: {
-                                    name: branche.tienda,
-                                    providerId: Number(providerId),
+                    if (branches) {
+                        for (const branche of JSON.parse(branches)) {
+                            // 1️⃣ Buscar o crear sucursal
+                            let branch = await prismaPrincipal_1.prismaPrincipal.branches.findFirst({
+                                where: { name: branche.tienda, providerId: Number(providerId) },
+                            });
+                            if (!branch) {
+                                branch = await prismaPrincipal_1.prismaPrincipal.branches.create({
+                                    data: {
+                                        name: branche.tienda,
+                                        providerId: Number(providerId),
+                                    },
+                                });
+                            }
+                            // 2️⃣ Buscar producto
+                            const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+                                where: {
+                                    idProduct: Number(insertProduct.idProduct),
+                                    active: 1,
                                 },
                             });
-                        }
-                        // 2️⃣ Buscar producto
-                        const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
-                            where: {
-                                idProduct: Number(insertProduct.idProduct),
-                                active: 1,
-                            },
-                        });
-                        if (!product) {
-                            console.log("Producto no encontrado");
-                            return;
-                        }
-                        // 3️⃣ Buscar stock
-                        const stock = await prismaPrincipal_1.prismaPrincipal.product_stock.findFirst({
-                            where: {
-                                productId: Number(product.idProduct),
-                                branchId: Number(branch.idBranche),
-                            },
-                        });
-                        // 4️⃣ Crear o actualizar stock
-                        if (stock) {
-                            await prismaPrincipal_1.prismaPrincipal.product_stock.update({
-                                where: { idProductStock: stock.idProductStock },
-                                data: { stock: Number(branche.stock) },
-                            });
-                        }
-                        else {
-                            await prismaPrincipal_1.prismaPrincipal.product_stock.create({
-                                data: {
+                            if (!product) {
+                                console.log("Producto no encontrado");
+                                return;
+                            }
+                            // 3️⃣ Buscar stock
+                            const stock = await prismaPrincipal_1.prismaPrincipal.product_stock.findFirst({
+                                where: {
                                     productId: Number(product.idProduct),
                                     branchId: Number(branch.idBranche),
-                                    stock: Number(branche.stock),
                                 },
                             });
+                            // 4️⃣ Crear o actualizar stock
+                            if (stock) {
+                                await prismaPrincipal_1.prismaPrincipal.product_stock.update({
+                                    where: { idProductStock: stock.idProductStock },
+                                    data: { stock: Number(branche.stock) },
+                                });
+                            }
+                            else {
+                                await prismaPrincipal_1.prismaPrincipal.product_stock.create({
+                                    data: {
+                                        productId: Number(product.idProduct),
+                                        branchId: Number(branch.idBranche),
+                                        stock: Number(branche.stock),
+                                    },
+                                });
+                            }
                         }
                     }
                     (0, webhook_1.processFrontEndData)({
