@@ -217,9 +217,7 @@ const newProductPcinbox = async (req, res) => {
                         },
                     });
                     if (findIdProductExt) {
-                        return res
-                            .status(400)
-                            .json({
+                        return res.status(400).json({
                             ok: false,
                             message: `La clave ${idProductExt} ya existe en la tabla products_providers`,
                         });
@@ -428,28 +426,30 @@ const getProduct = async (req, res) => {
             ok: true,
             message: "Data de producto",
             data: {
-                data: {
-                    ...findProduct,
-                    createdAt: findProduct?.createdAt,
-                    idProduct: Number(findProduct?.idProduct),
-                    description: findProduct?.description,
-                    name: findProduct?.name,
-                    rating: findProduct?.rating,
-                    reviews: findProduct?.reviews.map((review) => ({
-                        idReview: Number(review.idReview),
-                        productId: Number(review.productId),
-                        rating: review.rating ?? null,
-                        title: review.title ?? null,
-                        description: review.description ?? null,
-                        date: review.date ?? null,
-                        reviewerName: review.reviewerName ?? null,
-                        userId: review.userId ? Number(review.userId) : null,
-                    })),
-                    imageUrl: findProduct?.image_url,
-                    price: findProduct?.price,
-                    stock: findProduct?.stock,
-                    caracteristicas: findProduct?.caracteristicas,
-                },
+                data: findProduct
+                    ? bigIntToNumber({
+                        ...findProduct,
+                        createdAt: findProduct?.createdAt,
+                        idProduct: Number(findProduct?.idProduct),
+                        description: findProduct?.description,
+                        name: findProduct?.name,
+                        rating: findProduct?.rating,
+                        reviews: findProduct?.reviews.map((review) => ({
+                            idReview: Number(review.idReview),
+                            productId: Number(review.productId),
+                            rating: review.rating ?? null,
+                            title: review.title ?? null,
+                            description: review.description ?? null,
+                            date: review.date ?? null,
+                            reviewerName: review.reviewerName ?? null,
+                            userId: review.userId ? Number(review.userId) : null,
+                        })),
+                        imageUrl: findProduct?.image_url,
+                        price: findProduct?.price,
+                        stock: findProduct?.stock,
+                        caracteristicas: findProduct?.caracteristicas,
+                    })
+                    : null,
             },
         });
     }
