@@ -332,8 +332,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           });
 
           //Insertar sucursales de los proveedores Dico y Tech
+          let parsedBranches: any[] = [];
 
           if (branches) {
+            parsedBranches =
+              typeof branches === "string" ? JSON.parse(branches) : branches;
             for (const branche of JSON.parse(branches)) {
               // 1️⃣ Buscar o crear sucursal
               let branch = await prismaPrincipal.branches.findFirst({
@@ -439,6 +442,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
 
     //}
   } catch (error: any) {
+    console.log("error en dar de alta producto");
+    console.log(error);
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
@@ -461,9 +466,21 @@ export const getProduct = async (req: Request, res: Response) => {
     const findProduct = await prismaPrincipal.products.findFirst({
       where: {
         idProduct: Number(idProduct),
+        active: 1,
       },
+
       include: {
         reviews: true,
+        providers: {
+          include: {
+            products_providers: true,
+          },
+        },
+        product_stock: {
+          include: {
+            branches: true,
+          },
+        },
       },
     });
 
@@ -479,6 +496,29 @@ export const getProduct = async (req: Request, res: Response) => {
               description: findProduct?.description,
               name: findProduct?.name,
               rating: findProduct?.rating,
+              product_stock: findProduct.product_stock.map((productStock) => ({
+                ...productStock,
+                idProductStock: Number(productStock.idProductStock),
+                branchId: Number(productStock?.branchId),
+                productId: Number(productStock?.productId),
+                stock: Number(productStock?.stock),
+                branches: {
+                  ...productStock.branches,
+                  city: productStock?.branches?.city,
+                  idBranche: Number(productStock?.branches?.idBranche),
+                  name: productStock?.branches?.name,
+                  providerId: Number(productStock?.branches?.providerId),
+                },
+              })),
+              profitMargin: Number(
+                findProduct.providers.products_providers &&
+                  findProduct?.providers?.products_providers?.length > 0
+                  ? (findProduct?.providers?.products_providers?.find(
+                      (pp) =>
+                        pp.idProductExt?.trim() === findProduct?.idProductExt,
+                    )?.profitMargin ?? 0)
+                  : 0,
+              ),
               reviews: findProduct?.reviews.map((review) => ({
                 idReview: Number(review.idReview),
                 productId: Number(review.productId),
