@@ -92,13 +92,15 @@ export const getAllSales = async (req: Request, res: Response) => {
   try {
     const { page } = req.query;
 
-    const totalSales = await prismaPrincipal?.order?.count();
-
-    const branches = await prismaPrincipal?.branches?.findMany();
     const PAGE_SIZE = 25;
 
-    // Calculamos cuántos registros saltar
-    const skip = (Number(page || 1) - 1) * PAGE_SIZE;
+    const pageNumber = Number(page);
+    const currentPage = !isNaN(pageNumber) && pageNumber > 0 ? pageNumber : 1;
+
+    const skip = (currentPage - 1) * PAGE_SIZE;
+
+    const totalSales = await prismaPrincipal.order.count();
+    const branches = await prismaPrincipal.branches.findMany();
 
     const sales = await prismaPrincipal.order.findMany({
       where: { active: 1 },
