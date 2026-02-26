@@ -6,30 +6,43 @@ import imageKit from "../services/imagekit.service";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
-    const product = await prismaPrincipal.products.findMany({
-      where: {
-        active: 1,
-      },
+    // const { page = 1, limit = 8 } = req.query;
 
-      include: {
-        reviews: true,
-        providers: {
-          include: {
-            products_providers: true,
+    // const pageNumber = Number(page);
+    // const pageSize = Number(limit);
+    const whereCondition: any = {
+      active: 1,
+      providerId: 1,
+    };
+
+    const [products, total] = await Promise.all([
+      prismaPrincipal.products.findMany({
+        where: whereCondition,
+        // skip: (pageNumber - 1) * pageSize,
+        // take: pageSize,
+        include: {
+          reviews: true,
+          providers: {
+            include: {
+              products_providers: true,
+            },
+          },
+          product_stock: {
+            include: {
+              branches: true,
+            },
           },
         },
-        product_stock: {
-          include: {
-            branches: true,
-          },
-        },
-      },
-    });
+      }),
+      prismaPrincipal.products.count({
+        where: whereCondition,
+      }),
+    ]);
 
     return res.status(200).json({
       ok: true,
       data: bigIntToNumber(
-        product.map(
+        products.map(
           (item) =>
             ({
               ...item,
@@ -72,14 +85,91 @@ export const getAllProduct = async (req: Request, res: Response) => {
             }) as any,
         ),
       ),
+      // totalPages: Math.ceil(total / pageSize),
+      // currentPage: pageNumber,
     });
   } catch (error: any) {
+    console.log(error);
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
-      error: error.message,
     });
   }
+  // try {
+  //   const product = await prismaPrincipal.products.findMany({
+  //     where: {
+  //       active: 1,
+  //     },
+
+  //     include: {
+  //       reviews: true,
+  //       providers: {
+  //         include: {
+  //           products_providers: true,
+  //         },
+  //       },
+  //       product_stock: {
+  //         include: {
+  //           branches: true,
+  //         },
+  //       },
+  //     },
+  //   });
+
+  //   return res.status(200).json({
+  //     ok: true,
+  //     data: bigIntToNumber(
+  //       product.map(
+  //         (item) =>
+  //           ({
+  //             ...item,
+  //             // marcaId: Number(item.marcaId),
+
+  //             product_stock: item.product_stock.map((productStock) => ({
+  //               ...productStock,
+  //               idProductStock: Number(productStock.idProductStock),
+  //               branchId: Number(productStock?.branchId),
+  //               productId: Number(productStock?.productId),
+  //               stock: Number(productStock?.stock),
+  //               branches: {
+  //                 ...productStock.branches,
+  //                 city: productStock?.branches?.city,
+  //                 idBranche: Number(productStock?.branches?.idBranche),
+  //                 name: productStock?.branches?.name,
+  //                 providerId: Number(productStock?.branches?.providerId),
+  //               },
+  //             })),
+  //             imageUrl: item.image_url,
+  //             providerId: Number(item.providerId),
+  //             idProduct: Number(item.idProduct.toString()),
+  //             marcaId: item?.marcaId ? Number(item.marcaId) : null,
+  //             categoryId: item?.categoryId ? Number(item.categoryId) : null,
+  //             profitMargin: Number(
+  //               item.providers.products_providers &&
+  //                 item?.providers?.products_providers?.length > 0
+  //                 ? (item?.providers?.products_providers?.find(
+  //                     (pp) => pp.idProductExt?.trim() === item?.idProductExt,
+  //                   )?.profitMargin ?? 0)
+  //                 : 0,
+  //             ),
+
+  //             reviews: item.reviews.map((review) => ({
+  //               ...review,
+  //               idReview: Number(review.idReview),
+  //               userId: Number(review.userId),
+  //               productId: Number(review.productId),
+  //             })),
+  //           }) as any,
+  //       ),
+  //     ),
+  //   });
+  // } catch (error: any) {
+  //   return res.status(500).json({
+  //     ok: false,
+  //     message: "Error interno del servidor",
+  //     error: error.message,
+  //   });
+  // }
 };
 
 export const newProductPcinbox = async (req: Request, res: Response) => {
@@ -525,7 +615,7 @@ export const getProduct = async (req: Request, res: Response) => {
                 rating: review.rating ?? null,
                 title: review.title ?? null,
                 description: review.description ?? null,
-                date: review.date ?? null,
+                date: review.date ? review?.date?.toISOString() : null,
                 reviewerName: review.reviewerName ?? null,
                 userId: review.userId ? Number(review.userId) : null,
               })),
@@ -756,6 +846,7 @@ export const getProductByCategoryIdAndIdProduct = async (
           idReview: Number(r.idReview), // convertir BigInt
           idProduct: Number(r.idProduct),
           rating: r.rating, // si es BigInt
+          date: r.date || null,
         })),
         product_stock: item.product_stock.map((productStock: any) => ({
           ...productStock,
@@ -889,6 +980,43 @@ export const getProductByCategoryIdAndIdProduct = async (
     return res.status(500).json({
       ok: false,
       message: "Ocurrió un error inesperado",
+    });
+  }
+};
+
+export const searchProductInput = async (req: Request, res: Response) => {
+  try {
+    const { q } = req.query;
+
+    if (!q || q === undefined || q === null) {
+      return res
+        .status(400)
+        .json({ ok: false, message: "Valor no encontrado" });
+    }
+
+    if (q) {
+      if (!q) {
+        return res.json({ data: [] });
+      }
+
+      const products = await prismaPrincipal.$queryRaw`
+  SELECT * FROM products
+  WHERE active = 1
+    AND (
+      LOWER(name) LIKE LOWER(${`%${q}%`})
+      OR LOWER(description) LIKE LOWER(${`%${q}%`})
+      OR LOWER(sku) LIKE LOWER(${`%${q}%`})
+      OR LOWER(upc) LIKE LOWER(${`%${q}%`})
+      OR LOWER(idProductExt) LIKE LOWER(${`%${q}%`})
+    )
+  LIMIT 20;
+`;
+      return res.json({ data: bigIntToNumber(products) });
+    }
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
     });
   }
 };
