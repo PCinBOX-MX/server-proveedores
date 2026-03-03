@@ -36,7 +36,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.searchProductInput = exports.getProductByCategoryIdAndIdProduct = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
+exports.getAllProductsForSitemap = exports.getProductGoogleSearchConsole = exports.searchProductInput = exports.getProductByCategoryIdAndIdProduct = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
 const prismaPrincipal_1 = require("../db/prismaPrincipal");
 const webhook_1 = require("./../services/webhook");
 const stringSimilarity = __importStar(require("string-similarity"));
@@ -918,6 +918,75 @@ const searchProductInput = async (req, res) => {
     }
 };
 exports.searchProductInput = searchProductInput;
+const getProductGoogleSearchConsole = async (req, res) => {
+    try {
+        const { identifier } = req.params;
+        let product = [];
+        // Buscar por idProduct si es numérico
+        if (!isNaN(Number(identifier))) {
+            const result = await prismaPrincipal_1.prismaPrincipal.products.findUnique({
+                where: { idProduct: Number(identifier) },
+            });
+            if (result)
+                product.push(result);
+        }
+        // Si no encontró por id, buscar por coincidencia parcial
+        if (product.length === 0) {
+            const results = await prismaPrincipal_1.prismaPrincipal.$queryRaw `
+        SELECT * FROM products
+        WHERE active = 1
+          AND (
+            LOWER(name) LIKE LOWER(${`%${identifier}%`})
+            OR LOWER(description) LIKE LOWER(${`%${identifier}%`})
+            OR LOWER(sku) LIKE LOWER(${`%${identifier}%`})
+            OR LOWER(upc) LIKE LOWER(${`%${identifier}%`})
+            OR LOWER(idProductExt) LIKE LOWER(${`%${identifier}%`})
+          )
+        LIMIT 20;
+      `;
+            if (Array.isArray(results) && results.length > 0) {
+                product = results;
+            }
+        }
+        if (product.length === 0) {
+            return res
+                .status(404)
+                .json({ ok: false, data: [], message: "Producto no encontrado" });
+        }
+        return res.status(200).json({
+            ok: true,
+            data: { data: bigIntToNumber(product) },
+        });
+    }
+    catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+        });
+    }
+};
+exports.getProductGoogleSearchConsole = getProductGoogleSearchConsole;
+const getAllProductsForSitemap = async (req, res) => {
+    try {
+        const dataAllProducts = await prismaPrincipal_1.prismaPrincipal?.products?.findMany({
+            select: {
+                idProduct: true,
+            },
+        });
+        return res.status(200).json({
+            ok: true,
+            data: bigIntToNumber(dataAllProducts),
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+        });
+    }
+};
+exports.getAllProductsForSitemap = getAllProductsForSitemap;
 const getOrCreateCategoryId = async (nameExtProp, proveedorIdProp, res) => {
     try {
         // Buscar mapeo existente

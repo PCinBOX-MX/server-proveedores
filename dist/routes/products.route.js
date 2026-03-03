@@ -13,6 +13,8 @@ const router = (0, express_1.Router)();
 router.get("/getProduct/:idProduct", products_controller_1.getProduct);
 router.get("/getAllProduct", products_controller_1.getAllProduct);
 router.get("/searchProductInput", products_controller_1.searchProductInput);
+router.get("/getProductGoogleSearchConsole/:identifier", products_controller_1.getProductGoogleSearchConsole);
+router.get("/getAllProductsForSitemap", products_controller_1.getAllProductsForSitemap);
 //Privadas
 router.post("/newProductPcinbox", index_middleware_1.MiddleAuthRoute, upload.array("files", 5), products_controller_1.newProductPcinbox);
 router.post("/editProductPcinbox", index_middleware_1.MiddleAuthRoute, products_controller_1.editProductPcinbox);
