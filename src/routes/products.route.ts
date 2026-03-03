@@ -3,8 +3,10 @@ import {
   editProductPcinbox,
   // generateCompraDico,
   getAllProduct,
+  getAllProductsForSitemap,
   getProduct,
   getProductByCategoryIdAndIdProduct,
+  getProductGoogleSearchConsole,
   newProductPcinbox,
   removeProductPcinbox,
   searchProductInput,
@@ -20,6 +22,11 @@ const router = Router();
 router.get("/getProduct/:idProduct", getProduct);
 router.get("/getAllProduct", getAllProduct);
 router.get("/searchProductInput", searchProductInput);
+router.get(
+  "/getProductGoogleSearchConsole/:identifier",
+  getProductGoogleSearchConsole,
+);
+router.get("/getAllProductsForSitemap", getAllProductsForSitemap);
 
 //Privadas
 router.post(
