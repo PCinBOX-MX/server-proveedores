@@ -50,6 +50,7 @@
     "cheerio": "^1.1.2",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
+    "exchangerate-api": "^0.1.0",
     "express": "^5.1.0",
     "ftp": "^0.3.10",
     "imagekit": "^6.0.0",
