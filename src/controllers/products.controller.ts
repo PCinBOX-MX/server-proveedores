@@ -1028,33 +1028,44 @@ export const getProductGoogleSearchConsole = async (
   try {
     const { identifier } = req.params;
 
-    let product: any[] = [];
+    let product = [];
 
     // Buscar por idProduct si es numérico
     if (!isNaN(Number(identifier))) {
       const result = await prismaPrincipal.products.findUnique({
         where: { idProduct: Number(identifier) },
+        include: {
+          reviews: true,
+          product_stock: {
+            include: { branches: true },
+          },
+        },
       });
       if (result) product.push(result);
     }
 
     // Si no encontró por id, buscar por coincidencia parcial
     if (product.length === 0) {
-      const results = await prismaPrincipal.$queryRaw`
-        SELECT * FROM products
-        WHERE active = 1
-          AND (
-            LOWER(name) LIKE LOWER(${`%${identifier}%`})
-            OR LOWER(description) LIKE LOWER(${`%${identifier}%`})
-            OR LOWER(sku) LIKE LOWER(${`%${identifier}%`})
-            OR LOWER(upc) LIKE LOWER(${`%${identifier}%`})
-            OR LOWER(idProductExt) LIKE LOWER(${`%${identifier}%`})
-          )
-        LIMIT 20;
-      `;
-      if (Array.isArray(results) && results.length > 0) {
-        product = results;
-      }
+      const results = await prismaPrincipal.products.findMany({
+        where: {
+          active: 1,
+          OR: [
+            { name: { contains: identifier!.toLowerCase() } },
+            { description: { contains: identifier!.toLowerCase() } },
+            { sku: { contains: identifier!.toLowerCase() } },
+            { upc: { contains: identifier!.toLowerCase() } },
+            { idProductExt: { contains: identifier!.toLowerCase() } },
+          ],
+        },
+        include: {
+          reviews: true,
+          product_stock: {
+            include: { branches: true },
+          },
+        },
+        take: 20,
+      });
+      if (results.length > 0) product = results;
     }
 
     if (product.length === 0) {
@@ -1063,9 +1074,39 @@ export const getProductGoogleSearchConsole = async (
         .json({ ok: false, data: [], message: "Producto no encontrado" });
     }
 
+    // Formatear datos igual que antes
+    const formattedProducts = product.map((prod) =>
+      bigIntToNumber({
+        ...prod,
+        idProduct: Number(prod.idProduct),
+        product_stock: prod.product_stock.map((stock) => ({
+          ...stock,
+          idProductStock: Number(stock.idProductStock),
+          branchId: Number(stock.branchId),
+          productId: Number(stock.productId),
+          stock: Number(stock.stock),
+          branches: {
+            ...stock.branches,
+            idBranche: Number(stock.branches.idBranche),
+            providerId: Number(stock.branches.providerId),
+          },
+        })),
+        reviews: prod.reviews.map((review) => ({
+          idReview: Number(review.idReview),
+          productId: Number(review.productId),
+          rating: review.rating ?? null,
+          title: review.title ?? null,
+          description: review.description ?? null,
+          date: review.date ? review.date.toISOString() : null,
+          reviewerName: review.reviewerName ?? null,
+          userId: review.userId ? Number(review.userId) : null,
+        })),
+      }),
+    );
+
     return res.status(200).json({
       ok: true,
-      data: { data: bigIntToNumber(product) },
+      data: { data: formattedProducts },
     });
   } catch (error: any) {
     console.log(error);
