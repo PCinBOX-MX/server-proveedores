@@ -222,6 +222,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       const existProductIdExt = await prismaPrincipal.products.findFirst({
         where: {
           idProductExt: clave || idProductExt,
+          providerId: Number(providerId),
           active: 1,
         },
       });
@@ -247,7 +248,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           description,
           image_url: [],
           providerId: Number(providerId),
-          idProductExt: idProductExt || "",
+          idProductExt: idProductExt || clave,
           caracteristicas: caracteristicas,
           isPC: 1,
           peso: peso ? Number(peso) : null,
@@ -323,19 +324,22 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           let findIdProductExt =
             await prismaPrincipal?.products_providers?.findFirst({
               where: {
-                idProductExt: Number(providerId) === 3 ? clave : "",
+                idProductExt:
+                  Number(providerId) === 3 ? clave : idProductExt || clave,
+                providerId: Number(providerId),
               },
             });
 
           if (findIdProductExt) {
             return res.status(400).json({
               ok: false,
-              message: `La clave ${idProductExt} ya existe en la tabla products_providers`,
+              message: `La clave ${idProductExt || clave} ya existe en la tabla products_providers`,
             });
           }
           await prismaPrincipal?.products_providers.create({
             data: {
-              idProductExt: Number(providerId) === 3 ? clave : "",
+              idProductExt:
+                Number(providerId) === 3 ? clave : idProductExt || clave,
               providerId: Number(providerId),
               name: name,
               description: description || "",
@@ -380,7 +384,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           data: {
             name,
             price:
-              Number(providerId) === 3
+              Number(providerId) !== 1
                 ? Number(precioFinalRedondeado)
                 : Number(newPrice),
             stock: Number(stock),
@@ -391,7 +395,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             description,
             image_url: [],
             providerId: Number(providerId),
-            idProductExt: Number(providerId) === 3 ? clave : "",
+            idProductExt:
+              Number(providerId) === 3 ? clave : idProductExt || clave,
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
@@ -554,6 +559,11 @@ export const getProduct = async (req: Request, res: Response) => {
       },
       include: {
         reviews: true,
+        product_stock: {
+          include: {
+            branches: true,
+          },
+        },
       },
     });
 
@@ -569,6 +579,20 @@ export const getProduct = async (req: Request, res: Response) => {
               description: findProduct?.description,
               name: findProduct?.name,
               rating: findProduct?.rating,
+              product_stock: findProduct.product_stock.map((productStock) => ({
+                ...productStock,
+                idProductStock: Number(productStock.idProductStock),
+                branchId: Number(productStock?.branchId),
+                productId: Number(productStock?.productId),
+                stock: Number(productStock?.stock),
+                branches: {
+                  ...productStock.branches,
+                  city: productStock?.branches?.city,
+                  idBranche: Number(productStock?.branches?.idBranche),
+                  name: productStock?.branches?.name,
+                  providerId: Number(productStock?.branches?.providerId),
+                },
+              })),
               reviews: findProduct?.reviews.map((review) => ({
                 idReview: Number(review.idReview),
                 productId: Number(review.productId),
@@ -1045,8 +1069,9 @@ export const getAllProductsForSitemap = async (req: Request, res: Response) => {
     });
     return res.status(200).json({
       ok: true,
-
-      data: bigIntToNumber(dataAllProducts),
+      data: {
+        data: bigIntToNumber(dataAllProducts),
+      },
     });
   } catch (error: any) {
     return res.status(500).json({
