@@ -55,3 +55,28 @@ export interface ProductsDicoTechI {
   Moneda: string;
   Disponibilidad: Disponibilidad;
 }
+
+interface Stock {
+  GDL: number;
+  CDMX: number;
+}
+
+export interface ProductsTechSmartI {
+  clave: any;
+  codigo_fabricante: any;
+  descripcion: string;
+  marca: string;
+  disponible: number;
+  precio: number;
+  moneda: any;
+  en_promocion: any;
+  categoria: string;
+  stock: Stock;
+  codigoUPC: number;
+  codigoEAN: any;
+  ancho: number;
+  largo: number;
+  alto: number;
+  peso: number;
+  GSKU: string;
+}

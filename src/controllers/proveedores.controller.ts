@@ -4,10 +4,13 @@ import proveedores from "../interfaces/providers/providers.interface";
 import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
 import dotenv from "dotenv";
-import { ProductsDicoTechI } from "../interfaces/providers/products.interface";
+import {
+  ProductsDicoTechI,
+  ProductsTechSmartI,
+} from "../interfaces/providers/products.interface";
 import fs from "fs/promises";
 import xml2js from "xml2js";
-
+import axios from "axios";
 const parser = new xml2js.Parser();
 
 dotenv.config({ path: ".env.prod" });
@@ -44,6 +47,19 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
     let recordProductsProveedor = null;
 
     let dataExist = null;
+
+    let valueDolartoMxn = 0;
+
+    try {
+      const resp = await axios.get(
+        `https://api.frankfurter.dev/v1/latest?from=USD&to=MXN`,
+      );
+      if (resp.status == 200) {
+        valueDolartoMxn = resp.data.rates.MXN;
+      }
+    } catch (error) {
+      valueDolartoMxn = 0;
+    }
 
     if (!idProveedor) {
       return res.status(400).json({
@@ -93,6 +109,9 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
             let contenido = "";
             stream.on("data", (chunk) => (contenido += chunk.toString()));
             stream.on("end", async () => {
+              const tblProductsProviders =
+                await prismaPrincipal?.products_providers.findMany();
+
               try {
                 const result = await parseStringPromise(contenido, {
                   explicitArray: false,
@@ -107,26 +126,33 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                   (item: any) => item !== null && typeof item === "object",
                 );
 
-                items = items.map((item: any) => {
+                items = items.map((item: ProductsTechSmartI) => {
                   let findProduct = getProductsProvider.find(
                     (f) => f.idProductExt == item.clave,
+                  );
+
+                  let findProfitMargin = tblProductsProviders.find(
+                    (pp) =>
+                      pp.idProductExt?.toString() === item?.clave?.toString(),
                   );
 
                   return {
                     idProduct: findProduct?.idProduct
                       ? Number(findProduct.idProduct)
-                      : new Date().getTime(),
+                      : 0,
                     idProductExt: findProduct?.idProductExt ?? item.clave,
-                    name: findProduct?.name ?? item.descripcion,
+                    name: findProduct?.name
+                      ? findProduct?.name
+                      : item.descripcion,
                     description: "",
-                    caracteristicas: findProduct?.caracteristicas,
+                    caracteristicas: findProduct?.caracteristicas || [],
                     price: findProduct?.price
-                      ? findProduct.price
-                      : item.moneda == "Dolares"
-                        ? item.precio * 18.34
-                        : item.price,
-                    stock: findProduct?.stock ?? item.disponible,
-                    sku: findProduct?.sku ?? item.GSKU,
+                      ? findProduct?.price
+                      : item?.moneda === "Dolares"
+                        ? Number(Number(item?.precio) * Number(valueDolartoMxn))
+                        : item?.precio,
+                    stock: item?.disponible,
+                    sku: item?.GSKU,
                     rating: 0,
                     image_url: findProduct?.image_url ?? [],
                     categoryId: findProduct?.categoryId
@@ -137,12 +163,63 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       : null,
                     providerId: 2,
                     isPC: 0,
+                    isPc: 0,
                     createdAt: findProduct?.createdAt ?? new Date(),
                     active: findProduct?.active ?? 1,
-                    upc: item.codigoUPC,
+                    upc: item?.codigoUPC,
                     isManual: false,
-                    nameMarca: item.marca,
-                    nameCategory: item.categoria,
+                    nameMarca: item?.marca,
+                    nameCategory: item?.categoria,
+                    width: item?.ancho,
+                    height: item?.alto,
+                    largo: item?.largo,
+                    peso: item?.peso,
+                    profitMargin: findProfitMargin?.profitMargin || null,
+                    branches: Object.entries(item?.stock || {}).map(
+                      ([nombre, valor], index: number) => ({
+                        tienda: nombre,
+                        stock: Number(valor), // convertir de string a number
+                        id_store: index, // index
+                      }),
+                    ),
+                    // idProduct: findProduct?.idProduct
+                    //   ? Number(findProduct.idProduct)
+                    //   : new Date().getTime(),
+                    // idProductExt: findProduct?.idProductExt ?? item.clave,
+                    // name: findProduct?.name ?? item.descripcion,
+                    // description: "",
+                    // caracteristicas: findProduct?.caracteristicas,
+                    // price: findProduct?.price
+                    //   ? findProduct.price
+                    //   : item.moneda == "Dolares"
+                    //     ? item.precio * 18.34
+                    //     : item.price,
+                    // stock: findProduct?.stock ?? item.disponible,
+                    // sku: findProduct?.sku ?? item.GSKU,
+                    // rating: 0,
+                    // image_url: findProduct?.image_url ?? [],
+                    // categoryId: findProduct?.categoryId
+                    //   ? Number(findProduct.categoryId)
+                    //   : null,
+                    // marcaId: findProduct?.marcaId
+                    //   ? Number(findProduct.marcaId)
+                    //   : null,
+                    // providerId: 2,
+                    // isPC: 0,
+                    // createdAt: findProduct?.createdAt ?? new Date(),
+                    // active: findProduct?.active ?? 1,
+                    // upc: item.codigoUPC,
+                    // isManual: false,
+                    // nameMarca: item.marca,
+                    // nameCategory: item.categoria,
+                    // profitMargin: null, //Por el momento Null
+                    // branches: Object.entries(product?.Disponibilidad).map(
+                    //   ([nombre, data]) => ({
+                    //     tienda: nombre,
+                    //     stock: Number(data._),
+                    //     id_store: data.$.id_store,
+                    //   }),
+                    // ),
                   };
                 });
                 resolve(items);
@@ -194,6 +271,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           active: getProductMap.active,
           upc: getProductMap.upc,
           isManual: false,
+
           // nameMarca: getProductMap.marcaId,
           // nameCategory: item.categoria,
         }));
