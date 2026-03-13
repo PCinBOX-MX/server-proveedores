@@ -9,6 +9,7 @@ const ftp_1 = __importDefault(require("ftp"));
 const xml2js_1 = require("xml2js");
 const dotenv_1 = __importDefault(require("dotenv"));
 const xml2js_2 = __importDefault(require("xml2js"));
+const axios_1 = __importDefault(require("axios"));
 const parser = new xml2js_2.default.Parser();
 dotenv_1.default.config({ path: ".env.prod" });
 const getAllProveedores = async (req, res) => {
@@ -41,6 +42,16 @@ const getProductsByProveedor = async (req, res) => {
         const { idProveedor } = req.body;
         let recordProductsProveedor = null;
         let dataExist = null;
+        let valueDolartoMxn = 0;
+        try {
+            const resp = await axios_1.default.get(`https://api.frankfurter.dev/v1/latest?from=USD&to=MXN`);
+            if (resp.status == 200) {
+                valueDolartoMxn = resp.data.rates.MXN;
+            }
+        }
+        catch (error) {
+            valueDolartoMxn = 0;
+        }
         if (!idProveedor) {
             return res.status(400).json({
                 ok: false,
@@ -84,6 +95,7 @@ const getProductsByProveedor = async (req, res) => {
                         let contenido = "";
                         stream.on("data", (chunk) => (contenido += chunk.toString()));
                         stream.on("end", async () => {
+                            const tblProductsProviders = await prismaPrincipal_1.prismaPrincipal?.products_providers.findMany();
                             try {
                                 const result = await (0, xml2js_1.parseStringPromise)(contenido, {
                                     explicitArray: false,
@@ -95,21 +107,24 @@ const getProductsByProveedor = async (req, res) => {
                                 items = items.filter((item) => item !== null && typeof item === "object");
                                 items = items.map((item) => {
                                     let findProduct = getProductsProvider.find((f) => f.idProductExt == item.clave);
+                                    let findProfitMargin = tblProductsProviders.find((pp) => pp.idProductExt?.toString() === item?.clave?.toString());
                                     return {
                                         idProduct: findProduct?.idProduct
                                             ? Number(findProduct.idProduct)
-                                            : new Date().getTime(),
+                                            : 0,
                                         idProductExt: findProduct?.idProductExt ?? item.clave,
-                                        name: findProduct?.name ?? item.descripcion,
+                                        name: findProduct?.name
+                                            ? findProduct?.name
+                                            : item.descripcion,
                                         description: "",
-                                        caracteristicas: findProduct?.caracteristicas,
+                                        caracteristicas: findProduct?.caracteristicas || [],
                                         price: findProduct?.price
-                                            ? findProduct.price
-                                            : item.moneda == "Dolares"
-                                                ? item.precio * 18.34
-                                                : item.price,
-                                        stock: findProduct?.stock ?? item.disponible,
-                                        sku: findProduct?.sku ?? item.GSKU,
+                                            ? findProduct?.price
+                                            : item?.moneda === "Dolares"
+                                                ? Number(Number(item?.precio) * Number(valueDolartoMxn))
+                                                : item?.precio,
+                                        stock: item?.disponible,
+                                        sku: item?.GSKU,
                                         rating: 0,
                                         image_url: findProduct?.image_url ?? [],
                                         categoryId: findProduct?.categoryId
@@ -120,12 +135,61 @@ const getProductsByProveedor = async (req, res) => {
                                             : null,
                                         providerId: 2,
                                         isPC: 0,
+                                        isPc: 0,
                                         createdAt: findProduct?.createdAt ?? new Date(),
                                         active: findProduct?.active ?? 1,
-                                        upc: item.codigoUPC,
+                                        upc: item?.codigoUPC,
                                         isManual: false,
-                                        nameMarca: item.marca,
-                                        nameCategory: item.categoria,
+                                        nameMarca: item?.marca,
+                                        nameCategory: item?.categoria,
+                                        width: item?.ancho,
+                                        height: item?.alto,
+                                        largo: item?.largo,
+                                        peso: item?.peso,
+                                        profitMargin: findProfitMargin?.profitMargin || null,
+                                        branches: Object.entries(item?.stock || {}).map(([nombre, valor], index) => ({
+                                            tienda: nombre,
+                                            stock: Number(valor), // convertir de string a number
+                                            id_store: index, // index
+                                        })),
+                                        // idProduct: findProduct?.idProduct
+                                        //   ? Number(findProduct.idProduct)
+                                        //   : new Date().getTime(),
+                                        // idProductExt: findProduct?.idProductExt ?? item.clave,
+                                        // name: findProduct?.name ?? item.descripcion,
+                                        // description: "",
+                                        // caracteristicas: findProduct?.caracteristicas,
+                                        // price: findProduct?.price
+                                        //   ? findProduct.price
+                                        //   : item.moneda == "Dolares"
+                                        //     ? item.precio * 18.34
+                                        //     : item.price,
+                                        // stock: findProduct?.stock ?? item.disponible,
+                                        // sku: findProduct?.sku ?? item.GSKU,
+                                        // rating: 0,
+                                        // image_url: findProduct?.image_url ?? [],
+                                        // categoryId: findProduct?.categoryId
+                                        //   ? Number(findProduct.categoryId)
+                                        //   : null,
+                                        // marcaId: findProduct?.marcaId
+                                        //   ? Number(findProduct.marcaId)
+                                        //   : null,
+                                        // providerId: 2,
+                                        // isPC: 0,
+                                        // createdAt: findProduct?.createdAt ?? new Date(),
+                                        // active: findProduct?.active ?? 1,
+                                        // upc: item.codigoUPC,
+                                        // isManual: false,
+                                        // nameMarca: item.marca,
+                                        // nameCategory: item.categoria,
+                                        // profitMargin: null, //Por el momento Null
+                                        // branches: Object.entries(product?.Disponibilidad).map(
+                                        //   ([nombre, data]) => ({
+                                        //     tienda: nombre,
+                                        //     stock: Number(data._),
+                                        //     id_store: data.$.id_store,
+                                        //   }),
+                                        // ),
                                     };
                                 });
                                 resolve(items);

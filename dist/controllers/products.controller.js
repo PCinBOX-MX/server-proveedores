@@ -213,6 +213,7 @@ const newProductPcinbox = async (req, res) => {
             const existProductIdExt = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
                 where: {
                     idProductExt: clave || idProductExt,
+                    providerId: Number(providerId),
                     active: 1,
                 },
             });
@@ -236,7 +237,7 @@ const newProductPcinbox = async (req, res) => {
                     description,
                     image_url: [],
                     providerId: Number(providerId),
-                    idProductExt: idProductExt || "",
+                    idProductExt: idProductExt || clave,
                     caracteristicas: caracteristicas,
                     isPC: 1,
                     peso: peso ? Number(peso) : null,
@@ -298,18 +299,19 @@ const newProductPcinbox = async (req, res) => {
                 if (Number(providerId) !== 1) {
                     let findIdProductExt = await prismaPrincipal_1.prismaPrincipal?.products_providers?.findFirst({
                         where: {
-                            idProductExt: Number(providerId) === 3 ? clave : "",
+                            idProductExt: Number(providerId) === 3 ? clave : idProductExt || clave,
+                            providerId: Number(providerId),
                         },
                     });
                     if (findIdProductExt) {
                         return res.status(400).json({
                             ok: false,
-                            message: `La clave ${idProductExt} ya existe en la tabla products_providers`,
+                            message: `La clave ${idProductExt || clave} ya existe en la tabla products_providers`,
                         });
                     }
                     await prismaPrincipal_1.prismaPrincipal?.products_providers.create({
                         data: {
-                            idProductExt: Number(providerId) === 3 ? clave : "",
+                            idProductExt: Number(providerId) === 3 ? clave : idProductExt || clave,
                             providerId: Number(providerId),
                             name: name,
                             description: description || "",
@@ -346,7 +348,7 @@ const newProductPcinbox = async (req, res) => {
                 const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
                     data: {
                         name,
-                        price: Number(providerId) === 3
+                        price: Number(providerId) !== 1
                             ? Number(precioFinalRedondeado)
                             : Number(newPrice),
                         stock: Number(stock),
@@ -357,7 +359,7 @@ const newProductPcinbox = async (req, res) => {
                         description,
                         image_url: [],
                         providerId: Number(providerId),
-                        idProductExt: Number(providerId) === 3 ? clave : "",
+                        idProductExt: Number(providerId) === 3 ? clave : idProductExt || clave,
                         caracteristicas: caracteristicas,
                         isPC: 0,
                         upc: upc,
@@ -511,11 +513,6 @@ const getProduct = async (req, res) => {
             },
             include: {
                 reviews: true,
-                providers: {
-                    include: {
-                        products_providers: true,
-                    },
-                },
                 product_stock: {
                     include: {
                         branches: true,
@@ -549,10 +546,6 @@ const getProduct = async (req, res) => {
                                 providerId: Number(productStock?.branches?.providerId),
                             },
                         })),
-                        profitMargin: Number(findProduct.providers.products_providers &&
-                            findProduct?.providers?.products_providers?.length > 0
-                            ? (findProduct?.providers?.products_providers?.find((pp) => pp.idProductExt?.trim() === findProduct?.idProductExt)?.profitMargin ?? 0)
-                            : 0),
                         reviews: findProduct?.reviews.map((review) => ({
                             idReview: Number(review.idReview),
                             productId: Number(review.productId),
@@ -1015,7 +1008,9 @@ const getAllProductsForSitemap = async (req, res) => {
         });
         return res.status(200).json({
             ok: true,
-            data: bigIntToNumber(dataAllProducts),
+            data: {
+                data: bigIntToNumber(dataAllProducts),
+            },
         });
     }
     catch (error) {
