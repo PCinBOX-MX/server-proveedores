@@ -101,6 +101,14 @@ export const getAllSales = async (req: Request, res: Response) => {
 
     const skip = (pageNumber - 1) * pageSize;
 
+    const branches = await prismaPrincipal?.branches?.findMany();
+
+    const totalSales = await prismaPrincipal?.order?.count({
+      where: {
+        active: 1,
+      },
+    });
+
     const sales = await prismaPrincipal.order.findMany({
       where: { active: 1 },
       take: PAGE_SIZE,
@@ -142,6 +150,7 @@ export const getAllSales = async (req: Request, res: Response) => {
             shipmentId: true,
           },
         },
+
         shipments: {
           select: {
             idShipment: true,
