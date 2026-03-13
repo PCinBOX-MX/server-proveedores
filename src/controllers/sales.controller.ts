@@ -98,7 +98,11 @@ export const getAllSales = async (req: Request, res: Response) => {
     const PAGE_SIZE = 25;
 
     // Calculamos cuántos registros saltar
-    const skip = (Number(page || 1) - 1) * PAGE_SIZE;
+
+    const pageNumber = Math.max(1, Number(page) || 1);
+    const pageSize = Number(PAGE_SIZE) || 25;
+
+    const skip = (pageNumber - 1) * pageSize;
 
     const sales = await prismaPrincipal.order.findMany({
       where: { active: 1 },
