@@ -9,7 +9,7 @@
     // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
     "target": "esnext",
-    "types": [],
+
     "baseUrl": "./",
     "paths": {
       "prisma/generated": ["./prisma"]
@@ -46,5 +46,5 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["src", "prisma"]
+  "include": ["src", "prisma", "src/types"]
 }
