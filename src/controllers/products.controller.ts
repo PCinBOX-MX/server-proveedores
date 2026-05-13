@@ -3,6 +3,7 @@ import { prismaPrincipal } from "../db/prismaPrincipal";
 import { processFrontEndData } from "./../services/webhook";
 import * as stringSimilarity from "string-similarity";
 import imageKit from "../services/imagekit.service";
+import jwt from "jsonwebtoken";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
@@ -798,6 +799,11 @@ export const getProductByCategoryIdAndIdProduct = async (
   res: Response,
 ) => {
   const { idProduct, categoryId, name } = req.body;
+  const authHeader = req.headers.authorization;
+  const token = authHeader!.split(" ")[1];
+
+  const secret = process.env.KEY_JWT || "";
+  const decoded: any = jwt.verify(token!, secret);
 
   try {
     // Convertimos "null" strings a null reales
@@ -816,44 +822,61 @@ export const getProductByCategoryIdAndIdProduct = async (
 
     // Función para mapear productos de forma consistente
     const formatProducts = (products: any[]) =>
-      products.map((item) => ({
-        ...item,
-        idProduct: Number(item.idProduct),
-        categoryId: Number(item.categoryId),
-        marcaId: Number(item.marcaId),
-        providerId: Number(item.providerId),
-        marca: {
-          idMarca: Number(item.marca?.idMarca),
-          name: item.marca?.name,
-        },
-        categories: {
-          idCategorie: Number(item.categories?.idCategorie),
-          name: item.categories?.name,
-        },
-        nameCategoria: item.categories?.name,
-        nameMarca: item.marca?.name,
-        reviews: item.reviews?.map((r: any) => ({
-          ...r,
-          idReview: Number(r.idReview), // convertir BigInt
-          idProduct: Number(r.idProduct),
-          rating: r.rating, // si es BigInt
-          date: r.date || null,
-        })),
-        product_stock: item.product_stock.map((productStock: any) => ({
-          ...productStock,
-          idProductStock: Number(productStock.idProductStock),
-          branchId: Number(productStock?.branchId),
-          productId: Number(productStock?.productId),
-          stock: Number(productStock?.stock),
-          branches: {
-            ...productStock.branches,
-            city: productStock?.branches?.city,
-            idBranche: Number(productStock?.branches?.idBranche),
-            name: productStock?.branches?.name,
-            providerId: Number(productStock?.branches?.providerId),
+      products.map((item) => {
+        let isFavorite = false;
+
+        const idUser = Number(decoded?.idUser);
+
+        if (idUser && item?.favorites?.length > 0) {
+          isFavorite = item.favorites
+            .filter((fav: any) => fav.active === 1)
+            .some(
+              (fav: any) =>
+                Number(fav.userId) === idUser &&
+                Number(fav.productId) === Number(item.idProduct),
+            );
+        }
+
+        return {
+          ...item,
+          idProduct: Number(item.idProduct),
+          categoryId: Number(item.categoryId),
+          marcaId: Number(item.marcaId),
+          providerId: Number(item.providerId),
+          marca: {
+            idMarca: Number(item.marca?.idMarca),
+            name: item.marca?.name,
           },
-        })),
-      }));
+          categories: {
+            idCategorie: Number(item.categories?.idCategorie),
+            name: item.categories?.name,
+          },
+          nameCategoria: item.categories?.name,
+          nameMarca: item.marca?.name,
+          reviews: item.reviews?.map((r: any) => ({
+            ...r,
+            idReview: Number(r.idReview), // convertir BigInt
+            idProduct: Number(r.idProduct),
+            rating: r.rating, // si es BigInt
+            date: r.date || null,
+          })),
+          isFavorite,
+          product_stock: item.product_stock.map((productStock: any) => ({
+            ...productStock,
+            idProductStock: Number(productStock.idProductStock),
+            branchId: Number(productStock?.branchId),
+            productId: Number(productStock?.productId),
+            stock: Number(productStock?.stock),
+            branches: {
+              ...productStock.branches,
+              city: productStock?.branches?.city,
+              idBranche: Number(productStock?.branches?.idBranche),
+              name: productStock?.branches?.name,
+              providerId: Number(productStock?.branches?.providerId),
+            },
+          })),
+        };
+      });
 
     let products: any[] = [];
 
@@ -862,6 +885,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       const product = await prismaPrincipal.products.findFirst({
         where: { idProduct: parsedIdProduct, active: 1 },
         include: {
+          favorites: true,
           product_stock: {
             include: {
               branches: true,
@@ -883,6 +907,7 @@ export const getProductByCategoryIdAndIdProduct = async (
           reviews: true,
           marca: true,
           categories: true,
+          favorites: true,
           product_stock: {
             include: {
               branches: true,
@@ -895,6 +920,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       const product = await prismaPrincipal.products.findFirst({
         where: { name: { contains: parsedName }, active: 1 },
         include: {
+          favorites: true,
           product_stock: {
             include: {
               branches: true,
@@ -914,6 +940,7 @@ export const getProductByCategoryIdAndIdProduct = async (
         include: {
           reviews: true,
           marca: true,
+          favorites: true,
           categories: true,
           product_stock: {
             include: {
@@ -929,6 +956,7 @@ export const getProductByCategoryIdAndIdProduct = async (
         include: {
           reviews: true,
           marca: true,
+          favorites: true,
           categories: true,
           product_stock: {
             include: {
