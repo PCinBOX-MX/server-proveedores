@@ -800,10 +800,21 @@ export const getProductByCategoryIdAndIdProduct = async (
 ) => {
   const { idProduct, categoryId, name } = req.body;
   const authHeader = req.headers.authorization;
-  const token = authHeader!.split(" ")[1];
 
-  const secret = process.env.KEY_JWT || "";
-  const decoded: any = jwt.verify(token!, secret);
+  let decoded: any = null;
+
+  if (authHeader && authHeader.startsWith("Bearer ")) {
+    try {
+      const token = authHeader.split(" ")[1];
+
+      if (token) {
+        decoded = jwt.verify(token, process.env.KEY_JWT || "");
+      }
+    } catch (error) {
+      // Ignorar errores del JWT
+      decoded = null;
+    }
+  }
 
   try {
     // Convertimos "null" strings a null reales
