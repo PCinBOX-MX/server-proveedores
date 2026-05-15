@@ -14,6 +14,7 @@ const categori_route_1 = __importDefault(require("./routes/categori.route"));
 const marca_route_1 = __importDefault(require("./routes/marca.route"));
 const proveedores_route_1 = __importDefault(require("./routes/proveedores.route"));
 const sales_route_1 = __importDefault(require("./routes/sales.route"));
+const users_route_1 = __importDefault(require("./routes/users.route"));
 // import routesTechSmart from "./routes/techsmart/product.route";
 // import { asyncProducts } from "./controllers/products.controller";
 const socket_handler_1 = require("./socket/socket.handler");
@@ -57,6 +58,7 @@ app.use("/api/v1", [
     marca_route_1.default,
     proveedores_route_1.default,
     sales_route_1.default,
+    users_route_1.default,
     // routesTechSmart,
 ]);
 server.listen(process.env.PORT, () => {
