@@ -10,6 +10,7 @@ import routesMarca from "./routes/marca.route";
 import routesProveedores from "./routes/proveedores.route";
 import routesSales from "./routes/sales.route";
 import routesUsers from "./routes/users.route";
+import routesBanners from "./routes/banners.route";
 // import routesTechSmart from "./routes/techsmart/product.route";
 // import { asyncProducts } from "./controllers/products.controller";
 import { setupSocket } from "./socket/socket.handler";
@@ -63,6 +64,7 @@ app.use("/api/v1", [
   routesProveedores,
   routesSales,
   routesUsers,
+  routesBanners,
   // routesTechSmart,
 ]);
 
