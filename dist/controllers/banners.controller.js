@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateBanners = void 0;
+exports.updateCategoryBanner = exports.updateBanners = void 0;
 const dotenv_1 = __importDefault(require("dotenv"));
 const webhook_1 = require("./../services/webhook");
 const imagekit_service_1 = __importDefault(require("../services/imagekit.service"));
@@ -65,4 +65,62 @@ const updateBanners = async (req, res) => {
     }
 };
 exports.updateBanners = updateBanners;
+const updateCategoryBanner = async (req, res) => {
+    try {
+        const file = req.file;
+        const { categoryId } = req.body;
+        if (!file) {
+            return res.status(400).json({
+                ok: false,
+                message: "No se recibio la imagen",
+            });
+        }
+        if (!categoryId) {
+            return res.status(400).json({
+                ok: false,
+                message: "No se recibiio la categoria",
+            });
+        }
+        const safeCategoryId = categoryId.trim().replace(/\s+/g, "_");
+        const folder = `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/banners_x_categoria/${safeCategoryId}`; // 1. UNA sola consulta
+        const existingFiles = await imagekit_service_1.default.listFiles({
+            searchQuery: `path="${folder}/"`,
+        });
+        const existingFile = existingFiles[0];
+        if (!existingFile) {
+            return res.status(400).json({
+                ok: false,
+                message: `Ruta no existe de la categoria ${categoryId}`,
+            });
+        }
+        const nameBanner = existingFile.name;
+        await imagekit_service_1.default.deleteFile(existingFile.fileId);
+        const uploadBanner = await imagekit_service_1.default.upload({
+            file: file.buffer,
+            fileName: nameBanner,
+            folder,
+            useUniqueFileName: false,
+        });
+        (0, webhook_1.processFrontEndData)({
+            categoryId,
+            url: `${uploadBanner.url}?v=${uploadBanner.fileId}`,
+        }, "updateCategoryBanner");
+        return res.status(200).json({
+            ok: true,
+            message: "OK!",
+            data: {
+                categoryId,
+                url: `${uploadBanner.url}?v=${uploadBanner.fileId}`,
+            },
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+            error: error.message,
+        });
+    }
+};
+exports.updateCategoryBanner = updateCategoryBanner;
 //# sourceMappingURL=banners.controller.js.map
