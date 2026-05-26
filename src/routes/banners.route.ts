@@ -1,6 +1,9 @@
 import multer from "multer";
 import { Router } from "express";
-import { updateBanners } from "../controllers/banners.controller";
+import {
+  updateBanners,
+  updateCategoryBanner,
+} from "../controllers/banners.controller";
 import { MiddleAuthRoute } from "../middleware/index.middleware";
 
 const router = Router();
@@ -12,6 +15,13 @@ router.post(
   MiddleAuthRoute,
   upload.array("files", 5),
   updateBanners,
+);
+
+router.post(
+  "/updateCategoryBanner",
+  MiddleAuthRoute,
+  upload.single("file"),
+  updateCategoryBanner,
 );
 
 export default router;
