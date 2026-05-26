@@ -75,3 +75,75 @@ export const updateBanners = async (req: Request, res: Response) => {
     });
   }
 };
+
+export const updateCategoryBanner = async (req: Request, res: Response) => {
+  try {
+    const file = req.file as Express.Multer.File;
+    const { categoryId } = req.body;
+
+    if (!file) {
+      return res.status(400).json({
+        ok: false,
+        message: "No se recibio la imagen",
+      });
+    }
+
+    if (!categoryId) {
+      return res.status(400).json({
+        ok: false,
+        message: "No se recibiio la categoria",
+      });
+    }
+
+    const safeCategoryId = categoryId.trim().replace(/\s+/g, "_");
+
+    const folder = `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/banners_x_categoria/${safeCategoryId}`; // 1. UNA sola consulta
+
+    const existingFiles = await imageKit.listFiles({
+      searchQuery: `path="${folder}/"`,
+    });
+
+    const existingFile = existingFiles[0];
+
+    if (!existingFile) {
+      return res.status(400).json({
+        ok: false,
+        message: `Ruta no existe de la categoria ${categoryId}`,
+      });
+    }
+
+    const nameBanner = existingFile.name;
+
+    await imageKit.deleteFile((existingFile as any).fileId);
+
+    const uploadBanner = await imageKit.upload({
+      file: file.buffer,
+      fileName: nameBanner,
+      folder,
+      useUniqueFileName: false,
+    });
+
+    processFrontEndData(
+      {
+        categoryId,
+        url: `${uploadBanner.url}?v=${uploadBanner.fileId}`,
+      },
+      "updateCategoryBanner",
+    );
+
+    return res.status(200).json({
+      ok: true,
+      message: "OK!",
+      data: {
+        categoryId,
+        url: `${uploadBanner.url}?v=${uploadBanner.fileId}`,
+      },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
