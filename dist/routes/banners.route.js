@@ -11,5 +11,6 @@ const router = (0, express_1.Router)();
 const storage = multer_1.default.memoryStorage();
 const upload = (0, multer_1.default)({ storage });
 router.post("/updateBanners", index_middleware_1.MiddleAuthRoute, upload.array("files", 5), banners_controller_1.updateBanners);
+router.post("/updateCategoryBanner", index_middleware_1.MiddleAuthRoute, upload.single("file"), banners_controller_1.updateCategoryBanner);
 exports.default = router;
 //# sourceMappingURL=banners.route.js.map
