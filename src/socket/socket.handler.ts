@@ -14,6 +14,11 @@ export const setupSocket = (
     //   processFrontEndData(data);
     // });
 
+    socket.on("updateReservationStatus", (data) => {
+      console.log("Retransmitiendo actualizacion de reserva:", data);
+      socket.broadcast.emit("reservationStatusUpdated", data);
+    });
+
     socket.on("disconnect", () => {
       console.log("cliente desconectado");
     });
