@@ -45,7 +45,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
       data: bigIntToNumber(
         products.map(
           (item) =>
-            ({
+            addReviewMetrics({
               ...item,
               // marcaId: Number(item.marcaId),
 
@@ -72,8 +72,8 @@ export const getAllProduct = async (req: Request, res: Response) => {
                 item.providers.products_providers &&
                   item?.providers?.products_providers?.length > 0
                   ? (item?.providers?.products_providers?.find(
-                      (pp) => pp.idProductExt?.trim() === item?.idProductExt,
-                    )?.profitMargin ?? 0)
+                    (pp) => pp.idProductExt?.trim() === item?.idProductExt,
+                  )?.profitMargin ?? 0)
                   : 0,
               ),
 
@@ -580,42 +580,42 @@ export const getProduct = async (req: Request, res: Response) => {
       message: "Data de producto",
       data: {
         data: findProduct
-          ? bigIntToNumber({
-              ...findProduct,
-              createdAt: findProduct?.createdAt,
-              idProduct: Number(findProduct?.idProduct),
-              description: findProduct?.description,
-              name: findProduct?.name,
-              rating: findProduct?.rating,
-              product_stock: findProduct.product_stock.map((productStock) => ({
-                ...productStock,
-                idProductStock: Number(productStock.idProductStock),
-                branchId: Number(productStock?.branchId),
-                productId: Number(productStock?.productId),
-                stock: Number(productStock?.stock),
-                branches: {
-                  ...productStock.branches,
-                  city: productStock?.branches?.city,
-                  idBranche: Number(productStock?.branches?.idBranche),
-                  name: productStock?.branches?.name,
-                  providerId: Number(productStock?.branches?.providerId),
-                },
-              })),
-              reviews: findProduct?.reviews.map((review) => ({
-                idReview: Number(review.idReview),
-                productId: Number(review.productId),
-                rating: review.rating ?? null,
-                title: review.title ?? null,
-                description: review.description ?? null,
-                date: review.date ? review?.date?.toISOString() : null,
-                reviewerName: review.reviewerName ?? null,
-                userId: review.userId ? Number(review.userId) : null,
-              })),
-              imageUrl: findProduct?.image_url,
-              price: findProduct?.price,
-              stock: findProduct?.stock,
-              caracteristicas: findProduct?.caracteristicas,
-            })
+          ? bigIntToNumber(addReviewMetrics({
+            ...findProduct,
+            createdAt: findProduct?.createdAt,
+            idProduct: Number(findProduct?.idProduct),
+            description: findProduct?.description,
+            name: findProduct?.name,
+            rating: findProduct?.rating,
+            product_stock: findProduct.product_stock.map((productStock) => ({
+              ...productStock,
+              idProductStock: Number(productStock.idProductStock),
+              branchId: Number(productStock?.branchId),
+              productId: Number(productStock?.productId),
+              stock: Number(productStock?.stock),
+              branches: {
+                ...productStock.branches,
+                city: productStock?.branches?.city,
+                idBranche: Number(productStock?.branches?.idBranche),
+                name: productStock?.branches?.name,
+                providerId: Number(productStock?.branches?.providerId),
+              },
+            })),
+            reviews: findProduct?.reviews.map((review) => ({
+              idReview: Number(review.idReview),
+              productId: Number(review.productId),
+              rating: review.rating ?? null,
+              title: review.title ?? null,
+              description: review.description ?? null,
+              date: review.date ? review?.date?.toISOString() : null,
+              reviewerName: review.reviewerName ?? null,
+              userId: review.userId ? Number(review.userId) : null,
+            })),
+            imageUrl: findProduct?.image_url,
+            price: findProduct?.price,
+            stock: findProduct?.stock,
+            caracteristicas: findProduct?.caracteristicas,
+          }))
           : null,
       },
     });
@@ -848,7 +848,7 @@ export const getProductByCategoryIdAndIdProduct = async (
             );
         }
 
-        return {
+        return addReviewMetrics({
           ...item,
           idProduct: Number(item.idProduct),
           categoryId: Number(item.categoryId),
@@ -886,7 +886,7 @@ export const getProductByCategoryIdAndIdProduct = async (
               providerId: Number(productStock?.branches?.providerId),
             },
           })),
-        };
+        });
       });
 
     let products: any[] = [];
@@ -927,27 +927,17 @@ export const getProductByCategoryIdAndIdProduct = async (
         },
       });
     } else if (parsedName) {
-      // Buscar por nombre (contiene)
-      const product = await prismaPrincipal.products.findFirst({
-        where: { name: { contains: parsedName }, active: 1 },
-        include: {
-          favorites: true,
-          product_stock: {
-            include: {
-              branches: true,
-            },
-          },
-        },
-      });
-
-      if (!product) {
-        return res
-          .status(200)
-          .json({ ok: true, message: "OK!", data: { data: [] } });
-      }
-
+      // Buscar por coincidencia global en nombre, descripción, sku o upc
       products = await prismaPrincipal.products.findMany({
-        where: { categoryId: product.categoryId, active: 1 },
+        where: {
+          active: 1,
+          OR: [
+            { name: { contains: parsedName } },
+            { sku: { contains: parsedName } },
+            { upc: { contains: parsedName } },
+            { description: { contains: parsedName } },
+          ],
+        },
         include: {
           reviews: true,
           marca: true,
@@ -1325,6 +1315,30 @@ const findMarcaSimilar = async (
 
   return null;
 };
+
+function addReviewMetrics(product: any): any {
+  if (!product) return null;
+  const reviews = product.reviews || [];
+  const reviewsCount = reviews.length;
+  const totalRating = reviews.reduce((sum: number, r: any) => sum + (Number(r.rating) || 0), 0);
+  const averageRating = reviewsCount > 0 ? Math.round((totalRating / reviewsCount) * 100) / 100 : 0;
+
+  const starCounts: Record<string, number> = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+  const starPercentages = [5, 4, 3, 2, 1].map((star) => {
+    const count = reviews.filter((r: any) => Number(r.rating) === star).length;
+    const percentage = reviewsCount > 0 ? Math.round((count / reviewsCount) * 100) : 0;
+    starCounts[String(star)] = count;
+    return { id: star, rating: star, count, percentage };
+  });
+
+  return {
+    ...product,
+    reviewsCount,
+    averageRating,
+    starCounts,
+    starPercentages,
+  };
+}
 
 // Convierte recursivamente BigInt a Number
 function bigIntToNumber(obj: any): any {
