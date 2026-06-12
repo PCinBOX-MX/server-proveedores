@@ -548,6 +548,74 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
   }
 };
 
+export const getProductReviews = async (req: Request, res: Response) => {
+  try {
+    const { idProduct } = req.params;
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(20, Math.max(1, Number(req.query.limit) || 5));
+    const sort = String(req.query.sort || "1");
+
+    if (!idProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: "Parametro idProduct no encontrado",
+      });
+    }
+
+    let orderBy: { date?: "asc" | "desc"; rating?: "asc" | "desc" } = {
+      date: "desc",
+    };
+    if (sort === "2") orderBy = { date: "asc" };
+    else if (sort === "3") orderBy = { rating: "desc" };
+    else if (sort === "4") orderBy = { rating: "asc" };
+
+    const where = { productId: Number(idProduct) };
+
+    const [reviews, total] = await Promise.all([
+      prismaPrincipal.reviews.findMany({
+        where,
+        orderBy,
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      prismaPrincipal.reviews.count({ where }),
+    ]);
+
+    const mappedReviews = reviews.map((review) => ({
+      idReview: Number(review.idReview),
+      productId: Number(review.productId),
+      rating: review.rating,
+      title: review.title,
+      description: review.description,
+      date: review.date,
+      reviewerName: review.reviewerName,
+      userId: review.userId ? Number(review.userId) : null,
+    }));
+
+    const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
+
+    return res.status(200).json({
+      ok: true,
+      message: "Reseñas del producto",
+      data: {
+        reviews: bigIntToNumber(mappedReviews),
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages,
+        },
+      },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
 export const getProduct = async (req: Request, res: Response) => {
   try {
     const { idProduct } = req.params;

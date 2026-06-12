@@ -5,6 +5,7 @@ import {
   getAllProduct,
   getAllProductsForSitemap,
   getProduct,
+  getProductReviews,
   getProductByCategoryIdAndIdProduct,
   getProductGoogleSearchConsole,
   newProductPcinbox,
@@ -20,6 +21,7 @@ const upload = multer({ storage });
 
 const router = Router();
 router.get("/getProduct/:idProduct", getProduct);
+router.get("/getProductReviews/:idProduct", getProductReviews);
 router.get("/getAllProduct", getAllProduct);
 router.get("/searchProductInput", searchProductInput);
 router.get(
