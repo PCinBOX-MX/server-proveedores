@@ -146,8 +146,34 @@ export const getAllSales = async (req: Request, res: Response) => {
             idSale: true,
             quantity: true,
             status: true,
-            products: true,
+            products: {
+              select: {
+                idProduct: true,
+                name: true,
+                description: true,
+                upc: true,
+                sku: true,
+                providerId: true,
+              },
+            },
             shipmentId: true,
+          },
+        },
+
+        techsmart_orders: {
+          select: {
+            idTechsmartOrder: true,
+            idOrder: true,
+            folioPedido: true,
+            guiaPedido: true,
+            nombrePaqueteria: true,
+            folioFactura: true,
+            fechaFactura: true,
+            plazoFactura: true,
+            status: true,
+            wsError: true,
+            createdAt: true,
+            updatedAt: true,
           },
         },
 
@@ -209,6 +235,7 @@ export const getAllSales = async (req: Request, res: Response) => {
           quantity: s.quantity,
           upc: s.products.upc,
           sku: s.products.sku,
+          providerId: Number(s.products.providerId),
           statusShip: o.shipments[indexSale]?.status || null,
           idShipment: Number(o.shipments[indexSale]?.idShipment),
           address: o.shipments[indexSale]?.addresses
@@ -250,6 +277,25 @@ export const getAllSales = async (req: Request, res: Response) => {
         requiredFactura: o.requiredFactura,
         createdAt: o.createdAt,
         updatedAt: o.updatedAt,
+        techsmartOrder: o.techsmart_orders
+          ? {
+              idTechsmartOrder: Number(o.techsmart_orders.idTechsmartOrder),
+              idOrder: Number(o.techsmart_orders.idOrder),
+              folioPedido: o.techsmart_orders.folioPedido,
+              guiaPedido: o.techsmart_orders.guiaPedido,
+              nombrePaqueteria: o.techsmart_orders.nombrePaqueteria,
+              folioFactura: o.techsmart_orders.folioFactura,
+              fechaFactura: o.techsmart_orders.fechaFactura,
+              plazoFactura: o.techsmart_orders.plazoFactura,
+              status: o.techsmart_orders.status,
+              wsError: o.techsmart_orders.wsError,
+              createdAt: o.techsmart_orders.createdAt,
+              updatedAt: o.techsmart_orders.updatedAt,
+            }
+          : null,
+        hasTechsmartProducts: products.some(
+          (product) => Number(product.providerId) === 2,
+        ),
       };
     });
 

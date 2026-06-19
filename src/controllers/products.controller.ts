@@ -4,6 +4,13 @@ import { processFrontEndData } from "./../services/webhook";
 import * as stringSimilarity from "string-similarity";
 import imageKit from "../services/imagekit.service";
 import jwt from "jsonwebtoken";
+import { enrichProductWithTechSmartWs } from "../services/techsmart/techsmart.service";
+import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
+import { DICOTECH_PROVIDER_ID } from "../constants/branches.constants";
+import {
+  mapProductStockForResponse,
+  reconcileProductBranchStock,
+} from "../services/branch-stock.service";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
@@ -434,7 +441,6 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             parsedBranches =
               typeof branches === "string" ? JSON.parse(branches) : branches;
             for (const branche of JSON.parse(branches)) {
-              // 1️⃣ Buscar o crear sucursal
               let branch = await prismaPrincipal.branches.findFirst({
                 where: { name: branche.tienda, providerId: Number(providerId) },
               });
@@ -643,12 +649,9 @@ export const getProduct = async (req: Request, res: Response) => {
       },
     });
 
-    return res.status(200).json({
-      ok: true,
-      message: "Data de producto",
-      data: {
-        data: findProduct
-          ? bigIntToNumber(addReviewMetrics({
+    let productData = findProduct
+      ? bigIntToNumber(
+          addReviewMetrics({
             ...findProduct,
             createdAt: findProduct?.createdAt,
             idProduct: Number(findProduct?.idProduct),
@@ -683,8 +686,77 @@ export const getProduct = async (req: Request, res: Response) => {
             price: findProduct?.price,
             stock: findProduct?.stock,
             caracteristicas: findProduct?.caracteristicas,
-          }))
-          : null,
+          }),
+        )
+      : null;
+
+    if (
+      productData &&
+      Number(findProduct?.providerId) === TECHSMART_PROVIDER_ID
+    ) {
+      const techSmartWs = await enrichProductWithTechSmartWs({
+        idProductExt: findProduct?.idProductExt || null,
+        providerId: findProduct?.providerId || 0,
+      });
+
+      if (techSmartWs.price != null) {
+        productData.price = techSmartWs.price;
+      }
+      if (techSmartWs.stock != null) {
+        productData.stock = techSmartWs.stock;
+      }
+      if (techSmartWs.existencia) {
+        productData.techsmartExistencia = techSmartWs.existencia;
+      }
+      if (techSmartWs.error) {
+        productData.techsmartWsError = techSmartWs.error;
+      }
+    }
+
+    if (
+      productData &&
+      (Number(findProduct?.providerId) === TECHSMART_PROVIDER_ID ||
+        Number(findProduct?.providerId) === DICOTECH_PROVIDER_ID)
+    ) {
+      const branchStockHint =
+        Number(findProduct?.providerId) === TECHSMART_PROVIDER_ID &&
+        findProduct?.product_stock?.length
+          ? Object.fromEntries(
+              findProduct.product_stock
+                .filter((row) => row.branches?.name)
+                .map((row) => [
+                  String(row.branches?.name),
+                  Number(row.stock ?? 0),
+                ]),
+            )
+          : undefined;
+
+      const reconciledRows = await reconcileProductBranchStock(
+        Number(findProduct!.idProduct),
+        Number(findProduct!.providerId),
+        Number(productData.stock ?? 0),
+        branchStockHint,
+      );
+
+      productData.product_stock = mapProductStockForResponse(
+        reconciledRows,
+        Number(findProduct!.providerId),
+      );
+
+      const branchTotal = productData.product_stock.reduce(
+        (sum: number, row: { stock: number }) => sum + Number(row.stock ?? 0),
+        0,
+      );
+      if (branchTotal > 0) {
+        productData.stock = branchTotal;
+      }
+    }
+
+    return res.status(200).json({
+      ok: true,
+      message: "Data de producto",
+      data: {
+        data: productData,
       },
     });
   } catch (error: any) {

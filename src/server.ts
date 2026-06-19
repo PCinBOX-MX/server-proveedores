@@ -11,10 +11,14 @@ import routesProveedores from "./routes/proveedores.route";
 import routesSales from "./routes/sales.route";
 import routesUsers from "./routes/users.route";
 import routesBanners from "./routes/banners.route";
-// import routesTechSmart from "./routes/techsmart/product.route";
-// import { asyncProducts } from "./controllers/products.controller";
+import routesTechSmartProducts from "./routes/techsmart/products.route";
+import routesTechSmartOrders from "./routes/techsmart/orders.route";
+import routesBranches from "./routes/branches.route";
 import { setupSocket } from "./socket/socket.handler";
 
+const envFile =
+  process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
+dotenv.config({ path: envFile });
 dotenv.config({ path: ".env.prod" });
 
 const app = express();
@@ -66,7 +70,9 @@ app.use("/api/v1", [
   routesSales,
   routesUsers,
   routesBanners,
-  // routesTechSmart,
+  routesTechSmartProducts,
+  routesTechSmartOrders,
+  routesBranches,
 ]);
 
 server.listen(process.env.PORT, () => {

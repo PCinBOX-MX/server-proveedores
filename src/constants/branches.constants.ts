@@ -1,0 +1,47 @@
+import { TECHSMART_PROVIDER_ID } from "./techsmart.constants";
+
+export const DICOTECH_PROVIDER_ID = 3;
+
+/** Sucursales TechSmart (FTP / modal). */
+export const TECHSMART_BRANCH_NAMES = ["GDL", "CDMX"] as const;
+
+export const DICOTECH_BRANCH_NAMES_BY_ENV: Record<"local" | "prod", string[]> =
+  {
+    local: ["Arboledas", "dicoags2", "gdl"],
+    prod: ["santafe", "leon2"],
+  };
+
+export const DICOTECH_EXTERNAL_STORE_BY_NAME: Record<string, number> = {
+  Arboledas: 4,
+  dicotech: 1,
+  Zacatecas: 3,
+  gdl: 16,
+  dicoags2: 26,
+  leon: 7,
+  leon2: 30,
+  talentland: 22,
+  pn: 35,
+  santafe: 34,
+};
+
+export const DICOTECH_BRANCH_DISPLAY: Record<string, string> = {
+  santafe: "PCinBOX-SFD",
+  leon2: "PCinBOX-León",
+  dicoags2: "PCinBOX-AG2D",
+  Arboledas: "PCinBOX-AGD",
+  gdl: "PCinBOX-GDL",
+};
+
+export function getBranchEnvKey(): "local" | "prod" {
+  return process.env.NODE_ENV === "local" ? "local" : "prod";
+}
+
+export function getAllowedBranchNames(providerId: number): string[] {
+  if (providerId === DICOTECH_PROVIDER_ID) {
+    return DICOTECH_BRANCH_NAMES_BY_ENV[getBranchEnvKey()] ?? [];
+  }
+  if (providerId === TECHSMART_PROVIDER_ID) {
+    return [...TECHSMART_BRANCH_NAMES];
+  }
+  return [];
+}
