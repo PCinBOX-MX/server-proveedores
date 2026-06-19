@@ -53,8 +53,8 @@ export function buildPedidoTMMXml(pedido: TechSmartPedidoTMMInput): string {
       FechaPedido: fechaPedido,
       CveSucursal: pedido.CveSucursal,
       CveDireccionEnvio: pedido.CveDireccionEnvio ?? "0",
-      CveVendedor: pedido.CveVendedor || "010",
-      Moneda: pedido.Moneda || "1",
+      CveVendedor: pedido.CveVendedor || "014",
+      Moneda: pedido.Moneda || "0", // 0: MXN, 1: USD
       UsoCFDi: pedido.UsoCFDi || "G01 - Adquisición de mercancias",
       FormaDePago: pedido.FormaDePago || "LC - Línea de crédito autorizada",
       FormaDePagoSAT: pedido.FormaDePagoSAT || "99 - POR DEFINIR",
