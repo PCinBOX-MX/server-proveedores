@@ -1,6 +1,9 @@
 import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
-import { getExistenciaProducto, TechSmartWsError } from "../../providers/techsmart/techsmart.client";
+import {
+  isTechSmartBranchDisabled,
+} from "../../constants/branches.constants";
 import { prismaPrincipal } from "../../db/prismaPrincipal";
+import { consultarExistenciaProducto } from "./techsmart.service";
 import { TechSmartValidationError } from "./techsmart.service";
 
 export type TechSmartCheckoutItem = {
@@ -8,6 +11,7 @@ export type TechSmartCheckoutItem = {
   idProductExt?: string | null;
   quantity: number;
   providerId?: number | null;
+  storeId?: number | string | bigint | null;
 };
 
 export async function validateTechSmartStockForCheckoutItems(
@@ -21,51 +25,73 @@ export async function validateTechSmartStockForCheckoutItems(
     return;
   }
 
-  const errors: string[] = [];
+  const storeIds = [
+    ...new Set(
+      techSmartItems
+        .map((item) =>
+          item.storeId != null && item.storeId !== ""
+            ? Number(item.storeId)
+            : null,
+        )
+        .filter((id): id is number => id != null && Number.isFinite(id)),
+    ),
+  ];
 
-  for (const item of techSmartItems) {
-    let idProductExt = item.idProductExt ? String(item.idProductExt) : null;
+  if (storeIds.length > 0) {
+    const branches = await prismaPrincipal.branches.findMany({
+      where: { idBranche: { in: storeIds } },
+      select: { idBranche: true, name: true },
+    });
 
-    if (!idProductExt) {
-      const product = await prismaPrincipal.products.findFirst({
-        where: {
-          idProduct: Number(item.idProduct),
-          providerId: TECHSMART_PROVIDER_ID,
-          active: 1,
-        },
-        select: {
-          idProductExt: true,
-          name: true,
-        },
-      });
+    const branchNameById = new Map(
+      branches.map((branch) => [Number(branch.idBranche), branch.name]),
+    );
 
-      if (!product?.idProductExt) {
-        errors.push(`Producto ${item.idProduct} sin idProductExt configurado`);
+    for (const item of techSmartItems) {
+      if (item.storeId == null || item.storeId === "") {
         continue;
       }
 
-      idProductExt = String(product.idProductExt);
+      const branchName = branchNameById.get(Number(item.storeId));
+      if (isTechSmartBranchDisabled(branchName)) {
+        throw new TechSmartValidationError(
+          "La sucursal CDMX no está disponible para compras de productos TechSmart.",
+        );
+      }
     }
+  }
+
+  const errors: string[] = [];
+
+  for (const item of techSmartItems) {
+    const quantity = Number(item.quantity);
 
     try {
-      const existencia = await getExistenciaProducto(idProductExt);
-      const stock = Number(existencia.Existencia);
-      const quantity = Number(item.quantity);
+      const data = await consultarExistenciaProducto({
+        ...(item.idProductExt
+          ? { idProductExt: String(item.idProductExt) }
+          : { idProduct: Number(item.idProduct) }),
+        storeId: item.storeId ?? null,
+      });
+
+      const stock = Number(data.stock);
 
       if (!Number.isFinite(stock) || stock < quantity) {
         errors.push(
-          `${existencia.Descripcion || idProductExt}: existencia ${stock}, solicitado ${quantity}`,
+          `${data.name || data.idProductExt}: existencia ${stock}, solicitado ${quantity}`,
         );
       }
     } catch (error) {
       const message =
-        error instanceof TechSmartWsError
+        error instanceof TechSmartValidationError
           ? error.message
           : error instanceof Error
             ? error.message
             : "Error al consultar existencia";
 
-      errors.push(`${idProductExt}: ${message}`);
+      errors.push(
+        `${item.idProductExt || item.idProduct}: ${message}`,
+      );
     }
   }
 
@@ -79,6 +105,7 @@ export async function validateTechSmartStockForCheckoutItems(
 export async function validateTechSmartStockForOrderSales(
   sales: Array<{
     quantity: number | null;
+    shipments?: { storeId?: bigint | number | null } | null;
     products: {
       idProduct: bigint | number;
       idProductExt: string | null;
@@ -100,6 +127,7 @@ export async function validateTechSmartStockForOrderSales(
       idProductExt: sale.products.idProductExt,
       quantity: Number(sale.quantity || 1),
       providerId: TECHSMART_PROVIDER_ID,
+      storeId: sale.shipments?.storeId ?? null,
     })),
   );
 }

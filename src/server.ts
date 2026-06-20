@@ -19,7 +19,6 @@ import { setupSocket } from "./socket/socket.handler";
 const envFile =
   process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
 dotenv.config({ path: envFile });
-dotenv.config({ path: ".env.prod" });
 
 const app = express();
 const server = http.createServer(app);
@@ -38,6 +37,7 @@ const allowedOrigins = [
   "https://colt-fierce-eugena.ngrok-free.dev",
   "https://interpervasive-unbotanical-kinsley.ngrok-free.dev",
   "https://bd26-177-245-224-110.ngrok-free.app",
+  "https://certainly-slackness-treble.ngrok-free.dev",
 ];
 
 app.use(

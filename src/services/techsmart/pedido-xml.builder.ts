@@ -1,7 +1,8 @@
 import { TechSmartPedidoTMMInput } from "../../interfaces/providers/techsmart-pedido.interface";
-
-const PEDIDO_NS = "https://www.techsmart.com.mx/wsPedidos_TMM";
-const PEDIDO_XSD = "https://www.techsmart.com.mx/wsPedidos_TMM/PedidosTMM.xsd";
+import {
+  TECHSMART_PEDIDO_NS,
+  TECHSMART_PEDIDO_XSD_URL,
+} from "../../constants/techsmart.constants";
 
 function escapeXml(value: string): string {
   return value
@@ -47,7 +48,7 @@ export function buildPedidoTMMXml(pedido: TechSmartPedidoTMMInput): string {
   const envio = pedido.InformacionEnvio;
   const empaque = pedido.InformacionEmpaque || { TipoCinta: "Cinta TMM" };
 
-  return `<pedido:PedidoTMM xmlns:pedido="${PEDIDO_NS}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="${PEDIDO_NS} ${PEDIDO_XSD}"${attrs(
+  return `<pedido:PedidoTMM xmlns:pedido="${TECHSMART_PEDIDO_NS}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="${TECHSMART_PEDIDO_NS} ${TECHSMART_PEDIDO_XSD_URL}"${attrs(
     {
       Version: pedido.Version || "1.0",
       FechaPedido: fechaPedido,
@@ -92,7 +93,7 @@ ${productosXml}
   ComentariosAdicionales: envio.ComentariosAdicionales || "",
 })}/>
 <pedido:InformacionEmpaque${attrs({
-  TipoCinta: empaque.TipoCinta || "Cinta TMM",
+  TipoCinta: "Cinta TMM",
 })}/>
 </pedido:PedidoTMM>`;
 }

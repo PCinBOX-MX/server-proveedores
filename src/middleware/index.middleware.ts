@@ -4,8 +4,9 @@ import dotenv from "dotenv";
 import CustomRequestI from "./../interfaces/customrequest.interface";
 import { prismaPrincipal } from "./../db/prismaPrincipal";
 
-// const envFile = `.env.${process.env.NODE_ENV || "local"}`;
-dotenv.config({ path: ".env.prod" });
+const envFile =
+  process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
+dotenv.config({ path: envFile });
 
 export const MiddleAuthRoute = async (
   req: CustomRequestI,
