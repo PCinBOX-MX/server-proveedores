@@ -13,6 +13,9 @@ export function buildTechSmartSoapAction(method: string): string {
   return `${TECHSMART_SOAP_NAMESPACE}/${method}`;
 }
 
+export const TECHSMART_PEDIDO_NS =
+  "https://www.techsmart.com.mx/wsPedidos_TMM";
+
 export const TECHSMART_PEDIDO_XSD_URL =
   "https://www.techsmart.com.mx/wsPedidos_TMM/PedidosTMM.xsd";
 

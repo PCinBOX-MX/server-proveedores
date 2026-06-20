@@ -2,8 +2,23 @@ import { TECHSMART_PROVIDER_ID } from "./techsmart.constants";
 
 export const DICOTECH_PROVIDER_ID = 3;
 
-/** Sucursales TechSmart (FTP / modal). */
+/** Sucursales TechSmart visibles (incluye las no disponibles para compra). */
 export const TECHSMART_BRANCH_NAMES = ["GDL", "CDMX"] as const;
+
+/** Sucursales TechSmart no disponibles para compra. */
+export const TECHSMART_DISABLED_BRANCH_NAMES = ["CDMX"] as const;
+
+export function normalizeBranchName(name?: string | null): string {
+  return String(name || "").trim().toUpperCase();
+}
+
+export function isTechSmartBranchDisabled(
+  branchName?: string | null,
+): boolean {
+  return (TECHSMART_DISABLED_BRANCH_NAMES as readonly string[]).includes(
+    normalizeBranchName(branchName),
+  );
+}
 
 export const DICOTECH_BRANCH_NAMES_BY_ENV: Record<"local" | "prod", string[]> =
   {

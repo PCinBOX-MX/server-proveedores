@@ -10,6 +10,10 @@ import {
   loginTechSmart,
   TechSmartWsError,
 } from "../../providers/techsmart/techsmart.client";
+import {
+  resolveTechSmartDbStock,
+  shouldUseTechSmartDbStockFallback,
+} from "./techsmart-stock.util";
 import { buildPedidoTMMXml } from "./pedido-xml.builder";
 import axios from "axios";
 import { TechSmartExistenciaProducto } from "../../interfaces/providers/techsmart.interface";
@@ -252,22 +256,57 @@ export async function consultarExistenciaProducto(params: {
   idProduct?: number;
   idProductExt?: string;
   sessionId?: string;
+  storeId?: number | string | bigint | null;
 }) {
   const product = await resolveTechSmartProduct(params);
-  const existencia = await getExistenciaProducto(
-    String(product.idProductExt),
-    params.sessionId,
-  );
-  const usdToMxn = await getUsdToMxnRate();
+  const idProduct = Number(product.idProduct);
 
-  return {
-    idProduct: Number(product.idProduct),
-    idProductExt: String(product.idProductExt),
-    name: product.name,
-    existencia,
-    price: mapTechSmartPrice(existencia, usdToMxn),
-    stock: Number(existencia.Existencia),
-  };
+  try {
+    const existencia = await getExistenciaProducto(
+      String(product.idProductExt),
+      params.sessionId,
+    );
+    const usdToMxn = await getUsdToMxnRate();
+
+    return {
+      idProduct,
+      idProductExt: String(product.idProductExt),
+      name: product.name,
+      existencia,
+      price: mapTechSmartPrice(existencia, usdToMxn),
+      stock: Number(existencia.Existencia),
+      source: "techsmart_ws" as const,
+    };
+  } catch (error) {
+    if (!shouldUseTechSmartDbStockFallback(error)) {
+      throw error;
+    }
+
+    const dbStock = await resolveTechSmartDbStock(idProduct, params.storeId);
+
+    if (dbStock == null) {
+      throw error;
+    }
+
+    console.warn(
+      `[techsmart] WS falló para ${product.idProductExt}, usando stock BD (${dbStock}).`,
+      error instanceof Error ? error.message : error,
+    );
+
+    return {
+      idProduct,
+      idProductExt: String(product.idProductExt),
+      name: product.name,
+      existencia: null,
+      price: null,
+      stock: dbStock,
+      source: "db_fallback" as const,
+      wsError:
+        error instanceof TechSmartWsError
+          ? error.message
+          : "Error al consultar existencia TechSmart",
+    };
+  }
 }
 
 export async function consultarExistenciaMultiple(
