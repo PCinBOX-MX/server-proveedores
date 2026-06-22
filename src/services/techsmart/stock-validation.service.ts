@@ -5,6 +5,7 @@ import {
 import { prismaPrincipal } from "../../db/prismaPrincipal";
 import { consultarExistenciaProducto } from "./techsmart.service";
 import { TechSmartValidationError } from "./techsmart.service";
+import { logTechSmartService } from "../../utils/techsmart-logger.util";
 
 export type TechSmartCheckoutItem = {
   idProduct: number;
@@ -17,6 +18,11 @@ export type TechSmartCheckoutItem = {
 export async function validateTechSmartStockForCheckoutItems(
   items: TechSmartCheckoutItem[],
 ): Promise<void> {
+  logTechSmartService("validateTechSmartStockForCheckoutItems", "in", {
+    itemCount: items.length,
+    items,
+  });
+
   const techSmartItems = items.filter(
     (item) => Number(item.providerId) === TECHSMART_PROVIDER_ID,
   );
@@ -96,10 +102,18 @@ export async function validateTechSmartStockForCheckoutItems(
   }
 
   if (errors.length > 0) {
-    throw new TechSmartValidationError(
-      `Stock TechSmart insuficiente o no disponible: ${errors.join("; ")}`,
-    );
+    const message = `Stock TechSmart insuficiente o no disponible: ${errors.join("; ")}`;
+    logTechSmartService("validateTechSmartStockForCheckoutItems", "error", {
+      message,
+      errors,
+    });
+    throw new TechSmartValidationError(message);
   }
+
+  logTechSmartService("validateTechSmartStockForCheckoutItems", "out", {
+    ok: true,
+    validated: techSmartItems.length,
+  });
 }
 
 export async function validateTechSmartStockForOrderSales(
@@ -113,6 +127,10 @@ export async function validateTechSmartStockForOrderSales(
     };
   }>,
 ): Promise<void> {
+  logTechSmartService("validateTechSmartStockForOrderSales", "in", {
+    salesCount: sales.length,
+  });
+
   const techSmartSales = sales.filter(
     (sale) => Number(sale.products.providerId) === TECHSMART_PROVIDER_ID,
   );
@@ -130,4 +148,6 @@ export async function validateTechSmartStockForOrderSales(
       storeId: sale.shipments?.storeId ?? null,
     })),
   );
+
+  logTechSmartService("validateTechSmartStockForOrderSales", "out", { ok: true });
 }

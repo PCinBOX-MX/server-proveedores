@@ -12,6 +12,10 @@ import {
   TechSmartFacturaPedido,
   TechSmartWsResponse,
 } from "../../interfaces/providers/techsmart.interface";
+import {
+  logTechSmartWs,
+  sanitizeTechSmartLogParams,
+} from "../../utils/techsmart-logger.util";
 
 export class TechSmartWsError extends Error {
   readonly code: string;
@@ -23,6 +27,16 @@ export class TechSmartWsError extends Error {
   }
 }
 
+export function isTechSmartWsConfigured(): boolean {
+  const usuario = process.env.CLIENT_WS_TECHSMART || "";
+  const password =
+    process.env.PASSWORD_WSTECHSMART ||
+    process.env.PASSWORD_WS_TECHSMART ||
+    "";
+
+  return Boolean(usuario && password);
+}
+
 function getCredentials() {
   const usuario = process.env.CLIENT_WS_TECHSMART || "";
   const password =
@@ -32,7 +46,7 @@ function getCredentials() {
 
   if (!usuario || !password) {
     throw new TechSmartWsError(
-      "Faltan las variables CLIENT_WS_TECHSMART y PASSWORD_WSTECHSMART en el entorno (.env.local)",
+      "[techsmart] Faltan CLIENT_WS_TECHSMART y PASSWORD_WSTECHSMART en .env.local de server-proveedores",
       "CONFIG_ERROR",
     );
   }
@@ -218,9 +232,13 @@ function formatTechSmartWsMessage(msg: unknown): string {
   return String(msg);
 }
 
-function parseWsJson<T>(rawReturn: string): T {
+function parseWsJson<T>(rawReturn: string, method = "unknown"): T {
+  logTechSmartWs("parsed", method, { rawReturn });
+
   try {
     const parsed = JSON.parse(rawReturn) as TechSmartWsResponse<T>;
+
+    logTechSmartWs("parsed", method, { error: parsed.error, msg: parsed.msg });
 
     if (parsed.error !== "no") {
       throw new TechSmartWsError(
@@ -235,6 +253,12 @@ function parseWsJson<T>(rawReturn: string): T {
       throw error;
     }
 
+    logTechSmartWs("error", method, {
+      message: "No se pudo parsear JSON del WS",
+      rawReturn,
+      error,
+    });
+
     throw new TechSmartWsError(
       "No se pudo parsear la respuesta JSON del webservice TechSmart",
       "INVALID_RESPONSE",
@@ -247,6 +271,11 @@ async function callSoapMethod(
   params: Record<string, string>,
 ): Promise<string> {
   const envelope = buildSoapEnvelope(method, params);
+
+  logTechSmartWs("request", method, {
+    url: getWsUrl(),
+    params: sanitizeTechSmartLogParams(method, params),
+  });
 
   try {
     const response = await axios.post(getWsUrl(), envelope, {
@@ -261,6 +290,11 @@ async function callSoapMethod(
       httpsAgent: getHttpsAgent(),
     });
 
+    logTechSmartWs("response", method, {
+      httpStatus: response.status,
+      soapPreview: String(response.data ?? "").slice(0, 500),
+    });
+
     if (response.status >= 400) {
       throw new TechSmartWsError(
         `El webservice TechSmart respondió HTTP ${response.status}`,
@@ -268,11 +302,18 @@ async function callSoapMethod(
       );
     }
 
-    return extractReturnValue(String(response.data ?? ""));
+    const rawReturn = extractReturnValue(String(response.data ?? ""));
+    logTechSmartWs("response", method, { rawReturn });
+    return rawReturn;
   } catch (error) {
     if (error instanceof TechSmartWsError) {
+      logTechSmartWs("error", method, {
+        code: error.code,
+        message: error.message,
+      });
       throw error;
     }
+    logTechSmartWs("error", method, error);
     mapAxiosError(error);
   }
 }
@@ -283,26 +324,133 @@ async function createSession(): Promise<{ usuario: string; sessionId: string }> 
     vchUsuario: usuario,
     vchPassword: password,
   });
-  const sessionId = parseWsJson<string>(rawReturn);
+  const sessionId = parseWsJson<string>(rawReturn, "fnLogin");
+
+  logTechSmartWs("parsed", "fnLogin", { sessionId: `${String(sessionId).slice(0, 8)}...` });
 
   return { usuario, sessionId: String(sessionId) };
+}
+
+type CachedTechSmartSession = {
+  usuario: string;
+  sessionId: string;
+  expiresAt: number;
+};
+
+let cachedSession: CachedTechSmartSession | null = null;
+let sessionRefreshPromise: Promise<CachedTechSmartSession> | null = null;
+
+function getSessionTtlMs(): number {
+  const configured = Number(process.env.TECHSMART_SESSION_TTL_MS);
+  if (Number.isFinite(configured) && configured > 0) {
+    return configured;
+  }
+  return 25 * 60 * 1000;
+}
+
+function invalidateCachedSession(): void {
+  cachedSession = null;
+}
+
+function isSessionExpiredError(error: unknown): boolean {
+  if (!(error instanceof TechSmartWsError)) {
+    return false;
+  }
+
+  if (error.code !== "WS_BUSINESS_ERROR") {
+    return false;
+  }
+
+  const message = error.message.toLowerCase();
+  return (
+    message.includes("sesion") ||
+    message.includes("sesión") ||
+    message.includes("session") ||
+    message.includes("expir") ||
+    message.includes("venc") ||
+    message.includes("invalid") ||
+    message.includes("no autenticado") ||
+    message.includes("autentic") ||
+    message.includes("login")
+  );
+}
+
+async function acquireSession(forceRefresh = false): Promise<CachedTechSmartSession> {
+  const now = Date.now();
+  const refreshBufferMs = 30_000;
+
+  if (
+    !forceRefresh &&
+    cachedSession &&
+    cachedSession.expiresAt > now + refreshBufferMs
+  ) {
+    logTechSmartWs("parsed", "session-cache", {
+      action: "reuse",
+      sessionId: `${cachedSession.sessionId.slice(0, 8)}...`,
+      expiresInMs: cachedSession.expiresAt - now,
+    });
+    return cachedSession;
+  }
+
+  if (sessionRefreshPromise && !forceRefresh) {
+    return sessionRefreshPromise;
+  }
+
+  sessionRefreshPromise = (async () => {
+    try {
+      const session = await createSession();
+      cachedSession = {
+        ...session,
+        expiresAt: Date.now() + getSessionTtlMs(),
+      };
+
+      logTechSmartWs("parsed", "session-cache", {
+        action: forceRefresh ? "refreshed" : "created",
+        sessionId: `${cachedSession.sessionId.slice(0, 8)}...`,
+        ttlMs: getSessionTtlMs(),
+      });
+
+      return cachedSession;
+    } finally {
+      sessionRefreshPromise = null;
+    }
+  })();
+
+  return sessionRefreshPromise;
 }
 
 async function withSession<T>(
   callback: (usuario: string, sessionId: string) => Promise<T>,
   sessionId?: string,
 ): Promise<T> {
-  if (sessionId) {
-    const { usuario } = getCredentials();
-    return callback(usuario, sessionId);
-  }
+  const execute = async (forceRefresh: boolean) => {
+    if (sessionId) {
+      const { usuario } = getCredentials();
+      return callback(usuario, sessionId);
+    }
 
-  const session = await createSession();
-  return callback(session.usuario, session.sessionId);
+    const session = await acquireSession(forceRefresh);
+    return callback(session.usuario, session.sessionId);
+  };
+
+  try {
+    return await execute(false);
+  } catch (error) {
+    if (!sessionId && isSessionExpiredError(error)) {
+      invalidateCachedSession();
+      logTechSmartWs("error", "session-cache", {
+        action: "retry-after-expired",
+        message: error instanceof Error ? error.message : error,
+      });
+      return execute(true);
+    }
+
+    throw error;
+  }
 }
 
 export async function loginTechSmart(): Promise<string> {
-  const session = await createSession();
+  const session = await acquireSession(false);
   return session.sessionId;
 }
 
@@ -313,7 +461,7 @@ export async function getMisDomiciliosEntrega(sessionId?: string) {
       vchIdSesion: idSesion,
     });
 
-    return parseWsJson<TechSmartDomicilioEntrega[]>(rawReturn);
+    return parseWsJson<TechSmartDomicilioEntrega[]>(rawReturn, "fnMisDomiciliosEntrega");
   }, sessionId);
 }
 
@@ -328,7 +476,10 @@ export async function getExistenciaProducto(
       vchCveProdProv: cveProdProv,
     });
 
-    return parseWsJson<TechSmartExistenciaProducto>(rawReturn);
+    return parseWsJson<TechSmartExistenciaProducto>(
+      rawReturn,
+      "fnExistenciaProducto",
+    );
   }, sessionId);
 }
 
@@ -343,7 +494,7 @@ export async function generarPedidoTMM(
       vchXMLPedido: xmlPedido,
     });
 
-    return parseWsJson<string>(rawReturn);
+    return parseWsJson<string>(rawReturn, "fnGeneraPedidoTMM");
   }, sessionId);
 }
 
@@ -366,7 +517,7 @@ export async function relacionarPedidoGuia(
       nombrePaqueteria: params.nombrePaqueteria,
     });
 
-    return parseWsJson<string>(rawReturn);
+    return parseWsJson<string>(rawReturn, "fnRelacionaPedidoGuia");
   }, sessionId);
 }
 
@@ -381,6 +532,6 @@ export async function facturarPedido(
       vchFolioPedido: folioPedido,
     });
 
-    return parseWsJson<TechSmartFacturaPedido>(rawReturn);
+    return parseWsJson<TechSmartFacturaPedido>(rawReturn, "fnFacturaPedido");
   }, sessionId);
 }

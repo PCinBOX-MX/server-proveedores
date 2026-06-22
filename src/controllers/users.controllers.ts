@@ -1,35 +1,45 @@
 import { Request, Response } from "express";
 import { prismaPrincipal } from "../db/prismaPrincipal";
+import {
+  buildPaginationMeta,
+  parsePaginationQuery,
+} from "../utils/pagination.util";
 
 export const getListUsers = async (req: Request, res: Response) => {
   try {
-    const { page } = req.query;
+    const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
 
-    const pageInt = page ? parseInt(page!.toString()) : 1;
-    const LIMIT = 25;
+    const [totalRows, users] = await Promise.all([
+      prismaPrincipal.users.count(),
+      prismaPrincipal.users.findMany({
+        skip,
+        take,
+        orderBy: { idUser: "desc" },
+      }),
+    ]);
 
-    const users = await prismaPrincipal.users.findMany({
-      skip: (pageInt - 1) * LIMIT,
-      orderBy: {
-        idUser: "desc",
-      },
-      take: LIMIT,
-    });
+    const pagination = buildPaginationMeta(page, pageSize, totalRows);
+    const formattedUsers = bigIntToNumber(
+      users.map((u) => ({
+        ...u,
+        createdAT: u.createdAT?.toISOString(),
+      })),
+    );
 
-    const total = await prismaPrincipal?.users.count();
-
-    res.status(200).json({
+    return res.status(200).json({
+      ok: true,
+      message: "OK!",
       page,
-      totalPages: Math.ceil(total / LIMIT),
-      totalUsers: total,
-      users: bigIntToNumber(
-        users.map((u) => {
-          return {
-            ...u,
-            createdAT: u!.createdAT?.toISOString(),
-          };
-        }),
-      ),
+      totalPages: pagination.totalPages,
+      totalUsers: totalRows,
+      users: formattedUsers,
+      data: {
+        data: formattedUsers,
+        users: formattedUsers,
+        totalUsers: totalRows,
+        totalRows,
+        pagination,
+      },
     });
   } catch (error: any) {
     return res.status(500).json({

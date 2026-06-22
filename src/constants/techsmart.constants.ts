@@ -14,10 +14,10 @@ export function buildTechSmartSoapAction(method: string): string {
 }
 
 export const TECHSMART_PEDIDO_NS =
-  "https://www.techsmart.com.mx/wsPedidos_TMM";
+  "http://www.techsmart.com.mx/wsPedidos_TMM";
 
 export const TECHSMART_PEDIDO_XSD_URL =
-  "https://www.techsmart.com.mx/wsPedidos_TMM/PedidosTMM.xsd";
+  "http://www.techsmart.com.mx/wsPedidos_TMM/PedidosTMM.xsd";
 
 export const TECHSMART_WS_TIMEOUT_MS = 30000;
 

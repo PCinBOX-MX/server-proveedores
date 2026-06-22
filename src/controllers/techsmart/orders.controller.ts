@@ -14,6 +14,7 @@ import {
   relacionarGuiaFromOrder,
 } from "../../services/techsmart/techsmart-order.service";
 import { handleTechSmartError } from "../../utils/techsmart.response";
+import { logTechSmartService } from "../../utils/techsmart-logger.util";
 
 export const getDomiciliosEntregaTechSmart = async (
   req: Request,
@@ -21,9 +22,13 @@ export const getDomiciliosEntregaTechSmart = async (
 ) => {
   try {
     const { sessionId } = req.body;
+    logTechSmartService("controller.getDomiciliosEntregaTechSmart", "in", {
+      sessionId,
+    });
     const data = await obtenerDomiciliosEntrega(
       sessionId ? String(sessionId) : undefined,
     );
+    logTechSmartService("controller.getDomiciliosEntregaTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -33,6 +38,10 @@ export const getDomiciliosEntregaTechSmart = async (
 export const generarPedidoTechSmart = async (req: Request, res: Response) => {
   try {
     const { xmlPedido, pedido, idProducts, sessionId } = req.body;
+    logTechSmartService("controller.generarPedidoTechSmart", "in", {
+      idProducts,
+      hasXml: Boolean(xmlPedido),
+    });
     const data = await crearPedido({
       ...(xmlPedido ? { xmlPedido: String(xmlPedido) } : {}),
       ...(pedido ? { pedido } : {}),
@@ -41,6 +50,7 @@ export const generarPedidoTechSmart = async (req: Request, res: Response) => {
         : {}),
       ...(sessionId ? { sessionId: String(sessionId) } : {}),
     });
+    logTechSmartService("controller.generarPedidoTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -60,6 +70,12 @@ export const relacionarGuiaPedidoTechSmart = async (
       sessionId,
     } = req.body;
 
+    logTechSmartService("controller.relacionarGuiaPedidoTechSmart", "in", {
+      folioPedido,
+      guiaPedido,
+      nombrePaqueteria,
+    });
+
     const data = await vincularGuiaPedido({
       folioPedido: String(folioPedido),
       guiaPedido: String(guiaPedido),
@@ -68,6 +84,7 @@ export const relacionarGuiaPedidoTechSmart = async (
       ...(sessionId ? { sessionId: String(sessionId) } : {}),
     });
 
+    logTechSmartService("controller.relacionarGuiaPedidoTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -77,10 +94,14 @@ export const relacionarGuiaPedidoTechSmart = async (
 export const facturarPedidoTechSmart = async (req: Request, res: Response) => {
   try {
     const { folioPedido, sessionId } = req.body;
+    logTechSmartService("controller.facturarPedidoTechSmart", "in", {
+      folioPedido,
+    });
     const data = await consultarFacturaPedido(
       String(folioPedido),
       sessionId ? String(sessionId) : undefined,
     );
+    logTechSmartService("controller.facturarPedidoTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -93,7 +114,15 @@ export const previewPedidoOrdenTechSmart = async (
 ) => {
   try {
     const { idOrder } = req.params;
+    logTechSmartService("controller.previewPedidoOrdenTechSmart", "in", {
+      idOrder,
+      body: req.body,
+    });
     const data = await previewPedidoFromOrder(Number(idOrder), req.body || {});
+    logTechSmartService("controller.previewPedidoOrdenTechSmart", "out", {
+      idOrder: data.idOrder,
+      idProducts: data.idProducts,
+    });
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -106,7 +135,12 @@ export const generarPedidoOrdenTechSmart = async (
 ) => {
   try {
     const { idOrder } = req.body;
+    logTechSmartService("controller.generarPedidoOrdenTechSmart", "in", {
+      idOrder,
+      body: req.body,
+    });
     const data = await generarPedidoFromOrder(Number(idOrder), req.body || {});
+    logTechSmartService("controller.generarPedidoOrdenTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -123,6 +157,12 @@ export const relacionarGuiaOrdenTechSmart = async (
       ?.buffer?.toString("base64");
     const pdfFromBody = req.body.archivoPdfGuiaBase64;
 
+    logTechSmartService("controller.relacionarGuiaOrdenTechSmart", "in", {
+      idOrder,
+      guiaPedido,
+      nombrePaqueteria,
+    });
+
     const data = await relacionarGuiaFromOrder({
       idOrder: Number(idOrder),
       archivoPdfGuiaBase64: String(pdfFromFile || pdfFromBody || ""),
@@ -133,6 +173,7 @@ export const relacionarGuiaOrdenTechSmart = async (
       ...(sessionId ? { sessionId: String(sessionId) } : {}),
     });
 
+    logTechSmartService("controller.relacionarGuiaOrdenTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -145,10 +186,14 @@ export const facturarPedidoOrdenTechSmart = async (
 ) => {
   try {
     const { idOrder, sessionId } = req.body;
+    logTechSmartService("controller.facturarPedidoOrdenTechSmart", "in", {
+      idOrder,
+    });
     const data = await facturarPedidoFromOrder(
       Number(idOrder),
       sessionId ? String(sessionId) : undefined,
     );
+    logTechSmartService("controller.facturarPedidoOrdenTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
@@ -158,7 +203,9 @@ export const facturarPedidoOrdenTechSmart = async (
 export const getEstadoOrdenTechSmart = async (req: Request, res: Response) => {
   try {
     const { idOrder } = req.params;
+    logTechSmartService("controller.getEstadoOrdenTechSmart", "in", { idOrder });
     const data = await getTechsmartOrderStatus(Number(idOrder));
+    logTechSmartService("controller.getEstadoOrdenTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);

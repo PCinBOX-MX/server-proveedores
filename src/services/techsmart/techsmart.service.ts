@@ -7,6 +7,7 @@ import {
   relacionarPedidoGuia,
   getExistenciaProducto,
   getMisDomiciliosEntrega,
+  isTechSmartWsConfigured,
   loginTechSmart,
   TechSmartWsError,
 } from "../../providers/techsmart/techsmart.client";
@@ -17,6 +18,7 @@ import {
 import { buildPedidoTMMXml } from "./pedido-xml.builder";
 import axios from "axios";
 import { TechSmartExistenciaProducto } from "../../interfaces/providers/techsmart.interface";
+import { logTechSmartService } from "../../utils/techsmart-logger.util";
 export { TechSmartWsError };
 
 export class TechSmartValidationError extends Error {
@@ -103,7 +105,12 @@ export async function crearPedido(params: {
   }
 
   const xmlPedido = params.xmlPedido || buildPedidoFromInput(params.pedido);
+  logTechSmartService("crearPedido", "in", {
+    idProducts: params.idProducts,
+    xmlLength: xmlPedido.length,
+  });
   const folioPedido = await generarPedidoTMM(xmlPedido, params.sessionId);
+  logTechSmartService("crearPedido", "out", { folioPedido });
 
   return { folioPedido, xmlPedido };
 }
@@ -145,6 +152,12 @@ export async function vincularGuiaPedido(params: {
   nombrePaqueteria: string;
   sessionId?: string;
 }) {
+  logTechSmartService("vincularGuiaPedido", "in", {
+    folioPedido: params.folioPedido,
+    guiaPedido: params.guiaPedido,
+    nombrePaqueteria: params.nombrePaqueteria,
+    pdfLength: params.archivoPdfGuiaBase64.length,
+  });
   const result = await relacionarPedidoGuia(
     {
       folioPedido: params.folioPedido,
@@ -154,6 +167,7 @@ export async function vincularGuiaPedido(params: {
     },
     params.sessionId,
   );
+  logTechSmartService("vincularGuiaPedido", "out", { result });
 
   return { result };
 }
@@ -162,17 +176,28 @@ export async function consultarFacturaPedido(
   folioPedido: string,
   sessionId?: string,
 ) {
+  logTechSmartService("consultarFacturaPedido", "in", { folioPedido });
   const factura = await facturarPedido(folioPedido, sessionId);
+  logTechSmartService("consultarFacturaPedido", "out", { factura });
   return { factura };
 }
 
 export async function testLogin() {
+  logTechSmartService("testLogin", "in", {});
   const sessionId = await loginTechSmart();
-  return { sessionId, wsUrl: process.env.WS_TECHSMART_URL };
+  const result = { sessionId, wsUrl: process.env.WS_TECHSMART_URL };
+  logTechSmartService("testLogin", "out", {
+    sessionId: `${String(sessionId).slice(0, 8)}...`,
+    wsUrl: result.wsUrl,
+  });
+  return result;
 }
 
 export async function obtenerDomiciliosEntrega(sessionId?: string) {
-  return getMisDomiciliosEntrega(sessionId);
+  logTechSmartService("obtenerDomiciliosEntrega", "in", { sessionId });
+  const domicilios = await getMisDomiciliosEntrega(sessionId);
+  logTechSmartService("obtenerDomiciliosEntrega", "out", domicilios);
+  return domicilios;
 }
 
 export async function getUsdToMxnRate(): Promise<number> {
@@ -258,8 +283,32 @@ export async function consultarExistenciaProducto(params: {
   sessionId?: string;
   storeId?: number | string | bigint | null;
 }) {
+  logTechSmartService("consultarExistenciaProducto", "in", params);
   const product = await resolveTechSmartProduct(params);
   const idProduct = Number(product.idProduct);
+
+  if (!isTechSmartWsConfigured()) {
+    const dbStock = await resolveTechSmartDbStock(idProduct, params.storeId);
+    if (dbStock != null) {
+      console.warn(
+        `[techsmart] WS no configurado; usando stock BD (${dbStock}) para ${product.idProductExt}.`,
+      );
+      return {
+        idProduct,
+        idProductExt: String(product.idProductExt),
+        name: product.name,
+        existencia: null,
+        price: null,
+        stock: dbStock,
+        source: "db_fallback" as const,
+      };
+    }
+
+    throw new TechSmartWsError(
+      "[techsmart] WS no configurado y sin stock en BD para este producto",
+      "CONFIG_ERROR",
+    );
+  }
 
   try {
     const existencia = await getExistenciaProducto(
@@ -268,7 +317,7 @@ export async function consultarExistenciaProducto(params: {
     );
     const usdToMxn = await getUsdToMxnRate();
 
-    return {
+    const result = {
       idProduct,
       idProductExt: String(product.idProductExt),
       name: product.name,
@@ -277,14 +326,18 @@ export async function consultarExistenciaProducto(params: {
       stock: Number(existencia.Existencia),
       source: "techsmart_ws" as const,
     };
+    logTechSmartService("consultarExistenciaProducto", "out", result);
+    return result;
   } catch (error) {
     if (!shouldUseTechSmartDbStockFallback(error)) {
+      logTechSmartService("consultarExistenciaProducto", "error", error);
       throw error;
     }
 
     const dbStock = await resolveTechSmartDbStock(idProduct, params.storeId);
 
     if (dbStock == null) {
+      logTechSmartService("consultarExistenciaProducto", "error", error);
       throw error;
     }
 
@@ -293,7 +346,7 @@ export async function consultarExistenciaProducto(params: {
       error instanceof Error ? error.message : error,
     );
 
-    return {
+    const fallback = {
       idProduct,
       idProductExt: String(product.idProductExt),
       name: product.name,
@@ -306,6 +359,8 @@ export async function consultarExistenciaProducto(params: {
           ? error.message
           : "Error al consultar existencia TechSmart",
     };
+    logTechSmartService("consultarExistenciaProducto", "out", fallback);
+    return fallback;
   }
 }
 
@@ -313,10 +368,11 @@ export async function consultarExistenciaMultiple(
   idProducts: number[],
   sessionId?: string,
 ) {
+  logTechSmartService("consultarExistenciaMultiple", "in", { idProducts });
   const products = await validateTechSmartProducts(idProducts);
   const usdToMxn = await getUsdToMxnRate();
 
-  return Promise.all(
+  const results = await Promise.all(
     products.map(async (product) => {
       try {
         const existencia = await getExistenciaProducto(
@@ -349,6 +405,8 @@ export async function consultarExistenciaMultiple(
       }
     }),
   );
+  logTechSmartService("consultarExistenciaMultiple", "out", results);
+  return results;
 }
 
 export async function enrichProductWithTechSmartWs(product: {
@@ -372,14 +430,16 @@ export async function enrichProductWithTechSmartWs(product: {
       idProductExt: String(product.idProductExt),
     });
 
-    return {
+    const result = {
       existencia: data.existencia,
       price: data.price,
       stock: data.stock,
       error: null,
     };
+    logTechSmartService("enrichProductWithTechSmartWs", "out", result);
+    return result;
   } catch (error) {
-    return {
+    const result = {
       existencia: null,
       price: null,
       stock: null,
@@ -388,5 +448,7 @@ export async function enrichProductWithTechSmartWs(product: {
           ? error.message
           : "Error al consultar existencia TechSmart",
     };
+    logTechSmartService("enrichProductWithTechSmartWs", "error", result);
+    return result;
   }
 }
