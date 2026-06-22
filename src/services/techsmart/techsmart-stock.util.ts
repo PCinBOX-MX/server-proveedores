@@ -1,4 +1,5 @@
 import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
+import { logTechSmartService } from "../../utils/techsmart-logger.util";
 import { prismaPrincipal } from "../../db/prismaPrincipal";
 import { TechSmartWsError } from "../../providers/techsmart/techsmart.client";
 
@@ -37,9 +38,13 @@ export function shouldUseTechSmartDbStockFallback(error: unknown): boolean {
 
   return (
     error instanceof TechSmartWsError &&
-    ["WS_BUSINESS_ERROR", "CONNECTION_ERROR", "HTTP_ERROR", "INVALID_RESPONSE"].includes(
-      error.code,
-    )
+    [
+      "WS_BUSINESS_ERROR",
+      "CONNECTION_ERROR",
+      "HTTP_ERROR",
+      "INVALID_RESPONSE",
+      "CONFIG_ERROR",
+    ].includes(error.code)
   );
 }
 
@@ -47,6 +52,8 @@ export async function resolveTechSmartDbStock(
   idProduct: number,
   storeId?: number | string | bigint | null,
 ): Promise<number | null> {
+  logTechSmartService("resolveTechSmartDbStock", "in", { idProduct, storeId });
+
   const product = await prismaPrincipal.products.findFirst({
     where: {
       idProduct: Number(idProduct),
@@ -76,5 +83,11 @@ export async function resolveTechSmartDbStock(
     }
   }
 
-  return Number.isFinite(available) ? available : null;
+  const result = Number.isFinite(available) ? available : null;
+  logTechSmartService("resolveTechSmartDbStock", "out", {
+    idProduct,
+    storeId,
+    stock: result,
+  });
+  return result;
 }

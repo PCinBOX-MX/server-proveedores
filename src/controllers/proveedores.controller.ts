@@ -13,7 +13,9 @@ import xml2js from "xml2js";
 import axios from "axios";
 const parser = new xml2js.Parser();
 
-dotenv.config({ path: ".env.prod" });
+const envFile =
+  process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
+dotenv.config({ path: envFile });
 
 export const getAllProveedores = async (req: Request, res: Response) => {
   try {
@@ -382,9 +384,9 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
         clientFTP.on("error", reject);
         clientFTP.connect({
-          host: "ftp.zegucom.com.mx",
-          user: "edson2013@zegucom.com.mx",
-          password: "*-?XKPpNdW4\$6?C^",
+          host: process.env.SERVER_FTP_DICOTECH || "ftp.zegucom.com.mx",
+          user: process.env.USER_FTP_DICOTECH || "",
+          password: process.env.PASSWORD_FTP_DICOTECH || "",
           secure: false,
           secureOptions: { rejectUnauthorized: false },
           pasvTimeout: 10000,

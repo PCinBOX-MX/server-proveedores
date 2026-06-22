@@ -1,4 +1,5 @@
 import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
+import { logTechSmartService } from "../../utils/techsmart-logger.util";
 import { TechSmartPedidoTMMInput } from "../../interfaces/providers/techsmart-pedido.interface";
 import { TechSmartValidationError } from "./techsmart.service";
 
@@ -87,10 +88,55 @@ export function mapShippingMethodToPaqueteria(
   }
 }
 
+export function isPcinboxSucursalPickup(
+  shippingMethod?: string | null,
+): boolean {
+  return String(shippingMethod || "").toLowerCase() === "sucursal";
+}
+
+/** @deprecated Usar isPcinboxSucursalPickup */
+export function isSucursalShippingMethod(
+  shippingMethod?: string | null,
+): boolean {
+  return isPcinboxSucursalPickup(shippingMethod);
+}
+
+export const TECHSMART_CARRIER_GUIDE_METHODS = [
+  "estafeta",
+  "paqueteexpress",
+  "dhl",
+] as const;
+
+/** Guía de paquetería solo aplica a envío a domicilio por carrier, no a recoger en PCInbox. */
+export function requiresCarrierGuideForShipment(
+  shippingMethod?: string | null,
+): boolean {
+  const method = String(shippingMethod || "").toLowerCase();
+  return (TECHSMART_CARRIER_GUIDE_METHODS as readonly string[]).includes(
+    method,
+  );
+}
+
+export function resolvePcinboxSucursalDeliveryAddress(): OrderAddress {
+  return {
+    street:
+      process.env.PCINBOX_SUCURSAL_CALLE ||
+      "Blvd. Juan Alonso de Torres Pte.",
+    noExt: process.env.PCINBOX_SUCURSAL_NUM_EXT || "1917",
+    noInt: process.env.PCINBOX_SUCURSAL_NUM_INT || "Local 1",
+    cologne: process.env.PCINBOX_SUCURSAL_COLONIA || "Unión Comunitaria",
+    city: process.env.PCINBOX_SUCURSAL_CIUDAD || "León",
+    state: process.env.PCINBOX_SUCURSAL_ESTADO || "Guanajuato",
+    postalCode: process.env.PCINBOX_SUCURSAL_CP || "37239",
+    phone1: process.env.PCINBOX_SUCURSAL_TELEFONO || "0000000000",
+  };
+}
+
 export function mapBranchToSucursal(
   branchName?: string | null,
   storeId?: number | null,
 ): string {
+  /** Almacén TechSmart (GDL/CDMX), no la sucursal PCInbox donde recoge el cliente. */
   const normalized = String(branchName || storeId || "").toUpperCase();
 
   if (normalized.includes("CDMX") || normalized.includes("MEX")) {
@@ -179,11 +225,25 @@ export function buildPedidoFromPcinboxOrder(
   const shipment = resolveShipment(order);
   const billing = order.users.billing?.[0];
   const contactName = `${order.users.name} ${order.users.lastname || ""}`.trim();
+  const isPcinboxSucursal = isPcinboxSucursalPickup(shipment.shipping_method);
+  const deliveryAddress = isPcinboxSucursal
+    ? resolvePcinboxSucursalDeliveryAddress()
+    : address;
 
-  return {
+  logTechSmartService("buildPedidoFromPcinboxOrder", "in", {
+    idOrder: order.idOrder,
+    techSmartSales: techSmartSales.length,
+    shippingMethod: shipment.shipping_method,
+    isPcinboxSucursal,
+    cveSucursalTechSmart: options.cveSucursal || mapBranchToSucursal(null, shipment.storeId),
+    options,
+  });
+
+  const pedido: TechSmartPedidoTMMInput = {
     CveSucursal: options.cveSucursal || mapBranchToSucursal(null, shipment.storeId),
     CveDireccionEnvio: options.cveDireccionEnvio || "0",
     CveVendedor: options.cveVendedor || process.env.TECHSMART_CVE_VENDEDOR || "010",
+    FormaDeEntrega: "PAQUETERIA",
     NumOrdenCompra:
       options.numOrdenCompra || String(order.idOrder).padStart(16, "0"),
     SubTotalPedido: roundMoney(subTotal),
@@ -201,25 +261,38 @@ export function buildPedidoFromPcinboxOrder(
     InformacionEnvio: {
       TipoEntrega: "CLIENTE FINAL",
       PaqueteriaTMM: "OTRO",
-      PaqueteriaCliente: "1",
-      NombrePaqueteriaCliente:
-        options.nombrePaqueteriaCliente ||
-        mapShippingMethodToPaqueteria(shipment.shipping_method),
-      DomicilioEnvio: address.street || "SIN CALLE",
-      NumExterior: address.noExt || "S/N",
-      NumInterior: address.noInt || "",
-      Colonia: address.cologne || "SIN COLONIA",
-      Telefono: address.phone1 || "0000000000",
-      Ciudad: address.city || "SIN CIUDAD",
-      Estado: address.state || "SIN ESTADO",
+      PaqueteriaCliente: isPcinboxSucursal ? "0" : "1",
+      NombrePaqueteriaCliente: isPcinboxSucursal
+        ? ""
+        : options.nombrePaqueteriaCliente ||
+          mapShippingMethodToPaqueteria(shipment.shipping_method),
+      DomicilioEnvio: deliveryAddress.street || "SIN CALLE",
+      NumExterior: deliveryAddress.noExt || "S/N",
+      NumInterior: deliveryAddress.noInt || "",
+      Colonia: deliveryAddress.cologne || "SIN COLONIA",
+      Telefono: deliveryAddress.phone1 || "0000000000",
+      Ciudad: deliveryAddress.city || "SIN CIUDAD",
+      Estado: deliveryAddress.state || "SIN ESTADO",
       NombreContacto: contactName || "CONTACTO PCINBOX",
       EntreCalles: "-",
       ComentariosAdicionales:
         options.comentariosAdicionales ||
-        `Pedido PCInbox #${order.idOrder}`,
+        (isPcinboxSucursal
+          ? `Recoger en sucursal PCInbox - Pedido PCInbox #${order.idOrder}`
+          : `Pedido PCInbox #${order.idOrder}`),
     },
     InformacionEmpaque: {
       TipoCinta: "Cinta TMM",
     },
   };
+
+  logTechSmartService("buildPedidoFromPcinboxOrder", "out", {
+    idOrder: order.idOrder,
+    CveSucursal: pedido.CveSucursal,
+    FormaDeEntrega: pedido.FormaDeEntrega,
+    productos: pedido.Productos,
+    TotalPedido: pedido.TotalPedido,
+  });
+
+  return pedido;
 }

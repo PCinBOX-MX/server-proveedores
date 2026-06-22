@@ -2,6 +2,10 @@ import { Request, Response } from "express";
 import { prismaPrincipal } from "./../db/prismaPrincipal";
 import { querySales } from "./../db/querys/sales.query";
 import { Prisma } from "@prisma/client";
+import {
+  buildPaginationMeta,
+  parsePaginationQuery,
+} from "../utils/pagination.util";
 
 // export const getAllSales = async (req: Request, res: Response) => {
 //   try {
@@ -90,28 +94,14 @@ import { Prisma } from "@prisma/client";
 
 export const getAllSales = async (req: Request, res: Response) => {
   try {
-    const { page } = req.query;
+    const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
+    const where = { active: 1 };
 
-    const PAGE_SIZE = 25;
-
-    // Calculamos cuántos registros saltar
-
-    const pageNumber = Math.max(1, Number(page) || 1);
-    const pageSize = Number(PAGE_SIZE) || 25;
-
-    const skip = (pageNumber - 1) * pageSize;
-
-    const branches = await prismaPrincipal?.branches?.findMany();
-
-    const totalSales = await prismaPrincipal?.order?.count({
-      where: {
-        active: 1,
-      },
-    });
-
-    const sales = await prismaPrincipal.order.findMany({
-      where: { active: 1 },
-      take: PAGE_SIZE,
+    const [totalSales, sales, branches] = await Promise.all([
+      prismaPrincipal.order.count({ where }),
+      prismaPrincipal.order.findMany({
+      where,
+      take,
       skip,
       orderBy: { idOrder: "desc" },
 
@@ -203,7 +193,11 @@ export const getAllSales = async (req: Request, res: Response) => {
           },
         },
       },
-    });
+    }),
+      prismaPrincipal.branches.findMany(),
+    ]);
+
+    const pagination = buildPaginationMeta(page, pageSize, totalSales);
 
     // Transformación para evitar duplicados y construir arrays JSON
     const formattedSales = sales.map((o, indexO) => {
@@ -303,7 +297,9 @@ export const getAllSales = async (req: Request, res: Response) => {
       ok: true,
       message: "OK!",
       data: {
-        totalSales: totalSales,
+        totalSales,
+        totalRows: totalSales,
+        pagination,
         data: formattedSales,
       },
     });
@@ -315,30 +311,42 @@ export const getAllSales = async (req: Request, res: Response) => {
 
 export const getAllSalesInvitados = async (req: Request, res: Response) => {
   try {
-    const listSalesInvitados: any = await prismaPrincipal.$queryRawUnsafe(`
-   SELECT lp.*, u.dataUser
-FROM link_pagos lp
-JOIN (
-    SELECT name, lastname, email,
-           JSON_ARRAYAGG(
-               JSON_OBJECT('name', name, 'lastName', lastname, 'email', email, 'phone1', phone)
-           ) AS dataUser
-    FROM link_pagos
-    GROUP BY name, lastname, email
-) u ON lp.name = u.name AND lp.lastname = u.lastname AND lp.email = u.email
-ORDER BY lp.idLinkPago DESC;
+    const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
 
+    const [totalRows, rows] = await Promise.all([
+      prismaPrincipal.link_pagos.count(),
+      prismaPrincipal.link_pagos.findMany({
+        skip,
+        take,
+        orderBy: { idLinkPago: "desc" },
+      }),
+    ]);
 
-      `);
+    const pagination = buildPaginationMeta(page, pageSize, totalRows);
+
+    const data = rows.map((item) => {
+      const normalized = bigIntToNumber(item);
+      return {
+        ...normalized,
+        id: item.idLinkPago,
+        dataUser: [
+          {
+            name: item.name,
+            lastName: item.lastname,
+            email: item.email,
+            phone1: item.phone,
+          },
+        ],
+      };
+    });
 
     return res.status(200).json({
       ok: true,
       message: "OK!",
       data: {
-        data: listSalesInvitados.map((item: any, index: number) => ({
-          ...item,
-          id: item.idLinkPago, // asegura un id único
-        })),
+        totalRows,
+        pagination,
+        data,
       },
     });
   } catch (error: any) {
