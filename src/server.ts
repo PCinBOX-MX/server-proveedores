@@ -15,10 +15,17 @@ import routesTechSmartProducts from "./routes/techsmart/products.route";
 import routesTechSmartOrders from "./routes/techsmart/orders.route";
 import routesBranches from "./routes/branches.route";
 import { setupSocket } from "./socket/socket.handler";
+import {
+  installOperationalConsoleHooks,
+  installProcessOperationalAlertHandlers,
+} from "./utils/operational-console.util";
 
 const envFile =
   process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
 dotenv.config({ path: envFile });
+
+installOperationalConsoleHooks("server-proveedores");
+installProcessOperationalAlertHandlers("server-proveedores");
 
 const app = express();
 const server = http.createServer(app);
