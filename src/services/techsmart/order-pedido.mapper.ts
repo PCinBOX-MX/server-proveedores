@@ -77,8 +77,6 @@ export function mapShippingMethodToPaqueteria(
   switch (shippingMethod) {
     case "estafeta":
       return "ESTAFETA";
-    case "dhl":
-      return "DHL";
     case "paqueteexpress":
       return "PAQUETE EXPRESS";
     case "envioLeon":
@@ -86,6 +84,40 @@ export function mapShippingMethodToPaqueteria(
     default:
       return "OTRO";
   }
+}
+
+/** Valores permitidos en XSD c_Paqueteria (PaqueteriaTMM). */
+export function mapShippingMethodToPaqueteriaTMM(
+  shippingMethod?: string | null,
+): string {
+  switch (String(shippingMethod || "").toLowerCase()) {
+    case "estafeta":
+      return "ESTAFETA_TARIMA";
+    case "paqueteexpress":
+      return "PAQUETEEXPRESS";
+    default:
+      return "OTRO";
+  }
+}
+
+export function resolveFormaDeEntrega(
+  shippingMethod?: string | null,
+): "MOSTRADOR" | "DOMICILIO_ZMG" | "PAQUETERIA" {
+  const method = String(shippingMethod || "").toLowerCase();
+  if (method === "sucursal") return "MOSTRADOR";
+  if (method === "envioleon") return "DOMICILIO_ZMG";
+  return "PAQUETERIA";
+}
+
+export function isPcinboxLocalDelivery(
+  shippingMethod?: string | null,
+): boolean {
+  return String(shippingMethod || "").toLowerCase() === "envioleon";
+}
+
+function ensureRequiredAddressField(value?: string | null, fallback = "-"): string {
+  const normalized = String(value || "").trim();
+  return normalized || fallback;
 }
 
 export function isPcinboxSucursalPickup(
@@ -104,7 +136,6 @@ export function isSucursalShippingMethod(
 export const TECHSMART_CARRIER_GUIDE_METHODS = [
   "estafeta",
   "paqueteexpress",
-  "dhl",
 ] as const;
 
 /** Guía de paquetería solo aplica a envío a domicilio por carrier, no a recoger en PCInbox. */
@@ -226,6 +257,8 @@ export function buildPedidoFromPcinboxOrder(
   const billing = order.users.billing?.[0];
   const contactName = `${order.users.name} ${order.users.lastname || ""}`.trim();
   const isPcinboxSucursal = isPcinboxSucursalPickup(shipment.shipping_method);
+  const isLocalDelivery = isPcinboxLocalDelivery(shipment.shipping_method);
+  const usesClientCarrier = !isPcinboxSucursal && !isLocalDelivery;
   const deliveryAddress = isPcinboxSucursal
     ? resolvePcinboxSucursalDeliveryAddress()
     : address;
@@ -241,9 +274,12 @@ export function buildPedidoFromPcinboxOrder(
 
   const pedido: TechSmartPedidoTMMInput = {
     CveSucursal: options.cveSucursal || mapBranchToSucursal(null, shipment.storeId),
-    CveDireccionEnvio: options.cveDireccionEnvio || "0",
+    CveDireccionEnvio:
+      options.cveDireccionEnvio ||
+      process.env.TECHSMART_CVE_DIRECCION_ENVIO ||
+      "0",
     CveVendedor: options.cveVendedor || process.env.TECHSMART_CVE_VENDEDOR || "010",
-    FormaDeEntrega: "PAQUETERIA",
+    FormaDeEntrega: resolveFormaDeEntrega(shipment.shipping_method),
     NumOrdenCompra:
       options.numOrdenCompra || String(order.idOrder).padStart(16, "0"),
     SubTotalPedido: roundMoney(subTotal),
@@ -260,26 +296,28 @@ export function buildPedidoFromPcinboxOrder(
     Productos: productos,
     InformacionEnvio: {
       TipoEntrega: "CLIENTE FINAL",
-      PaqueteriaTMM: "OTRO",
-      PaqueteriaCliente: isPcinboxSucursal ? "0" : "1",
-      NombrePaqueteriaCliente: isPcinboxSucursal
-        ? ""
-        : options.nombrePaqueteriaCliente ||
-          mapShippingMethodToPaqueteria(shipment.shipping_method),
-      DomicilioEnvio: deliveryAddress.street || "SIN CALLE",
-      NumExterior: deliveryAddress.noExt || "S/N",
-      NumInterior: deliveryAddress.noInt || "",
-      Colonia: deliveryAddress.cologne || "SIN COLONIA",
-      Telefono: deliveryAddress.phone1 || "0000000000",
-      Ciudad: deliveryAddress.city || "SIN CIUDAD",
-      Estado: deliveryAddress.state || "SIN ESTADO",
-      NombreContacto: contactName || "CONTACTO PCINBOX",
+      PaqueteriaTMM: mapShippingMethodToPaqueteriaTMM(shipment.shipping_method),
+      PaqueteriaCliente: usesClientCarrier ? "1" : "0",
+      NombrePaqueteriaCliente: usesClientCarrier
+        ? options.nombrePaqueteriaCliente ||
+          mapShippingMethodToPaqueteria(shipment.shipping_method)
+        : "-",
+      DomicilioEnvio: ensureRequiredAddressField(deliveryAddress.street, "SIN CALLE"),
+      NumExterior: ensureRequiredAddressField(deliveryAddress.noExt, "S/N"),
+      NumInterior: ensureRequiredAddressField(deliveryAddress.noInt, "-"),
+      Colonia: ensureRequiredAddressField(deliveryAddress.cologne, "SIN COLONIA"),
+      Telefono: ensureRequiredAddressField(deliveryAddress.phone1, "0000000000"),
+      Ciudad: ensureRequiredAddressField(deliveryAddress.city, "SIN CIUDAD"),
+      Estado: ensureRequiredAddressField(deliveryAddress.state, "SIN ESTADO"),
+      NombreContacto: ensureRequiredAddressField(contactName, "CONTACTO PCINBOX"),
       EntreCalles: "-",
       ComentariosAdicionales:
         options.comentariosAdicionales ||
         (isPcinboxSucursal
           ? `Recoger en sucursal PCInbox - Pedido PCInbox #${order.idOrder}`
-          : `Pedido PCInbox #${order.idOrder}`),
+          : isLocalDelivery
+            ? `Envío local León/ZMG - Pedido PCInbox #${order.idOrder}`
+            : `Pedido PCInbox #${order.idOrder}`),
     },
     InformacionEmpaque: {
       TipoCinta: "Cinta TMM",

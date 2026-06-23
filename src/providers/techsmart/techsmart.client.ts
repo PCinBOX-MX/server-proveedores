@@ -527,8 +527,8 @@ export async function facturarPedido(
 ) {
   return withSession(async (usuario, idSesion) => {
     const rawReturn = await callSoapMethod("fnFacturaPedido", {
-      vchUsuario: usuario,
-      vchIdSesion: idSesion,
+      Login: usuario,
+      idSesion: idSesion,
       vchFolioPedido: folioPedido,
     });
 

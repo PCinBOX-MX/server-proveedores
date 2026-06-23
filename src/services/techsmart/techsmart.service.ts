@@ -104,7 +104,9 @@ export async function crearPedido(params: {
     }
   }
 
-  const xmlPedido = params.xmlPedido || buildPedidoFromInput(params.pedido);
+  const xmlPedido = params.pedido
+    ? buildPedidoFromInput(params.pedido)
+    : ensureCveClienteInPedidoXml(String(params.xmlPedido || ""));
   logTechSmartService("crearPedido", "in", {
     idProducts: params.idProducts,
     xmlLength: xmlPedido.length,
@@ -113,6 +115,42 @@ export async function crearPedido(params: {
   logTechSmartService("crearPedido", "out", { folioPedido });
 
   return { folioPedido, xmlPedido };
+}
+
+function resolveTechSmartCveCliente(): string {
+  const cveCliente = (process.env.CLIENT_WS_TECHSMART || "").trim();
+  if (!cveCliente) {
+    throw new TechSmartValidationError(
+      "Falta CLIENT_WS_TECHSMART (CveCliente) en server-proveedores",
+    );
+  }
+  return cveCliente;
+}
+
+function ensureCveClienteInPedidoXml(xmlPedido: string): string {
+  if (!xmlPedido.trim()) {
+    throw new TechSmartValidationError(
+      "Debes enviar xmlPedido o el objeto pedido en el body",
+    );
+  }
+
+  if (/CveCliente="[^"]+"/.test(xmlPedido)) {
+    return xmlPedido;
+  }
+
+  const cveCliente = resolveTechSmartCveCliente();
+  const withCveCliente = xmlPedido.replace(
+    /(<pedido:Emisor\b)([^>]*)(\/>)/,
+    `$1$2 CveCliente="${cveCliente}"$3`,
+  );
+
+  if (withCveCliente === xmlPedido) {
+    throw new TechSmartValidationError(
+      "El XML del pedido no incluye CveCliente y no se pudo normalizar",
+    );
+  }
+
+  return withCveCliente;
 }
 
 function buildPedidoFromInput(pedido?: TechSmartPedidoTMMInput): string {
@@ -128,14 +166,20 @@ function buildPedidoFromInput(pedido?: TechSmartPedidoTMMInput): string {
     );
   }
 
-  const defaultCliente = process.env.CLIENT_WS_TECHSMART || "";
+  const defaultCliente = resolveTechSmartCveCliente();
   const pedidoNormalizado: TechSmartPedidoTMMInput = {
     ...pedido,
     Emisor: {
       ...pedido.Emisor,
-      CveCliente: pedido.Emisor.CveCliente || defaultCliente,
+      CveCliente: pedido.Emisor.CveCliente?.trim() || defaultCliente,
     },
   };
+
+  if (!pedidoNormalizado.Emisor.CveCliente) {
+    throw new TechSmartValidationError(
+      "Falta CveCliente en el pedido TechSmart (Emisor)",
+    );
+  }
 
   return buildPedidoTMMXml(pedidoNormalizado);
 }
