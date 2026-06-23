@@ -24,5 +24,4 @@ export const TECHSMART_WS_TIMEOUT_MS = 30000;
 export const TECHSMART_HOME_DELIVERY_METHODS = [
   "estafeta",
   "paqueteexpress",
-  "dhl",
 ] as const;
