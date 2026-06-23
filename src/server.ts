@@ -19,6 +19,13 @@ import {
   installOperationalConsoleHooks,
   installProcessOperationalAlertHandlers,
 } from "./utils/operational-console.util";
+import {
+  applySecurityBaseline,
+  blockMaliciousProbePaths,
+  globalRateLimiter,
+  securityHeadersMiddleware,
+  strictApiPathRateLimiter,
+} from "./middleware/security.middleware";
 
 const envFile =
   process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
@@ -29,6 +36,8 @@ installProcessOperationalAlertHandlers("server-proveedores");
 
 const app = express();
 const server = http.createServer(app);
+
+applySecurityBaseline(app);
 
 const allowedOrigins = [
   "http://localhost:3000",
@@ -47,6 +56,11 @@ const allowedOrigins = [
   "https://certainly-slackness-treble.ngrok-free.dev",
 ];
 
+app.use(securityHeadersMiddleware);
+app.use(blockMaliciousProbePaths);
+app.use(globalRateLimiter.middleware);
+app.use(strictApiPathRateLimiter);
+
 app.use(
   cors({
     origin: allowedOrigins,
@@ -54,8 +68,8 @@ app.use(
     credentials: true,
   }),
 );
-app.use(express.urlencoded({ extended: false }));
-app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: false, limit: "2mb" }));
+app.use(bodyParser.json({ limit: "2mb" }));
 
 const io = new Server(server, {
   cors: {
