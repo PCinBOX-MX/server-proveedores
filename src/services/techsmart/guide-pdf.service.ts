@@ -3,9 +3,11 @@ function escapePdfText(value: string): string {
 }
 
 function buildMinimalPdf(lines: string[]): Buffer {
-  const contentLines = ["BT", "/F1 12 Tf", "50 780 Td"];
+  const lineHeight = 20;
+  const startY = 780;
+  const contentLines = ["BT", "/F1 12 Tf", `50 ${startY} Td`];
   for (const line of lines) {
-    contentLines.push(`(${escapePdfText(line)}) Tj`, "0 -20 Td");
+    contentLines.push(`(${escapePdfText(line)}) Tj`, `0 -${lineHeight} Td`);
   }
   contentLines.push("ET");
   const stream = contentLines.join("\n");
@@ -42,6 +44,10 @@ export function generateShippingGuidePdfBase64(params: {
   orderId: number;
   carrier: string;
   recipientName?: string;
+  techsmartReference?: string;
+  internalGuideNumber?: string;
+  productName?: string;
+  unitLabel?: string;
 }): string {
   const lines = [
     "PCINBOX - Guia de envio",
@@ -49,6 +55,22 @@ export function generateShippingGuidePdfBase64(params: {
     `Paqueteria: ${params.carrier}`,
     `Numero de guia: ${params.trackingNumber}`,
   ];
+
+  if (params.productName) {
+    lines.push(`Producto: ${params.productName}`);
+  }
+
+  if (params.unitLabel) {
+    lines.push(params.unitLabel);
+  }
+
+  if (params.internalGuideNumber) {
+    lines.push(`Guia interna PCinBOX: ${params.internalGuideNumber}`);
+  }
+
+  if (params.techsmartReference) {
+    lines.push(`Referencia TechSmart: ${params.techsmartReference}`);
+  }
 
   if (params.recipientName) {
     lines.push(`Destinatario: ${params.recipientName}`);
