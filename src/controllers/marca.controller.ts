@@ -1,13 +1,11 @@
 import { Request, Response } from "express";
-import { prismaInventario } from "../db/prismaInventario";
-import { prismaPrincipal } from "../db/prismaPrincipal";
-import { processFrontEndData } from "./../services/webhook";
+import { prisma } from "../db/prismaClient";
 
 export const newMarca = async (req: Request, res: Response) => {
   try {
     const { name, description } = req.body;
 
-    const isMarcaExist = await prismaInventario.marca.findFirst({
+    const isMarcaExist = await prisma.marca.findFirst({
       where: {
         name: {
           contains: name,
@@ -22,27 +20,27 @@ export const newMarca = async (req: Request, res: Response) => {
       });
     }
 
-    const createMarca = await prismaInventario.marca.create({
+    const createMarca = await prisma.marca.create({
       data: {
-        name: name,
-        description: description,
+        name,
+        description,
       },
     });
 
-    const allMarca = await prismaInventario.marca.findMany();
+    const allMarca = await prisma.marca.findMany();
 
     return res.status(200).json({
       ok: true,
-      message: "Categoría registrada correctamente",
+      message: "Marca registrada correctamente",
       data: {
         newMarca: {
-          name: name,
-          description: description,
+          name,
+          description,
           idMarca: Number(createMarca.idMarca),
         },
-        data: allMarca.map((ma: any) => ({
+        data: allMarca.map((ma) => ({
           ...ma,
-          idCategori: Number(ma.idMarca),
+          idMarca: Number(ma.idMarca),
         })),
       },
     });
@@ -55,9 +53,9 @@ export const newMarca = async (req: Request, res: Response) => {
   }
 };
 
-export const getAllMarcaPrincipal = async (req: Request, res: Response) => {
+export const getAllMarca = async (req: Request, res: Response) => {
   try {
-    const recordMarca = await prismaPrincipal.marca.findMany();
+    const recordMarca = await prisma.marca.findMany();
 
     return res.status(200).json({
       ok: true,
@@ -65,7 +63,6 @@ export const getAllMarcaPrincipal = async (req: Request, res: Response) => {
       data: {
         data: recordMarca.map((item) => ({
           ...item,
-
           idMarca: Number(item.idMarca),
         })),
       },
