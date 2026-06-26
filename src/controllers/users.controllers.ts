@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { prismaPrincipal } from "../db/prismaPrincipal";
+import { prisma } from "../db/prismaClient";
 import {
   buildPaginationMeta,
   parsePaginationQuery,
@@ -10,8 +10,8 @@ export const getListUsers = async (req: Request, res: Response) => {
     const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
 
     const [totalRows, users] = await Promise.all([
-      prismaPrincipal.users.count(),
-      prismaPrincipal.users.findMany({
+      prisma.users.count(),
+      prisma.users.findMany({
         skip,
         take,
         orderBy: { idUser: "desc" },
