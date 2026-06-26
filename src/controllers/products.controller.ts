@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { prismaPrincipal } from "../db/prismaPrincipal";
+import { prisma } from "../db/prismaClient";
 import { processFrontEndData } from "./../services/webhook";
 import * as stringSimilarity from "string-similarity";
 import imageKit from "../services/imagekit.service";
@@ -7,6 +7,7 @@ import jwt from "jsonwebtoken";
 import { enrichProductWithTechSmartWs } from "../services/techsmart/techsmart.service";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
 import { DICOTECH_PROVIDER_ID } from "../constants/branches.constants";
+import { PCINBOX_PROVIDER_ID } from "@pcinbox/core";
 import {
   mapProductStockForResponse,
   reconcileProductBranchStock,
@@ -20,11 +21,11 @@ export const getAllProduct = async (req: Request, res: Response) => {
     // const pageSize = Number(limit);
     const whereCondition: any = {
       active: 1,
-      providerId: 1,
+      providerId: PCINBOX_PROVIDER_ID,
     };
 
     const [products, total] = await Promise.all([
-      prismaPrincipal.products.findMany({
+      prisma.products.findMany({
         where: whereCondition,
         // skip: (pageNumber - 1) * pageSize,
         // take: pageSize,
@@ -42,7 +43,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
           },
         },
       }),
-      prismaPrincipal.products.count({
+      prisma.products.count({
         where: whereCondition,
       }),
     ]);
@@ -104,7 +105,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
     });
   }
   // try {
-  //   const product = await prismaPrincipal.products.findMany({
+  //   const product = await prisma.products.findMany({
   //     where: {
   //       active: 1,
   //     },
@@ -227,7 +228,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
     }
 
     if (clave || idProductExt) {
-      const existProductIdExt = await prismaPrincipal.products.findFirst({
+      const existProductIdExt = await prisma.products.findFirst({
         where: {
           idProductExt: clave || idProductExt,
           providerId: Number(providerId),
@@ -244,7 +245,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
     }
 
     if (isPc == "1" || isPc == "true") {
-      const insertProduct = await prismaPrincipal.products.create({
+      const insertProduct = await prisma.products.create({
         data: {
           name,
           price: newPrice ? Number(newPrice) : 0,
@@ -273,7 +274,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         );
         const results = await Promise.all(uploadPromises);
         const imageUrls = results.map((img) => img.url);
-        await prismaPrincipal.products.update({
+        await prisma.products.update({
           where: {
             idProduct: insertProduct.idProduct,
           },
@@ -328,12 +329,14 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       }
 
       if (marcaIdVar && categoryIdVar) {
-        if (Number(providerId) !== 1) {
+        if (Number(providerId) !== PCINBOX_PROVIDER_ID) {
           let findIdProductExt =
-            await prismaPrincipal?.products_providers?.findFirst({
+            await prisma?.products_providers?.findFirst({
               where: {
                 idProductExt:
-                  Number(providerId) === 3 ? clave : idProductExt || clave,
+                  Number(providerId) === DICOTECH_PROVIDER_ID
+                    ? clave
+                    : idProductExt || clave,
                 providerId: Number(providerId),
               },
             });
@@ -344,10 +347,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               message: `La clave ${idProductExt || clave} ya existe en la tabla products_providers`,
             });
           }
-          await prismaPrincipal?.products_providers.create({
+          await prisma?.products_providers.create({
             data: {
               idProductExt:
-                Number(providerId) === 3 ? clave : idProductExt || clave,
+                Number(providerId) === DICOTECH_PROVIDER_ID
+                  ? clave
+                  : idProductExt || clave,
               providerId: Number(providerId),
               name: name,
               description: description || "",
@@ -356,7 +361,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               active: 1,
               caracteristicas: [],
               dolares:
-                Number(providerId) === 3
+                Number(providerId) === DICOTECH_PROVIDER_ID
                   ? 0
                   : isDolares == "true" || isDolares == true
                     ? 1
@@ -388,11 +393,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         // Redondeo FINAL (2 decimales)
         const precioFinalRedondeado = Math.round(precioFinal * 100) / 100;
 
-        const insertProduct = await prismaPrincipal.products.create({
+        const insertProduct = await prisma.products.create({
           data: {
             name,
             price:
-              Number(providerId) !== 1
+              Number(providerId) !== PCINBOX_PROVIDER_ID
                 ? Number(precioFinalRedondeado)
                 : Number(newPrice),
             stock: Number(stock),
@@ -404,7 +409,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             image_url: [],
             providerId: Number(providerId),
             idProductExt:
-              Number(providerId) === 3 ? clave : idProductExt || clave,
+              Number(providerId) === DICOTECH_PROVIDER_ID
+                ? clave
+                : idProductExt || clave,
             caracteristicas: caracteristicas,
             isPC: 0,
             upc: upc,
@@ -425,7 +432,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           );
           const results = await Promise.all(uploadPromises);
           const imageUrls = results.map((img) => img.url);
-          await prismaPrincipal.products.update({
+          await prisma.products.update({
             where: {
               idProduct: insertProduct.idProduct,
             },
@@ -441,12 +448,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             parsedBranches =
               typeof branches === "string" ? JSON.parse(branches) : branches;
             for (const branche of JSON.parse(branches)) {
-              let branch = await prismaPrincipal.branches.findFirst({
+              let branch = await prisma.branches.findFirst({
                 where: { name: branche.tienda, providerId: Number(providerId) },
               });
 
               if (!branch) {
-                branch = await prismaPrincipal.branches.create({
+                branch = await prisma.branches.create({
                   data: {
                     name: branche.tienda,
                     providerId: Number(providerId),
@@ -455,7 +462,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               }
 
               // 2️⃣ Buscar producto
-              const product = await prismaPrincipal.products.findFirst({
+              const product = await prisma.products.findFirst({
                 where: {
                   idProduct: Number(insertProduct.idProduct),
                   active: 1,
@@ -468,7 +475,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               }
 
               // 3️⃣ Buscar stock
-              const stock = await prismaPrincipal.product_stock.findFirst({
+              const stock = await prisma.product_stock.findFirst({
                 where: {
                   productId: Number(product.idProduct),
                   branchId: Number(branch.idBranche),
@@ -477,12 +484,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
 
               // 4️⃣ Crear o actualizar stock
               if (stock) {
-                await prismaPrincipal.product_stock.update({
+                await prisma.product_stock.update({
                   where: { idProductStock: stock.idProductStock },
                   data: { stock: Number(branche.stock) },
                 });
               } else {
-                await prismaPrincipal.product_stock.create({
+                await prisma.product_stock.create({
                   data: {
                     productId: Number(product.idProduct),
                     branchId: Number(branch.idBranche),
@@ -515,7 +522,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               : "newProduct",
           );
           // const recordProductsProveedor =
-          //   await prismaPrincipal.products.findMany({
+          //   await prisma.products.findMany({
           //     where: {
           //       providerId: Number(providerId),
           //       active: 1,
@@ -578,13 +585,13 @@ export const getProductReviews = async (req: Request, res: Response) => {
     const where = { productId: Number(idProduct) };
 
     const [reviews, total] = await Promise.all([
-      prismaPrincipal.reviews.findMany({
+      prisma.reviews.findMany({
         where,
         orderBy,
         skip: (page - 1) * limit,
         take: limit,
       }),
-      prismaPrincipal.reviews.count({ where }),
+      prisma.reviews.count({ where }),
     ]);
 
     const mappedReviews = reviews.map((review) => ({
@@ -633,7 +640,7 @@ export const getProduct = async (req: Request, res: Response) => {
       });
     }
 
-    const findProduct = await prismaPrincipal.products.findFirst({
+    const findProduct = await prisma.products.findFirst({
       where: {
         idProduct: Number(idProduct),
         active: 1,
@@ -784,7 +791,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       image_url,
     } = req.body;
 
-    const recordProduct = await prismaPrincipal.products.findFirst({
+    const recordProduct = await prisma.products.findFirst({
       where: {
         idProduct: Number(idProduct),
       },
@@ -818,7 +825,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
     //     uploadedUrls.push(uploadImagePromise.url);
     //   }
     // }
-    const updateProduct = await prismaPrincipal.products.update({
+    const updateProduct = await prisma.products.update({
       where: {
         idProduct: Number(idProduct),
       },
@@ -893,7 +900,7 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
       });
     }
 
-    const slcProduct = await prismaPrincipal.products.findFirst({
+    const slcProduct = await prisma.products.findFirst({
       where: {
         idProduct: Number(idProduct),
       },
@@ -913,7 +920,7 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
       });
     }
 
-    await prismaPrincipal.products.updateMany({
+    await prisma.products.updateMany({
       data: {
         active: 0,
       },
@@ -1033,7 +1040,7 @@ export const getProductByCategoryIdAndIdProduct = async (
 
     if (parsedIdProduct) {
       // Buscar por ID de producto
-      const product = await prismaPrincipal.products.findFirst({
+      const product = await prisma.products.findFirst({
         where: { idProduct: parsedIdProduct, active: 1 },
         include: {
           favorites: true,
@@ -1052,7 +1059,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       }
 
       // Traer todos los productos de la misma categoría
-      products = await prismaPrincipal.products.findMany({
+      products = await prisma.products.findMany({
         where: { categoryId: product.categoryId, active: 1 },
         include: {
           reviews: true,
@@ -1068,7 +1075,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       });
     } else if (parsedName) {
       // Buscar por coincidencia global en nombre, descripción, sku o upc
-      products = await prismaPrincipal.products.findMany({
+      products = await prisma.products.findMany({
         where: {
           active: 1,
           OR: [
@@ -1092,7 +1099,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       });
     } else if (parsedCategoryId) {
       // Buscar por categoría
-      products = await prismaPrincipal.products.findMany({
+      products = await prisma.products.findMany({
         where: { categoryId: parsedCategoryId, active: 1 },
         include: {
           reviews: true,
@@ -1159,7 +1166,7 @@ export const searchProductInput = async (req: Request, res: Response) => {
         return res.json({ data: [] });
       }
 
-      const products = await prismaPrincipal.$queryRaw`
+      const products = await prisma.$queryRaw`
   SELECT * FROM products
   WHERE active = 1
     AND (
@@ -1192,7 +1199,7 @@ export const getProductGoogleSearchConsole = async (
 
     // Buscar por idProduct si es numérico
     if (!isNaN(Number(identifier))) {
-      const result = await prismaPrincipal.products.findUnique({
+      const result = await prisma.products.findUnique({
         where: { idProduct: Number(identifier) },
         include: {
           reviews: true,
@@ -1206,7 +1213,7 @@ export const getProductGoogleSearchConsole = async (
 
     // Si no encontró por id, buscar por coincidencia parcial
     if (product.length === 0) {
-      const results = await prismaPrincipal.products.findMany({
+      const results = await prisma.products.findMany({
         where: {
           active: 1,
           OR: [
@@ -1279,7 +1286,7 @@ export const getProductGoogleSearchConsole = async (
 
 export const getAllProductsForSitemap = async (req: Request, res: Response) => {
   try {
-    const dataAllProducts = await prismaPrincipal?.products?.findMany({
+    const dataAllProducts = await prisma?.products?.findMany({
       select: {
         idProduct: true,
       },
@@ -1305,7 +1312,7 @@ const getOrCreateCategoryId = async (
 ) => {
   try {
     // Buscar mapeo existente
-    const slcIdCategoriaLocal = await prismaPrincipal.categoriamapeo.findFirst({
+    const slcIdCategoriaLocal = await prisma.categoriamapeo.findFirst({
       where: {
         nameExt: nameExtProp,
         providerId: proveedorIdProp,
@@ -1319,14 +1326,14 @@ const getOrCreateCategoryId = async (
 
     // Si no hay categoría similar, crear una nueva
     if (!categoriaLocalId) {
-      const nuevaCategoria = await prismaPrincipal.categories.create({
+      const nuevaCategoria = await prisma.categories.create({
         data: { name: nameExtProp },
       });
       categoriaLocalId = nuevaCategoria.idCategorie;
     }
 
     // Crear el mapeo
-    const insertCategoriaMapeo = await prismaPrincipal.categoriamapeo.create({
+    const insertCategoriaMapeo = await prisma.categoriamapeo.create({
       data: {
         nameExt: nameExtProp,
         providerId: proveedorIdProp,
@@ -1351,7 +1358,7 @@ const getOrCreateMarcaId = async (
 ) => {
   try {
     // Buscar mapeo existente
-    const slcMarcaMapeo = await prismaPrincipal.marcamapeo.findFirst({
+    const slcMarcaMapeo = await prisma.marcamapeo.findFirst({
       where: {
         nameExt: nameExtProp,
         providerId: proveedorIdProp,
@@ -1364,14 +1371,14 @@ const getOrCreateMarcaId = async (
 
     // Si no hay marca similar, crear una nueva
     if (!marcaLocalId) {
-      const newMarca = await prismaPrincipal.marca.create({
+      const newMarca = await prisma.marca.create({
         data: { name: nameExtProp },
       });
       marcaLocalId = newMarca.idMarca;
     }
 
     // Crear el mapeo
-    const insertMarcaMapeo = await prismaPrincipal.marcamapeo.create({
+    const insertMarcaMapeo = await prisma.marcamapeo.create({
       data: {
         nameExt: nameExtProp,
         providerId: proveedorIdProp,
@@ -1407,7 +1414,7 @@ const findCategoriaSimilar = async (
   const nombreNormalizado = normalizarText(nombreExterno);
 
   // Obtener todas las categorías locales
-  const categoriasLocales = await prismaPrincipal.categories.findMany();
+  const categoriasLocales = await prisma.categories.findMany();
 
   for (const categoria of categoriasLocales) {
     // Normalizar el nombre local también
@@ -1435,7 +1442,7 @@ const findMarcaSimilar = async (
   const nombreNormalizado = normalizarText(nombreExterno);
 
   // Obtener todas las categorías locales
-  const marcasLocales = await prismaPrincipal.marca.findMany();
+  const marcasLocales = await prisma.marca.findMany();
 
   for (const marca of marcasLocales) {
     // Normalizar el nombre local también
