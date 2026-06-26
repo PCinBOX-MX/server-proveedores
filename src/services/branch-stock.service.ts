@@ -1,4 +1,4 @@
-import { prismaPrincipal } from "../db/prismaPrincipal";
+import { prisma } from "../db/prismaClient";
 import {
   DICOTECH_PROVIDER_ID,
   getAllowedBranchNames,
@@ -35,12 +35,12 @@ export async function ensureProviderBranches(providerId: number): Promise<void> 
   if (!names.length) return;
 
   for (const name of names) {
-    const existing = await prismaPrincipal.branches.findFirst({
+    const existing = await prisma.branches.findFirst({
       where: { providerId, name },
     });
     if (existing) continue;
 
-    await prismaPrincipal.branches.create({
+    await prisma.branches.create({
       data: {
         name,
         providerId,
@@ -55,19 +55,19 @@ async function upsertProductStockRow(
   branchId: number,
   stock: number,
 ): Promise<void> {
-  const existing = await prismaPrincipal.product_stock.findFirst({
+  const existing = await prisma.product_stock.findFirst({
     where: { productId, branchId },
   });
 
   if (existing) {
-    await prismaPrincipal.product_stock.update({
+    await prisma.product_stock.update({
       where: { idProductStock: existing.idProductStock },
       data: { stock },
     });
     return;
   }
 
-  await prismaPrincipal.product_stock.create({
+  await prisma.product_stock.create({
     data: {
       productId,
       branchId,
@@ -91,7 +91,7 @@ export async function reconcileProductBranchStock(
 
   await ensureProviderBranches(providerId);
 
-  const branches = await prismaPrincipal.branches.findMany({
+  const branches = await prisma.branches.findMany({
     where: {
       providerId,
       name: { in: allowedNames },
@@ -101,7 +101,7 @@ export async function reconcileProductBranchStock(
 
   if (!branches.length) return [];
 
-  const existingRows = await prismaPrincipal.product_stock.findMany({
+  const existingRows = await prisma.product_stock.findMany({
     where: { productId },
     include: { branches: true },
   });
@@ -162,13 +162,13 @@ export async function reconcileProductBranchStock(
       ),
     );
   } else if (sumRelevant > 0 && aggregate !== sumRelevant && !isLocalEnv) {
-    await prismaPrincipal.products.update({
+    await prisma.products.update({
       where: { idProduct: productId },
       data: { stock: sumRelevant },
     });
   }
 
-  const refreshed = await prismaPrincipal.product_stock.findMany({
+  const refreshed = await prisma.product_stock.findMany({
     where: {
       productId,
       branchId: { in: branches.map((b) => b.idBranche) },
@@ -183,7 +183,7 @@ export async function reconcileProductBranchStock(
   );
 
   if (branchTotal > 0) {
-    await prismaPrincipal.products.update({
+    await prisma.products.update({
       where: { idProduct: productId },
       data: { stock: branchTotal },
     });
@@ -227,7 +227,7 @@ export async function reconcileAllProviderProductsLocally(): Promise<{
   await ensureProviderBranches(TECHSMART_PROVIDER_ID);
   await ensureProviderBranches(DICOTECH_PROVIDER_ID);
 
-  const products = await prismaPrincipal.products.findMany({
+  const products = await prisma.products.findMany({
     where: {
       providerId: { in: [TECHSMART_PROVIDER_ID, DICOTECH_PROVIDER_ID] },
       active: 1,
