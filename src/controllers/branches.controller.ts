@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { prismaPrincipal } from "../db/prismaPrincipal";
+import { prisma } from "../db/prismaClient";
 import {
   DICOTECH_PROVIDER_ID,
   DICOTECH_BRANCH_NAMES_BY_ENV,
@@ -16,7 +16,7 @@ export const getBranchesByProvider = async (req: Request, res: Response) => {
       return res.status(400).json({ ok: false, message: "providerId inválido" });
     }
 
-    const branches = await prismaPrincipal.branches.findMany({
+    const branches = await prisma.branches.findMany({
       where: { providerId },
       orderBy: { name: "asc" },
     });
