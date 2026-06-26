@@ -1,17 +1,18 @@
 import { Request, Response } from "express";
-import { prismaPrincipal } from "./../db/prismaPrincipal";
+import { prisma } from "./../db/prismaClient";
 import { querySales } from "./../db/querys/sales.query";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../../generated/prisma";
 import {
   buildPaginationMeta,
   parsePaginationQuery,
 } from "../utils/pagination.util";
+import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
 
 // export const getAllSales = async (req: Request, res: Response) => {
 //   try {
 //     const { page } = req.query;
 
-//     const sales = await prismaPrincipal.order.findMany({
+//     const sales = await prisma.order.findMany({
 //       where: { active: 1 },
 //       take: 25,
 //       skip: Number(page || 1 * 25),
@@ -68,7 +69,7 @@ import {
 //       },
 //     });
 
-//     const totalSales = await prismaPrincipal?.order?.count();
+//     const totalSales = await prisma?.order?.count();
 
 //     return res.status(200).json({
 //       ok: true,
@@ -92,14 +93,56 @@ import {
 //   }
 // };
 
+function buildSalesWhere(query: Request["query"]): Prisma.orderWhereInput {
+  const where: Prisma.orderWhereInput = { active: 1 };
+
+  const orderStatus = String(query.status || "").trim();
+  if (orderStatus) {
+    where.status = orderStatus as any;
+  }
+
+  const techsmartStatus = String(query.techsmartStatus || "").trim();
+  if (techsmartStatus) {
+    where.techsmart_orders = {
+      is: {
+        status: techsmartStatus as any,
+      },
+    };
+  }
+
+  if (String(query.techsmartPending || "").toLowerCase() === "true") {
+    where.sales = {
+      some: {
+        products: {
+          providerId: TECHSMART_PROVIDER_ID,
+        },
+      },
+    };
+    where.OR = [
+      { techsmart_orders: { is: null } },
+      {
+        techsmart_orders: {
+          is: {
+            status: {
+              in: ["pending", "sent", "guide_linked", "failed"],
+            },
+          },
+        },
+      },
+    ];
+  }
+
+  return where;
+}
+
 export const getAllSales = async (req: Request, res: Response) => {
   try {
     const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
-    const where = { active: 1 };
+    const where = buildSalesWhere(req.query);
 
     const [totalSales, sales, branches] = await Promise.all([
-      prismaPrincipal.order.count({ where }),
-      prismaPrincipal.order.findMany({
+      prisma.order.count({ where }),
+      prisma.order.findMany({
       where,
       take,
       skip,
@@ -194,33 +237,32 @@ export const getAllSales = async (req: Request, res: Response) => {
         },
       },
     }),
-      prismaPrincipal.branches.findMany(),
+      prisma.branches.findMany(),
     ]);
 
     const pagination = buildPaginationMeta(page, pageSize, totalSales);
 
     // Transformación para evitar duplicados y construir arrays JSON
-    const formattedSales = sales.map((o, indexO) => {
+    const formattedSales = sales.map((o) => {
       const products: any[] = [];
+      const shipmentById = new Map(
+        o.shipments.map((shipment) => [
+          Number(shipment.idShipment),
+          shipment,
+        ]),
+      );
 
-      o.sales.forEach((s, indexSale) => {
-        // let shipment = null;
-
-        // if (s.shipmentId) {
-        //   shipment =
-        //     o.shipments.find(
-        //       (sh) => Number(sh.idShipment) === Number(s.shipmentId),
-        //     ) || null;
-        // } else {
-        //   shipment =
-        //     o.shipments.find((sh) => sh.shipping_method === "sucursal") ||
-        //     o.shipments[0] ||
-        //     null;
-        // }
+      o.sales.forEach((s) => {
+        const shipment =
+          (s.shipmentId
+            ? shipmentById.get(Number(s.shipmentId))
+            : null) ||
+          o.shipments.find((sh) => sh.shipping_method === "sucursal") ||
+          o.shipments[0] ||
+          null;
 
         const nameBranche = branches.find(
-          (br) =>
-            Number(br.idBranche) === Number(o.shipments[indexSale]?.storeId),
+          (br) => Number(br.idBranche) === Number(shipment?.storeId),
         );
 
         products.push({
@@ -230,22 +272,22 @@ export const getAllSales = async (req: Request, res: Response) => {
           upc: s.products.upc,
           sku: s.products.sku,
           providerId: Number(s.products.providerId),
-          statusShip: o.shipments[indexSale]?.status || null,
-          idShipment: Number(o.shipments[indexSale]?.idShipment),
-          address: o.shipments[indexSale]?.addresses
+          statusShip: shipment?.status || null,
+          idShipment: shipment ? Number(shipment.idShipment) : null,
+          address: shipment?.addresses
             ? {
-                street: o.shipments[indexSale].addresses?.street || null,
-                noExt: o.shipments[indexSale].addresses?.noExt || null,
-                noInt: o.shipments[indexSale].addresses?.noInt || null,
-                cologne: o.shipments[indexSale].addresses?.cologne || null,
-                cp: o.shipments[indexSale].addresses?.postalCode || null,
-                city: o.shipments[indexSale].addresses?.city || null,
-                state: o.shipments[indexSale].addresses?.state || null,
-                country: o.shipments[indexSale].addresses?.country || null,
-                storeId: o.shipments[indexSale].storeId,
-                shipping_method: o.shipments[indexSale].shipping_method,
-                requireInsurance: o.shipments[indexSale].requireInsurance,
-                trackingNumber: o.shipments[indexSale].trackingNumber,
+                street: shipment.addresses?.street || null,
+                noExt: shipment.addresses?.noExt || null,
+                noInt: shipment.addresses?.noInt || null,
+                cologne: shipment.addresses?.cologne || null,
+                cp: shipment.addresses?.postalCode || null,
+                city: shipment.addresses?.city || null,
+                state: shipment.addresses?.state || null,
+                country: shipment.addresses?.country || null,
+                storeId: shipment.storeId,
+                shipping_method: shipment.shipping_method,
+                requireInsurance: shipment.requireInsurance,
+                trackingNumber: shipment.trackingNumber,
                 branche: nameBranche?.name || null,
               }
             : null,
@@ -288,7 +330,7 @@ export const getAllSales = async (req: Request, res: Response) => {
             }
           : null,
         hasTechsmartProducts: products.some(
-          (product) => Number(product.providerId) === 2,
+          (product) => Number(product.providerId) === TECHSMART_PROVIDER_ID,
         ),
       };
     });
@@ -314,8 +356,8 @@ export const getAllSalesInvitados = async (req: Request, res: Response) => {
     const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
 
     const [totalRows, rows] = await Promise.all([
-      prismaPrincipal.link_pagos.count(),
-      prismaPrincipal.link_pagos.findMany({
+      prisma.link_pagos.count(),
+      prisma.link_pagos.findMany({
         skip,
         take,
         orderBy: { idLinkPago: "desc" },
