@@ -1,7 +1,7 @@
 import {
   TECHSMART_PROVIDER_ID,
 } from "../../constants/techsmart.constants";
-import { prismaPrincipal } from "../../db/prismaPrincipal";
+import { prisma } from "../../db/prismaClient";
 import { TechSmartWsError } from "../../providers/techsmart/techsmart.client";
 import { generateUniqueTrackingNumber } from "../../utils/shipping.utils";
 import { buildPedidoTMMXml } from "./pedido-xml.builder";
@@ -12,6 +12,7 @@ import {
   mapShippingMethodToPaqueteria,
   PcinboxOrderForTechSmart,
   requiresCarrierGuideForShipment,
+  resolveNumOrdenCompraForPedido,
 } from "./order-pedido.mapper";
 import {
   consultarFacturaPedido,
@@ -21,6 +22,12 @@ import {
 } from "./techsmart.service";
 import { validateTechSmartStockForOrderSales } from "./stock-validation.service";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
+import {
+  assertAllTechsmartGuidesLinked,
+  ensureTechsmartGuidesForOrder,
+  listTechsmartGuidesByOrder,
+  orderRequiresTechsmartGuides,
+} from "./techsmart-guides.service";
 
 const TERMINAL_PEDIDO_STATUSES = new Set(["sent", "guide_linked", "invoiced"]);
 
@@ -32,7 +39,7 @@ type TechsmartOrderStatus =
   | "failed";
 
 async function loadOrderForTechSmart(idOrder: number) {
-  const order = await prismaPrincipal.order.findFirst({
+  const order = await prisma.order.findFirst({
     where: {
       idOrder: Number(idOrder),
       active: 1,
@@ -67,6 +74,7 @@ async function loadOrderForTechSmart(idOrder: number) {
 
 async function upsertTechsmartOrderRecord(params: {
   idOrder: number;
+  numOrdenCompra?: string | null;
   folioPedido?: string | null;
   xmlPedido?: string | null;
   guiaPedido?: string | null;
@@ -77,10 +85,11 @@ async function upsertTechsmartOrderRecord(params: {
   status?: TechsmartOrderStatus;
   wsError?: string | null;
 }) {
-  return prismaPrincipal.techsmart_orders.upsert({
+  return prisma.techsmart_orders.upsert({
     where: { idOrder: BigInt(params.idOrder) },
     create: {
       idOrder: BigInt(params.idOrder),
+      numOrdenCompra: params.numOrdenCompra ?? null,
       folioPedido: params.folioPedido ?? null,
       xmlPedido: params.xmlPedido ?? null,
       guiaPedido: params.guiaPedido ?? null,
@@ -92,6 +101,9 @@ async function upsertTechsmartOrderRecord(params: {
       wsError: params.wsError ?? null,
     },
     update: {
+      ...(params.numOrdenCompra !== undefined
+        ? { numOrdenCompra: params.numOrdenCompra }
+        : {}),
       ...(params.folioPedido !== undefined ? { folioPedido: params.folioPedido } : {}),
       ...(params.xmlPedido !== undefined ? { xmlPedido: params.xmlPedido } : {}),
       ...(params.guiaPedido !== undefined ? { guiaPedido: params.guiaPedido } : {}),
@@ -110,6 +122,7 @@ async function upsertTechsmartOrderRecord(params: {
 function serializeTechsmartOrder(record: {
   idTechsmartOrder: bigint;
   idOrder: bigint;
+  numOrdenCompra: string | null;
   folioPedido: string | null;
   guiaPedido: string | null;
   nombrePaqueteria: string | null;
@@ -124,6 +137,7 @@ function serializeTechsmartOrder(record: {
   return {
     idTechsmartOrder: Number(record.idTechsmartOrder),
     idOrder: Number(record.idOrder),
+    numOrdenCompra: record.numOrdenCompra,
     folioPedido: record.folioPedido,
     guiaPedido: record.guiaPedido,
     nombrePaqueteria: record.nombrePaqueteria,
@@ -194,7 +208,7 @@ export async function assignTrackingForTechSmartShipments(idOrder: number) {
     let trackingNumber = String(shipment.trackingNumber || "").trim();
     if (!trackingNumber) {
       trackingNumber = await generateUniqueTrackingNumber();
-      await prismaPrincipal.shipments.update({
+      await prisma.shipments.update({
         where: { idShipment: shipment.idShipment },
         data: { trackingNumber },
       });
@@ -230,6 +244,7 @@ async function linkGuidesAndInvoice(params: {
   idOrder: number;
   folioPedido: string;
   sessionId?: string;
+  numOrdenCompra?: string;
   trackingAssignments: Array<{
     idShipment: number;
     trackingNumber: string;
@@ -252,7 +267,7 @@ async function linkGuidesAndInvoice(params: {
       wsError: null,
     });
 
-    await prismaPrincipal.sales.updateMany({
+    await prisma.sales.updateMany({
       where: { orderId: BigInt(params.idOrder) },
       data: { invoiceNumber: factura.FolioFactura },
     });
@@ -270,6 +285,9 @@ async function linkGuidesAndInvoice(params: {
       orderId: params.idOrder,
       carrier: assignment.nombrePaqueteria,
       recipientName: params.recipientName,
+      ...(params.numOrdenCompra
+        ? { techsmartReference: params.numOrdenCompra }
+        : {}),
     });
 
     await vincularGuiaPedido({
@@ -289,7 +307,7 @@ async function linkGuidesAndInvoice(params: {
     wsError: null,
   });
 
-  await prismaPrincipal.shipments.updateMany({
+  await prisma.shipments.updateMany({
     where: {
       orderId: BigInt(params.idOrder),
       idShipment: {
@@ -313,7 +331,7 @@ async function linkGuidesAndInvoice(params: {
     wsError: null,
   });
 
-  await prismaPrincipal.sales.updateMany({
+  await prisma.sales.updateMany({
     where: { orderId: BigInt(params.idOrder) },
     data: { invoiceNumber: factura.FolioFactura },
   });
@@ -325,9 +343,66 @@ async function linkGuidesAndInvoice(params: {
   };
 }
 
+export async function saveNumOrdenCompraForOrder(
+  idOrder: number,
+  numOrdenCompra: string,
+) {
+  logTechSmartService("saveNumOrdenCompraForOrder", "in", { idOrder, numOrdenCompra });
+  const value = String(numOrdenCompra || "").trim();
+  if (!value) {
+    throw new TechSmartValidationError(
+      "La referencia TechSmart (NumOrdenCompra del XML PedidoTMM) es obligatoria.",
+    );
+  }
+
+  const order = await loadOrderForTechSmart(idOrder);
+  const hasTechsmartProducts = order.sales.some(
+    (sale) => Number(sale.products.providerId) === TECHSMART_PROVIDER_ID,
+  );
+
+  if (!hasTechsmartProducts) {
+    throw new TechSmartValidationError(
+      `La orden ${idOrder} no tiene productos TechSmart`,
+    );
+  }
+
+  const existing = order.techsmart_orders;
+  if (
+    existing?.folioPedido &&
+    existing.numOrdenCompra &&
+    existing.numOrdenCompra !== value
+  ) {
+    throw new TechSmartValidationError(
+      "No puedes cambiar NumOrdenCompra después de generar el pedido en TechSmart.",
+    );
+  }
+
+  const record = await upsertTechsmartOrderRecord({
+    idOrder,
+    numOrdenCompra: value,
+  });
+
+  await prisma.sales.updateMany({
+    where: {
+      orderId: BigInt(idOrder),
+      products: { providerId: BigInt(TECHSMART_PROVIDER_ID) },
+    },
+    data: { techsmartReference: value },
+  });
+
+  const result = serializeTechsmartOrder(record);
+  logTechSmartService("saveNumOrdenCompraForOrder", "out", result);
+  return result;
+}
+
 export async function generarPedidoFromOrder(
   idOrder: number,
-  options: BuildPedidoOptions & { sessionId?: string; sendToWs?: boolean } = {},
+  options: BuildPedidoOptions & {
+    sessionId?: string;
+    sendToWs?: boolean;
+    /** Solo uso interno/tests: guía + factura automáticos tras crear pedido. */
+    autoFulfill?: boolean;
+  } = {},
 ) {
   logTechSmartService("generarPedidoFromOrder", "in", { idOrder, options });
   const order = await loadOrderForTechSmart(idOrder);
@@ -344,6 +419,16 @@ export async function generarPedidoFromOrder(
       techsmartOrder: serializeTechsmartOrder(existingRecord),
     };
   }
+
+  if (options.numOrdenCompra?.trim()) {
+    await saveNumOrdenCompraForOrder(idOrder, options.numOrdenCompra.trim());
+  }
+
+  const orderWithReference = await loadOrderForTechSmart(idOrder);
+  resolveNumOrdenCompraForPedido(
+    orderWithReference as unknown as PcinboxOrderForTechSmart,
+    options,
+  );
 
   const preview = await previewPedidoFromOrder(idOrder, options);
 
@@ -371,6 +456,13 @@ export async function generarPedidoFromOrder(
     if (!folioPedido || existingRecord?.status === "failed") {
       await validateTechSmartStockForOrderSales(order.sales);
 
+      await upsertTechsmartOrderRecord({
+        idOrder,
+        numOrdenCompra: preview.pedido.NumOrdenCompra,
+        wsError: null,
+        ...(existingRecord?.status === "failed" ? { status: "pending" as const } : {}),
+      });
+
       const result = await crearPedido({
         pedido: preview.pedido,
         idProducts: preview.idProducts,
@@ -382,15 +474,36 @@ export async function generarPedidoFromOrder(
       await upsertTechsmartOrderRecord({
         idOrder,
         folioPedido,
+        numOrdenCompra: preview.pedido.NumOrdenCompra,
         xmlPedido: result.xmlPedido,
         status: "sent",
         wsError: null,
       });
 
-      await prismaPrincipal.shipments.updateMany({
+      await ensureTechsmartGuidesForOrder(idOrder);
+
+      await prisma.shipments.updateMany({
         where: { orderId: BigInt(idOrder) },
         data: { status: "procesando" },
       });
+    }
+
+    const refreshedRecord = await loadOrderForTechSmart(idOrder);
+    const techsmartOrder = refreshedRecord.techsmart_orders
+      ? serializeTechsmartOrder(refreshedRecord.techsmart_orders)
+      : null;
+
+    if (!options.autoFulfill) {
+      const result = {
+        idOrder,
+        folioPedido,
+        xmlPedido: existingRecord?.xmlPedido || preview.xmlPedido,
+        pedido: preview.pedido,
+        techsmartOrder,
+        pendingAdminSteps: ["linkGuide", "invoice"] as const,
+      };
+      logTechSmartService("generarPedidoFromOrder", "out", result);
+      return result;
     }
 
     const trackingAssignments = await assignTrackingForTechSmartShipments(idOrder);
@@ -400,6 +513,7 @@ export async function generarPedidoFromOrder(
     const fulfillment = await linkGuidesAndInvoice({
       idOrder,
       folioPedido: String(folioPedido),
+      numOrdenCompra: preview.pedido.NumOrdenCompra,
       ...(sessionId ? { sessionId } : {}),
       trackingAssignments,
       recipientName,
@@ -446,8 +560,36 @@ export async function getTechsmartOrderStatus(idOrder: number) {
   logTechSmartService("getTechsmartOrderStatus", "in", { idOrder });
   const order = await loadOrderForTechSmart(idOrder);
 
+  if (
+    order.techsmart_orders?.folioPedido &&
+    ["sent", "guide_linked"].includes(String(order.techsmart_orders.status))
+  ) {
+    const existingGuides = await listTechsmartGuidesByOrder(idOrder);
+    if (existingGuides.length === 0) {
+      await ensureTechsmartGuidesForOrder(idOrder);
+    }
+  }
+
+  const guides = await listTechsmartGuidesByOrder(idOrder);
+  const requiresGuides = await orderRequiresTechsmartGuides(idOrder);
+  const linkedGuides = guides.filter((guide) => guide.status === "linked").length;
+  const numOrdenCompra = order.techsmart_orders?.numOrdenCompra?.trim() || null;
+  const hasNumOrdenCompra = Boolean(numOrdenCompra);
+  const hasTechsmartProducts = order.sales.some(
+    (sale) => Number(sale.products.providerId) === TECHSMART_PROVIDER_ID,
+  );
+
   const result = {
     idOrder,
+    requiresGuides,
+    hasNumOrdenCompra,
+    numOrdenCompra,
+    guides,
+    guidesSummary: {
+      total: guides.length,
+      linked: linkedGuides,
+      pending: guides.length - linkedGuides,
+    },
     shipment: order.shipments[0]
       ? {
           idShipment: Number(order.shipments[0].idShipment),
@@ -467,6 +609,19 @@ export async function getTechsmartOrderStatus(idOrder: number) {
         name: sale.products.name,
         quantity: sale.quantity,
       })),
+    canGeneratePedido:
+      hasTechsmartProducts &&
+      hasNumOrdenCompra &&
+      order.techsmart_orders?.status !== "invoiced",
+    canLinkGuide:
+      hasNumOrdenCompra &&
+      Boolean(order.techsmart_orders?.folioPedido) &&
+      order.techsmart_orders?.status !== "invoiced" &&
+      guides.some((guide) => guide.status !== "linked"),
+    canInvoice:
+      Boolean(order.techsmart_orders?.folioPedido) &&
+      order.techsmart_orders?.status !== "invoiced" &&
+      (!requiresGuides || guides.every((guide) => guide.status === "linked")),
   };
   logTechSmartService("getTechsmartOrderStatus", "out", result);
   return result;
@@ -494,6 +649,13 @@ export async function relacionarGuiaFromOrder(params: {
     );
   }
 
+  const numOrdenCompra = String(techsmartOrder.numOrdenCompra || "").trim();
+  if (!numOrdenCompra) {
+    throw new TechSmartValidationError(
+      "La referencia TechSmart (NumOrdenCompra) es obligatoria antes de vincular la guía.",
+    );
+  }
+
   const shipment = order.shipments[0];
   const guiaPedido =
     params.guiaPedido ||
@@ -515,6 +677,7 @@ export async function relacionarGuiaFromOrder(params: {
       trackingNumber: guiaPedido,
       orderId: params.idOrder,
       carrier: nombrePaqueteria,
+      techsmartReference: numOrdenCompra,
     });
   }
 
@@ -534,7 +697,7 @@ export async function relacionarGuiaFromOrder(params: {
     wsError: null,
   });
 
-  await prismaPrincipal.shipments.updateMany({
+  await prisma.shipments.updateMany({
     where: { orderId: BigInt(params.idOrder) },
     data: {
       trackingNumber: guiaPedido,
@@ -567,6 +730,10 @@ export async function facturarPedidoFromOrder(
     );
   }
 
+  if (await orderRequiresTechsmartGuides(idOrder)) {
+    await assertAllTechsmartGuidesLinked(idOrder);
+  }
+
   const { factura } = await consultarFacturaPedido(
     techsmartOrder.folioPedido,
     sessionId,
@@ -581,7 +748,7 @@ export async function facturarPedidoFromOrder(
     wsError: null,
   });
 
-  await prismaPrincipal.sales.updateMany({
+  await prisma.sales.updateMany({
     where: { orderId: BigInt(idOrder) },
     data: { invoiceNumber: factura.FolioFactura },
   });
