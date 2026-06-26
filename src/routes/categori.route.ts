@@ -1,15 +1,12 @@
 import { Router } from "express";
-import {
-  getAllCategoriPrincipal,
-  newCategori,
-} from "./../controllers/categori.controller";
+import { getAllCategori, newCategori } from "./../controllers/categori.controller";
 
 import { MiddleAuthRoute } from "../middleware/index.middleware";
 
 const router = Router();
 
-//Privadas
 router.post("/newCategori", MiddleAuthRoute, newCategori);
-router.get("/getAllCategoriPrincipal", getAllCategoriPrincipal);
+router.get("/getAllCategori", getAllCategori);
+router.get("/getAllCategoriPrincipal", getAllCategori);
 
 export default router;
