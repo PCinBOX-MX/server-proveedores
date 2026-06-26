@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { prismaPrincipal } from "./../db/prismaPrincipal";
+import { prisma } from "./../db/prismaClient";
 import proveedores from "../interfaces/providers/providers.interface";
 import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
@@ -19,7 +19,7 @@ dotenv.config({ path: envFile });
 
 export const getAllProveedores = async (req: Request, res: Response) => {
   try {
-    const recordProveedores = await prismaPrincipal.providers.findMany();
+    const recordProveedores = await prisma.providers.findMany();
 
     return res.status(200).json({
       ok: true,
@@ -70,7 +70,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    const getIdProvider = await prismaPrincipal.providers.findUnique({
+    const getIdProvider = await prisma.providers.findUnique({
       where: {
         idProvider: Number(idProveedor),
       },
@@ -85,7 +85,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
     if (Number(getIdProvider.idProvider) == 1) {
       //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
-      const recordProducts = await prismaPrincipal.products.findMany({
+      const recordProducts = await prisma.products.findMany({
         where: {
           providerId: Number(idProveedor),
           active: 1,
@@ -99,7 +99,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         providerId: Number(product.providerId),
       }));
     } else if (Number(getIdProvider.idProvider) == 2) {
-      const getProductsProvider = await prismaPrincipal.products.findMany();
+      const getProductsProvider = await prisma.products.findMany();
 
       const clientFTP = new FTP();
 
@@ -112,7 +112,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
             stream.on("data", (chunk) => (contenido += chunk.toString()));
             stream.on("end", async () => {
               const tblProductsProviders =
-                await prismaPrincipal?.products_providers.findMany();
+                await prisma?.products_providers.findMany();
 
               try {
                 const result = await parseStringPromise(contenido, {
@@ -280,9 +280,9 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
       //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
     } else if (Number(getIdProvider.idProvider) == 3) {
-      const tblProducts = await prismaPrincipal.products.findMany();
+      const tblProducts = await prisma.products.findMany();
       const tblProductsProviders =
-        await prismaPrincipal?.products_providers.findMany();
+        await prisma?.products_providers.findMany();
 
       const clientFTP = new FTP();
 
@@ -425,7 +425,7 @@ export const registerProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    const slcProveedor = await prismaPrincipal.providers.findFirst({
+    const slcProveedor = await prisma.providers.findFirst({
       where: {
         companyName: {
           contains: companyName,
@@ -440,7 +440,7 @@ export const registerProveedor = async (req: Request, res: Response) => {
       });
     }
 
-    await prismaPrincipal.providers.create({
+    await prisma.providers.create({
       data: {
         companyName,
         address,
@@ -449,7 +449,7 @@ export const registerProveedor = async (req: Request, res: Response) => {
       },
     });
 
-    const getProveedores = await prismaPrincipal.providers.findMany();
+    const getProveedores = await prisma.providers.findMany();
 
     return res.status(200).json({
       ok: true,
