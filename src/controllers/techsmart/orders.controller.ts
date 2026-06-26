@@ -12,7 +12,9 @@ import {
   getTechsmartOrderStatus,
   previewPedidoFromOrder,
   relacionarGuiaFromOrder,
+  saveNumOrdenCompraForOrder,
 } from "../../services/techsmart/techsmart-order.service";
+import { relacionarGuiaUnidad } from "../../services/techsmart/techsmart-guides.service";
 import { handleTechSmartError } from "../../utils/techsmart.response";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
 
@@ -194,6 +196,82 @@ export const facturarPedidoOrdenTechSmart = async (
       sessionId ? String(sessionId) : undefined,
     );
     logTechSmartService("controller.facturarPedidoOrdenTechSmart", "out", data);
+    return res.status(200).json({ ok: true, data });
+  } catch (error) {
+    return handleTechSmartError(res, error);
+  }
+};
+
+export const relacionarGuiaUnidadOrdenTechSmart = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const {
+      idTechsmartGuide,
+      guiaPedido,
+      nombrePaqueteria,
+      techsmartReference,
+      sessionId,
+      recipientName,
+    } = req.body;
+    const pdfFromFile = (req as Request & { file?: Express.Multer.File }).file
+      ?.buffer?.toString("base64");
+    const pdfFromBody = req.body.archivoPdfGuiaBase64;
+
+    logTechSmartService("controller.relacionarGuiaUnidadOrdenTechSmart", "in", {
+      idTechsmartGuide,
+      guiaPedido,
+      nombrePaqueteria,
+      techsmartReference,
+    });
+
+    const data = await relacionarGuiaUnidad({
+      idTechsmartGuide: Number(idTechsmartGuide),
+      guiaPedido: String(guiaPedido || ""),
+      nombrePaqueteria: String(nombrePaqueteria || ""),
+      ...(techsmartReference
+        ? { techsmartReference: String(techsmartReference) }
+        : {}),
+      ...(recipientName ? { recipientName: String(recipientName) } : {}),
+      ...(pdfFromFile || pdfFromBody
+        ? { archivoPdfGuiaBase64: String(pdfFromFile || pdfFromBody) }
+        : {}),
+      ...(sessionId ? { sessionId: String(sessionId) } : {}),
+    });
+
+    const status = await getTechsmartOrderStatus(Number(data.idOrder));
+
+    logTechSmartService("controller.relacionarGuiaUnidadOrdenTechSmart", "out", data);
+    return res.status(200).json({
+      ok: true,
+      data: {
+        guide: data,
+        techsmartOrder: status.techsmartOrder,
+        guides: status.guides,
+        guidesSummary: status.guidesSummary,
+      },
+    });
+  } catch (error) {
+    return handleTechSmartError(res, error);
+  }
+};
+
+export const guardarNumOrdenCompraOrdenTechSmart = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const { idOrder, numOrdenCompra } = req.body;
+    logTechSmartService("controller.guardarNumOrdenCompraOrdenTechSmart", "in", {
+      idOrder,
+      numOrdenCompra,
+    });
+    const data = await saveNumOrdenCompraForOrder(
+      Number(idOrder),
+      String(numOrdenCompra || ""),
+    );
+    logTechSmartService("controller.guardarNumOrdenCompraOrdenTechSmart", "out", data);
     return res.status(200).json({ ok: true, data });
   } catch (error) {
     return handleTechSmartError(res, error);
