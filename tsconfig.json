@@ -12,7 +12,8 @@
 
     "baseUrl": "./",
     "paths": {
-      "prisma/generated": ["./prisma"]
+      "prisma/generated": ["./prisma"],
+      "@pcinbox/core": ["../pcinbox-core/dist/index"]
     },
 
     // For nodejs:
