@@ -49,6 +49,9 @@ type OrderUser = {
 export type PcinboxOrderForTechSmart = {
   idOrder: bigint | number;
   requiredFactura?: number | null;
+  techsmart_orders?: {
+    numOrdenCompra?: string | null;
+  } | null;
   sales: OrderSaleItem[];
   shipments: OrderShipment[];
   users: OrderUser;
@@ -65,6 +68,24 @@ export type BuildPedidoOptions = {
 
 function roundMoney(value: number): string {
   return value.toFixed(2);
+}
+
+/** Referencia del XML PedidoTMM → atributo NumOrdenCompra en fnGeneraPedidoTMM. */
+export function resolveNumOrdenCompraForPedido(
+  order: PcinboxOrderForTechSmart,
+  options: BuildPedidoOptions = {},
+): string {
+  const value =
+    options.numOrdenCompra?.trim() ||
+    order.techsmart_orders?.numOrdenCompra?.trim();
+
+  if (!value) {
+    throw new TechSmartValidationError(
+      "La referencia TechSmart (NumOrdenCompra del XML PedidoTMM) es obligatoria.",
+    );
+  }
+
+  return value;
 }
 
 export function filterTechSmartSales(sales: OrderSaleItem[]) {
@@ -377,8 +398,7 @@ export function buildPedidoFromPcinboxOrder(
       "0",
     CveVendedor: options.cveVendedor || process.env.TECHSMART_CVE_VENDEDOR || "010",
     FormaDeEntrega: resolveFormaDeEntrega(shipment.shipping_method),
-    NumOrdenCompra:
-      options.numOrdenCompra || String(order.idOrder).padStart(16, "0"),
+    NumOrdenCompra: resolveNumOrdenCompraForPedido(order, options),
     SubTotalPedido: roundMoney(subTotal),
     Impuesto: roundMoney(impuesto),
     TotalPedido: roundMoney(total),
