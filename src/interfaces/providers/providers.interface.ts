@@ -1,20 +1,30 @@
 import dotenv from "dotenv";
+import {
+  DICOTECH_PROVIDER_ID,
+  PCINBOX_PROVIDER_ID,
+  TECHSMART_PROVIDER_ID,
+} from "@pcinbox/core";
 
 dotenv.config({ path: ".env.prod" });
 
 type ProveedorConfig = {
   id: number;
   type: "api" | "ftp" | "db";
-  endpoint?: string; // URL de API
-  credentials?: any; // Datos de acceso
-  nameDB?: any;
+  endpoint?: string;
+  credentials?: Record<string, string | undefined>;
+  nameDB?: string;
   nameProvider: string;
 };
 
 const proveedores: Record<number, ProveedorConfig> = {
-  1: { id: 1, type: "db", nameDB: "dbPrincipal", nameProvider: "PCInbox" },
-  2: {
-    id: 2,
+  [PCINBOX_PROVIDER_ID]: {
+    id: PCINBOX_PROVIDER_ID,
+    type: "db",
+    nameDB: "pcinbox_db",
+    nameProvider: "PCInBOX",
+  },
+  [TECHSMART_PROVIDER_ID]: {
+    id: TECHSMART_PROVIDER_ID,
     type: "ftp",
     credentials: {
       user: process.env.USER_FTP,
@@ -22,6 +32,14 @@ const proveedores: Record<number, ProveedorConfig> = {
       host: process.env.SERVER_FTP,
     },
     nameProvider: "TechSmart",
+  },
+  [DICOTECH_PROVIDER_ID]: {
+    id: DICOTECH_PROVIDER_ID,
+    type: "api",
+    ...(process.env.DICOTECH_API_URL
+      ? { endpoint: process.env.DICOTECH_API_URL }
+      : {}),
+    nameProvider: "Dicotech",
   },
 };
 
