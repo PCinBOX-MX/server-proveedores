@@ -1,4 +1,4 @@
-export const TECHSMART_PROVIDER_ID = 2;
+export { TECHSMART_PROVIDER_ID } from "@pcinbox/core";
 
 export const TECHSMART_WS_DEFAULT_URL =
   "https://www.techsmart.com.mx/wsTechsmart_TMM_DEV/wsdl/Consultas.php";
