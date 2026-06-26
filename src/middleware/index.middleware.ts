@@ -2,7 +2,7 @@ import { NextFunction, Response } from "express";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import CustomRequestI from "./../interfaces/customrequest.interface";
-import { prismaPrincipal } from "./../db/prismaPrincipal";
+import { prisma } from "./../db/prismaClient";
 
 const envFile =
   process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
@@ -36,7 +36,7 @@ export const MiddleAuthRoute = async (
 
     if (decoded) {
       if (!decoded.idUser) {
-        const slcUser = await prismaPrincipal.users.findFirst({
+        const slcUser = await prisma.users.findFirst({
           where: {
             email: decoded.email,
           },
