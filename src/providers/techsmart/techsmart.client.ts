@@ -340,6 +340,14 @@ type CachedTechSmartSession = {
 let cachedSession: CachedTechSmartSession | null = null;
 let sessionRefreshPromise: Promise<CachedTechSmartSession> | null = null;
 
+/**
+ * TechSmart recomienda fnLogin antes de cada método autenticado y pasar el idSesion nuevo.
+ * Por defecto activo. Para reutilizar sesión en dev: TECHSMART_LOGIN_EACH_CALL=false
+ */
+function shouldLoginOnEachCall(): boolean {
+  return process.env.TECHSMART_LOGIN_EACH_CALL !== "false";
+}
+
 function getSessionTtlMs(): number {
   const configured = Number(process.env.TECHSMART_SESSION_TTL_MS);
   if (Number.isFinite(configured) && configured > 0) {
@@ -375,7 +383,29 @@ function isSessionExpiredError(error: unknown): boolean {
   );
 }
 
+async function createCachedSession(
+  action: "created" | "refreshed" | "fresh",
+): Promise<CachedTechSmartSession> {
+  const session = await createSession();
+  const cached: CachedTechSmartSession = {
+    ...session,
+    expiresAt: Date.now() + getSessionTtlMs(),
+  };
+
+  logTechSmartWs("parsed", "session-cache", {
+    action,
+    sessionId: `${cached.sessionId.slice(0, 8)}...`,
+    ttlMs: shouldLoginOnEachCall() ? 0 : getSessionTtlMs(),
+  });
+
+  return cached;
+}
+
 async function acquireSession(forceRefresh = false): Promise<CachedTechSmartSession> {
+  if (shouldLoginOnEachCall()) {
+    return createCachedSession("fresh");
+  }
+
   const now = Date.now();
   const refreshBufferMs = 30_000;
 
@@ -398,18 +428,9 @@ async function acquireSession(forceRefresh = false): Promise<CachedTechSmartSess
 
   sessionRefreshPromise = (async () => {
     try {
-      const session = await createSession();
-      cachedSession = {
-        ...session,
-        expiresAt: Date.now() + getSessionTtlMs(),
-      };
-
-      logTechSmartWs("parsed", "session-cache", {
-        action: forceRefresh ? "refreshed" : "created",
-        sessionId: `${cachedSession.sessionId.slice(0, 8)}...`,
-        ttlMs: getSessionTtlMs(),
-      });
-
+      cachedSession = await createCachedSession(
+        forceRefresh ? "refreshed" : "created",
+      );
       return cachedSession;
     } finally {
       sessionRefreshPromise = null;
@@ -436,7 +457,11 @@ async function withSession<T>(
   try {
     return await execute(false);
   } catch (error) {
-    if (!sessionId && isSessionExpiredError(error)) {
+    if (
+      !sessionId &&
+      !shouldLoginOnEachCall() &&
+      isSessionExpiredError(error)
+    ) {
       invalidateCachedSession();
       logTechSmartWs("error", "session-cache", {
         action: "retry-after-expired",
