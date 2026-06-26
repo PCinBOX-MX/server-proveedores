@@ -7,8 +7,8 @@ const TECHSMART_SERVICE_TO_WS_METHOD: Record<string, string> = {
   consultarExistenciaProducto: "fnExistenciaProducto",
   consultarExistenciaMultiple: "fnExistenciaProducto",
   enrichProductWithTechSmartWs: "fnExistenciaProducto",
-  generarPedidoFromOrder:
-    "fnGeneraPedidoTMM → fnRelacionaPedidoGuia → fnFacturaPedido",
+  generarPedidoFromOrder: "fnGeneraPedidoTMM",
+  processTechSmartOrderAfterPayment: "(admin manual / sin WS al pagar)",
   relacionarGuiaFromOrder: "fnRelacionaPedidoGuia",
   facturarPedidoFromOrder: "fnFacturaPedido",
   assignTrackingForTechSmartShipments: "(local)",
