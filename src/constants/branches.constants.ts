@@ -1,6 +1,7 @@
 import { TECHSMART_PROVIDER_ID } from "./techsmart.constants";
+import { DICOTECH_PROVIDER_ID } from "@pcinbox/core";
 
-export const DICOTECH_PROVIDER_ID = 3;
+export { DICOTECH_PROVIDER_ID };
 
 /** Sucursales TechSmart visibles (incluye las no disponibles para compra). */
 export const TECHSMART_BRANCH_NAMES = ["GDL", "CDMX"] as const;
