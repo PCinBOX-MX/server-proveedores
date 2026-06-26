@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { prismaPrincipal } from "../db/prismaPrincipal";
+import { prisma } from "../db/prismaClient";
 
 export function generateNumberFromUUID(length = 10): string {
   const uuid = crypto.randomUUID();
@@ -10,7 +10,7 @@ export function generateNumberFromUUID(length = 10): string {
 export async function generateUniqueTrackingNumber(length = 10): Promise<string> {
   for (let attempt = 0; attempt < 50; attempt++) {
     const candidate = generateNumberFromUUID(length);
-    const existing = await prismaPrincipal.shipments.findFirst({
+    const existing = await prisma.shipments.findFirst({
       where: { trackingNumber: candidate },
     });
     if (!existing) {
