@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import path from "path";
-import { prismaPrincipal } from "../src/db/prismaPrincipal";
+import { prisma } from "../src/db/prismaClient";
 import { reconcileAllProviderProductsLocally } from "../src/services/branch-stock.service";
 
 dotenv.config({ path: path.resolve(__dirname, "../.env.local") });
@@ -10,7 +10,7 @@ async function main() {
 
   const result = await reconcileAllProviderProductsLocally();
 
-  const sample = await prismaPrincipal.products.findFirst({
+  const sample = await prisma.products.findFirst({
     where: { upc: "889523050101" },
     select: {
       idProduct: true,
@@ -55,5 +55,5 @@ main()
     process.exit(1);
   })
   .finally(async () => {
-    await prismaPrincipal.$disconnect();
+    await prisma.$disconnect();
   });
