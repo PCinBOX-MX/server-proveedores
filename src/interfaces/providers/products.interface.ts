@@ -1,4 +1,4 @@
-import { JsonValue } from "generated/prisma-principal/runtime/library";
+import { JsonValue } from "generated/prisma/runtime/library";
 
 export interface ProductsI {
   idProduct: number;
