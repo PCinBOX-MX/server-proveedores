@@ -2,7 +2,7 @@ import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
 import {
   isTechSmartBranchDisabled,
 } from "../../constants/branches.constants";
-import { prismaPrincipal } from "../../db/prismaPrincipal";
+import { prisma } from "../../db/prismaClient";
 import { consultarExistenciaProducto } from "./techsmart.service";
 import { TechSmartValidationError } from "./techsmart.service";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
@@ -44,7 +44,7 @@ export async function validateTechSmartStockForCheckoutItems(
   ];
 
   if (storeIds.length > 0) {
-    const branches = await prismaPrincipal.branches.findMany({
+    const branches = await prisma.branches.findMany({
       where: { idBranche: { in: storeIds } },
       select: { idBranche: true, name: true },
     });
