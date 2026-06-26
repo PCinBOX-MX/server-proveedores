@@ -1,4 +1,4 @@
-import { prismaPrincipal } from "../../db/prismaPrincipal";
+import { prisma } from "../../db/prismaClient";
 import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
 import { TechSmartPedidoTMMInput } from "../../interfaces/providers/techsmart-pedido.interface";
 import {
@@ -16,6 +16,7 @@ import {
   shouldUseTechSmartDbStockFallback,
 } from "./techsmart-stock.util";
 import { buildPedidoTMMXml } from "./pedido-xml.builder";
+import { applyTechSmartWsPricingToPedido } from "./pedido-ws-pricing.service";
 import axios from "axios";
 import { TechSmartExistenciaProducto } from "../../interfaces/providers/techsmart.interface";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
@@ -44,7 +45,7 @@ export async function validateTechSmartProducts(
     );
   }
 
-  const products = await prismaPrincipal.products.findMany({
+  const products = await prisma.products.findMany({
     where: {
       idProduct: { in: idProducts.map(Number) },
       providerId: TECHSMART_PROVIDER_ID,
@@ -107,14 +108,28 @@ export async function crearPedido(params: {
   const xmlPedido = params.pedido
     ? buildPedidoFromInput(params.pedido)
     : ensureCveClienteInPedidoXml(String(params.xmlPedido || ""));
+
+  let pedidoForWs = params.pedido;
+  if (pedidoForWs) {
+    pedidoForWs = await applyTechSmartWsPricingToPedido(
+      pedidoForWs,
+      params.sessionId,
+    );
+  }
+
+  const xmlForWs = pedidoForWs
+    ? buildPedidoFromInput(pedidoForWs)
+    : xmlPedido;
+
   logTechSmartService("crearPedido", "in", {
     idProducts: params.idProducts,
-    xmlLength: xmlPedido.length,
+    xmlLength: xmlForWs.length,
+    moneda: pedidoForWs?.Moneda,
   });
-  const folioPedido = await generarPedidoTMM(xmlPedido, params.sessionId);
+  const folioPedido = await generarPedidoTMM(xmlForWs, params.sessionId);
   logTechSmartService("crearPedido", "out", { folioPedido });
 
-  return { folioPedido, xmlPedido };
+  return { folioPedido, xmlPedido: xmlForWs };
 }
 
 function resolveTechSmartCveCliente(): string {
@@ -275,7 +290,7 @@ async function resolveTechSmartProduct(params: {
   idProductExt?: string;
 }): Promise<TechSmartProductRecord> {
   if (params.idProduct) {
-    const product = await prismaPrincipal.products.findFirst({
+    const product = await prisma.products.findFirst({
       where: {
         idProduct: Number(params.idProduct),
         providerId: TECHSMART_PROVIDER_ID,
@@ -297,7 +312,7 @@ async function resolveTechSmartProduct(params: {
   }
 
   if (params.idProductExt) {
-    const product = await prismaPrincipal.products.findFirst({
+    const product = await prisma.products.findFirst({
       where: {
         idProductExt: String(params.idProductExt),
         providerId: TECHSMART_PROVIDER_ID,
