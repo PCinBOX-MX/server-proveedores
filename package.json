@@ -4,19 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "generate:principal": "npx prisma generate --schema=prisma/schema.principal.prisma",
-    "generate:inventario": "npx prisma generate --schema=prisma/schema.inventario.prisma",
-    "db:principal": "npx prisma db pull --schema=prisma/schema.principal.prisma",
-    "db:inventario": "npx prisma db pull --schema=prisma/schema.inventario.prisma",
+    "generate": "npx prisma generate",
+    "db:pull": "npx prisma db pull",
     "dev": "npx kill-port 8001 && dotenv -e .env.local nodemon src/server.ts",
     "dev:prod": "npx kill-port 8001 && dotenv -e .env.prod nodemon src/server.ts",
-    "build:principal": "npx prisma generate --schema=prisma/schema.principal.prisma && npx tsc",
-    "build:inventario": "npx prisma generate --schema=prisma/schema.inventario.prisma && npx tsc",
+    "build": "npx prisma generate && npx tsc",
     "preinstall": "npm config set ignore-scripts false",
     "migrate:dev": "npx dotenv -e .env.local -- npx prisma migrate dev --name migraciondev",
     "start": "node dist/server.js",
-    "migratePrincipal:start": "npx dotenv -e .env.prod -- npx prisma db push --schema=prisma/schema.principal.prisma",
-    "migrateInventario:start": "npx dotenv -e .env.prod -- npx prisma db push --schema=prisma/schema.inventario.prisma",
+    "migrate:start": "npx dotenv -e .env.prod -- npx prisma db push",
     "sync:local-branch-stock": "dotenv -e .env.local -- npx ts-node scripts/sync-local-branch-stock.ts"
   },
   "keywords": [],
@@ -43,6 +39,7 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
+    "@pcinbox/core": "file:../pcinbox-core",
     "@prisma/client": "^6.15.0",
     "@types/dotenv": "^6.1.1",
     "axios": "^1.12.2",
