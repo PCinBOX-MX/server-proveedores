@@ -8,8 +8,10 @@ import {
   generarPedidoTechSmart,
   getDomiciliosEntregaTechSmart,
   getEstadoOrdenTechSmart,
+  guardarNumOrdenCompraOrdenTechSmart,
   previewPedidoOrdenTechSmart,
   relacionarGuiaOrdenTechSmart,
+  relacionarGuiaUnidadOrdenTechSmart,
   relacionarGuiaPedidoTechSmart,
 } from "../../controllers/techsmart/orders.controller";
 
@@ -33,6 +35,11 @@ router.post(
   facturarPedidoTechSmart,
 );
 router.post(
+  "/guardarNumOrdenCompraOrdenTechSmart",
+  MiddleAuthRoute,
+  guardarNumOrdenCompraOrdenTechSmart,
+);
+router.post(
   "/generarPedidoOrdenTechSmart",
   MiddleAuthRoute,
   generarPedidoOrdenTechSmart,
@@ -52,6 +59,12 @@ router.post(
   MiddleAuthRoute,
   upload.single("pdfGuia"),
   relacionarGuiaOrdenTechSmart,
+);
+router.post(
+  "/relacionarGuiaUnidadOrdenTechSmart",
+  MiddleAuthRoute,
+  upload.single("pdfGuia"),
+  relacionarGuiaUnidadOrdenTechSmart,
 );
 router.post(
   "/facturarPedidoOrdenTechSmart",
