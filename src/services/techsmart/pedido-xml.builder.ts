@@ -3,6 +3,7 @@ import {
   TECHSMART_PEDIDO_NS,
   TECHSMART_PEDIDO_XSD_URL,
 } from "../../constants/techsmart.constants";
+import { getTechSmartPedidoDateTime } from "../../utils/techsmart-datetime.util";
 
 function escapeXml(value: string): string {
   return value
@@ -29,7 +30,7 @@ function attrs(record: Record<string, string | number | undefined>): string {
 
 export function buildPedidoTMMXml(pedido: TechSmartPedidoTMMInput): string {
   const fechaPedido =
-    pedido.FechaPedido || new Date().toISOString().slice(0, 19);
+    pedido.FechaPedido || getTechSmartPedidoDateTime();
 
   const totalPiezas = pedido.Productos.reduce(
     (sum, item) => sum + Number(item.Cantidad),
