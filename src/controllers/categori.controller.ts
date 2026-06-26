@@ -1,12 +1,11 @@
 import { Request, Response } from "express";
-import { prismaInventario } from "../db/prismaInventario";
-import { prismaPrincipal } from "../db/prismaPrincipal";
+import { prisma } from "../db/prismaClient";
 
 export const newCategori = async (req: Request, res: Response) => {
   try {
-    const { name, description } = req.body;
+    const { name } = req.body;
 
-    const isCategoriExist = await prismaInventario.categori.findFirst({
+    const isCategoriExist = await prisma.categories.findFirst({
       where: {
         name: {
           contains: name,
@@ -21,27 +20,25 @@ export const newCategori = async (req: Request, res: Response) => {
       });
     }
 
-    const createCategori = await prismaInventario.categori.create({
+    const createCategori = await prisma.categories.create({
       data: {
-        name: name,
-        description: description,
+        name,
       },
     });
 
-    const allCategori = await prismaInventario.categori.findMany();
+    const allCategori = await prisma.categories.findMany();
 
     return res.status(200).json({
       ok: true,
       message: "Categoría registrada correctamente",
       data: {
         newCategori: {
-          name: name,
-          description: description,
-          idCategori: Number(createCategori.idCategori),
+          name,
+          idCategorie: Number(createCategori.idCategorie),
         },
-        data: allCategori.map((ca: any) => ({
+        data: allCategori.map((ca) => ({
           ...ca,
-          idCategori: Number(ca.idCategori),
+          idCategorie: Number(ca.idCategorie),
         })),
       },
     });
@@ -54,9 +51,9 @@ export const newCategori = async (req: Request, res: Response) => {
   }
 };
 
-export const getAllCategoriPrincipal = async (req: Request, res: Response) => {
+export const getAllCategori = async (req: Request, res: Response) => {
   try {
-    const recordCategori = await prismaPrincipal.categories.findMany();
+    const recordCategori = await prisma.categories.findMany();
 
     return res.status(200).json({
       ok: true,
