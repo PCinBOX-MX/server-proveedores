@@ -33,6 +33,7 @@ const allowedOrigins = [
   "http://192.168.0.107:3000",
   "https://colt-fierce-eugena.ngrok-free.dev",
   "https://interpervasive-unbotanical-kinsley.ngrok-free.dev",
+  "https://certainly-slackness-treble.ngrok-free.dev",
 ];
 
 app.use(

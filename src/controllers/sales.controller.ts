@@ -90,28 +90,55 @@ import { Prisma } from "@prisma/client";
 
 export const getAllSales = async (req: Request, res: Response) => {
   try {
-    const { page } = req.query;
-
-    const PAGE_SIZE = 25;
-
-    // Calculamos cuántos registros saltar
+    const { page, pageSize: pageSizeQuery, search, statusPay, methodPay, dateFrom, dateTo } =
+      req.query;
 
     const pageNumber = Math.max(1, Number(page) || 1);
-    const pageSize = Number(PAGE_SIZE) || 25;
-
+    const pageSize = Math.min(100, Math.max(1, Number(pageSizeQuery) || 25));
     const skip = (pageNumber - 1) * pageSize;
+
+    const where: Record<string, unknown> = { active: 1 };
+
+    const searchStr = search?.toString().trim();
+    if (searchStr) {
+      const searchNum = Number(searchStr);
+      const orConditions: Record<string, unknown>[] = [
+        { users: { email: { contains: searchStr } } },
+        { users: { name: { contains: searchStr } } },
+        { users: { lastname: { contains: searchStr } } },
+      ];
+      if (!Number.isNaN(searchNum)) {
+        orConditions.unshift({ idOrder: searchNum });
+      }
+      where.OR = orConditions;
+    }
+
+    if (statusPay?.toString()) {
+      where.sales = { some: { status: statusPay.toString() } };
+    }
+
+    if (methodPay?.toString()) {
+      where.pay_method = methodPay.toString();
+    }
+
+    if (dateFrom?.toString() || dateTo?.toString()) {
+      where.createdAt = {
+        ...(dateFrom?.toString()
+          ? { gte: new Date(`${dateFrom.toString()}T00:00:00.000Z`) }
+          : {}),
+        ...(dateTo?.toString()
+          ? { lte: new Date(`${dateTo.toString()}T23:59:59.999Z`) }
+          : {}),
+      };
+    }
 
     const branches = await prismaPrincipal?.branches?.findMany();
 
-    const totalSales = await prismaPrincipal?.order?.count({
-      where: {
-        active: 1,
-      },
-    });
+    const totalSales = await prismaPrincipal?.order?.count({ where });
 
     const sales = await prismaPrincipal.order.findMany({
-      where: { active: 1 },
-      take: PAGE_SIZE,
+      where,
+      take: pageSize,
       skip,
       orderBy: { idOrder: "desc" },
 

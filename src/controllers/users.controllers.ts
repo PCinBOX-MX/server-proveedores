@@ -3,20 +3,29 @@ import { prismaPrincipal } from "../db/prismaPrincipal";
 
 export const getListUsers = async (req: Request, res: Response) => {
   try {
-    const { page } = req.query;
+    const { page, pageSize: pageSizeQuery, search } = req.query;
 
-    const pageInt = page ? parseInt(page!.toString()) : 1;
-    const LIMIT = 25;
+    const pageInt = page ? parseInt(page.toString()) : 1;
+    const LIMIT = Math.min(100, Math.max(1, Number(pageSizeQuery) || 25));
+
+    const where: Record<string, unknown> = {};
+    const searchStr = search?.toString().trim();
+    if (searchStr) {
+      where.OR = [
+        { email: { contains: searchStr } },
+        { name: { contains: searchStr } },
+        { lastname: { contains: searchStr } },
+      ];
+    }
 
     const users = await prismaPrincipal.users.findMany({
+      where,
       skip: (pageInt - 1) * LIMIT,
-      orderBy: {
-        idUser: "desc",
-      },
+      orderBy: { idUser: "desc" },
       take: LIMIT,
     });
 
-    const total = await prismaPrincipal?.users.count();
+    const total = await prismaPrincipal?.users.count({ where });
 
     res.status(200).json({
       page,
