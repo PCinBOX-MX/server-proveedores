@@ -913,7 +913,7 @@ export const getProductByCategoryIdAndIdProduct = async (
 
       // Traer todos los productos de la misma categoría
       products = await prismaPrincipal.products.findMany({
-        where: { categoryId: product.categoryId, active: 1 },
+        where: { categoryId: product.categoryId, active: 1, stock: { gt: 0 } },
         include: {
           reviews: true,
           marca: true,
@@ -927,27 +927,24 @@ export const getProductByCategoryIdAndIdProduct = async (
         },
       });
     } else if (parsedName) {
-      // Buscar por nombre (contiene)
-      const product = await prismaPrincipal.products.findFirst({
-        where: { name: { contains: parsedName }, active: 1 },
-        include: {
-          favorites: true,
-          product_stock: {
-            include: {
-              branches: true,
-            },
-          },
-        },
-      });
-
-      if (!product) {
-        return res
-          .status(200)
-          .json({ ok: true, message: "OK!", data: { data: [] } });
-      }
+      const searchTerm = parsedName.trim();
+      const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
 
       products = await prismaPrincipal.products.findMany({
-        where: { categoryId: product.categoryId, active: 1 },
+        where: {
+          active: 1,
+          stock: { gt: 0 },
+          AND: tokens.map((token: string) => ({
+            OR: [
+              { name: { contains: token } },
+              { description: { contains: token } },
+              { sku: { contains: token } },
+              { upc: { contains: token } },
+              { idProductExt: { contains: token } },
+              { marca: { name: { contains: token } } },
+            ],
+          })),
+        },
         include: {
           reviews: true,
           marca: true,
@@ -963,7 +960,7 @@ export const getProductByCategoryIdAndIdProduct = async (
     } else if (parsedCategoryId) {
       // Buscar por categoría
       products = await prismaPrincipal.products.findMany({
-        where: { categoryId: parsedCategoryId, active: 1 },
+        where: { categoryId: parsedCategoryId, active: 1, stock: { gt: 0 } },
         include: {
           reviews: true,
           marca: true,
@@ -1014,35 +1011,85 @@ export const getProductByCategoryIdAndIdProduct = async (
   }
 };
 
+const scoreSearchProduct = (
+  product: any,
+  query: string,
+  tokens: string[],
+) => {
+  let score = 0;
+  const q = query.toLowerCase();
+  const name = (product.name ?? "").toLowerCase();
+  const sku = (product.sku ?? "").toLowerCase();
+  const upc = (product.upc ?? "").toLowerCase();
+  const description = (product.description ?? "").toLowerCase();
+  const marcaName = (product.marca?.name ?? "").toLowerCase();
+  const idExt = (product.idProductExt ?? "").toLowerCase();
+
+  if (sku === q || upc === q) score += 200;
+  if (name === q) score += 150;
+  if (name.startsWith(q)) score += 80;
+  if (sku.includes(q) || upc.includes(q)) score += 70;
+  if (marcaName.includes(q)) score += 40;
+  if (description.includes(q)) score += 15;
+
+  tokens.forEach((token) => {
+    if (name.includes(token)) score += 30;
+    else if (marcaName.includes(token)) score += 20;
+    else if (sku.includes(token) || upc.includes(token)) score += 25;
+    else if (description.includes(token)) score += 8;
+    else if (idExt.includes(token)) score += 10;
+  });
+
+  return score;
+};
+
 export const searchProductInput = async (req: Request, res: Response) => {
   try {
-    const { q } = req.query;
+    const q = String(req.query.q ?? "").trim();
 
-    if (!q || q === undefined || q === null) {
+    if (q.length < 3) {
       return res
         .status(400)
-        .json({ ok: false, message: "Valor no encontrado" });
+        .json({ ok: false, message: "Mínimo 3 caracteres" });
     }
 
-    if (q) {
-      if (!q) {
-        return res.json({ data: [] });
-      }
+    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
 
-      const products = await prismaPrincipal.$queryRaw`
-  SELECT * FROM products
-  WHERE active = 1
-    AND (
-      LOWER(name) LIKE LOWER(${`%${q}%`})
-      OR LOWER(description) LIKE LOWER(${`%${q}%`})
-      OR LOWER(sku) LIKE LOWER(${`%${q}%`})
-      OR LOWER(upc) LIKE LOWER(${`%${q}%`})
-      OR LOWER(idProductExt) LIKE LOWER(${`%${q}%`})
-    )
-  LIMIT 20;
-`;
-      return res.json({ data: bigIntToNumber(products) });
-    }
+    const products = await prismaPrincipal.products.findMany({
+      where: {
+        active: 1,
+        stock: { gt: 0 },
+        AND: tokens.map((token) => ({
+          OR: [
+            { name: { contains: token } },
+            { description: { contains: token } },
+            { sku: { contains: token } },
+            { upc: { contains: token } },
+            { idProductExt: { contains: token } },
+            { marca: { name: { contains: token } } },
+          ],
+        })),
+      },
+      include: {
+        marca: true,
+      },
+      take: 60,
+    });
+
+    const ranked = bigIntToNumber(products)
+      .map((product: any) => ({
+        ...product,
+        idProduct: Number(product.idProduct),
+        categoryId: product.categoryId ? Number(product.categoryId) : null,
+        nameMarca: product.marca?.name ?? null,
+        _score: scoreSearchProduct(product, q, tokens),
+      }))
+      .filter((product: any) => product._score > 0)
+      .sort((a: any, b: any) => b._score - a._score)
+      .slice(0, 20)
+      .map(({ _score, marca, ...rest }: any) => rest);
+
+    return res.json({ data: ranked });
   } catch (error: any) {
     return res.status(500).json({
       ok: false,
