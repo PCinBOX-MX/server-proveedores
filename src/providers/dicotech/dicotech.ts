@@ -4,7 +4,8 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env.prod" });
 
 /**
- * API Dicotech/Zegucom deshabilitada temporalmente en server-proveedores.
+ * API Dicotech/Zegucom — DESHABILITADA TEMPORALMENTE.
+ * Descomentar el bloque inferior para reactivar el cliente HTTP.
  */
 /*
 const clientDico = axios.create({
@@ -34,15 +35,8 @@ clientDico.interceptors.request.use(
     return Promise.reject(error);
   },
 );
-*/
-
-const clientDico = {
-  post: async (url: string) => {
-    console.warn(
-      `[dicotech] Llamada bloqueada (${url}): API Dicotech deshabilitada temporalmente.`,
-    );
-    return Promise.reject(new Error("API Dicotech deshabilitada temporalmente"));
-  },
-} as unknown as ReturnType<typeof axios.create>;
 
 export default clientDico;
+*/
+
+export default null as unknown as ReturnType<typeof axios.create>;
