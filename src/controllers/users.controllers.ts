@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { prisma } from "../db/prismaClient";
+import { Prisma } from "../../generated/prisma";
 import {
   buildPaginationMeta,
   parsePaginationQuery,
@@ -8,10 +9,21 @@ import {
 export const getListUsers = async (req: Request, res: Response) => {
   try {
     const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
+    const searchStr = String(req.query.search ?? "").trim();
+
+    const where: Prisma.usersWhereInput = {};
+    if (searchStr) {
+      where.OR = [
+        { email: { contains: searchStr } },
+        { name: { contains: searchStr } },
+        { lastname: { contains: searchStr } },
+      ];
+    }
 
     const [totalRows, users] = await Promise.all([
-      prisma.users.count(),
+      prisma.users.count({ where }),
       prisma.users.findMany({
+        where,
         skip,
         take,
         orderBy: { idUser: "desc" },
