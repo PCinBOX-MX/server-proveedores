@@ -110,6 +110,39 @@ function buildSalesWhere(query: Request["query"]): Prisma.orderWhereInput {
     };
   }
 
+  const searchStr = String(query.search ?? "").trim();
+  if (searchStr) {
+    const searchNum = Number(searchStr);
+    const orConditions: Prisma.orderWhereInput[] = [
+      { users: { email: { contains: searchStr } } },
+      { users: { name: { contains: searchStr } } },
+      { users: { lastname: { contains: searchStr } } },
+    ];
+    if (!Number.isNaN(searchNum)) {
+      orConditions.unshift({ idOrder: searchNum });
+    }
+    where.OR = orConditions;
+  }
+
+  const statusPay = String(query.statusPay ?? "").trim();
+  if (statusPay) {
+    where.sales = { some: { status: statusPay as any } };
+  }
+
+  const methodPay = String(query.methodPay ?? "").trim();
+  if (methodPay) {
+    where.pay_method = methodPay as any;
+  }
+
+  const dateFrom = String(query.dateFrom ?? "").trim();
+  const dateTo = String(query.dateTo ?? "").trim();
+  if (dateFrom || dateTo) {
+    where.createdAt = {
+      ...(dateFrom ? { gte: new Date(`${dateFrom}T00:00:00.000Z`) } : {}),
+      ...(dateTo ? { lte: new Date(`${dateTo}T23:59:59.999Z`) } : {}),
+    };
+  }
+
   if (String(query.techsmartPending || "").toLowerCase() === "true") {
     where.sales = {
       some: {
