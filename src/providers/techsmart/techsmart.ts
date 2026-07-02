@@ -1,7 +1,5 @@
+import "../../config/loadEnv";
 import FTP from "ftp";
-import dotenv from "dotenv";
-
-dotenv.config({ path: ".env.prod" });
 const clientFTP = new FTP();
 
 clientFTP.connect({

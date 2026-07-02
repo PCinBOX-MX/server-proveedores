@@ -1,7 +1,5 @@
-import dotenv from "dotenv";
+import "../config/loadEnv";
 import ImageKit from "imagekit";
-
-dotenv.config({ path: ".env.prod" });
 
 let imagekitClient: ImageKit | null = null;
 

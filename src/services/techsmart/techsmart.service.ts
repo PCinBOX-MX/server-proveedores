@@ -13,13 +13,23 @@ import {
 } from "../../providers/techsmart/techsmart.client";
 import {
   resolveTechSmartDbStock,
+  readTechSmartWsStockBySucursal,
+  resolveTechSmartCveSucursalFromStoreId,
   shouldUseTechSmartDbStockFallback,
+  isTechSmartWsCatalogMissMessage,
+  isTechSmartLocalDbFallbackEnabled,
+  isTechSmartLocalPedidoBypassEnabled,
+  isTechSmartLocalPedidoBypassError,
 } from "./techsmart-stock.util";
 import { buildPedidoTMMXml } from "./pedido-xml.builder";
 import { applyTechSmartWsPricingToPedido } from "./pedido-ws-pricing.service";
 import axios from "axios";
 import { TechSmartExistenciaProducto } from "../../interfaces/providers/techsmart.interface";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
+import {
+  buildTechSmartCatalogHint,
+  resolveTechSmartExistenciaForProduct,
+} from "./techsmart-product-code.service";
 export { TechSmartWsError };
 
 export class TechSmartValidationError extends Error {
@@ -32,6 +42,7 @@ export class TechSmartValidationError extends Error {
 type TechSmartProductRecord = {
   idProduct: bigint | number;
   idProductExt: string | null;
+  sku?: string | null;
   name: string;
   providerId: bigint | number;
 };
@@ -54,6 +65,7 @@ export async function validateTechSmartProducts(
     select: {
       idProduct: true,
       idProductExt: true,
+      sku: true,
       name: true,
       providerId: true,
     },
@@ -88,9 +100,15 @@ export async function crearPedido(params: {
 }) {
   if (params.idProducts?.length) {
     const products = await validateTechSmartProducts(params.idProducts);
-    const allowedCodes = new Set(
-      products.map((p) => String(p.idProductExt)),
-    );
+    const allowedCodes = new Set<string>();
+    for (const product of products) {
+      if (product.idProductExt) {
+        allowedCodes.add(String(product.idProductExt));
+      }
+      if (product.sku) {
+        allowedCodes.add(String(product.sku));
+      }
+    }
 
     const pedidoProductos =
       params.pedido?.Productos ||
@@ -114,6 +132,7 @@ export async function crearPedido(params: {
     pedidoForWs = await applyTechSmartWsPricingToPedido(
       pedidoForWs,
       params.sessionId,
+      isTechSmartLocalDbFallbackEnabled(),
     );
   }
 
@@ -126,7 +145,29 @@ export async function crearPedido(params: {
     xmlLength: xmlForWs.length,
     moneda: pedidoForWs?.Moneda,
   });
-  const folioPedido = await generarPedidoTMM(xmlForWs, params.sessionId);
+
+  let folioPedido: string;
+  try {
+    folioPedido = await generarPedidoTMM(xmlForWs, params.sessionId);
+  } catch (error) {
+    if (
+      isTechSmartLocalPedidoBypassEnabled() &&
+      isTechSmartLocalPedidoBypassError(error)
+    ) {
+      folioPedido = `LOCAL-DEV-${Date.now()}`;
+      console.warn(
+        `[techsmart] Pedido simulado en local (producto no disponible en WS DEV): ${folioPedido}`,
+        error instanceof Error ? error.message : error,
+      );
+      logTechSmartService("crearPedido", "out", {
+        folioPedido,
+        localDevBypass: true,
+      });
+      return { folioPedido, xmlPedido: xmlForWs, localDevBypass: true as const };
+    }
+    throw error;
+  }
+
   logTechSmartService("crearPedido", "out", { folioPedido });
 
   return { folioPedido, xmlPedido: xmlForWs };
@@ -299,6 +340,7 @@ async function resolveTechSmartProduct(params: {
       select: {
         idProduct: true,
         idProductExt: true,
+        sku: true,
         name: true,
         providerId: true,
       },
@@ -321,6 +363,7 @@ async function resolveTechSmartProduct(params: {
       select: {
         idProduct: true,
         idProductExt: true,
+        sku: true,
         name: true,
         providerId: true,
       },
@@ -341,13 +384,23 @@ export async function consultarExistenciaProducto(params: {
   idProductExt?: string;
   sessionId?: string;
   storeId?: number | string | bigint | null;
+  cveSucursal?: string | null;
+  allowDbFallback?: boolean;
 }) {
   logTechSmartService("consultarExistenciaProducto", "in", params);
   const product = await resolveTechSmartProduct(params);
   const idProduct = Number(product.idProduct);
+  const allowDbFallback = params.allowDbFallback !== false;
+  const cveSucursal =
+    params.cveSucursal ??
+    (await resolveTechSmartCveSucursalFromStoreId(params.storeId));
 
   if (!isTechSmartWsConfigured()) {
-    const dbStock = await resolveTechSmartDbStock(idProduct, params.storeId);
+    const dbStock = await resolveTechSmartDbStock(
+      idProduct,
+      params.storeId,
+      cveSucursal,
+    );
     if (dbStock != null) {
       console.warn(
         `[techsmart] WS no configurado; usando stock BD (${dbStock}) para ${product.idProductExt}.`,
@@ -370,30 +423,60 @@ export async function consultarExistenciaProducto(params: {
   }
 
   try {
-    const existencia = await getExistenciaProducto(
-      String(product.idProductExt),
+    const resolved = await resolveTechSmartExistenciaForProduct(
+      {
+        idProduct: product.idProduct,
+        idProductExt: product.idProductExt,
+        sku: product.sku ?? null,
+        name: product.name,
+      },
       params.sessionId,
     );
     const usdToMxn = await getUsdToMxnRate();
 
     const result = {
       idProduct,
-      idProductExt: String(product.idProductExt),
+      idProductExt: resolved.orderCodProducto,
       name: product.name,
-      existencia,
-      price: mapTechSmartPrice(existencia, usdToMxn),
-      stock: Number(existencia.Existencia),
+      existencia: resolved.existencia,
+      price: mapTechSmartPrice(resolved.existencia, usdToMxn),
+      stock: readTechSmartWsStockBySucursal(resolved.existencia, cveSucursal),
       source: "techsmart_ws" as const,
+      wsQueryCode: resolved.wsQueryCode,
+      cveSucursal,
     };
     logTechSmartService("consultarExistenciaProducto", "out", result);
     return result;
   } catch (error) {
-    if (!shouldUseTechSmartDbStockFallback(error)) {
+    const canUseDbFallback =
+      allowDbFallback && shouldUseTechSmartDbStockFallback(error);
+
+    if (!canUseDbFallback) {
+      if (
+        error instanceof TechSmartWsError &&
+        error.code === "WS_BUSINESS_ERROR" &&
+        !isTechSmartWsCatalogMissMessage(error.message)
+      ) {
+        throw new TechSmartWsError(
+          `${error.message} ${buildTechSmartCatalogHint({
+            idProduct: product.idProduct,
+            idProductExt: product.idProductExt,
+            sku: product.sku ?? null,
+            name: product.name,
+          })}`,
+          error.code,
+        );
+      }
+
       logTechSmartService("consultarExistenciaProducto", "error", error);
       throw error;
     }
 
-    const dbStock = await resolveTechSmartDbStock(idProduct, params.storeId);
+    const dbStock = await resolveTechSmartDbStock(
+      idProduct,
+      params.storeId,
+      cveSucursal,
+    );
 
     if (dbStock == null) {
       logTechSmartService("consultarExistenciaProducto", "error", error);

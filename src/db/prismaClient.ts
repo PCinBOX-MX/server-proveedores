@@ -1,3 +1,4 @@
+import "./../config/loadEnv";
 import { PrismaClient } from "./../../generated/prisma";
 
 const globalForPrisma = globalThis as {

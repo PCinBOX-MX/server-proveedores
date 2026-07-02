@@ -1,4 +1,5 @@
 import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
+import { mapBranchNameToCveSucursal } from "./techsmart-stock.util";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
 import { TechSmartPedidoTMMInput } from "../../interfaces/providers/techsmart-pedido.interface";
 import { TechSmartValidationError } from "./techsmart.service";
@@ -11,6 +12,7 @@ type OrderSaleItem = {
   products: {
     idProduct: bigint | number;
     idProductExt: string | null;
+    sku?: string | null;
     name: string;
     price: { toString(): string } | number;
     providerId: bigint | number;
@@ -188,16 +190,10 @@ export function resolvePcinboxSucursalDeliveryAddress(): OrderAddress {
 
 export function mapBranchToSucursal(
   branchName?: string | null,
-  storeId?: number | null,
+  _storeId?: number | null,
 ): string {
-  /** Almacén TechSmart (GDL/CDMX), no la sucursal PCInbox donde recoge el cliente. */
-  const normalized = String(branchName || storeId || "").toUpperCase();
-
-  if (normalized.includes("CDMX") || normalized.includes("MEX")) {
-    return "CDMX";
-  }
-
-  return process.env.TECHSMART_CVE_SUCURSAL_DEFAULT || "GDL";
+  /** Almacén TechSmart (GDL/CDMX), no el id numérico de sucursal PCInbox. */
+  return mapBranchNameToCveSucursal(branchName);
 }
 
 function resolveUnitPrice(sale: OrderSaleItem): number {

@@ -1,6 +1,7 @@
+import "./config/loadEnv";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+import { getDatabaseHostLabel } from "./config/loadEnv";
 import { Server } from "socket.io";
 import http from "http";
 import bodyParser from "body-parser";
@@ -27,10 +28,6 @@ import {
   strictApiPathRateLimiter,
 } from "./middleware/security.middleware";
 
-const envFile =
-  process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
-dotenv.config({ path: envFile });
-
 installOperationalConsoleHooks("server-proveedores");
 installProcessOperationalAlertHandlers("server-proveedores");
 
@@ -41,11 +38,13 @@ applySecurityBaseline(app);
 
 const allowedOrigins = [
   "http://localhost:3000",
+  "http://127.0.0.1:3000",
   "https://pcinbox-client.netlify.app",
   "https://434170b7afe4.ngrok-free.app",
   "https://pcinbox-client-fgmohbbf2-alejandro-paredes-sotos-projects.vercel.app",
   "https://pcinbox-client.vercel.app",
   "http://localhost:3001",
+  "http://127.0.0.1:3001",
   "https://www.pcinbox.com.mx",
   "https://pcinbox-admin.vercel.app",
   "https://22c0209a8f30.ngrok-free.app",
@@ -98,4 +97,5 @@ app.use("/api/v1", [
 
 server.listen(process.env.PORT, () => {
   console.log(`Server de proveedor running in the port ${process.env.PORT}`);
+  console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
 });

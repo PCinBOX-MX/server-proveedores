@@ -15,6 +15,7 @@ type ProductLike = {
   name: string;
   sku?: string | null;
   description?: string | null;
+  categories?: { name?: string | null } | null;
 };
 
 type SaleLike = {
@@ -29,6 +30,11 @@ type SaleLike = {
 };
 
 export function isGabineteProduct(product: ProductLike): boolean {
+  const categoryName = String(product.categories?.name || "").toLowerCase();
+  if (categoryName.includes("gabinete")) {
+    return true;
+  }
+
   const haystack = `${product.name} ${product.sku || ""} ${product.description || ""}`.toLowerCase();
   return haystack.includes("gabinete");
 }
@@ -117,7 +123,11 @@ export async function ensureTechsmartGuidesForOrder(idOrder: number) {
       techsmart_orders: true,
       sales: {
         include: {
-          products: true,
+          products: {
+            include: {
+              categories: { select: { name: true } },
+            },
+          },
           shipments: true,
         },
       },

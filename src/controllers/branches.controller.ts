@@ -5,7 +5,7 @@ import {
   DICOTECH_BRANCH_NAMES_BY_ENV,
   DICOTECH_EXTERNAL_STORE_BY_NAME,
   getBranchEnvKey,
-  TECHSMART_BRANCH_NAMES,
+  getPurchasableBranchNames,
 } from "../constants/branches.constants";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
 
@@ -30,10 +30,9 @@ export const getBranchesByProvider = async (req: Request, res: Response) => {
         allowedNames.includes(branch.name || ""),
       );
     } else if (providerId === TECHSMART_PROVIDER_ID) {
+      const purchasableNames = getPurchasableBranchNames(providerId);
       filtered = branches.filter((branch) =>
-        TECHSMART_BRANCH_NAMES.includes(
-          (branch.name || "") as (typeof TECHSMART_BRANCH_NAMES)[number],
-        ),
+        purchasableNames.includes(branch.name || ""),
       );
     }
 

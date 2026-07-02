@@ -8,6 +8,55 @@ import {
 } from "../utils/pagination.util";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
 
+type TechsmartOrderRow = {
+  idTechsmartOrder: bigint;
+  idOrder: bigint;
+  folioPedido: string | null;
+  guiaPedido: string | null;
+  nombrePaqueteria: string | null;
+  folioFactura: string | null;
+  fechaFactura: string | null;
+  plazoFactura: string | null;
+  status: string;
+  wsError: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+async function loadTechsmartOrdersByOrderId(
+  orderIds: bigint[],
+): Promise<Map<number, TechsmartOrderRow>> {
+  if (!orderIds.length) return new Map();
+
+  try {
+    const rows = await prisma.techsmart_orders.findMany({
+      where: { idOrder: { in: orderIds } },
+      select: {
+        idTechsmartOrder: true,
+        idOrder: true,
+        folioPedido: true,
+        guiaPedido: true,
+        nombrePaqueteria: true,
+        folioFactura: true,
+        fechaFactura: true,
+        plazoFactura: true,
+        status: true,
+        wsError: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    return new Map(rows.map((row) => [Number(row.idOrder), row]));
+  } catch (error: any) {
+    console.warn(
+      "[getAllSales] techsmart_orders no disponible:",
+      error?.message || error,
+    );
+    return new Map();
+  }
+}
+
 // export const getAllSales = async (req: Request, res: Response) => {
 //   try {
 //     const { page } = req.query;
@@ -226,23 +275,6 @@ export const getAllSales = async (req: Request, res: Response) => {
           },
         },
 
-        techsmart_orders: {
-          select: {
-            idTechsmartOrder: true,
-            idOrder: true,
-            folioPedido: true,
-            guiaPedido: true,
-            nombrePaqueteria: true,
-            folioFactura: true,
-            fechaFactura: true,
-            plazoFactura: true,
-            status: true,
-            wsError: true,
-            createdAt: true,
-            updatedAt: true,
-          },
-        },
-
         shipments: {
           select: {
             idShipment: true,
@@ -273,6 +305,10 @@ export const getAllSales = async (req: Request, res: Response) => {
       prisma.branches.findMany(),
     ]);
 
+    const techsmartByOrderId = await loadTechsmartOrdersByOrderId(
+      sales.map((order) => order.idOrder),
+    );
+
     const pagination = buildPaginationMeta(page, pageSize, totalSales);
 
     // Transformación para evitar duplicados y construir arrays JSON
@@ -286,6 +322,8 @@ export const getAllSales = async (req: Request, res: Response) => {
       );
 
       o.sales.forEach((s) => {
+        if (!s.products) return;
+
         const shipment =
           (s.shipmentId
             ? shipmentById.get(Number(s.shipmentId))
@@ -346,22 +384,25 @@ export const getAllSales = async (req: Request, res: Response) => {
         requiredFactura: o.requiredFactura,
         createdAt: o.createdAt,
         updatedAt: o.updatedAt,
-        techsmartOrder: o.techsmart_orders
-          ? {
-              idTechsmartOrder: Number(o.techsmart_orders.idTechsmartOrder),
-              idOrder: Number(o.techsmart_orders.idOrder),
-              folioPedido: o.techsmart_orders.folioPedido,
-              guiaPedido: o.techsmart_orders.guiaPedido,
-              nombrePaqueteria: o.techsmart_orders.nombrePaqueteria,
-              folioFactura: o.techsmart_orders.folioFactura,
-              fechaFactura: o.techsmart_orders.fechaFactura,
-              plazoFactura: o.techsmart_orders.plazoFactura,
-              status: o.techsmart_orders.status,
-              wsError: o.techsmart_orders.wsError,
-              createdAt: o.techsmart_orders.createdAt,
-              updatedAt: o.techsmart_orders.updatedAt,
-            }
-          : null,
+        techsmartOrder: (() => {
+          const techsmart = techsmartByOrderId.get(Number(o.idOrder));
+          if (!techsmart) return null;
+
+          return {
+            idTechsmartOrder: Number(techsmart.idTechsmartOrder),
+            idOrder: Number(techsmart.idOrder),
+            folioPedido: techsmart.folioPedido,
+            guiaPedido: techsmart.guiaPedido,
+            nombrePaqueteria: techsmart.nombrePaqueteria,
+            folioFactura: techsmart.folioFactura,
+            fechaFactura: techsmart.fechaFactura,
+            plazoFactura: techsmart.plazoFactura,
+            status: techsmart.status,
+            wsError: techsmart.wsError,
+            createdAt: techsmart.createdAt,
+            updatedAt: techsmart.updatedAt,
+          };
+        })(),
         hasTechsmartProducts: products.some(
           (product) => Number(product.providerId) === TECHSMART_PROVIDER_ID,
         ),
@@ -378,9 +419,16 @@ export const getAllSales = async (req: Request, res: Response) => {
         data: formattedSales,
       },
     });
-  } catch (error) {
-    console.error(error);
-    return res.status(500).json({ message: "Error fetching sales" });
+  } catch (error: any) {
+    console.error("getAllSales:", error);
+    const isDev =
+      !process.env.NODE_ENV ||
+      process.env.NODE_ENV === "local" ||
+      process.env.NODE_ENV === "development";
+    return res.status(500).json({
+      message: "Error fetching sales",
+      ...(isDev && error?.message ? { error: error.message } : {}),
+    });
   }
 };
 

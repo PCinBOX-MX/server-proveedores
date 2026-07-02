@@ -11,6 +11,8 @@ export interface TechSmartExistenciaProducto {
   Marca: string;
   Precio: string | number;
   Existencia: string | number;
+  GDL?: string | number | null;
+  CDMX?: string | number | null;
 }
 
 export interface TechSmartDomicilioEntrega {

@@ -16,6 +16,7 @@ import {
   logTechSmartWs,
   sanitizeTechSmartLogParams,
 } from "../../utils/techsmart-logger.util";
+import { humanizeTechSmartWsMessage } from "../../utils/techsmart-ws-message.util";
 
 export class TechSmartWsError extends Error {
   readonly code: string;
@@ -213,23 +214,7 @@ function extractReturnValue(xml: string): string {
 }
 
 function formatTechSmartWsMessage(msg: unknown): string {
-  if (typeof msg === "string" && msg.trim()) {
-    return msg.trim();
-  }
-
-  if (msg == null) {
-    return "Error en la respuesta del webservice TechSmart";
-  }
-
-  if (typeof msg === "object") {
-    try {
-      return JSON.stringify(msg);
-    } catch {
-      return "Error en la respuesta del webservice TechSmart";
-    }
-  }
-
-  return String(msg);
+  return humanizeTechSmartWsMessage(msg);
 }
 
 function parseWsJson<T>(rawReturn: string, method = "unknown"): T {
