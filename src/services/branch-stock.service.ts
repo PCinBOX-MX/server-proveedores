@@ -2,6 +2,7 @@ import { prisma } from "../db/prismaClient";
 import {
   DICOTECH_PROVIDER_ID,
   getAllowedBranchNames,
+  getPurchasableBranchNames,
   getBranchEnvKey,
   TECHSMART_BRANCH_NAMES,
 } from "../constants/branches.constants";
@@ -196,7 +197,7 @@ export function mapProductStockForResponse(
   rows: BranchStockRow[],
   providerId: number,
 ) {
-  const allowedNames = new Set(getAllowedBranchNames(providerId));
+  const allowedNames = new Set(getPurchasableBranchNames(providerId));
 
   return rows
     .filter((row) => allowedNames.has(row.branches?.name || ""))

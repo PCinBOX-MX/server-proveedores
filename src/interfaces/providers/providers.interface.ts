@@ -1,11 +1,9 @@
-import dotenv from "dotenv";
+import "../../config/loadEnv";
 import {
   DICOTECH_PROVIDER_ID,
   PCINBOX_PROVIDER_ID,
   TECHSMART_PROVIDER_ID,
 } from "@pcinbox/core";
-
-dotenv.config({ path: ".env.prod" });
 
 type ProveedorConfig = {
   id: number;

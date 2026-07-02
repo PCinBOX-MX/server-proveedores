@@ -21,7 +21,15 @@ import {
   vincularGuiaPedido,
 } from "./techsmart.service";
 import { validateTechSmartStockForOrderSales } from "./stock-validation.service";
+import { repairTechSmartProductCodesIfNeeded } from "./techsmart-product-code.service";
+import {
+  mapBranchNameToCveSucursal,
+  resolveTechSmartCveSucursalFromStoreId,
+  isTechSmartInsufficientStockMessage,
+  shouldUseStrictTechSmartWsStock,
+} from "./techsmart-stock.util";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
+import { humanizeTechSmartWsMessage } from "../../utils/techsmart-ws-message.util";
 import {
   assertAllTechsmartGuidesLinked,
   ensureTechsmartGuidesForOrder,
@@ -70,6 +78,36 @@ async function loadOrderForTechSmart(idOrder: number) {
   }
 
   return order;
+}
+
+async function resolveCveSucursalForOrder(
+  order: Awaited<ReturnType<typeof loadOrderForTechSmart>>,
+): Promise<string> {
+  const shipment =
+    order.shipments.find((item) => item.storeId != null) || order.shipments[0];
+
+  if (shipment?.storeId != null) {
+    return resolveTechSmartCveSucursalFromStoreId(shipment.storeId);
+  }
+
+  return mapBranchNameToCveSucursal(null);
+}
+
+async function ensureTechSmartOrderProductCodes(
+  order: Awaited<ReturnType<typeof loadOrderForTechSmart>>,
+): Promise<void> {
+  for (const sale of order.sales) {
+    if (Number(sale.products.providerId) !== TECHSMART_PROVIDER_ID) {
+      continue;
+    }
+
+    await repairTechSmartProductCodesIfNeeded({
+      idProduct: sale.products.idProduct,
+      idProductExt: sale.products.idProductExt,
+      sku: sale.products.sku ?? null,
+      name: sale.products.name,
+    });
+  }
 }
 
 async function upsertTechsmartOrderRecord(params: {
@@ -425,12 +463,22 @@ export async function generarPedidoFromOrder(
   }
 
   const orderWithReference = await loadOrderForTechSmart(idOrder);
+  await ensureTechSmartOrderProductCodes(orderWithReference);
+  const orderReady = await loadOrderForTechSmart(idOrder);
+  const cveSucursal = await resolveCveSucursalForOrder(orderReady);
+  const { sessionId: _sessionId, sendToWs: _sendToWs, autoFulfill: _autoFulfill, ...buildOptions } =
+    options;
+  const pedidoOptions: BuildPedidoOptions = {
+    ...buildOptions,
+    cveSucursal,
+  };
+
   resolveNumOrdenCompraForPedido(
-    orderWithReference as unknown as PcinboxOrderForTechSmart,
-    options,
+    orderReady as unknown as PcinboxOrderForTechSmart,
+    pedidoOptions,
   );
 
-  const preview = await previewPedidoFromOrder(idOrder, options);
+  const preview = await previewPedidoFromOrder(idOrder, pedidoOptions);
 
   if (preview.idProducts.length === 0) {
     logTechSmartService("generarPedidoFromOrder", "out", {
@@ -454,7 +502,9 @@ export async function generarPedidoFromOrder(
 
   try {
     if (!folioPedido || existingRecord?.status === "failed") {
-      await validateTechSmartStockForOrderSales(order.sales);
+      await validateTechSmartStockForOrderSales(orderReady.sales, {
+        strictWsStock: shouldUseStrictTechSmartWsStock(),
+      });
 
       await upsertTechsmartOrderRecord({
         idOrder,
@@ -532,12 +582,13 @@ export async function generarPedidoFromOrder(
     logTechSmartService("generarPedidoFromOrder", "out", result);
     return result;
   } catch (error) {
-    const message =
+    const message = humanizeTechSmartWsMessage(
       error instanceof TechSmartWsError
         ? error.message
         : error instanceof Error
           ? error.message
-          : "Error al completar pedido TechSmart";
+          : "Error al completar pedido TechSmart",
+    );
 
     logTechSmartService("generarPedidoFromOrder", "error", {
       idOrder,
@@ -552,7 +603,13 @@ export async function generarPedidoFromOrder(
       wsError: message,
     });
 
-    throw error;
+    throw error instanceof TechSmartWsError
+      ? isTechSmartInsufficientStockMessage(message)
+        ? new TechSmartValidationError(message)
+        : new TechSmartWsError(message, error.code)
+      : error instanceof TechSmartValidationError
+        ? new TechSmartValidationError(message)
+        : error;
   }
 }
 

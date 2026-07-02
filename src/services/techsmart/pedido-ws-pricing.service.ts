@@ -1,5 +1,11 @@
 import { TechSmartPedidoTMMInput } from "../../interfaces/providers/techsmart-pedido.interface";
-import { getExistenciaProducto } from "../../providers/techsmart/techsmart.client";
+import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
+import { prisma } from "../../db/prismaClient";
+import {
+  resolveTechSmartExistenciaForProduct,
+  isTechSmartPlaceholderGsku,
+} from "./techsmart-product-code.service";
+import { shouldUseTechSmartDbStockFallback } from "./techsmart-stock.util";
 import { TechSmartValidationError } from "./techsmart.service";
 
 const IVA_RATE = 0.16;
@@ -20,26 +26,71 @@ function mapCurrencyToPedidoCode(currency: "USD" | "MXN"): string {
   return currency === "USD" ? "1" : "0";
 }
 
+async function findTechSmartProductForPedido(codigo: string) {
+  return prisma.products.findFirst({
+    where: {
+      providerId: TECHSMART_PROVIDER_ID,
+      OR: [{ idProductExt: codigo }, { sku: codigo }],
+    },
+    select: {
+      idProduct: true,
+      idProductExt: true,
+      sku: true,
+      name: true,
+      price: true,
+    },
+  });
+}
+
 /** Alinea Moneda y Precio del XML con el catálogo TechSmart (fnExistenciaProducto). */
 export async function applyTechSmartWsPricingToPedido(
   pedido: TechSmartPedidoTMMInput,
   sessionId?: string,
+  allowDbFallback = false,
 ): Promise<TechSmartPedidoTMMInput> {
   const currencies = new Set<"USD" | "MXN">();
   const productos = [];
 
   for (const producto of pedido.Productos) {
-    const existencia = await getExistenciaProducto(
-      String(producto.CodProducto),
-      sessionId,
-    );
-    const currency = normalizeWsCurrency(existencia.Moneda);
-    currencies.add(currency);
+    const codigo = String(producto.CodProducto);
+    const dbProduct = await findTechSmartProductForPedido(codigo);
 
-    productos.push({
-      ...producto,
-      Precio: roundMoney(Number(existencia.Precio)),
-    });
+    try {
+      const resolved = await resolveTechSmartExistenciaForProduct(
+        {
+          ...(dbProduct?.idProduct != null
+            ? { idProduct: dbProduct.idProduct }
+            : {}),
+          idProductExt: dbProduct?.idProductExt ?? codigo,
+          sku: dbProduct?.sku ?? null,
+          name: dbProduct?.name ?? null,
+        },
+        sessionId,
+      );
+      const existencia = resolved.existencia;
+      const currency = normalizeWsCurrency(existencia.Moneda);
+      currencies.add(currency);
+
+      productos.push({
+        ...producto,
+        CodProducto: resolved.orderCodProducto,
+        Precio: roundMoney(Number(existencia.Precio)),
+      });
+    } catch (error) {
+      if (!allowDbFallback || !shouldUseTechSmartDbStockFallback(error) || !dbProduct) {
+        throw error;
+      }
+
+      const codProducto =
+        dbProduct?.idProductExt && !isTechSmartPlaceholderGsku(dbProduct.idProductExt)
+          ? dbProduct.idProductExt
+          : codigo;
+      productos.push({
+        ...producto,
+        CodProducto: codProducto,
+        Precio: roundMoney(Number(dbProduct.price ?? producto.Precio)),
+      });
+    }
   }
 
   if (currencies.size > 1) {

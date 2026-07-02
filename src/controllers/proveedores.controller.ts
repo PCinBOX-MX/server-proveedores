@@ -3,7 +3,7 @@ import { prisma } from "./../db/prismaClient";
 import proveedores from "../interfaces/providers/providers.interface";
 import FTP from "ftp";
 import { parseStringPromise } from "xml2js";
-import dotenv from "dotenv";
+import "../config/loadEnv";
 import {
   ProductsDicoTechI,
   ProductsTechSmartI,
@@ -12,10 +12,6 @@ import fs from "fs/promises";
 import xml2js from "xml2js";
 import axios from "axios";
 const parser = new xml2js.Parser();
-
-const envFile =
-  process.env.NODE_ENV === "local" ? ".env.local" : ".env.prod";
-dotenv.config({ path: envFile });
 
 export const getAllProveedores = async (req: Request, res: Response) => {
   try {
@@ -129,8 +125,12 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                 );
 
                 items = items.map((item: ProductsTechSmartI) => {
+                  const fabricanteCode = item?.codigo_fabricante || "";
                   let findProduct = getProductsProvider.find(
-                    (f) => f.idProductExt == item.clave,
+                    (f) =>
+                      f.idProductExt == item.clave ||
+                      f.sku == fabricanteCode ||
+                      f.idProductExt == fabricanteCode,
                   );
 
                   let findProfitMargin = tblProductsProviders.find(
@@ -142,7 +142,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     idProduct: findProduct?.idProduct
                       ? Number(findProduct.idProduct)
                       : 0,
-                    idProductExt: findProduct?.idProductExt ?? item.clave,
+                    idProductExt: item.clave,
                     name: findProduct?.name
                       ? findProduct?.name
                       : item.descripcion,
@@ -154,7 +154,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                         ? Number(Number(item?.precio) * Number(valueDolartoMxn))
                         : item?.precio,
                     stock: item?.disponible,
-                    sku: item?.GSKU,
+                    sku: item?.codigo_fabricante || "",
                     rating: 0,
                     image_url: findProduct?.image_url ?? [],
                     categoryId: findProduct?.categoryId

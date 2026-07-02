@@ -6,6 +6,11 @@ import { prisma } from "../../db/prismaClient";
 import { consultarExistenciaProducto } from "./techsmart.service";
 import { TechSmartValidationError } from "./techsmart.service";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
+import {
+  mapBranchNameToCveSucursal,
+  resolveTechSmartCveSucursalFromStoreId,
+  shouldUseStrictTechSmartWsStock,
+} from "./techsmart-stock.util";
 
 export type TechSmartCheckoutItem = {
   idProduct: number;
@@ -15,12 +20,22 @@ export type TechSmartCheckoutItem = {
   storeId?: number | string | bigint | null;
 };
 
+export type TechSmartStockValidationOptions = {
+  /** Si true, exige stock real del WS (sin fallback a BD). Usar antes de fnGeneraPedidoTMM. */
+  strictWsStock?: boolean;
+  /** Si true, CDMX deshabilitada se remapea a GDL (pedidos admin). */
+  remapDisabledBranches?: boolean;
+};
+
 export async function validateTechSmartStockForCheckoutItems(
   items: TechSmartCheckoutItem[],
+  options: TechSmartStockValidationOptions = {},
 ): Promise<void> {
   logTechSmartService("validateTechSmartStockForCheckoutItems", "in", {
     itemCount: items.length,
     items,
+    strictWsStock: options.strictWsStock ?? shouldUseStrictTechSmartWsStock(),
+    remapDisabledBranches: options.remapDisabledBranches === true,
   });
 
   const techSmartItems = items.filter(
@@ -43,15 +58,19 @@ export async function validateTechSmartStockForCheckoutItems(
     ),
   ];
 
+  const branchNameById = new Map<number, string>();
+
   if (storeIds.length > 0) {
     const branches = await prisma.branches.findMany({
       where: { idBranche: { in: storeIds } },
       select: { idBranche: true, name: true },
     });
 
-    const branchNameById = new Map(
-      branches.map((branch) => [Number(branch.idBranche), branch.name]),
-    );
+    for (const branch of branches) {
+      if (branch.name) {
+        branchNameById.set(Number(branch.idBranche), branch.name);
+      }
+    }
 
     for (const item of techSmartItems) {
       if (item.storeId == null || item.storeId === "") {
@@ -60,6 +79,9 @@ export async function validateTechSmartStockForCheckoutItems(
 
       const branchName = branchNameById.get(Number(item.storeId));
       if (isTechSmartBranchDisabled(branchName)) {
+        if (options.remapDisabledBranches) {
+          continue;
+        }
         throw new TechSmartValidationError(
           "La sucursal CDMX no está disponible para compras de productos TechSmart.",
         );
@@ -71,20 +93,34 @@ export async function validateTechSmartStockForCheckoutItems(
 
   for (const item of techSmartItems) {
     const quantity = Number(item.quantity);
+    let cveSucursal =
+      item.storeId != null && item.storeId !== ""
+        ? mapBranchNameToCveSucursal(
+            branchNameById.get(Number(item.storeId)),
+          )
+        : await resolveTechSmartCveSucursalFromStoreId(item.storeId);
+
+    if (
+      options.remapDisabledBranches &&
+      item.storeId != null &&
+      isTechSmartBranchDisabled(branchNameById.get(Number(item.storeId)))
+    ) {
+      cveSucursal = process.env.TECHSMART_CVE_SUCURSAL_DEFAULT || "GDL";
+    }
 
     try {
       const data = await consultarExistenciaProducto({
-        ...(item.idProductExt
-          ? { idProductExt: String(item.idProductExt) }
-          : { idProduct: Number(item.idProduct) }),
+        idProduct: Number(item.idProduct),
         storeId: item.storeId ?? null,
+        cveSucursal,
+        allowDbFallback: options.strictWsStock !== true,
       });
 
       const stock = Number(data.stock);
 
       if (!Number.isFinite(stock) || stock < quantity) {
         errors.push(
-          `${data.name || data.idProductExt}: existencia ${stock}, solicitado ${quantity}`,
+          `${data.name || data.idProductExt}: existencia ${stock} en ${cveSucursal}, solicitado ${quantity}`,
         );
       }
     } catch (error) {
@@ -126,9 +162,11 @@ export async function validateTechSmartStockForOrderSales(
       providerId: bigint | number;
     };
   }>,
+  options: TechSmartStockValidationOptions = {},
 ): Promise<void> {
   logTechSmartService("validateTechSmartStockForOrderSales", "in", {
     salesCount: sales.length,
+    strictWsStock: options.strictWsStock ?? shouldUseStrictTechSmartWsStock(),
   });
 
   const techSmartSales = sales.filter(
@@ -147,6 +185,10 @@ export async function validateTechSmartStockForOrderSales(
       providerId: TECHSMART_PROVIDER_ID,
       storeId: sale.shipments?.storeId ?? null,
     })),
+    {
+      ...options,
+      remapDisabledBranches: options.remapDisabledBranches ?? true,
+    },
   );
 
   logTechSmartService("validateTechSmartStockForOrderSales", "out", { ok: true });

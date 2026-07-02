@@ -1,9 +1,7 @@
 import { Request, Response } from "express";
-import dotenv from "dotenv";
 import { processFrontEndData } from "./../services/webhook";
 import imageKit from "../services/imagekit.service";
 
-dotenv.config({ path: ".env.prod" });
 export const updateBanners = async (req: Request, res: Response) => {
   try {
     const files = req.files as Express.Multer.File[];

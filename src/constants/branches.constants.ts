@@ -61,3 +61,12 @@ export function getAllowedBranchNames(providerId: number): string[] {
   }
   return [];
 }
+
+/** Sucursales que el cliente puede elegir en checkout (TechSmart excluye CDMX). */
+export function getPurchasableBranchNames(providerId: number): string[] {
+  const allowed = getAllowedBranchNames(providerId);
+  if (providerId === TECHSMART_PROVIDER_ID) {
+    return allowed.filter((name) => !isTechSmartBranchDisabled(name));
+  }
+  return allowed;
+}
