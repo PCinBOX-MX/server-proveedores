@@ -347,7 +347,9 @@ exports.Prisma.ShipmentsScalarFieldEnum = {
   storeId: 'storeId',
   shipping_method: 'shipping_method',
   createdAt: 'createdAt',
-  requireInsurance: 'requireInsurance'
+  requireInsurance: 'requireInsurance',
+  shippingCost: 'shippingCost',
+  insuranceCost: 'insuranceCost'
 };
 
 exports.Prisma.RefundsScalarFieldEnum = {

@@ -7,6 +7,10 @@ import {
   parsePaginationQuery,
 } from "../utils/pagination.util";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
+import {
+  sumShipmentCostTotals,
+  toMoneyNumber,
+} from "../utils/shipmentCosts";
 
 type TechsmartOrderRow = {
   idTechsmartOrder: bigint;
@@ -284,6 +288,8 @@ export const getAllSales = async (req: Request, res: Response) => {
             requireInsurance: true,
             shipping_method: true,
             trackingNumber: true,
+            shippingCost: true,
+            insuranceCost: true,
             addressId: true,
             addresses: {
               // singular
@@ -314,6 +320,9 @@ export const getAllSales = async (req: Request, res: Response) => {
     // Transformación para evitar duplicados y construir arrays JSON
     const formattedSales = sales.map((o) => {
       const products: any[] = [];
+      const { shippingTotal, insuranceTotal } = sumShipmentCostTotals(
+        o.shipments,
+      );
       const shipmentById = new Map(
         o.shipments.map((shipment) => [
           Number(shipment.idShipment),
@@ -358,6 +367,8 @@ export const getAllSales = async (req: Request, res: Response) => {
                 storeId: shipment.storeId,
                 shipping_method: shipment.shipping_method,
                 requireInsurance: shipment.requireInsurance,
+                shippingCost: toMoneyNumber(shipment.shippingCost),
+                insuranceCost: toMoneyNumber(shipment.insuranceCost),
                 trackingNumber: shipment.trackingNumber,
                 branche: nameBranche?.name || null,
               }
@@ -378,6 +389,8 @@ export const getAllSales = async (req: Request, res: Response) => {
         method_pay: o.pay_method,
         products,
         totalAmount: o.totalAmount,
+        shippingTotal,
+        insuranceTotal,
         statusPay: o.sales[0]?.status || null,
         statusShip: o.shipments[0]?.status || null,
         billing: o.requiredFactura ? o.users.billing : [],
