@@ -228,8 +228,8 @@ export const relacionarGuiaUnidadOrdenTechSmart = async (
 
     const data = await relacionarGuiaUnidad({
       idTechsmartGuide: Number(idTechsmartGuide),
-      guiaPedido: String(guiaPedido || ""),
-      nombrePaqueteria: String(nombrePaqueteria || ""),
+      ...(guiaPedido ? { guiaPedido: String(guiaPedido) } : {}),
+      ...(nombrePaqueteria ? { nombrePaqueteria: String(nombrePaqueteria) } : {}),
       ...(techsmartReference
         ? { techsmartReference: String(techsmartReference) }
         : {}),

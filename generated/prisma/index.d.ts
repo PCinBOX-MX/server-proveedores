@@ -22509,6 +22509,8 @@ export namespace Prisma {
     addressId: number | null
     storeId: number | null
     requireInsurance: number | null
+    shippingCost: Decimal | null
+    insuranceCost: Decimal | null
   }
 
   export type ShipmentsSumAggregateOutputType = {
@@ -22517,6 +22519,8 @@ export namespace Prisma {
     addressId: bigint | null
     storeId: number | null
     requireInsurance: number | null
+    shippingCost: Decimal | null
+    insuranceCost: Decimal | null
   }
 
   export type ShipmentsMinAggregateOutputType = {
@@ -22532,6 +22536,8 @@ export namespace Prisma {
     shipping_method: $Enums.shipments_shipping_method | null
     createdAt: Date | null
     requireInsurance: number | null
+    shippingCost: Decimal | null
+    insuranceCost: Decimal | null
   }
 
   export type ShipmentsMaxAggregateOutputType = {
@@ -22547,6 +22553,8 @@ export namespace Prisma {
     shipping_method: $Enums.shipments_shipping_method | null
     createdAt: Date | null
     requireInsurance: number | null
+    shippingCost: Decimal | null
+    insuranceCost: Decimal | null
   }
 
   export type ShipmentsCountAggregateOutputType = {
@@ -22562,6 +22570,8 @@ export namespace Prisma {
     shipping_method: number
     createdAt: number
     requireInsurance: number
+    shippingCost: number
+    insuranceCost: number
     _all: number
   }
 
@@ -22572,6 +22582,8 @@ export namespace Prisma {
     addressId?: true
     storeId?: true
     requireInsurance?: true
+    shippingCost?: true
+    insuranceCost?: true
   }
 
   export type ShipmentsSumAggregateInputType = {
@@ -22580,6 +22592,8 @@ export namespace Prisma {
     addressId?: true
     storeId?: true
     requireInsurance?: true
+    shippingCost?: true
+    insuranceCost?: true
   }
 
   export type ShipmentsMinAggregateInputType = {
@@ -22595,6 +22609,8 @@ export namespace Prisma {
     shipping_method?: true
     createdAt?: true
     requireInsurance?: true
+    shippingCost?: true
+    insuranceCost?: true
   }
 
   export type ShipmentsMaxAggregateInputType = {
@@ -22610,6 +22626,8 @@ export namespace Prisma {
     shipping_method?: true
     createdAt?: true
     requireInsurance?: true
+    shippingCost?: true
+    insuranceCost?: true
   }
 
   export type ShipmentsCountAggregateInputType = {
@@ -22625,6 +22643,8 @@ export namespace Prisma {
     shipping_method?: true
     createdAt?: true
     requireInsurance?: true
+    shippingCost?: true
+    insuranceCost?: true
     _all?: true
   }
 
@@ -22727,6 +22747,8 @@ export namespace Prisma {
     shipping_method: $Enums.shipments_shipping_method | null
     createdAt: Date | null
     requireInsurance: number | null
+    shippingCost: Decimal | null
+    insuranceCost: Decimal | null
     _count: ShipmentsCountAggregateOutputType | null
     _avg: ShipmentsAvgAggregateOutputType | null
     _sum: ShipmentsSumAggregateOutputType | null
@@ -22761,6 +22783,8 @@ export namespace Prisma {
     shipping_method?: boolean
     createdAt?: boolean
     requireInsurance?: boolean
+    shippingCost?: boolean
+    insuranceCost?: boolean
     sales?: boolean | shipments$salesArgs<ExtArgs>
     order?: boolean | shipments$orderArgs<ExtArgs>
     addresses?: boolean | shipments$addressesArgs<ExtArgs>
@@ -22782,9 +22806,11 @@ export namespace Prisma {
     shipping_method?: boolean
     createdAt?: boolean
     requireInsurance?: boolean
+    shippingCost?: boolean
+    insuranceCost?: boolean
   }
 
-  export type shipmentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idShipment" | "orderId" | "addressId" | "trackingNumber" | "lastStatus" | "lastLocation" | "lastUpdated" | "status" | "storeId" | "shipping_method" | "createdAt" | "requireInsurance", ExtArgs["result"]["shipments"]>
+  export type shipmentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idShipment" | "orderId" | "addressId" | "trackingNumber" | "lastStatus" | "lastLocation" | "lastUpdated" | "status" | "storeId" | "shipping_method" | "createdAt" | "requireInsurance" | "shippingCost" | "insuranceCost", ExtArgs["result"]["shipments"]>
   export type shipmentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sales?: boolean | shipments$salesArgs<ExtArgs>
     order?: boolean | shipments$orderArgs<ExtArgs>
@@ -22812,6 +22838,8 @@ export namespace Prisma {
       shipping_method: $Enums.shipments_shipping_method | null
       createdAt: Date | null
       requireInsurance: number | null
+      shippingCost: Prisma.Decimal | null
+      insuranceCost: Prisma.Decimal | null
     }, ExtArgs["result"]["shipments"]>
     composites: {}
   }
@@ -23196,6 +23224,8 @@ export namespace Prisma {
     readonly shipping_method: FieldRef<"shipments", 'shipments_shipping_method'>
     readonly createdAt: FieldRef<"shipments", 'DateTime'>
     readonly requireInsurance: FieldRef<"shipments", 'Int'>
+    readonly shippingCost: FieldRef<"shipments", 'Decimal'>
+    readonly insuranceCost: FieldRef<"shipments", 'Decimal'>
   }
     
 
@@ -37370,7 +37400,9 @@ export namespace Prisma {
     storeId: 'storeId',
     shipping_method: 'shipping_method',
     createdAt: 'createdAt',
-    requireInsurance: 'requireInsurance'
+    requireInsurance: 'requireInsurance',
+    shippingCost: 'shippingCost',
+    insuranceCost: 'insuranceCost'
   };
 
   export type ShipmentsScalarFieldEnum = (typeof ShipmentsScalarFieldEnum)[keyof typeof ShipmentsScalarFieldEnum]
@@ -39593,6 +39625,8 @@ export namespace Prisma {
     shipping_method?: Enumshipments_shipping_methodNullableFilter<"shipments"> | $Enums.shipments_shipping_method | null
     createdAt?: DateTimeNullableFilter<"shipments"> | Date | string | null
     requireInsurance?: IntNullableFilter<"shipments"> | number | null
+    shippingCost?: DecimalNullableFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: DecimalNullableFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
     sales?: SalesListRelationFilter
     order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
     addresses?: XOR<AddressesNullableScalarRelationFilter, addressesWhereInput> | null
@@ -39611,6 +39645,8 @@ export namespace Prisma {
     shipping_method?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     requireInsurance?: SortOrderInput | SortOrder
+    shippingCost?: SortOrderInput | SortOrder
+    insuranceCost?: SortOrderInput | SortOrder
     sales?: salesOrderByRelationAggregateInput
     order?: orderOrderByWithRelationInput
     addresses?: addressesOrderByWithRelationInput
@@ -39633,6 +39669,8 @@ export namespace Prisma {
     shipping_method?: Enumshipments_shipping_methodNullableFilter<"shipments"> | $Enums.shipments_shipping_method | null
     createdAt?: DateTimeNullableFilter<"shipments"> | Date | string | null
     requireInsurance?: IntNullableFilter<"shipments"> | number | null
+    shippingCost?: DecimalNullableFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: DecimalNullableFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
     sales?: SalesListRelationFilter
     order?: XOR<OrderNullableScalarRelationFilter, orderWhereInput> | null
     addresses?: XOR<AddressesNullableScalarRelationFilter, addressesWhereInput> | null
@@ -39651,6 +39689,8 @@ export namespace Prisma {
     shipping_method?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     requireInsurance?: SortOrderInput | SortOrder
+    shippingCost?: SortOrderInput | SortOrder
+    insuranceCost?: SortOrderInput | SortOrder
     _count?: shipmentsCountOrderByAggregateInput
     _avg?: shipmentsAvgOrderByAggregateInput
     _max?: shipmentsMaxOrderByAggregateInput
@@ -39674,6 +39714,8 @@ export namespace Prisma {
     shipping_method?: Enumshipments_shipping_methodNullableWithAggregatesFilter<"shipments"> | $Enums.shipments_shipping_method | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"shipments"> | Date | string | null
     requireInsurance?: IntNullableWithAggregatesFilter<"shipments"> | number | null
+    shippingCost?: DecimalNullableWithAggregatesFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: DecimalNullableWithAggregatesFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type refundsWhereInput = {
@@ -42379,6 +42421,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     sales?: salesCreateNestedManyWithoutShipmentsInput
     order?: orderCreateNestedOneWithoutShipmentsInput
     addresses?: addressesCreateNestedOneWithoutShipmentsInput
@@ -42397,6 +42441,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     sales?: salesUncheckedCreateNestedManyWithoutShipmentsInput
   }
 
@@ -42411,6 +42457,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     sales?: salesUpdateManyWithoutShipmentsNestedInput
     order?: orderUpdateOneWithoutShipmentsNestedInput
     addresses?: addressesUpdateOneWithoutShipmentsNestedInput
@@ -42429,6 +42477,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     sales?: salesUncheckedUpdateManyWithoutShipmentsNestedInput
   }
 
@@ -42445,6 +42495,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type shipmentsUpdateManyMutationInput = {
@@ -42458,6 +42510,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type shipmentsUncheckedUpdateManyInput = {
@@ -42473,6 +42527,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type refundsCreateInput = {
@@ -45387,6 +45443,17 @@ export namespace Prisma {
     not?: NestedEnumshipments_shipping_methodNullableFilter<$PrismaModel> | $Enums.shipments_shipping_method | null
   }
 
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type OrderNullableScalarRelationFilter = {
     is?: orderWhereInput | null
     isNot?: orderWhereInput | null
@@ -45416,6 +45483,8 @@ export namespace Prisma {
     shipping_method?: SortOrder
     createdAt?: SortOrder
     requireInsurance?: SortOrder
+    shippingCost?: SortOrder
+    insuranceCost?: SortOrder
   }
 
   export type shipmentsAvgOrderByAggregateInput = {
@@ -45424,6 +45493,8 @@ export namespace Prisma {
     addressId?: SortOrder
     storeId?: SortOrder
     requireInsurance?: SortOrder
+    shippingCost?: SortOrder
+    insuranceCost?: SortOrder
   }
 
   export type shipmentsMaxOrderByAggregateInput = {
@@ -45439,6 +45510,8 @@ export namespace Prisma {
     shipping_method?: SortOrder
     createdAt?: SortOrder
     requireInsurance?: SortOrder
+    shippingCost?: SortOrder
+    insuranceCost?: SortOrder
   }
 
   export type shipmentsMinOrderByAggregateInput = {
@@ -45454,6 +45527,8 @@ export namespace Prisma {
     shipping_method?: SortOrder
     createdAt?: SortOrder
     requireInsurance?: SortOrder
+    shippingCost?: SortOrder
+    insuranceCost?: SortOrder
   }
 
   export type shipmentsSumOrderByAggregateInput = {
@@ -45462,6 +45537,8 @@ export namespace Prisma {
     addressId?: SortOrder
     storeId?: SortOrder
     requireInsurance?: SortOrder
+    shippingCost?: SortOrder
+    insuranceCost?: SortOrder
   }
 
   export type Enumshipments_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -45482,6 +45559,22 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumshipments_shipping_methodNullableFilter<$PrismaModel>
     _max?: NestedEnumshipments_shipping_methodNullableFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type Enumrefunds_statusNullableFilter<$PrismaModel = never> = {
@@ -45647,17 +45740,6 @@ export namespace Prisma {
     idMarca?: SortOrder
   }
 
-  export type DecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type Enumsales_statusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.sales_status | Enumsales_statusFieldRefInput<$PrismaModel> | null
     in?: $Enums.sales_status[] | null
@@ -45739,22 +45821,6 @@ export namespace Prisma {
     userId?: SortOrder
     quantity?: SortOrder
     total?: SortOrder
-  }
-
-  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type Enumsales_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -48096,6 +48162,14 @@ export namespace Prisma {
     set?: $Enums.shipments_shipping_method | null
   }
 
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
   export type salesUpdateManyWithoutShipmentsNestedInput = {
     create?: XOR<salesCreateWithoutShipmentsInput, salesUncheckedCreateWithoutShipmentsInput> | salesCreateWithoutShipmentsInput[] | salesUncheckedCreateWithoutShipmentsInput[]
     connectOrCreate?: salesCreateOrConnectWithoutShipmentsInput | salesCreateOrConnectWithoutShipmentsInput[]
@@ -48288,14 +48362,6 @@ export namespace Prisma {
     connectOrCreate?: techsmart_guidesCreateOrConnectWithoutSalesInput | techsmart_guidesCreateOrConnectWithoutSalesInput[]
     createMany?: techsmart_guidesCreateManySalesInputEnvelope
     connect?: techsmart_guidesWhereUniqueInput | techsmart_guidesWhereUniqueInput[]
-  }
-
-  export type NullableDecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string | null
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
   }
 
   export type NullableEnumsales_statusFieldUpdateOperationsInput = {
@@ -49078,6 +49144,17 @@ export namespace Prisma {
     not?: NestedEnumshipments_shipping_methodNullableFilter<$PrismaModel> | $Enums.shipments_shipping_method | null
   }
 
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type NestedEnumshipments_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.shipments_status | Enumshipments_statusFieldRefInput<$PrismaModel> | null
     in?: $Enums.shipments_status[] | null
@@ -49096,6 +49173,22 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumshipments_shipping_methodNullableFilter<$PrismaModel>
     _max?: NestedEnumshipments_shipping_methodNullableFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumrefunds_statusNullableFilter<$PrismaModel = never> = {
@@ -49132,38 +49225,11 @@ export namespace Prisma {
     _max?: NestedEnumtransfers_statusNullableFilter<$PrismaModel>
   }
 
-  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type NestedEnumsales_statusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.sales_status | Enumsales_statusFieldRefInput<$PrismaModel> | null
     in?: $Enums.sales_status[] | null
     notIn?: $Enums.sales_status[] | null
     not?: NestedEnumsales_statusNullableFilter<$PrismaModel> | $Enums.sales_status | null
-  }
-
-  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumsales_statusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -51453,6 +51519,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     sales?: salesCreateNestedManyWithoutShipmentsInput
     order?: orderCreateNestedOneWithoutShipmentsInput
   }
@@ -51469,6 +51537,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     sales?: salesUncheckedCreateNestedManyWithoutShipmentsInput
   }
 
@@ -51569,6 +51639,8 @@ export namespace Prisma {
     shipping_method?: Enumshipments_shipping_methodNullableFilter<"shipments"> | $Enums.shipments_shipping_method | null
     createdAt?: DateTimeNullableFilter<"shipments"> | Date | string | null
     requireInsurance?: IntNullableFilter<"shipments"> | number | null
+    shippingCost?: DecimalNullableFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: DecimalNullableFilter<"shipments"> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type usersCreateWithoutBillingInput = {
@@ -52296,6 +52368,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     sales?: salesCreateNestedManyWithoutShipmentsInput
     addresses?: addressesCreateNestedOneWithoutShipmentsInput
   }
@@ -52312,6 +52386,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     sales?: salesUncheckedCreateNestedManyWithoutShipmentsInput
   }
 
@@ -53529,6 +53605,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
     order?: orderCreateNestedOneWithoutShipmentsInput
     addresses?: addressesCreateNestedOneWithoutShipmentsInput
   }
@@ -53546,6 +53624,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type shipmentsCreateOrConnectWithoutSalesInput = {
@@ -53798,6 +53878,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     order?: orderUpdateOneWithoutShipmentsNestedInput
     addresses?: addressesUpdateOneWithoutShipmentsNestedInput
   }
@@ -53815,6 +53897,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type usersUpsertWithoutSalesInput = {
@@ -55794,6 +55878,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type shipmentsUpdateWithoutAddressesInput = {
@@ -55807,6 +55893,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     sales?: salesUpdateManyWithoutShipmentsNestedInput
     order?: orderUpdateOneWithoutShipmentsNestedInput
   }
@@ -55823,6 +55911,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     sales?: salesUncheckedUpdateManyWithoutShipmentsNestedInput
   }
 
@@ -55838,6 +55928,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type purchasesCreateManyOrderInput = {
@@ -55885,6 +55977,8 @@ export namespace Prisma {
     shipping_method?: $Enums.shipments_shipping_method | null
     createdAt?: Date | string | null
     requireInsurance?: number | null
+    shippingCost?: Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type purchasesUpdateWithoutOrderInput = {
@@ -55998,6 +56092,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     sales?: salesUpdateManyWithoutShipmentsNestedInput
     addresses?: addressesUpdateOneWithoutShipmentsNestedInput
   }
@@ -56014,6 +56110,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     sales?: salesUncheckedUpdateManyWithoutShipmentsNestedInput
   }
 
@@ -56029,6 +56127,8 @@ export namespace Prisma {
     shipping_method?: NullableEnumshipments_shipping_methodFieldUpdateOperationsInput | $Enums.shipments_shipping_method | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requireInsurance?: NullableIntFieldUpdateOperationsInput | number | null
+    shippingCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    insuranceCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type techsmart_guidesCreateManyTechsmart_ordersInput = {

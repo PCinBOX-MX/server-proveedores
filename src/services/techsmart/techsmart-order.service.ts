@@ -35,6 +35,7 @@ import {
   ensureTechsmartGuidesForOrder,
   listTechsmartGuidesByOrder,
   orderRequiresTechsmartGuides,
+  syncCarrierTrackingForTechsmartGuides,
 } from "./techsmart-guides.service";
 
 const TERMINAL_PEDIDO_STATUSES = new Set(["sent", "guide_linked", "invoiced"]);
@@ -530,7 +531,9 @@ export async function generarPedidoFromOrder(
         wsError: null,
       });
 
+      await assignTrackingForTechSmartShipments(idOrder);
       await ensureTechsmartGuidesForOrder(idOrder);
+      await syncCarrierTrackingForTechsmartGuides(idOrder);
 
       await prisma.shipments.updateMany({
         where: { orderId: BigInt(idOrder) },
@@ -624,6 +627,8 @@ export async function getTechsmartOrderStatus(idOrder: number) {
     const existingGuides = await listTechsmartGuidesByOrder(idOrder);
     if (existingGuides.length === 0) {
       await ensureTechsmartGuidesForOrder(idOrder);
+    } else {
+      await syncCarrierTrackingForTechsmartGuides(idOrder);
     }
   }
 

@@ -10,11 +10,13 @@ import {
   TechSmartValidationError,
   vincularGuiaPedido,
 } from "./techsmart.service";
+import { isTechSmartGabineteProduct } from "./techsmart-gabinete.util";
 
 type ProductLike = {
   name: string;
   sku?: string | null;
   description?: string | null;
+  providerId?: bigint | number;
   categories?: { name?: string | null } | null;
 };
 
@@ -29,14 +31,21 @@ type SaleLike = {
   } | null;
 };
 
-export function isGabineteProduct(product: ProductLike): boolean {
-  const categoryName = String(product.categories?.name || "").toLowerCase();
-  if (categoryName.includes("gabinete")) {
-    return true;
+export { isTechSmartGabineteProduct as isGabineteProduct } from "./techsmart-gabinete.util";
+
+async function generateUniqueCarrierGuideNumber(): Promise<string> {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const candidate = generateNumberFromUUID(12);
+    const [shipmentHit, guideHit] = await Promise.all([
+      prisma.shipments.findFirst({ where: { trackingNumber: candidate } }),
+      prisma.techsmart_guides.findFirst({ where: { guiaPedido: candidate } }),
+    ]);
+    if (!shipmentHit && !guideHit) {
+      return candidate;
+    }
   }
 
-  const haystack = `${product.name} ${product.sku || ""} ${product.description || ""}`.toLowerCase();
-  return haystack.includes("gabinete");
+  throw new Error("No se pudo generar un número de guía carrier único");
 }
 
 async function generateUniqueInternalGuideNumber(): Promise<string> {
@@ -95,7 +104,7 @@ export function serializeTechsmartGuide(record: {
 
 function buildGuideUnitsForSale(sale: SaleLike) {
   const quantity = Math.max(1, Number(sale.quantity || 1));
-  const requiresOwnGuide = isGabineteProduct(sale.products);
+  const requiresOwnGuide = isTechSmartGabineteProduct(sale.products);
   const unitCount = requiresOwnGuide ? quantity : 1;
 
   return Array.from({ length: unitCount }, (_, index) => ({
@@ -110,10 +119,82 @@ function buildGuideUnitsForSale(sale: SaleLike) {
 export async function listTechsmartGuidesByOrder(idOrder: number) {
   const guides = await prisma.techsmart_guides.findMany({
     where: { idOrder: BigInt(idOrder) },
+    include: {
+      sales: {
+        include: {
+          shipments: {
+            select: {
+              trackingNumber: true,
+              shipping_method: true,
+            },
+          },
+        },
+      },
+    },
     orderBy: [{ idSale: "asc" }, { unitIndex: "asc" }],
   });
 
-  return guides.map(serializeTechsmartGuide);
+  return guides.map((guide) => {
+    const shipmentTracking = guide.sales.shipments?.trackingNumber ?? null;
+    const carrierTracking = guide.guiaPedido?.trim() || shipmentTracking;
+
+    return {
+      ...serializeTechsmartGuide(guide),
+      trackingNumber: carrierTracking,
+      shippingMethod: guide.sales.shipments?.shipping_method ?? null,
+      carrierName:
+        guide.nombrePaqueteria ||
+        mapShippingMethodToPaqueteria(guide.sales.shipments?.shipping_method) ||
+        null,
+    };
+  });
+}
+
+export async function syncCarrierTrackingForTechsmartGuides(idOrder: number) {
+  const guides = await prisma.techsmart_guides.findMany({
+    where: {
+      idOrder: BigInt(idOrder),
+      status: { not: "linked" },
+    },
+    include: {
+      sales: {
+        include: {
+          shipments: true,
+        },
+      },
+    },
+    orderBy: [{ idSale: "asc" }, { unitIndex: "asc" }],
+  });
+
+  if (guides.length === 0) {
+    return [];
+  }
+
+  const updated = [];
+
+  for (const guide of guides) {
+    if (guide.guiaPedido?.trim()) {
+      continue;
+    }
+
+    const shipmentTracking = String(
+      guide.sales.shipments?.trackingNumber || "",
+    ).trim();
+
+    const nextTracking =
+      guide.requiresOwnGuide === 1
+        ? await generateUniqueCarrierGuideNumber()
+        : shipmentTracking || (await generateUniqueCarrierGuideNumber());
+
+    const record = await prisma.techsmart_guides.update({
+      where: { idTechsmartGuide: guide.idTechsmartGuide },
+      data: { guiaPedido: nextTracking },
+    });
+
+    updated.push(serializeTechsmartGuide(record));
+  }
+
+  return updated;
 }
 
 export async function ensureTechsmartGuidesForOrder(idOrder: number) {
@@ -185,7 +266,12 @@ export async function ensureTechsmartGuidesForOrder(idOrder: number) {
     }
   }
 
-  return [...existing.map(serializeTechsmartGuide), ...created];
+  const allGuides = [...existing.map(serializeTechsmartGuide), ...created];
+  if (allGuides.length > 0) {
+    await syncCarrierTrackingForTechsmartGuides(idOrder);
+    return listTechsmartGuidesByOrder(idOrder);
+  }
+  return allGuides;
 }
 
 async function syncOrderGuideStatus(idOrder: number) {
@@ -310,8 +396,8 @@ export async function orderRequiresTechsmartGuides(idOrder: number) {
 
 export async function relacionarGuiaUnidad(params: {
   idTechsmartGuide: number;
-  guiaPedido: string;
-  nombrePaqueteria: string;
+  guiaPedido?: string;
+  nombrePaqueteria?: string;
   techsmartReference?: string;
   archivoPdfGuiaBase64?: string;
   sessionId?: string;
@@ -351,13 +437,21 @@ export async function relacionarGuiaUnidad(params: {
     );
   }
 
-  const guiaPedido = String(params.guiaPedido || "").trim();
+  const shipment = guide.sales.shipments;
+  const guiaPedido = String(
+    params.guiaPedido ||
+      guide.guiaPedido ||
+      (guide.requiresOwnGuide === 1 ? "" : shipment?.trackingNumber) ||
+      "",
+  ).trim();
   const nombrePaqueteria =
     String(params.nombrePaqueteria || "").trim() ||
-    mapShippingMethodToPaqueteria(guide.sales.shipments?.shipping_method);
+    mapShippingMethodToPaqueteria(shipment?.shipping_method);
 
   if (!guiaPedido) {
-    throw new TechSmartValidationError("Debes capturar el número de guía");
+    throw new TechSmartValidationError(
+      "La guía del carrier no está disponible en el envío. Verifica que el shipment tenga trackingNumber.",
+    );
   }
 
   if (!nombrePaqueteria) {
