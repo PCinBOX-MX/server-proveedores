@@ -36,12 +36,19 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAllProductsForSitemap = exports.getProductGoogleSearchConsole = exports.searchProductInput = exports.getProductByCategoryIdAndIdProduct = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.newProductPcinbox = exports.getAllProduct = void 0;
-const prismaPrincipal_1 = require("../db/prismaPrincipal");
+exports.getAllProductsForSitemap = exports.getProductGoogleSearchConsole = exports.searchProductInput = exports.getProductByCategoryIdAndIdProduct = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.getProductReviews = exports.newProductPcinbox = exports.getAllProduct = void 0;
+const prismaClient_1 = require("../db/prismaClient");
 const webhook_1 = require("./../services/webhook");
 const stringSimilarity = __importStar(require("string-similarity"));
 const imagekit_service_1 = __importDefault(require("../services/imagekit.service"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
+const techsmart_service_1 = require("../services/techsmart/techsmart.service");
+const techsmart_constants_1 = require("../constants/techsmart.constants");
+const branches_constants_1 = require("../constants/branches.constants");
+const core_1 = require("@pcinbox/core");
+const branch_stock_service_1 = require("../services/branch-stock.service");
+const exchange_rate_service_1 = require("../services/exchange-rate.service");
+const techsmart_pricing_util_1 = require("../services/techsmart/techsmart-pricing.util");
 const getAllProduct = async (req, res) => {
     try {
         // const { page = 1, limit = 8 } = req.query;
@@ -49,10 +56,10 @@ const getAllProduct = async (req, res) => {
         // const pageSize = Number(limit);
         const whereCondition = {
             active: 1,
-            providerId: 1,
+            providerId: core_1.PCINBOX_PROVIDER_ID,
         };
         const [products, total] = await Promise.all([
-            prismaPrincipal_1.prismaPrincipal.products.findMany({
+            prismaClient_1.prisma.products.findMany({
                 where: whereCondition,
                 // skip: (pageNumber - 1) * pageSize,
                 // take: pageSize,
@@ -70,13 +77,13 @@ const getAllProduct = async (req, res) => {
                     },
                 },
             }),
-            prismaPrincipal_1.prismaPrincipal.products.count({
+            prismaClient_1.prisma.products.count({
                 where: whereCondition,
             }),
         ]);
         return res.status(200).json({
             ok: true,
-            data: bigIntToNumber(products.map((item) => ({
+            data: bigIntToNumber(products.map((item) => addReviewMetrics({
                 ...item,
                 // marcaId: Number(item.marcaId),
                 product_stock: item.product_stock.map((productStock) => ({
@@ -121,7 +128,7 @@ const getAllProduct = async (req, res) => {
         });
     }
     // try {
-    //   const product = await prismaPrincipal.products.findMany({
+    //   const product = await prisma.products.findMany({
     //     where: {
     //       active: 1,
     //     },
@@ -195,11 +202,8 @@ const getAllProduct = async (req, res) => {
 exports.getAllProduct = getAllProduct;
 const newProductPcinbox = async (req, res) => {
     try {
-        const { idProductExt, name, description, newPrice, originPrice, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, clave, categoryId, marcaId, width, height, length, branches, profitMargin, peso, isDolares, } = req.body;
+        const { idProductExt, name, description, newPrice, originPrice, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, clave, categoryId, marcaId, width, height, length, branches, profitMargin, peso, isDolares, originPriceMxn: originPriceMxnFlag, } = req.body;
         const r = (n) => Math.round(n * 100) / 100;
-        const IVA = 0.16;
-        const OPENPAY_PERCENT = 0.036;
-        const OPENPAY_BASE = 3;
         if (!name || !sku || !stock || !providerId) {
             return res.status(400).json({
                 ok: false,
@@ -211,7 +215,7 @@ const newProductPcinbox = async (req, res) => {
             return res.status(400).json({ message: "No se enviaron imágenes." });
         }
         if (clave || idProductExt) {
-            const existProductIdExt = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+            const existProductIdExt = await prismaClient_1.prisma.products.findFirst({
                 where: {
                     idProductExt: clave || idProductExt,
                     providerId: Number(providerId),
@@ -226,7 +230,7 @@ const newProductPcinbox = async (req, res) => {
             }
         }
         if (isPc == "1" || isPc == "true") {
-            const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
+            const insertProduct = await prismaClient_1.prisma.products.create({
                 data: {
                     name,
                     price: newPrice ? Number(newPrice) : 0,
@@ -252,7 +256,7 @@ const newProductPcinbox = async (req, res) => {
                 }));
                 const results = await Promise.all(uploadPromises);
                 const imageUrls = results.map((img) => img.url);
-                await prismaPrincipal_1.prismaPrincipal.products.update({
+                await prismaClient_1.prisma.products.update({
                     where: {
                         idProduct: insertProduct.idProduct,
                     },
@@ -297,10 +301,17 @@ const newProductPcinbox = async (req, res) => {
                 categoryIdVar = await getOrCreateCategoryId(nameCategory, providerId, res);
             }
             if (marcaIdVar && categoryIdVar) {
-                if (Number(providerId) !== 1) {
-                    let findIdProductExt = await prismaPrincipal_1.prismaPrincipal?.products_providers?.findFirst({
+                let originMxn = Number(originPrice);
+                const productInUsd = isDolares == "true" || isDolares == true || isDolares == 1;
+                const alreadyConverted = originPriceMxnFlag == "true" ||
+                    originPriceMxnFlag === true ||
+                    originPriceMxnFlag == 1;
+                if (Number(providerId) !== core_1.PCINBOX_PROVIDER_ID) {
+                    let findIdProductExt = await prismaClient_1.prisma?.products_providers?.findFirst({
                         where: {
-                            idProductExt: Number(providerId) === 3 ? clave : idProductExt || clave,
+                            idProductExt: Number(providerId) === branches_constants_1.DICOTECH_PROVIDER_ID
+                                ? clave
+                                : idProductExt || clave,
                             providerId: Number(providerId),
                         },
                     });
@@ -310,19 +321,33 @@ const newProductPcinbox = async (req, res) => {
                             message: `La clave ${idProductExt || clave} ya existe en la tabla products_providers`,
                         });
                     }
-                    await prismaPrincipal_1.prismaPrincipal?.products_providers.create({
+                    if (Number(providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID &&
+                        productInUsd &&
+                        !alreadyConverted) {
+                        const tipoCambio = await (0, exchange_rate_service_1.getUsdToMxnRate)();
+                        if (tipoCambio <= 0) {
+                            return res.status(503).json({
+                                ok: false,
+                                message: "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+                            });
+                        }
+                        originMxn = Number(originPrice) * tipoCambio;
+                    }
+                    await prismaClient_1.prisma?.products_providers.create({
                         data: {
-                            idProductExt: Number(providerId) === 3 ? clave : idProductExt || clave,
+                            idProductExt: Number(providerId) === branches_constants_1.DICOTECH_PROVIDER_ID
+                                ? clave
+                                : idProductExt || clave,
                             providerId: Number(providerId),
                             name: name,
                             description: description || "",
-                            price: Math.round(Number(originPrice) * 1.16 * 100) / 100,
+                            price: (0, techsmart_pricing_util_1.roundMoney)(originMxn),
                             peso: peso == "null" || peso == null ? null : Number(peso),
                             active: 1,
                             caracteristicas: [],
-                            dolares: Number(providerId) === 3
+                            dolares: Number(providerId) === branches_constants_1.DICOTECH_PROVIDER_ID
                                 ? 0
-                                : isDolares == "true" || isDolares == true
+                                : productInUsd
                                     ? 1
                                     : 0,
                             height: Number(height),
@@ -337,21 +362,15 @@ const newProductPcinbox = async (req, res) => {
                         },
                     });
                 }
-                const precioProveedor = Number(originPrice) * (1 + IVA);
-                //  Precio con margen de utilidad
-                const precioConUtilidad = precioProveedor + Number(profitMargin);
-                // Comisión OpenPay (3.6%)
-                const comisionOpenPay = precioConUtilidad * OPENPAY_PERCENT;
-                // Precio final al cliente
-                const precioFinal = precioConUtilidad + comisionOpenPay + OPENPAY_BASE;
-                // Redondeo FINAL (2 decimales)
-                const precioFinalRedondeado = Math.round(precioFinal * 100) / 100;
-                const insertProduct = await prismaPrincipal_1.prismaPrincipal.products.create({
+                const precioFinalRedondeado = Number(providerId) !== core_1.PCINBOX_PROVIDER_ID
+                    ? (0, techsmart_pricing_util_1.calculateRetailPrice)(Number(providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID
+                        ? originMxn
+                        : Number(originPrice), Number(profitMargin))
+                    : Number(newPrice);
+                const insertProduct = await prismaClient_1.prisma.products.create({
                     data: {
                         name,
-                        price: Number(providerId) !== 1
-                            ? Number(precioFinalRedondeado)
-                            : Number(newPrice),
+                        price: Number(precioFinalRedondeado),
                         stock: Number(stock),
                         categoryId: Number(categoryIdVar),
                         marcaId: Number(marcaIdVar),
@@ -360,7 +379,9 @@ const newProductPcinbox = async (req, res) => {
                         description,
                         image_url: [],
                         providerId: Number(providerId),
-                        idProductExt: Number(providerId) === 3 ? clave : idProductExt || clave,
+                        idProductExt: Number(providerId) === branches_constants_1.DICOTECH_PROVIDER_ID
+                            ? clave
+                            : idProductExt || clave,
                         caracteristicas: caracteristicas,
                         isPC: 0,
                         upc: upc,
@@ -378,7 +399,7 @@ const newProductPcinbox = async (req, res) => {
                     }));
                     const results = await Promise.all(uploadPromises);
                     const imageUrls = results.map((img) => img.url);
-                    await prismaPrincipal_1.prismaPrincipal.products.update({
+                    await prismaClient_1.prisma.products.update({
                         where: {
                             idProduct: insertProduct.idProduct,
                         },
@@ -392,12 +413,11 @@ const newProductPcinbox = async (req, res) => {
                         parsedBranches =
                             typeof branches === "string" ? JSON.parse(branches) : branches;
                         for (const branche of JSON.parse(branches)) {
-                            // 1️⃣ Buscar o crear sucursal
-                            let branch = await prismaPrincipal_1.prismaPrincipal.branches.findFirst({
+                            let branch = await prismaClient_1.prisma.branches.findFirst({
                                 where: { name: branche.tienda, providerId: Number(providerId) },
                             });
                             if (!branch) {
-                                branch = await prismaPrincipal_1.prismaPrincipal.branches.create({
+                                branch = await prismaClient_1.prisma.branches.create({
                                     data: {
                                         name: branche.tienda,
                                         providerId: Number(providerId),
@@ -405,7 +425,7 @@ const newProductPcinbox = async (req, res) => {
                                 });
                             }
                             // 2️⃣ Buscar producto
-                            const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+                            const product = await prismaClient_1.prisma.products.findFirst({
                                 where: {
                                     idProduct: Number(insertProduct.idProduct),
                                     active: 1,
@@ -416,7 +436,7 @@ const newProductPcinbox = async (req, res) => {
                                 return;
                             }
                             // 3️⃣ Buscar stock
-                            const stock = await prismaPrincipal_1.prismaPrincipal.product_stock.findFirst({
+                            const stock = await prismaClient_1.prisma.product_stock.findFirst({
                                 where: {
                                     productId: Number(product.idProduct),
                                     branchId: Number(branch.idBranche),
@@ -424,13 +444,13 @@ const newProductPcinbox = async (req, res) => {
                             });
                             // 4️⃣ Crear o actualizar stock
                             if (stock) {
-                                await prismaPrincipal_1.prismaPrincipal.product_stock.update({
+                                await prismaClient_1.prisma.product_stock.update({
                                     where: { idProductStock: stock.idProductStock },
                                     data: { stock: Number(branche.stock) },
                                 });
                             }
                             else {
-                                await prismaPrincipal_1.prismaPrincipal.product_stock.create({
+                                await prismaClient_1.prisma.product_stock.create({
                                     data: {
                                         productId: Number(product.idProduct),
                                         branchId: Number(branch.idBranche),
@@ -459,7 +479,7 @@ const newProductPcinbox = async (req, res) => {
                         ? "newProductComponent"
                         : "newProduct");
                     // const recordProductsProveedor =
-                    //   await prismaPrincipal.products.findMany({
+                    //   await prisma.products.findMany({
                     //     where: {
                     //       providerId: Number(providerId),
                     //       active: 1,
@@ -498,6 +518,71 @@ const newProductPcinbox = async (req, res) => {
     }
 };
 exports.newProductPcinbox = newProductPcinbox;
+const getProductReviews = async (req, res) => {
+    try {
+        const { idProduct } = req.params;
+        const page = Math.max(1, Number(req.query.page) || 1);
+        const limit = Math.min(20, Math.max(1, Number(req.query.limit) || 5));
+        const sort = String(req.query.sort || "1");
+        if (!idProduct) {
+            return res.status(400).json({
+                ok: false,
+                message: "Parametro idProduct no encontrado",
+            });
+        }
+        let orderBy = {
+            date: "desc",
+        };
+        if (sort === "2")
+            orderBy = { date: "asc" };
+        else if (sort === "3")
+            orderBy = { rating: "desc" };
+        else if (sort === "4")
+            orderBy = { rating: "asc" };
+        const where = { productId: Number(idProduct) };
+        const [reviews, total] = await Promise.all([
+            prismaClient_1.prisma.reviews.findMany({
+                where,
+                orderBy,
+                skip: (page - 1) * limit,
+                take: limit,
+            }),
+            prismaClient_1.prisma.reviews.count({ where }),
+        ]);
+        const mappedReviews = reviews.map((review) => ({
+            idReview: Number(review.idReview),
+            productId: Number(review.productId),
+            rating: review.rating,
+            title: review.title,
+            description: review.description,
+            date: review.date,
+            reviewerName: review.reviewerName,
+            userId: review.userId ? Number(review.userId) : null,
+        }));
+        const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
+        return res.status(200).json({
+            ok: true,
+            message: "Reseñas del producto",
+            data: {
+                reviews: bigIntToNumber(mappedReviews),
+                pagination: {
+                    page,
+                    limit,
+                    total,
+                    totalPages,
+                },
+            },
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+            error: error.message,
+        });
+    }
+};
+exports.getProductReviews = getProductReviews;
 const getProduct = async (req, res) => {
     try {
         const { idProduct } = req.params;
@@ -507,7 +592,7 @@ const getProduct = async (req, res) => {
                 message: "Parametro idProduct no encontrado",
             });
         }
-        const findProduct = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+        const findProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
                 idProduct: Number(idProduct),
                 active: 1,
@@ -521,48 +606,97 @@ const getProduct = async (req, res) => {
                 },
             },
         });
+        let productData = findProduct
+            ? bigIntToNumber(addReviewMetrics({
+                ...findProduct,
+                createdAt: findProduct?.createdAt,
+                idProduct: Number(findProduct?.idProduct),
+                description: findProduct?.description,
+                name: findProduct?.name,
+                rating: findProduct?.rating,
+                product_stock: findProduct.product_stock.map((productStock) => ({
+                    ...productStock,
+                    idProductStock: Number(productStock.idProductStock),
+                    branchId: Number(productStock?.branchId),
+                    productId: Number(productStock?.productId),
+                    stock: Number(productStock?.stock),
+                    branches: {
+                        ...productStock.branches,
+                        city: productStock?.branches?.city,
+                        idBranche: Number(productStock?.branches?.idBranche),
+                        name: productStock?.branches?.name,
+                        providerId: Number(productStock?.branches?.providerId),
+                    },
+                })),
+                reviews: findProduct?.reviews.map((review) => ({
+                    idReview: Number(review.idReview),
+                    productId: Number(review.productId),
+                    rating: review.rating ?? null,
+                    title: review.title ?? null,
+                    description: review.description ?? null,
+                    date: review.date ? review?.date?.toISOString() : null,
+                    reviewerName: review.reviewerName ?? null,
+                    userId: review.userId ? Number(review.userId) : null,
+                })),
+                imageUrl: findProduct?.image_url,
+                price: findProduct?.price,
+                stock: findProduct?.stock,
+                caracteristicas: findProduct?.caracteristicas,
+            }))
+            : null;
+        if (productData &&
+            Number(findProduct?.providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID) {
+            const providerRow = await prismaClient_1.prisma.products_providers.findFirst({
+                where: {
+                    idProductExt: findProduct?.idProductExt ?? "",
+                    providerId: techsmart_constants_1.TECHSMART_PROVIDER_ID,
+                },
+                select: { profitMargin: true },
+            });
+            const techSmartWs = await (0, techsmart_service_1.enrichProductWithTechSmartWs)({
+                idProductExt: findProduct?.idProductExt || null,
+                providerId: findProduct?.providerId || 0,
+                profitMargin: providerRow?.profitMargin != null
+                    ? Number(providerRow.profitMargin)
+                    : 0,
+            });
+            if (techSmartWs.price != null) {
+                productData.price = techSmartWs.price;
+            }
+            if (techSmartWs.stock != null) {
+                productData.stock = techSmartWs.stock;
+            }
+            if (techSmartWs.existencia) {
+                productData.techsmartExistencia = techSmartWs.existencia;
+            }
+            if (techSmartWs.error) {
+                productData.techsmartWsError = techSmartWs.error;
+            }
+        }
+        if (productData &&
+            (Number(findProduct?.providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID ||
+                Number(findProduct?.providerId) === branches_constants_1.DICOTECH_PROVIDER_ID)) {
+            const branchStockHint = Number(findProduct?.providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID &&
+                findProduct?.product_stock?.length
+                ? Object.fromEntries(findProduct.product_stock
+                    .filter((row) => row.branches?.name)
+                    .map((row) => [
+                    String(row.branches?.name),
+                    Number(row.stock ?? 0),
+                ]))
+                : undefined;
+            const reconciledRows = await (0, branch_stock_service_1.reconcileProductBranchStock)(Number(findProduct.idProduct), Number(findProduct.providerId), Number(productData.stock ?? 0), branchStockHint);
+            productData.product_stock = (0, branch_stock_service_1.mapProductStockForResponse)(reconciledRows, Number(findProduct.providerId));
+            const branchTotal = productData.product_stock.reduce((sum, row) => sum + Number(row.stock ?? 0), 0);
+            if (branchTotal > 0) {
+                productData.stock = branchTotal;
+            }
+        }
         return res.status(200).json({
             ok: true,
             message: "Data de producto",
             data: {
-                data: findProduct
-                    ? bigIntToNumber({
-                        ...findProduct,
-                        createdAt: findProduct?.createdAt,
-                        idProduct: Number(findProduct?.idProduct),
-                        description: findProduct?.description,
-                        name: findProduct?.name,
-                        rating: findProduct?.rating,
-                        product_stock: findProduct.product_stock.map((productStock) => ({
-                            ...productStock,
-                            idProductStock: Number(productStock.idProductStock),
-                            branchId: Number(productStock?.branchId),
-                            productId: Number(productStock?.productId),
-                            stock: Number(productStock?.stock),
-                            branches: {
-                                ...productStock.branches,
-                                city: productStock?.branches?.city,
-                                idBranche: Number(productStock?.branches?.idBranche),
-                                name: productStock?.branches?.name,
-                                providerId: Number(productStock?.branches?.providerId),
-                            },
-                        })),
-                        reviews: findProduct?.reviews.map((review) => ({
-                            idReview: Number(review.idReview),
-                            productId: Number(review.productId),
-                            rating: review.rating ?? null,
-                            title: review.title ?? null,
-                            description: review.description ?? null,
-                            date: review.date ? review?.date?.toISOString() : null,
-                            reviewerName: review.reviewerName ?? null,
-                            userId: review.userId ? Number(review.userId) : null,
-                        })),
-                        imageUrl: findProduct?.image_url,
-                        price: findProduct?.price,
-                        stock: findProduct?.stock,
-                        caracteristicas: findProduct?.caracteristicas,
-                    })
-                    : null,
+                data: productData,
             },
         });
     }
@@ -578,7 +712,7 @@ exports.getProduct = getProduct;
 const editProductPcinbox = async (req, res) => {
     try {
         const { idProduct, name, description, stock, price, sku, isPc, caracteristicas, upc, providerId, image_url, } = req.body;
-        const recordProduct = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+        const recordProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
                 idProduct: Number(idProduct),
             },
@@ -608,7 +742,7 @@ const editProductPcinbox = async (req, res) => {
         //     uploadedUrls.push(uploadImagePromise.url);
         //   }
         // }
-        const updateProduct = await prismaPrincipal_1.prismaPrincipal.products.update({
+        const updateProduct = await prismaClient_1.prisma.products.update({
             where: {
                 idProduct: Number(idProduct),
             },
@@ -674,7 +808,7 @@ const removeProductPcinbox = async (req, res) => {
                 message: "Faltan campos por enviar",
             });
         }
-        const slcProduct = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+        const slcProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
                 idProduct: Number(idProduct),
             },
@@ -691,7 +825,7 @@ const removeProductPcinbox = async (req, res) => {
                 message: "El producto ya está dado de baja.",
             });
         }
-        await prismaPrincipal_1.prismaPrincipal.products.updateMany({
+        await prismaClient_1.prisma.products.updateMany({
             data: {
                 active: 0,
             },
@@ -751,7 +885,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     .some((fav) => Number(fav.userId) === idUser &&
                     Number(fav.productId) === Number(item.idProduct));
             }
-            return {
+            return addReviewMetrics({
                 ...item,
                 idProduct: Number(item.idProduct),
                 categoryId: Number(item.categoryId),
@@ -789,12 +923,12 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                         providerId: Number(productStock?.branches?.providerId),
                     },
                 })),
-            };
+            });
         });
         let products = [];
         if (parsedIdProduct) {
             // Buscar por ID de producto
-            const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
+            const product = await prismaClient_1.prisma.products.findFirst({
                 where: { idProduct: parsedIdProduct, active: 1 },
                 include: {
                     favorites: true,
@@ -811,8 +945,8 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     .json({ ok: true, message: "OK!", data: { data: [] } });
             }
             // Traer todos los productos de la misma categoría
-            products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-                where: { categoryId: product.categoryId, active: 1 },
+            products = await prismaClient_1.prisma.products.findMany({
+                where: { categoryId: product.categoryId, active: 1, stock: { gt: 0 } },
                 include: {
                     reviews: true,
                     marca: true,
@@ -827,25 +961,23 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             });
         }
         else if (parsedName) {
-            // Buscar por nombre (contiene)
-            const product = await prismaPrincipal_1.prismaPrincipal.products.findFirst({
-                where: { name: { contains: parsedName }, active: 1 },
-                include: {
-                    favorites: true,
-                    product_stock: {
-                        include: {
-                            branches: true,
-                        },
-                    },
+            const searchTerm = parsedName.trim();
+            const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+            products = await prismaClient_1.prisma.products.findMany({
+                where: {
+                    active: 1,
+                    stock: { gt: 0 },
+                    AND: tokens.map((token) => ({
+                        OR: [
+                            { name: { contains: token } },
+                            { description: { contains: token } },
+                            { sku: { contains: token } },
+                            { upc: { contains: token } },
+                            { idProductExt: { contains: token } },
+                            { marca: { name: { contains: token } } },
+                        ],
+                    })),
                 },
-            });
-            if (!product) {
-                return res
-                    .status(200)
-                    .json({ ok: true, message: "OK!", data: { data: [] } });
-            }
-            products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-                where: { categoryId: product.categoryId, active: 1 },
                 include: {
                     reviews: true,
                     marca: true,
@@ -861,8 +993,8 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
         }
         else if (parsedCategoryId) {
             // Buscar por categoría
-            products = await prismaPrincipal_1.prismaPrincipal.products.findMany({
-                where: { categoryId: parsedCategoryId, active: 1 },
+            products = await prismaClient_1.prisma.products.findMany({
+                where: { categoryId: parsedCategoryId, active: 1, stock: { gt: 0 } },
                 include: {
                     reviews: true,
                     marca: true,
@@ -907,32 +1039,83 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
     }
 };
 exports.getProductByCategoryIdAndIdProduct = getProductByCategoryIdAndIdProduct;
+const scoreSearchProduct = (product, query, tokens) => {
+    let score = 0;
+    const q = query.toLowerCase();
+    const name = (product.name ?? "").toLowerCase();
+    const sku = (product.sku ?? "").toLowerCase();
+    const upc = (product.upc ?? "").toLowerCase();
+    const description = (product.description ?? "").toLowerCase();
+    const marcaName = (product.marca?.name ?? "").toLowerCase();
+    const idExt = (product.idProductExt ?? "").toLowerCase();
+    if (sku === q || upc === q)
+        score += 200;
+    if (name === q)
+        score += 150;
+    if (name.startsWith(q))
+        score += 80;
+    if (sku.includes(q) || upc.includes(q))
+        score += 70;
+    if (marcaName.includes(q))
+        score += 40;
+    if (description.includes(q))
+        score += 15;
+    tokens.forEach((token) => {
+        if (name.includes(token))
+            score += 30;
+        else if (marcaName.includes(token))
+            score += 20;
+        else if (sku.includes(token) || upc.includes(token))
+            score += 25;
+        else if (description.includes(token))
+            score += 8;
+        else if (idExt.includes(token))
+            score += 10;
+    });
+    return score;
+};
 const searchProductInput = async (req, res) => {
     try {
-        const { q } = req.query;
-        if (!q || q === undefined || q === null) {
+        const q = String(req.query.q ?? "").trim();
+        if (q.length < 3) {
             return res
                 .status(400)
-                .json({ ok: false, message: "Valor no encontrado" });
+                .json({ ok: false, message: "Mínimo 3 caracteres" });
         }
-        if (q) {
-            if (!q) {
-                return res.json({ data: [] });
-            }
-            const products = await prismaPrincipal_1.prismaPrincipal.$queryRaw `
-  SELECT * FROM products
-  WHERE active = 1
-    AND (
-      LOWER(name) LIKE LOWER(${`%${q}%`})
-      OR LOWER(description) LIKE LOWER(${`%${q}%`})
-      OR LOWER(sku) LIKE LOWER(${`%${q}%`})
-      OR LOWER(upc) LIKE LOWER(${`%${q}%`})
-      OR LOWER(idProductExt) LIKE LOWER(${`%${q}%`})
-    )
-  LIMIT 20;
-`;
-            return res.json({ data: bigIntToNumber(products) });
-        }
+        const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+        const products = await prismaClient_1.prisma.products.findMany({
+            where: {
+                active: 1,
+                stock: { gt: 0 },
+                AND: tokens.map((token) => ({
+                    OR: [
+                        { name: { contains: token } },
+                        { description: { contains: token } },
+                        { sku: { contains: token } },
+                        { upc: { contains: token } },
+                        { idProductExt: { contains: token } },
+                        { marca: { name: { contains: token } } },
+                    ],
+                })),
+            },
+            include: {
+                marca: true,
+            },
+            take: 60,
+        });
+        const ranked = bigIntToNumber(products)
+            .map((product) => ({
+            ...product,
+            idProduct: Number(product.idProduct),
+            categoryId: product.categoryId ? Number(product.categoryId) : null,
+            nameMarca: product.marca?.name ?? null,
+            _score: scoreSearchProduct(product, q, tokens),
+        }))
+            .filter((product) => product._score > 0)
+            .sort((a, b) => b._score - a._score)
+            .slice(0, 20)
+            .map(({ _score, marca, ...rest }) => rest);
+        return res.json({ data: ranked });
     }
     catch (error) {
         return res.status(500).json({
@@ -948,7 +1131,7 @@ const getProductGoogleSearchConsole = async (req, res) => {
         let product = [];
         // Buscar por idProduct si es numérico
         if (!isNaN(Number(identifier))) {
-            const result = await prismaPrincipal_1.prismaPrincipal.products.findUnique({
+            const result = await prismaClient_1.prisma.products.findUnique({
                 where: { idProduct: Number(identifier) },
                 include: {
                     reviews: true,
@@ -962,7 +1145,7 @@ const getProductGoogleSearchConsole = async (req, res) => {
         }
         // Si no encontró por id, buscar por coincidencia parcial
         if (product.length === 0) {
-            const results = await prismaPrincipal_1.prismaPrincipal.products.findMany({
+            const results = await prismaClient_1.prisma.products.findMany({
                 where: {
                     active: 1,
                     OR: [
@@ -1032,7 +1215,7 @@ const getProductGoogleSearchConsole = async (req, res) => {
 exports.getProductGoogleSearchConsole = getProductGoogleSearchConsole;
 const getAllProductsForSitemap = async (req, res) => {
     try {
-        const dataAllProducts = await prismaPrincipal_1.prismaPrincipal?.products?.findMany({
+        const dataAllProducts = await prismaClient_1.prisma?.products?.findMany({
             select: {
                 idProduct: true,
             },
@@ -1055,7 +1238,7 @@ exports.getAllProductsForSitemap = getAllProductsForSitemap;
 const getOrCreateCategoryId = async (nameExtProp, proveedorIdProp, res) => {
     try {
         // Buscar mapeo existente
-        const slcIdCategoriaLocal = await prismaPrincipal_1.prismaPrincipal.categoriamapeo.findFirst({
+        const slcIdCategoriaLocal = await prismaClient_1.prisma.categoriamapeo.findFirst({
             where: {
                 nameExt: nameExtProp,
                 providerId: proveedorIdProp,
@@ -1067,13 +1250,13 @@ const getOrCreateCategoryId = async (nameExtProp, proveedorIdProp, res) => {
         let categoriaLocalId = await findCategoriaSimilar(nameExtProp);
         // Si no hay categoría similar, crear una nueva
         if (!categoriaLocalId) {
-            const nuevaCategoria = await prismaPrincipal_1.prismaPrincipal.categories.create({
+            const nuevaCategoria = await prismaClient_1.prisma.categories.create({
                 data: { name: nameExtProp },
             });
             categoriaLocalId = nuevaCategoria.idCategorie;
         }
         // Crear el mapeo
-        const insertCategoriaMapeo = await prismaPrincipal_1.prismaPrincipal.categoriamapeo.create({
+        const insertCategoriaMapeo = await prismaClient_1.prisma.categoriamapeo.create({
             data: {
                 nameExt: nameExtProp,
                 providerId: proveedorIdProp,
@@ -1093,7 +1276,7 @@ const getOrCreateCategoryId = async (nameExtProp, proveedorIdProp, res) => {
 const getOrCreateMarcaId = async (nameExtProp, proveedorIdProp, res) => {
     try {
         // Buscar mapeo existente
-        const slcMarcaMapeo = await prismaPrincipal_1.prismaPrincipal.marcamapeo.findFirst({
+        const slcMarcaMapeo = await prismaClient_1.prisma.marcamapeo.findFirst({
             where: {
                 nameExt: nameExtProp,
                 providerId: proveedorIdProp,
@@ -1105,13 +1288,13 @@ const getOrCreateMarcaId = async (nameExtProp, proveedorIdProp, res) => {
         let marcaLocalId = await findMarcaSimilar(nameExtProp);
         // Si no hay marca similar, crear una nueva
         if (!marcaLocalId) {
-            const newMarca = await prismaPrincipal_1.prismaPrincipal.marca.create({
+            const newMarca = await prismaClient_1.prisma.marca.create({
                 data: { name: nameExtProp },
             });
             marcaLocalId = newMarca.idMarca;
         }
         // Crear el mapeo
-        const insertMarcaMapeo = await prismaPrincipal_1.prismaPrincipal.marcamapeo.create({
+        const insertMarcaMapeo = await prismaClient_1.prisma.marcamapeo.create({
             data: {
                 nameExt: nameExtProp,
                 providerId: proveedorIdProp,
@@ -1141,7 +1324,7 @@ const findCategoriaSimilar = async (nombreExterno, umbral = 0.6) => {
     // Normalizar el nombre externo
     const nombreNormalizado = normalizarText(nombreExterno);
     // Obtener todas las categorías locales
-    const categoriasLocales = await prismaPrincipal_1.prismaPrincipal.categories.findMany();
+    const categoriasLocales = await prismaClient_1.prisma.categories.findMany();
     for (const categoria of categoriasLocales) {
         // Normalizar el nombre local también
         const nombreLocalNormalizado = normalizarText(categoria.name);
@@ -1157,7 +1340,7 @@ const findMarcaSimilar = async (nombreExterno, umbral = 0.6) => {
     // Normalizar el nombre externo
     const nombreNormalizado = normalizarText(nombreExterno);
     // Obtener todas las categorías locales
-    const marcasLocales = await prismaPrincipal_1.prismaPrincipal.marca.findMany();
+    const marcasLocales = await prismaClient_1.prisma.marca.findMany();
     for (const marca of marcasLocales) {
         // Normalizar el nombre local también
         if (marca.name) {
@@ -1171,6 +1354,28 @@ const findMarcaSimilar = async (nombreExterno, umbral = 0.6) => {
     }
     return null;
 };
+function addReviewMetrics(product) {
+    if (!product)
+        return null;
+    const reviews = product.reviews || [];
+    const reviewsCount = reviews.length;
+    const totalRating = reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0);
+    const averageRating = reviewsCount > 0 ? Math.round((totalRating / reviewsCount) * 100) / 100 : 0;
+    const starCounts = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+    const starPercentages = [5, 4, 3, 2, 1].map((star) => {
+        const count = reviews.filter((r) => Number(r.rating) === star).length;
+        const percentage = reviewsCount > 0 ? Math.round((count / reviewsCount) * 100) : 0;
+        starCounts[String(star)] = count;
+        return { id: star, rating: star, count, percentage };
+    });
+    return {
+        ...product,
+        reviewsCount,
+        averageRating,
+        starCounts,
+        starPercentages,
+    };
+}
 // Convierte recursivamente BigInt a Number
 function bigIntToNumber(obj) {
     if (typeof obj === "bigint")

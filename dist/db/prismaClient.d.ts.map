@@ -1,0 +1,1 @@
+{"version":3,"file":"prismaClient.d.ts","sourceRoot":"","sources":["../../src/db/prismaClient.ts"],"names":[],"mappings":"AAAA,OAAO,qBAAqB,CAAC;AAC7B,OAAO,EAAE,YAAY,EAAE,MAAM,0BAA0B,CAAC;AAMxD,eAAO,MAAM,MAAM,EAAE,YACyB,CAAC"}

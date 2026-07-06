@@ -1,12 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAllMarcaPrincipal = exports.newMarca = void 0;
-const prismaInventario_1 = require("../db/prismaInventario");
-const prismaPrincipal_1 = require("../db/prismaPrincipal");
+exports.getAllMarca = exports.newMarca = void 0;
+const prismaClient_1 = require("../db/prismaClient");
 const newMarca = async (req, res) => {
     try {
         const { name, description } = req.body;
-        const isMarcaExist = await prismaInventario_1.prismaInventario.marca.findFirst({
+        const isMarcaExist = await prismaClient_1.prisma.marca.findFirst({
             where: {
                 name: {
                     contains: name,
@@ -19,25 +18,25 @@ const newMarca = async (req, res) => {
                 message: `Ya existe una marca con el nombre de ${name}`,
             });
         }
-        const createMarca = await prismaInventario_1.prismaInventario.marca.create({
+        const createMarca = await prismaClient_1.prisma.marca.create({
             data: {
-                name: name,
-                description: description,
+                name,
+                description,
             },
         });
-        const allMarca = await prismaInventario_1.prismaInventario.marca.findMany();
+        const allMarca = await prismaClient_1.prisma.marca.findMany();
         return res.status(200).json({
             ok: true,
-            message: "Categoría registrada correctamente",
+            message: "Marca registrada correctamente",
             data: {
                 newMarca: {
-                    name: name,
-                    description: description,
+                    name,
+                    description,
                     idMarca: Number(createMarca.idMarca),
                 },
                 data: allMarca.map((ma) => ({
                     ...ma,
-                    idCategori: Number(ma.idMarca),
+                    idMarca: Number(ma.idMarca),
                 })),
             },
         });
@@ -51,9 +50,9 @@ const newMarca = async (req, res) => {
     }
 };
 exports.newMarca = newMarca;
-const getAllMarcaPrincipal = async (req, res) => {
+const getAllMarca = async (req, res) => {
     try {
-        const recordMarca = await prismaPrincipal_1.prismaPrincipal.marca.findMany();
+        const recordMarca = await prismaClient_1.prisma.marca.findMany();
         return res.status(200).json({
             ok: true,
             message: "OK!",
@@ -73,5 +72,5 @@ const getAllMarcaPrincipal = async (req, res) => {
         });
     }
 };
-exports.getAllMarcaPrincipal = getAllMarcaPrincipal;
+exports.getAllMarca = getAllMarca;
 //# sourceMappingURL=marca.controller.js.map

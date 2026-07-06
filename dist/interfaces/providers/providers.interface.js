@@ -1,14 +1,16 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-const dotenv_1 = __importDefault(require("dotenv"));
-dotenv_1.default.config({ path: ".env.prod" });
+require("../../config/loadEnv");
+const core_1 = require("@pcinbox/core");
 const proveedores = {
-    1: { id: 1, type: "db", nameDB: "dbPrincipal", nameProvider: "PCInbox" },
-    2: {
-        id: 2,
+    [core_1.PCINBOX_PROVIDER_ID]: {
+        id: core_1.PCINBOX_PROVIDER_ID,
+        type: "db",
+        nameDB: "pcinbox_db",
+        nameProvider: "PCInBOX",
+    },
+    [core_1.TECHSMART_PROVIDER_ID]: {
+        id: core_1.TECHSMART_PROVIDER_ID,
         type: "ftp",
         credentials: {
             user: process.env.USER_FTP,
@@ -16,6 +18,14 @@ const proveedores = {
             host: process.env.SERVER_FTP,
         },
         nameProvider: "TechSmart",
+    },
+    [core_1.DICOTECH_PROVIDER_ID]: {
+        id: core_1.DICOTECH_PROVIDER_ID,
+        type: "api",
+        ...(process.env.DICOTECH_API_URL
+            ? { endpoint: process.env.DICOTECH_API_URL }
+            : {}),
+        nameProvider: "Dicotech",
     },
 };
 exports.default = proveedores;

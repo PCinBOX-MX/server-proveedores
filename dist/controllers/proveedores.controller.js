@@ -4,17 +4,17 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerProveedor = exports.getProductsByProveedor = exports.getAllProveedores = void 0;
-const prismaPrincipal_1 = require("./../db/prismaPrincipal");
+const prismaClient_1 = require("./../db/prismaClient");
 const ftp_1 = __importDefault(require("ftp"));
 const xml2js_1 = require("xml2js");
-const dotenv_1 = __importDefault(require("dotenv"));
+require("../config/loadEnv");
 const xml2js_2 = __importDefault(require("xml2js"));
-const axios_1 = __importDefault(require("axios"));
+const exchange_rate_service_1 = require("../services/exchange-rate.service");
+const techsmart_pricing_util_1 = require("../services/techsmart/techsmart-pricing.util");
 const parser = new xml2js_2.default.Parser();
-dotenv_1.default.config({ path: ".env.prod" });
 const getAllProveedores = async (req, res) => {
     try {
-        const recordProveedores = await prismaPrincipal_1.prismaPrincipal.providers.findMany();
+        const recordProveedores = await prismaClient_1.prisma.providers.findMany();
         return res.status(200).json({
             ok: true,
             message: "OK!",
@@ -42,23 +42,14 @@ const getProductsByProveedor = async (req, res) => {
         const { idProveedor } = req.body;
         let recordProductsProveedor = null;
         let dataExist = null;
-        let valueDolartoMxn = 0;
-        try {
-            const resp = await axios_1.default.get(`https://api.frankfurter.dev/v1/latest?from=USD&to=MXN`);
-            if (resp.status == 200) {
-                valueDolartoMxn = resp.data.rates.MXN;
-            }
-        }
-        catch (error) {
-            valueDolartoMxn = 0;
-        }
+        const valueDolartoMxn = await (0, exchange_rate_service_1.getUsdToMxnRate)();
         if (!idProveedor) {
             return res.status(400).json({
                 ok: false,
                 message: "Faltan el campo idProveedor en el body",
             });
         }
-        const getIdProvider = await prismaPrincipal_1.prismaPrincipal.providers.findUnique({
+        const getIdProvider = await prismaClient_1.prisma.providers.findUnique({
             where: {
                 idProvider: Number(idProveedor),
             },
@@ -71,7 +62,7 @@ const getProductsByProveedor = async (req, res) => {
         }
         if (Number(getIdProvider.idProvider) == 1) {
             //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
-            const recordProducts = await prismaPrincipal_1.prismaPrincipal.products.findMany({
+            const recordProducts = await prismaClient_1.prisma.products.findMany({
                 where: {
                     providerId: Number(idProveedor),
                     active: 1,
@@ -85,7 +76,7 @@ const getProductsByProveedor = async (req, res) => {
             }));
         }
         else if (Number(getIdProvider.idProvider) == 2) {
-            const getProductsProvider = await prismaPrincipal_1.prismaPrincipal.products.findMany();
+            const getProductsProvider = await prismaClient_1.prisma.products.findMany();
             const clientFTP = new ftp_1.default();
             recordProductsProveedor = await new Promise((resolve, reject) => {
                 clientFTP.on("ready", () => {
@@ -95,7 +86,7 @@ const getProductsByProveedor = async (req, res) => {
                         let contenido = "";
                         stream.on("data", (chunk) => (contenido += chunk.toString()));
                         stream.on("end", async () => {
-                            const tblProductsProviders = await prismaPrincipal_1.prismaPrincipal?.products_providers.findMany();
+                            const tblProductsProviders = await prismaClient_1.prisma?.products_providers.findMany();
                             try {
                                 const result = await (0, xml2js_1.parseStringPromise)(contenido, {
                                     explicitArray: false,
@@ -106,25 +97,38 @@ const getProductsByProveedor = async (req, res) => {
                                 }
                                 items = items.filter((item) => item !== null && typeof item === "object");
                                 items = items.map((item) => {
-                                    let findProduct = getProductsProvider.find((f) => f.idProductExt == item.clave);
+                                    const fabricanteCode = item?.codigo_fabricante || "";
+                                    let findProduct = getProductsProvider.find((f) => f.idProductExt == item.clave ||
+                                        f.sku == fabricanteCode ||
+                                        f.idProductExt == fabricanteCode);
                                     let findProfitMargin = tblProductsProviders.find((pp) => pp.idProductExt?.toString() === item?.clave?.toString());
+                                    const originPriceMxn = (0, techsmart_pricing_util_1.resolveOriginPriceMxn)({
+                                        precio: Number(item?.precio),
+                                        moneda: item?.moneda,
+                                        usdToMxn: valueDolartoMxn,
+                                    });
+                                    const margin = Number(findProfitMargin?.profitMargin ?? 0);
+                                    const catalogPrice = findProduct?.idProduct
+                                        ? (0, techsmart_pricing_util_1.calculateRetailPrice)(originPriceMxn, margin)
+                                        : originPriceMxn;
                                     return {
                                         idProduct: findProduct?.idProduct
                                             ? Number(findProduct.idProduct)
                                             : 0,
-                                        idProductExt: findProduct?.idProductExt ?? item.clave,
+                                        idProductExt: item.clave,
                                         name: findProduct?.name
                                             ? findProduct?.name
                                             : item.descripcion,
                                         description: "",
                                         caracteristicas: findProduct?.caracteristicas || [],
-                                        price: findProduct?.price
-                                            ? findProduct?.price
-                                            : item?.moneda === "Dolares"
-                                                ? Number(Number(item?.precio) * Number(valueDolartoMxn))
-                                                : item?.precio,
+                                        price: catalogPrice,
+                                        originPriceMxn,
+                                        precioOriginal: Number(item?.precio),
+                                        moneda: item?.moneda,
+                                        isDolares: (0, techsmart_pricing_util_1.isUsdMoneda)(item?.moneda),
+                                        tipoCambio: valueDolartoMxn > 0 ? valueDolartoMxn : null,
                                         stock: item?.disponible,
-                                        sku: item?.GSKU,
+                                        sku: item?.codigo_fabricante || "",
                                         rating: 0,
                                         image_url: findProduct?.image_url ?? [],
                                         categoryId: findProduct?.categoryId
@@ -242,8 +246,8 @@ const getProductsByProveedor = async (req, res) => {
             //https://api.upcitemdb.com/prod/trial/lookup?upc=840006640028
         }
         else if (Number(getIdProvider.idProvider) == 3) {
-            const tblProducts = await prismaPrincipal_1.prismaPrincipal.products.findMany();
-            const tblProductsProviders = await prismaPrincipal_1.prismaPrincipal?.products_providers.findMany();
+            const tblProducts = await prismaClient_1.prisma.products.findMany();
+            const tblProductsProviders = await prismaClient_1.prisma?.products_providers.findMany();
             const clientFTP = new ftp_1.default();
             recordProductsProveedor = await new Promise((resolve, reject) => {
                 clientFTP.on("ready", () => {
@@ -331,9 +335,9 @@ const getProductsByProveedor = async (req, res) => {
                 });
                 clientFTP.on("error", reject);
                 clientFTP.connect({
-                    host: "ftp.zegucom.com.mx",
-                    user: "edson2013@zegucom.com.mx",
-                    password: "*-?XKPpNdW4\$6?C^",
+                    host: process.env.SERVER_FTP_DICOTECH || "ftp.zegucom.com.mx",
+                    user: process.env.USER_FTP_DICOTECH || "",
+                    password: process.env.PASSWORD_FTP_DICOTECH || "",
                     secure: false,
                     secureOptions: { rejectUnauthorized: false },
                     pasvTimeout: 10000,
@@ -369,7 +373,7 @@ const registerProveedor = async (req, res) => {
                 message: "Falta el campo companyName en el body",
             });
         }
-        const slcProveedor = await prismaPrincipal_1.prismaPrincipal.providers.findFirst({
+        const slcProveedor = await prismaClient_1.prisma.providers.findFirst({
             where: {
                 companyName: {
                     contains: companyName,
@@ -382,7 +386,7 @@ const registerProveedor = async (req, res) => {
                 message: `Ya existe un nombre similar de ${slcProveedor.companyName} en el sistema`,
             });
         }
-        await prismaPrincipal_1.prismaPrincipal.providers.create({
+        await prismaClient_1.prisma.providers.create({
             data: {
                 companyName,
                 address,
@@ -390,7 +394,7 @@ const registerProveedor = async (req, res) => {
                 phone,
             },
         });
-        const getProveedores = await prismaPrincipal_1.prismaPrincipal.providers.findMany();
+        const getProveedores = await prismaClient_1.prisma.providers.findMany();
         return res.status(200).json({
             ok: true,
             message: "Proveedor " + companyName + " registrado correctamente",

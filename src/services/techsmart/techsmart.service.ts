@@ -23,7 +23,11 @@ import {
 } from "./techsmart-stock.util";
 import { buildPedidoTMMXml } from "./pedido-xml.builder";
 import { applyTechSmartWsPricingToPedido } from "./pedido-ws-pricing.service";
-import axios from "axios";
+import { getUsdToMxnRate } from "../exchange-rate.service";
+import {
+  calculateRetailPrice,
+  mapTechSmartPrice as mapSupplierPriceToMxn,
+} from "./techsmart-pricing.util";
 import { TechSmartExistenciaProducto } from "../../interfaces/providers/techsmart.interface";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
 import {
@@ -300,30 +304,54 @@ export async function obtenerDomiciliosEntrega(sessionId?: string) {
   return domicilios;
 }
 
-export async function getUsdToMxnRate(): Promise<number> {
-  try {
-    const resp = await axios.get(
-      "https://api.frankfurter.dev/v1/latest?from=USD&to=MXN",
-    );
-    if (resp.status === 200) {
-      return resp.data.rates.MXN;
-    }
-  } catch {
-    // fallback al precio del WS
-  }
-  return 0;
-}
+export { getUsdToMxnRate };
 
 export function mapTechSmartPrice(
   existencia: TechSmartExistenciaProducto,
   usdToMxn: number,
 ): number {
-  const precio = Number(existencia.Precio);
-  const moneda = String(existencia.Moneda || "").toLowerCase();
-  if (moneda.includes("dolar") && usdToMxn > 0) {
-    return precio * usdToMxn;
+  return mapSupplierPriceToMxn(
+    Number(existencia.Precio),
+    existencia.Moneda,
+    usdToMxn,
+  );
+}
+
+async function getTechSmartProfitMargin(
+  idProductExt: string | null,
+): Promise<number> {
+  if (!idProductExt) {
+    return 0;
   }
-  return precio;
+
+  const providerRow = await prisma.products_providers.findFirst({
+    where: {
+      idProductExt,
+      providerId: TECHSMART_PROVIDER_ID,
+    },
+    select: { profitMargin: true },
+  });
+
+  return Number(providerRow?.profitMargin ?? 0);
+}
+
+async function resolveTechSmartRetailPricing(params: {
+  existencia: TechSmartExistenciaProducto;
+  idProductExt: string | null;
+  usdToMxn: number;
+  profitMargin?: number | null;
+}) {
+  const originPriceMxn = mapTechSmartPrice(params.existencia, params.usdToMxn);
+  const profitMargin =
+    params.profitMargin != null
+      ? Number(params.profitMargin)
+      : await getTechSmartProfitMargin(params.idProductExt);
+
+  return {
+    originPriceMxn,
+    price: calculateRetailPrice(originPriceMxn, profitMargin),
+    tipoCambio: params.usdToMxn > 0 ? params.usdToMxn : null,
+  };
 }
 
 async function resolveTechSmartProduct(params: {
@@ -386,6 +414,7 @@ export async function consultarExistenciaProducto(params: {
   storeId?: number | string | bigint | null;
   cveSucursal?: string | null;
   allowDbFallback?: boolean;
+  profitMargin?: number | null;
 }) {
   logTechSmartService("consultarExistenciaProducto", "in", params);
   const product = await resolveTechSmartProduct(params);
@@ -433,13 +462,23 @@ export async function consultarExistenciaProducto(params: {
       params.sessionId,
     );
     const usdToMxn = await getUsdToMxnRate();
+    const pricing = await resolveTechSmartRetailPricing({
+      existencia: resolved.existencia,
+      idProductExt: product.idProductExt,
+      usdToMxn,
+      ...(params.profitMargin !== undefined
+        ? { profitMargin: params.profitMargin }
+        : {}),
+    });
 
     const result = {
       idProduct,
       idProductExt: resolved.orderCodProducto,
       name: product.name,
       existencia: resolved.existencia,
-      price: mapTechSmartPrice(resolved.existencia, usdToMxn),
+      originPriceMxn: pricing.originPriceMxn,
+      price: pricing.price,
+      tipoCambio: pricing.tipoCambio,
       stock: readTechSmartWsStockBySucursal(resolved.existencia, cveSucursal),
       source: "techsmart_ws" as const,
       wsQueryCode: resolved.wsQueryCode,
@@ -522,12 +561,20 @@ export async function consultarExistenciaMultiple(
           sessionId,
         );
 
+        const pricing = await resolveTechSmartRetailPricing({
+          existencia,
+          idProductExt: product.idProductExt,
+          usdToMxn,
+        });
+
         return {
           idProduct: Number(product.idProduct),
           idProductExt: String(product.idProductExt),
           name: product.name,
           existencia,
-          price: mapTechSmartPrice(existencia, usdToMxn),
+          originPriceMxn: pricing.originPriceMxn,
+          price: pricing.price,
+          tipoCambio: pricing.tipoCambio,
           stock: Number(existencia.Existencia),
           error: null as string | null,
         };
@@ -554,6 +601,7 @@ export async function consultarExistenciaMultiple(
 export async function enrichProductWithTechSmartWs(product: {
   idProductExt: string | null;
   providerId: number | bigint;
+  profitMargin?: number | null;
 }) {
   if (
     Number(product.providerId) !== TECHSMART_PROVIDER_ID ||
@@ -568,9 +616,17 @@ export async function enrichProductWithTechSmartWs(product: {
   }
 
   try {
-    const data = await consultarExistenciaProducto({
+    const consultParams: {
+      idProductExt: string;
+      profitMargin?: number | null;
+    } = {
       idProductExt: String(product.idProductExt),
-    });
+    };
+    if (product.profitMargin !== undefined) {
+      consultParams.profitMargin = product.profitMargin;
+    }
+
+    const data = await consultarExistenciaProducto(consultParams);
 
     const result = {
       existencia: data.existencia,
