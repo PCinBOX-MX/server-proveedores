@@ -5,10 +5,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MiddleAuthRoute = void 0;
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-const dotenv_1 = __importDefault(require("dotenv"));
-const prismaPrincipal_1 = require("./../db/prismaPrincipal");
-// const envFile = `.env.${process.env.NODE_ENV || "local"}`;
-dotenv_1.default.config({ path: ".env.prod" });
+require("../config/loadEnv");
+const prismaClient_1 = require("./../db/prismaClient");
 const MiddleAuthRoute = async (req, res, next) => {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -26,7 +24,7 @@ const MiddleAuthRoute = async (req, res, next) => {
         const decoded = jsonwebtoken_1.default.verify(token, secret);
         if (decoded) {
             if (!decoded.idUser) {
-                const slcUser = await prismaPrincipal_1.prismaPrincipal.users.findFirst({
+                const slcUser = await prismaClient_1.prisma.users.findFirst({
                     where: {
                         email: decoded.email,
                     },

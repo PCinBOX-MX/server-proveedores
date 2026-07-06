@@ -86,6 +86,7 @@ export async function reconcileProductBranchStock(
   providerId: number,
   aggregateStock: number,
   branchStockHint?: Record<string, number>,
+  options?: { forceBranchHint?: boolean },
 ): Promise<BranchStockRow[]> {
   const allowedNames = getAllowedBranchNames(providerId);
   if (!allowedNames.length) return [];
@@ -134,7 +135,9 @@ export async function reconcileProductBranchStock(
       )
     : [];
 
-  const shouldApplyHint = hintEntries.some(([, qty]) => Number(qty) > 0);
+  const shouldApplyHint = options?.forceBranchHint
+    ? !!branchStockHint && Object.keys(branchStockHint).length > 0
+    : hintEntries.some(([, qty]) => Number(qty) > 0);
   const isLocalEnv = getBranchEnvKey() === "local";
   const shouldDistributeAggregate =
     !shouldApplyHint &&

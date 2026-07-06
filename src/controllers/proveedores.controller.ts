@@ -10,7 +10,12 @@ import {
 } from "../interfaces/providers/products.interface";
 import fs from "fs/promises";
 import xml2js from "xml2js";
-import axios from "axios";
+import { getUsdToMxnRate } from "../services/exchange-rate.service";
+import {
+  calculateRetailPrice,
+  isUsdMoneda,
+  resolveOriginPriceMxn,
+} from "../services/techsmart/techsmart-pricing.util";
 const parser = new xml2js.Parser();
 
 export const getAllProveedores = async (req: Request, res: Response) => {
@@ -46,18 +51,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
 
     let dataExist = null;
 
-    let valueDolartoMxn = 0;
-
-    try {
-      const resp = await axios.get(
-        `https://api.frankfurter.dev/v1/latest?from=USD&to=MXN`,
-      );
-      if (resp.status == 200) {
-        valueDolartoMxn = resp.data.rates.MXN;
-      }
-    } catch (error) {
-      valueDolartoMxn = 0;
-    }
+    const valueDolartoMxn = await getUsdToMxnRate();
 
     if (!idProveedor) {
       return res.status(400).json({
@@ -138,6 +132,16 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       pp.idProductExt?.toString() === item?.clave?.toString(),
                   );
 
+                  const originPriceMxn = resolveOriginPriceMxn({
+                    precio: Number(item?.precio),
+                    moneda: item?.moneda,
+                    usdToMxn: valueDolartoMxn,
+                  });
+                  const margin = Number(findProfitMargin?.profitMargin ?? 0);
+                  const catalogPrice = findProduct?.idProduct
+                    ? calculateRetailPrice(originPriceMxn, margin)
+                    : originPriceMxn;
+
                   return {
                     idProduct: findProduct?.idProduct
                       ? Number(findProduct.idProduct)
@@ -148,11 +152,12 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       : item.descripcion,
                     description: "",
                     caracteristicas: findProduct?.caracteristicas || [],
-                    price: findProduct?.price
-                      ? findProduct?.price
-                      : item?.moneda === "Dolares"
-                        ? Number(Number(item?.precio) * Number(valueDolartoMxn))
-                        : item?.precio,
+                    price: catalogPrice,
+                    originPriceMxn,
+                    precioOriginal: Number(item?.precio),
+                    moneda: item?.moneda,
+                    isDolares: isUsdMoneda(item?.moneda),
+                    tipoCambio: valueDolartoMxn > 0 ? valueDolartoMxn : null,
                     stock: item?.disponible,
                     sku: item?.codigo_fabricante || "",
                     rating: 0,

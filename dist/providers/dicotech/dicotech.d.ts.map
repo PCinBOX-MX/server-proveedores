@@ -1,1 +1,1 @@
-{"version":3,"file":"dicotech.d.ts","sourceRoot":"","sources":["../../../src/providers/dicotech/dicotech.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,OAAO,CAAC;AAK1B,QAAA,MAAM,UAAU,qBAKd,CAAC;AAuBH,eAAe,UAAU,CAAC"}
+{"version":3,"file":"dicotech.d.ts","sourceRoot":"","sources":["../../../src/providers/dicotech/dicotech.ts"],"names":[],"mappings":"AAAA,OAAO,KAA2B,MAAM,OAAO,CAAC;AAChD,OAAO,sBAAsB,CAAC;AA0C9B;;;GAGG;wBAgC+B,UAAU,CAAC,OAAO,KAAK,CAAC,MAAM,CAAC;AAAjE,wBAAkE"}

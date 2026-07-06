@@ -1,12 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAllCategoriPrincipal = exports.newCategori = void 0;
-const prismaInventario_1 = require("../db/prismaInventario");
-const prismaPrincipal_1 = require("../db/prismaPrincipal");
+exports.getAllCategori = exports.newCategori = void 0;
+const prismaClient_1 = require("../db/prismaClient");
 const newCategori = async (req, res) => {
     try {
-        const { name, description } = req.body;
-        const isCategoriExist = await prismaInventario_1.prismaInventario.categori.findFirst({
+        const { name } = req.body;
+        const isCategoriExist = await prismaClient_1.prisma.categories.findFirst({
             where: {
                 name: {
                     contains: name,
@@ -19,25 +18,23 @@ const newCategori = async (req, res) => {
                 message: `Ya existe una categoría con el nombre de ${name}`,
             });
         }
-        const createCategori = await prismaInventario_1.prismaInventario.categori.create({
+        const createCategori = await prismaClient_1.prisma.categories.create({
             data: {
-                name: name,
-                description: description,
+                name,
             },
         });
-        const allCategori = await prismaInventario_1.prismaInventario.categori.findMany();
+        const allCategori = await prismaClient_1.prisma.categories.findMany();
         return res.status(200).json({
             ok: true,
             message: "Categoría registrada correctamente",
             data: {
                 newCategori: {
-                    name: name,
-                    description: description,
-                    idCategori: Number(createCategori.idCategori),
+                    name,
+                    idCategorie: Number(createCategori.idCategorie),
                 },
                 data: allCategori.map((ca) => ({
                     ...ca,
-                    idCategori: Number(ca.idCategori),
+                    idCategorie: Number(ca.idCategorie),
                 })),
             },
         });
@@ -51,9 +48,9 @@ const newCategori = async (req, res) => {
     }
 };
 exports.newCategori = newCategori;
-const getAllCategoriPrincipal = async (req, res) => {
+const getAllCategori = async (req, res) => {
     try {
-        const recordCategori = await prismaPrincipal_1.prismaPrincipal.categories.findMany();
+        const recordCategori = await prismaClient_1.prisma.categories.findMany();
         return res.status(200).json({
             ok: true,
             message: "OK!",
@@ -73,5 +70,5 @@ const getAllCategoriPrincipal = async (req, res) => {
         });
     }
 };
-exports.getAllCategoriPrincipal = getAllCategoriPrincipal;
+exports.getAllCategori = getAllCategori;
 //# sourceMappingURL=categori.controller.js.map

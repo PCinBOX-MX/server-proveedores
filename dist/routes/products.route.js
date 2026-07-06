@@ -11,6 +11,7 @@ const storage = multer_1.default.memoryStorage();
 const upload = (0, multer_1.default)({ storage });
 const router = (0, express_1.Router)();
 router.get("/getProduct/:idProduct", products_controller_1.getProduct);
+router.get("/getProductReviews/:idProduct", products_controller_1.getProductReviews);
 router.get("/getAllProduct", products_controller_1.getAllProduct);
 router.get("/searchProductInput", products_controller_1.searchProductInput);
 router.get("/getProductGoogleSearchConsole/:identifier", products_controller_1.getProductGoogleSearchConsole);

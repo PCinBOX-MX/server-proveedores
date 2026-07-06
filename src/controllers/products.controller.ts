@@ -12,6 +12,8 @@ import {
   mapProductStockForResponse,
   reconcileProductBranchStock,
 } from "../services/branch-stock.service";
+import { getUsdToMxnRate } from "../services/exchange-rate.service";
+import { calculateRetailPrice, roundMoney } from "../services/techsmart/techsmart-pricing.util";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
@@ -207,12 +209,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       profitMargin,
       peso,
       isDolares,
+      originPriceMxn: originPriceMxnFlag,
     } = req.body;
 
     const r = (n: number) => Math.round(n * 100) / 100;
-    const IVA = 0.16;
-    const OPENPAY_PERCENT = 0.036;
-    const OPENPAY_BASE = 3;
 
     if (!name || !sku || !stock || !providerId) {
       return res.status(400).json({
@@ -329,6 +329,14 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       }
 
       if (marcaIdVar && categoryIdVar) {
+        let originMxn = Number(originPrice);
+        const productInUsd =
+          isDolares == "true" || isDolares == true || isDolares == 1;
+        const alreadyConverted =
+          originPriceMxnFlag == "true" ||
+          originPriceMxnFlag === true ||
+          originPriceMxnFlag == 1;
+
         if (Number(providerId) !== PCINBOX_PROVIDER_ID) {
           let findIdProductExt =
             await prisma?.products_providers?.findFirst({
@@ -347,6 +355,23 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               message: `La clave ${idProductExt || clave} ya existe en la tabla products_providers`,
             });
           }
+
+          if (
+            Number(providerId) === TECHSMART_PROVIDER_ID &&
+            productInUsd &&
+            !alreadyConverted
+          ) {
+            const tipoCambio = await getUsdToMxnRate();
+            if (tipoCambio <= 0) {
+              return res.status(503).json({
+                ok: false,
+                message:
+                  "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+              });
+            }
+            originMxn = Number(originPrice) * tipoCambio;
+          }
+
           await prisma?.products_providers.create({
             data: {
               idProductExt:
@@ -356,14 +381,14 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               providerId: Number(providerId),
               name: name,
               description: description || "",
-              price: Math.round(Number(originPrice) * 1.16 * 100) / 100,
+              price: roundMoney(originMxn),
               peso: peso == "null" || peso == null ? null : Number(peso),
               active: 1,
               caracteristicas: [],
               dolares:
                 Number(providerId) === DICOTECH_PROVIDER_ID
                   ? 0
-                  : isDolares == "true" || isDolares == true
+                  : productInUsd
                     ? 1
                     : 0,
               height: Number(height),
@@ -379,27 +404,20 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           });
         }
 
-        const precioProveedor = Number(originPrice) * (1 + IVA);
-
-        //  Precio con margen de utilidad
-        const precioConUtilidad = precioProveedor + Number(profitMargin);
-
-        // Comisión OpenPay (3.6%)
-        const comisionOpenPay = precioConUtilidad * OPENPAY_PERCENT;
-
-        // Precio final al cliente
-        const precioFinal = precioConUtilidad + comisionOpenPay + OPENPAY_BASE;
-
-        // Redondeo FINAL (2 decimales)
-        const precioFinalRedondeado = Math.round(precioFinal * 100) / 100;
+        const precioFinalRedondeado =
+          Number(providerId) !== PCINBOX_PROVIDER_ID
+            ? calculateRetailPrice(
+                Number(providerId) === TECHSMART_PROVIDER_ID
+                  ? originMxn
+                  : Number(originPrice),
+                Number(profitMargin),
+              )
+            : Number(newPrice);
 
         const insertProduct = await prisma.products.create({
           data: {
             name,
-            price:
-              Number(providerId) !== PCINBOX_PROVIDER_ID
-                ? Number(precioFinalRedondeado)
-                : Number(newPrice),
+            price: Number(precioFinalRedondeado),
             stock: Number(stock),
             categoryId: Number(categoryIdVar),
             marcaId: Number(marcaIdVar),
@@ -701,9 +719,21 @@ export const getProduct = async (req: Request, res: Response) => {
       productData &&
       Number(findProduct?.providerId) === TECHSMART_PROVIDER_ID
     ) {
+      const providerRow = await prisma.products_providers.findFirst({
+        where: {
+          idProductExt: findProduct?.idProductExt ?? "",
+          providerId: TECHSMART_PROVIDER_ID,
+        },
+        select: { profitMargin: true },
+      });
+
       const techSmartWs = await enrichProductWithTechSmartWs({
         idProductExt: findProduct?.idProductExt || null,
         providerId: findProduct?.providerId || 0,
+        profitMargin:
+          providerRow?.profitMargin != null
+            ? Number(providerRow.profitMargin)
+            : 0,
       });
 
       if (techSmartWs.price != null) {
