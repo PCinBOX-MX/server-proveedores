@@ -178,8 +178,9 @@ function extractReturnValue(xml: string): string {
   );
 
   if (!bodyMatch?.[1]) {
+    const preview = xml.trim().slice(0, 150).replace(/\n/g, ' ');
     throw new TechSmartWsError(
-      "Respuesta SOAP inválida del webservice TechSmart (no se encontró Body)",
+      `Respuesta SOAP inválida del webservice TechSmart (no se encontró Body). Preview: ${preview}`,
       "INVALID_RESPONSE",
     );
   }

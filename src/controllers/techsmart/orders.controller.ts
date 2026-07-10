@@ -235,7 +235,7 @@ export const relacionarGuiaUnidadOrdenTechSmart = async (
         : {}),
       ...(recipientName ? { recipientName: String(recipientName) } : {}),
       ...(pdfFromFile || pdfFromBody
-        ? { archivoPdfGuiaBase64: String(pdfFromFile || pdfFromBody) }
+        ? { archivoPdfGuiaBase64: String(pdfFromFile || pdfFromBody).replace(/^data:([A-Za-z-+/]+);base64,/, "") }
         : {}),
       ...(sessionId ? { sessionId: String(sessionId) } : {}),
     });

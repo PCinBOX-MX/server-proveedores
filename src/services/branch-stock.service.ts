@@ -200,7 +200,7 @@ export function mapProductStockForResponse(
   rows: BranchStockRow[],
   providerId: number,
 ) {
-  const allowedNames = new Set(getPurchasableBranchNames(providerId));
+  const allowedNames = new Set(getAllowedBranchNames(providerId));
 
   return rows
     .filter((row) => allowedNames.has(row.branches?.name || ""))

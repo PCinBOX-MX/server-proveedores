@@ -461,7 +461,7 @@ export async function relacionarGuiaUnidad(params: {
   const techsmartReference =
     String(params.techsmartReference || numOrdenCompra).trim() || numOrdenCompra;
 
-  let pdfBase64 = String(params.archivoPdfGuiaBase64 || "").trim();
+  let pdfBase64 = String(params.archivoPdfGuiaBase64 || "").replace(/^data:([A-Za-z-+/]+);base64,/, "").trim();
   if (!pdfBase64) {
     const pdfParams: Parameters<typeof generateShippingGuidePdfBase64>[0] = {
       trackingNumber: guiaPedido,
