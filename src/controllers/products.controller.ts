@@ -407,11 +407,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         const precioFinalRedondeado =
           Number(providerId) !== PCINBOX_PROVIDER_ID
             ? calculateRetailPrice(
-                Number(providerId) === TECHSMART_PROVIDER_ID
-                  ? originMxn
-                  : Number(originPrice),
-                Number(profitMargin),
-              )
+              Number(providerId) === TECHSMART_PROVIDER_ID
+                ? originMxn
+                : Number(originPrice),
+              Number(profitMargin),
+            )
             : Number(newPrice);
 
         const insertProduct = await prisma.products.create({
@@ -676,43 +676,43 @@ export const getProduct = async (req: Request, res: Response) => {
 
     let productData = findProduct
       ? bigIntToNumber(
-          addReviewMetrics({
-            ...findProduct,
-            createdAt: findProduct?.createdAt,
-            idProduct: Number(findProduct?.idProduct),
-            description: findProduct?.description,
-            name: findProduct?.name,
-            rating: findProduct?.rating,
-            product_stock: findProduct.product_stock.map((productStock) => ({
-              ...productStock,
-              idProductStock: Number(productStock.idProductStock),
-              branchId: Number(productStock?.branchId),
-              productId: Number(productStock?.productId),
-              stock: Number(productStock?.stock),
-              branches: {
-                ...productStock.branches,
-                city: productStock?.branches?.city,
-                idBranche: Number(productStock?.branches?.idBranche),
-                name: productStock?.branches?.name,
-                providerId: Number(productStock?.branches?.providerId),
-              },
-            })),
-            reviews: findProduct?.reviews.map((review) => ({
-              idReview: Number(review.idReview),
-              productId: Number(review.productId),
-              rating: review.rating ?? null,
-              title: review.title ?? null,
-              description: review.description ?? null,
-              date: review.date ? review?.date?.toISOString() : null,
-              reviewerName: review.reviewerName ?? null,
-              userId: review.userId ? Number(review.userId) : null,
-            })),
-            imageUrl: findProduct?.image_url,
-            price: findProduct?.price,
-            stock: findProduct?.stock,
-            caracteristicas: findProduct?.caracteristicas,
-          }),
-        )
+        addReviewMetrics({
+          ...findProduct,
+          createdAt: findProduct?.createdAt,
+          idProduct: Number(findProduct?.idProduct),
+          description: findProduct?.description,
+          name: findProduct?.name,
+          rating: findProduct?.rating,
+          product_stock: findProduct.product_stock.map((productStock) => ({
+            ...productStock,
+            idProductStock: Number(productStock.idProductStock),
+            branchId: Number(productStock?.branchId),
+            productId: Number(productStock?.productId),
+            stock: Number(productStock?.stock),
+            branches: {
+              ...productStock.branches,
+              city: productStock?.branches?.city,
+              idBranche: Number(productStock?.branches?.idBranche),
+              name: productStock?.branches?.name,
+              providerId: Number(productStock?.branches?.providerId),
+            },
+          })),
+          reviews: findProduct?.reviews.map((review) => ({
+            idReview: Number(review.idReview),
+            productId: Number(review.productId),
+            rating: review.rating ?? null,
+            title: review.title ?? null,
+            description: review.description ?? null,
+            date: review.date ? review?.date?.toISOString() : null,
+            reviewerName: review.reviewerName ?? null,
+            userId: review.userId ? Number(review.userId) : null,
+          })),
+          imageUrl: findProduct?.image_url,
+          price: findProduct?.price,
+          stock: findProduct?.stock,
+          caracteristicas: findProduct?.caracteristicas,
+        }),
+      )
       : null;
 
     if (
@@ -757,15 +757,15 @@ export const getProduct = async (req: Request, res: Response) => {
     ) {
       const branchStockHint =
         Number(findProduct?.providerId) === TECHSMART_PROVIDER_ID &&
-        findProduct?.product_stock?.length
+          findProduct?.product_stock?.length
           ? Object.fromEntries(
-              findProduct.product_stock
-                .filter((row) => row.branches?.name)
-                .map((row) => [
-                  String(row.branches?.name),
-                  Number(row.stock ?? 0),
-                ]),
-            )
+            findProduct.product_stock
+              .filter((row) => row.branches?.name)
+              .map((row) => [
+                String(row.branches?.name),
+                Number(row.stock ?? 0),
+              ]),
+          )
           : undefined;
 
       const reconciledRows = await reconcileProductBranchStock(
@@ -1107,33 +1107,44 @@ export const getProductByCategoryIdAndIdProduct = async (
       const searchTerm = parsedName.trim();
       const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
 
-      products = await prisma.products.findMany({
-        where: {
-          active: 1,
-          stock: { gt: 0 },
-          AND: tokens.map((token: string) => ({
-            OR: [
-              { name: { contains: token } },
-              { description: { contains: token } },
-              { sku: { contains: token } },
-              { upc: { contains: token } },
-              { idProductExt: { contains: token } },
-              { marca: { name: { contains: token } } },
-            ],
-          })),
-        },
-        include: {
-          reviews: true,
-          marca: true,
-          favorites: true,
-          categories: true,
-          product_stock: {
-            include: {
-              branches: true,
+      // Búsqueda difusa en memoria
+      const allProducts = await getCachedSearchProducts();
+
+      const rankedIds = allProducts
+        .map((product: any) => ({
+          idProduct: product.idProduct,
+          _score: scoreSearchProduct(product, parsedName, tokens),
+        }))
+        .filter((product: any) => product._score > 0)
+        .sort((a: any, b: any) => b._score - a._score)
+        .map((p: any) => p.idProduct);
+
+      if (rankedIds.length > 0) {
+        products = await prisma.products.findMany({
+          where: {
+            idProduct: { in: rankedIds },
+            active: 1,
+            stock: { gt: 0 }
+          },
+          include: {
+            reviews: true,
+            marca: true,
+            favorites: true,
+            categories: true,
+            product_stock: {
+              include: {
+                branches: true,
+              },
             },
           },
-        },
-      });
+        });
+
+        // Mantener el orden del ranking
+        const productsMap = new Map(products.map(p => [Number(p.idProduct), p]));
+        products = rankedIds.map(id => productsMap.get(id)).filter(Boolean);
+      } else {
+        products = [];
+      }
     } else if (parsedCategoryId) {
       // Buscar por categoría
       products = await prisma.products.findMany({
@@ -1188,19 +1199,54 @@ export const getProductByCategoryIdAndIdProduct = async (
   }
 };
 
+// CACHE PARA BÚSQUEDA DIFUSA EN MEMORIA
+let cachedSearchProducts: any[] = [];
+let lastCacheTime = 0;
+
+const getCachedSearchProducts = async () => {
+  const now = Date.now();
+  // Recargar caché si está vacío o pasaron más de 30 minutos
+  if (cachedSearchProducts.length === 0 || now - lastCacheTime > 1000 * 60 * 30) {
+    const products = await prisma.products.findMany({
+      where: { active: 1, stock: { gt: 0 } },
+      include: { marca: true, categories: true }
+    });
+    cachedSearchProducts = bigIntToNumber(products).map((product: any) => ({
+      ...product,
+      idProduct: Number(product.idProduct),
+      categoryId: product.categoryId ? Number(product.categoryId) : null,
+      nameMarca: product.marca?.name ?? null,
+      nameCategory: product.categories?.name ?? null,
+      searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku} ${product.idProductExt}`.toLowerCase()
+    }));
+    lastCacheTime = now;
+  }
+  return cachedSearchProducts;
+};
+
+const normalizarText = (textProp: string): string => {
+  return textProp
+    .toLowerCase()
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s]/g, "")
+    .replace(/\s+/g, " ");
+};
+
 const scoreSearchProduct = (
   product: any,
   query: string,
   tokens: string[],
 ) => {
   let score = 0;
-  const q = query.toLowerCase();
-  const name = (product.name ?? "").toLowerCase();
-  const sku = (product.sku ?? "").toLowerCase();
-  const upc = (product.upc ?? "").toLowerCase();
-  const description = (product.description ?? "").toLowerCase();
-  const marcaName = (product.marca?.name ?? "").toLowerCase();
-  const idExt = (product.idProductExt ?? "").toLowerCase();
+  const q = normalizarText(query);
+  const name = normalizarText(product.name ?? "");
+  const sku = normalizarText(product.sku ?? "");
+  const upc = normalizarText(product.upc ?? "");
+  const description = normalizarText(product.description ?? "");
+  const marcaName = normalizarText(product.marca?.name ?? "");
+  const idExt = normalizarText(product.idProductExt ?? "");
 
   if (sku === q || upc === q) score += 200;
   if (name === q) score += 150;
@@ -1209,12 +1255,45 @@ const scoreSearchProduct = (
   if (marcaName.includes(q)) score += 40;
   if (description.includes(q)) score += 15;
 
-  tokens.forEach((token) => {
+  // Calcular la similitud del token con las partes del producto
+  tokens.forEach((rawToken) => {
+    const token = normalizarText(rawToken);
+    if (token.length < 2) return; // ignorar palabras muy cortas para fuzzy
+    
+    // Si contiene la palabra exacta, muchos puntos
     if (name.includes(token)) score += 30;
     else if (marcaName.includes(token)) score += 20;
     else if (sku.includes(token) || upc.includes(token)) score += 25;
     else if (description.includes(token)) score += 8;
     else if (idExt.includes(token)) score += 10;
+    else {
+      // Búsqueda difusa (Fuzzy)
+      const similarityName = stringSimilarity.compareTwoStrings(token, name);
+      const similarityMarca = stringSimilarity.compareTwoStrings(token, marcaName);
+
+      // Si la similitud del token contra el nombre completo es baja, 
+      // dividimos el nombre en palabras para comparar token contra cada palabra
+      if (similarityName < 0.3) {
+        const nameWords = name.split(/\s+/);
+        let maxWordSimilarity = 0;
+        nameWords.forEach((word: any) => {
+          if (word.length >= 3) {
+            const sim = stringSimilarity.compareTwoStrings(token, word);
+            if (sim > maxWordSimilarity) maxWordSimilarity = sim;
+          }
+        });
+
+        if (maxWordSimilarity > 0.65) {
+          score += 15 * maxWordSimilarity; // Sumar puntos proporcionales
+        }
+      } else {
+        score += 20 * similarityName;
+      }
+
+      if (similarityMarca > 0.65) {
+        score += 15 * similarityMarca;
+      }
+    }
   });
 
   return score;
@@ -1232,39 +1311,19 @@ export const searchProductInput = async (req: Request, res: Response) => {
 
     const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
 
-    const products = await prisma.products.findMany({
-      where: {
-        active: 1,
-        stock: { gt: 0 },
-        AND: tokens.map((token) => ({
-          OR: [
-            { name: { contains: token } },
-            { description: { contains: token } },
-            { sku: { contains: token } },
-            { upc: { contains: token } },
-            { idProductExt: { contains: token } },
-            { marca: { name: { contains: token } } },
-          ],
-        })),
-      },
-      include: {
-        marca: true,
-      },
-      take: 60,
-    });
+    // Obtener catálogo en caché
+    const allProducts = await getCachedSearchProducts();
 
-    const ranked = bigIntToNumber(products)
+    // Rankear todos los productos en memoria
+    const ranked = allProducts
       .map((product: any) => ({
         ...product,
-        idProduct: Number(product.idProduct),
-        categoryId: product.categoryId ? Number(product.categoryId) : null,
-        nameMarca: product.marca?.name ?? null,
         _score: scoreSearchProduct(product, q, tokens),
       }))
       .filter((product: any) => product._score > 0)
       .sort((a: any, b: any) => b._score - a._score)
       .slice(0, 20)
-      .map(({ _score, marca, ...rest }: any) => rest);
+      .map(({ _score, searchString, ...rest }: any) => rest);
 
     return res.json({ data: ranked });
   } catch (error: any) {
@@ -1483,15 +1542,7 @@ const getOrCreateMarcaId = async (
   }
 };
 
-const normalizarText = (textProp: string): string => {
-  return textProp
-    .toLowerCase()
-    .trim()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\w\s]/g, "")
-    .replace(/\s+/g, " ");
-};
+
 
 const findCategoriaSimilar = async (
   nombreExterno: string,
