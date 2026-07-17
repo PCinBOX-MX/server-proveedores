@@ -23,7 +23,7 @@ export function isTechSmartBranchDisabled(
 
 export const DICOTECH_BRANCH_NAMES_BY_ENV: Record<"local" | "prod", string[]> =
   {
-    local: ["Arboledas", "dicoags2", "gdl"],
+    local: ["santafe", "leon2"],
     prod: ["santafe", "leon2"],
   };
 
