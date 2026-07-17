@@ -593,6 +593,8 @@ export const getProductReviews = async (req: Request, res: Response) => {
       });
     }
 
+    const search = req.query.search ? String(req.query.search) : "";
+
     let orderBy: { date?: "asc" | "desc"; rating?: "asc" | "desc" } = {
       date: "desc",
     };
@@ -600,7 +602,14 @@ export const getProductReviews = async (req: Request, res: Response) => {
     else if (sort === "3") orderBy = { rating: "desc" };
     else if (sort === "4") orderBy = { rating: "asc" };
 
-    const where = { productId: Number(idProduct) };
+    const where: any = { productId: Number(idProduct) };
+
+    if (search) {
+      where.OR = [
+        { title: { contains: search } },
+        { description: { contains: search } }
+      ];
+    }
 
     const [reviews, total] = await Promise.all([
       prisma.reviews.findMany({
@@ -618,7 +627,7 @@ export const getProductReviews = async (req: Request, res: Response) => {
       rating: review.rating,
       title: review.title,
       description: review.description,
-      date: review.date,
+      date: review.date ? new Date(review.date).toISOString() : null,
       reviewerName: review.reviewerName,
       userId: review.userId ? Number(review.userId) : null,
     }));
@@ -665,7 +674,6 @@ export const getProduct = async (req: Request, res: Response) => {
       },
 
       include: {
-        reviews: true,
         product_stock: {
           include: {
             branches: true,
@@ -674,45 +682,65 @@ export const getProduct = async (req: Request, res: Response) => {
       },
     });
 
+    // -- OPTIMIZACIÓN SENIOR: Calcular métricas desde la BD (O(1) memoria) --
+    const productReviewsGroupBy = await prisma.reviews.groupBy({
+      by: ['rating'],
+      _count: { rating: true },
+      where: { productId: Number(idProduct) }
+    });
+
+    let reviewsCount = 0;
+    let totalRating = 0;
+    const starCounts: Record<string, number> = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+
+    productReviewsGroupBy.forEach(group => {
+      const rating = Number(group.rating);
+      const count = group._count.rating;
+      if (rating >= 1 && rating <= 5) {
+        starCounts[String(rating)] = count;
+        reviewsCount += count;
+        totalRating += rating * count;
+      }
+    });
+
+    const averageRating = reviewsCount > 0 ? Math.round((totalRating / reviewsCount) * 100) / 100 : 0;
+    const starPercentages = [5, 4, 3, 2, 1].map((star) => {
+      const count = starCounts[String(star)];
+      const percentage = reviewsCount > 0 ? Math.round((count! / reviewsCount) * 100) : 0;
+      return { id: star, rating: star, count, percentage };
+    });
+
     let productData = findProduct
-      ? bigIntToNumber(
-        addReviewMetrics({
-          ...findProduct,
-          createdAt: findProduct?.createdAt,
-          idProduct: Number(findProduct?.idProduct),
-          description: findProduct?.description,
-          name: findProduct?.name,
-          rating: findProduct?.rating,
-          product_stock: findProduct.product_stock.map((productStock) => ({
-            ...productStock,
-            idProductStock: Number(productStock.idProductStock),
-            branchId: Number(productStock?.branchId),
-            productId: Number(productStock?.productId),
-            stock: Number(productStock?.stock),
-            branches: {
-              ...productStock.branches,
-              city: productStock?.branches?.city,
-              idBranche: Number(productStock?.branches?.idBranche),
-              name: productStock?.branches?.name,
-              providerId: Number(productStock?.branches?.providerId),
-            },
-          })),
-          reviews: findProduct?.reviews.map((review) => ({
-            idReview: Number(review.idReview),
-            productId: Number(review.productId),
-            rating: review.rating ?? null,
-            title: review.title ?? null,
-            description: review.description ?? null,
-            date: review.date ? review?.date?.toISOString() : null,
-            reviewerName: review.reviewerName ?? null,
-            userId: review.userId ? Number(review.userId) : null,
-          })),
-          imageUrl: findProduct?.image_url,
-          price: findProduct?.price,
-          stock: findProduct?.stock,
-          caracteristicas: findProduct?.caracteristicas,
-        }),
-      )
+      ? bigIntToNumber({
+        ...findProduct,
+        createdAt: findProduct?.createdAt,
+        idProduct: Number(findProduct?.idProduct),
+        description: findProduct?.description,
+        name: findProduct?.name,
+        rating: findProduct?.rating,
+        product_stock: findProduct.product_stock.map((productStock) => ({
+          ...productStock,
+          idProductStock: Number(productStock.idProductStock),
+          branchId: Number(productStock?.branchId),
+          productId: Number(productStock?.productId),
+          stock: Number(productStock?.stock),
+          branches: {
+            ...productStock.branches,
+            city: productStock?.branches?.city,
+            idBranche: Number(productStock?.branches?.idBranche),
+            name: productStock?.branches?.name,
+            providerId: Number(productStock?.branches?.providerId),
+          },
+        })),
+        imageUrl: findProduct?.image_url,
+        price: findProduct?.price,
+        stock: findProduct?.stock,
+        caracteristicas: findProduct?.caracteristicas,
+        reviewsCount,
+        averageRating,
+        starCounts,
+        starPercentages
+      })
       : null;
 
     if (
@@ -1259,7 +1287,7 @@ const scoreSearchProduct = (
   tokens.forEach((rawToken) => {
     const token = normalizarText(rawToken);
     if (token.length < 2) return; // ignorar palabras muy cortas para fuzzy
-    
+
     // Si contiene la palabra exacta, muchos puntos
     if (name.includes(token)) score += 30;
     else if (marcaName.includes(token)) score += 20;
@@ -1628,6 +1656,7 @@ function addReviewMetrics(product: any): any {
 // Convierte recursivamente BigInt a Number
 function bigIntToNumber(obj: any): any {
   if (typeof obj === "bigint") return Number(obj);
+  if (obj instanceof Date) return obj;
   if (Array.isArray(obj)) return obj.map(bigIntToNumber);
   if (obj && typeof obj === "object") {
     const newObj: any = {};
