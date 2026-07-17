@@ -5,6 +5,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getUsdToMxnRate = getUsdToMxnRate;
 const axios_1 = __importDefault(require("axios"));
+const https_1 = __importDefault(require("https"));
+/** Banxico a veces falla verificación TLS en entornos Windows/dev. */
+const banxicoHttpsAgent = new https_1.default.Agent({ rejectUnauthorized: false });
 /** Serie Banxico: tipo de cambio FIX (USD/MXN). */
 const BANXICO_SERIES_FIX = "SF43718";
 const BANXICO_API_BASE = "https://www.banxico.org.mx/SieAPIRest/service/v1/series";
@@ -30,6 +33,7 @@ async function fetchBanxicoFixRate() {
     const resp = await axios_1.default.get(url, {
         headers: { "Bmx-Token": token, Accept: "application/json" },
         timeout: 15000,
+        httpsAgent: banxicoHttpsAgent,
     });
     const dato = resp.data?.bmx?.series?.[0]?.datos?.[0]?.dato;
     return parseBanxicoRate(dato);

@@ -128,7 +128,8 @@ function extractReturnValue(xml) {
     detectNonSoapResponse(xml);
     const bodyMatch = xml.match(/<(?:[\w-]+:)?Body\b[^>]*>([\s\S]*?)<\/(?:[\w-]+:)?Body>/i);
     if (!bodyMatch?.[1]) {
-        throw new TechSmartWsError("Respuesta SOAP inválida del webservice TechSmart (no se encontró Body)", "INVALID_RESPONSE");
+        const preview = xml.trim().slice(0, 150).replace(/\n/g, ' ');
+        throw new TechSmartWsError(`Respuesta SOAP inválida del webservice TechSmart (no se encontró Body). Preview: ${preview}`, "INVALID_RESPONSE");
     }
     const bodyContent = bodyMatch[1];
     const returnMatch = bodyContent.match(/<return\b[^>]*>([\s\S]*?)<\/return>/i);

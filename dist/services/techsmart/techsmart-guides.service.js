@@ -337,7 +337,7 @@ async function relacionarGuiaUnidad(params) {
         throw new techsmart_service_1.TechSmartValidationError("Debes capturar la paquetería");
     }
     const techsmartReference = String(params.techsmartReference || numOrdenCompra).trim() || numOrdenCompra;
-    let pdfBase64 = String(params.archivoPdfGuiaBase64 || "").trim();
+    let pdfBase64 = String(params.archivoPdfGuiaBase64 || "").replace(/^data:([A-Za-z-+/]+);base64,/, "").trim();
     if (!pdfBase64) {
         const pdfParams = {
             trackingNumber: guiaPedido,

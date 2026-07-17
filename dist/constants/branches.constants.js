@@ -20,7 +20,7 @@ function isTechSmartBranchDisabled(branchName) {
     return exports.TECHSMART_DISABLED_BRANCH_NAMES.includes(normalizeBranchName(branchName));
 }
 exports.DICOTECH_BRANCH_NAMES_BY_ENV = {
-    local: ["Arboledas", "dicoags2", "gdl"],
+    local: ["santafe", "leon2"],
     prod: ["santafe", "leon2"],
 };
 exports.DICOTECH_EXTERNAL_STORE_BY_NAME = {

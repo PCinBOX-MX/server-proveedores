@@ -21,7 +21,7 @@ function mapCurrencyToPedidoCode(currency) {
     return currency === "USD" ? "1" : "0";
 }
 async function findTechSmartProductForPedido(codigo) {
-    return prismaClient_1.prisma.products.findFirst({
+    const product = await prismaClient_1.prisma.products.findFirst({
         where: {
             providerId: techsmart_constants_1.TECHSMART_PROVIDER_ID,
             OR: [{ idProductExt: codigo }, { sku: codigo }],
@@ -31,11 +31,31 @@ async function findTechSmartProductForPedido(codigo) {
             idProductExt: true,
             sku: true,
             name: true,
-            price: true,
         },
     });
+    if (!product) {
+        return null;
+    }
+    const providerRow = await prismaClient_1.prisma.products_providers.findFirst({
+        where: {
+            providerId: techsmart_constants_1.TECHSMART_PROVIDER_ID,
+            OR: [
+                { idProductExt: product.idProductExt ?? codigo },
+                { idProductExt: codigo },
+            ],
+        },
+        select: {
+            price: true,
+            dolares: true,
+        },
+    });
+    return {
+        ...product,
+        providerBasePrice: providerRow?.price != null ? Number(providerRow.price) : null,
+        providerIsUsd: Number(providerRow?.dolares) === 1,
+    };
 }
-/** Alinea Moneda y Precio del XML con el catálogo TechSmart (fnExistenciaProducto). */
+/** Alinea Moneda y Precio del XML con fnExistenciaProducto; fallback BD usa products_providers.price (base). */
 async function applyTechSmartWsPricingToPedido(pedido, sessionId, allowDbFallback = false) {
     const currencies = new Set();
     const productos = [];
@@ -67,10 +87,18 @@ async function applyTechSmartWsPricingToPedido(pedido, sessionId, allowDbFallbac
             const codProducto = dbProduct?.idProductExt && !(0, techsmart_product_code_service_1.isTechSmartPlaceholderGsku)(dbProduct.idProductExt)
                 ? dbProduct.idProductExt
                 : codigo;
+            const fallbackPrice = dbProduct.providerBasePrice != null &&
+                Number.isFinite(dbProduct.providerBasePrice)
+                ? dbProduct.providerBasePrice
+                : Number(producto.Precio);
+            const fallbackCurrency = dbProduct.providerIsUsd
+                ? "USD"
+                : "MXN";
+            currencies.add(fallbackCurrency);
             productos.push({
                 ...producto,
                 CodProducto: codProducto,
-                Precio: roundMoney(Number(dbProduct.price ?? producto.Precio)),
+                Precio: roundMoney(fallbackPrice),
             });
         }
     }
