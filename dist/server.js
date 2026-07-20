@@ -45,6 +45,10 @@ const allowedOrigins = [
     "https://interpervasive-unbotanical-kinsley.ngrok-free.dev",
     "https://bd26-177-245-224-110.ngrok-free.app",
     "https://certainly-slackness-treble.ngrok-free.dev",
+    "http://2.25.81.247:8080",
+    "http://2.25.81.247",
+    "https://admin-qa.pcinbox.com.mx",
+    "https://client-qa.pcinbox.com.mx"
 ];
 app.use(security_middleware_1.securityHeadersMiddleware);
 app.use(security_middleware_1.blockMaliciousProbePaths);
