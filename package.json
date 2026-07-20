@@ -14,7 +14,8 @@
     "start": "node dist/server.js",
     "migrate:start": "npx dotenv -e .env.prod -- npx prisma db push",
     "sync:local-branch-stock": "dotenv -e .env.local -- npx ts-node scripts/sync-local-branch-stock.ts",
-    "sync:recalculate-catalog": "dotenv -e .env.local -- npx ts-node scripts/recalculate-provider-catalog.ts"
+    "sync:recalculate-catalog": "dotenv -e .env.local -- npx ts-node scripts/recalculate-provider-catalog.ts",
+    "qa": "npx dotenv -e .env.local -- node dist/server.js"
   },
   "keywords": [],
   "author": "",

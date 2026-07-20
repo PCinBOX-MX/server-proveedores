@@ -127,7 +127,7 @@ async function reconcileProductBranchStock(productId, providerId, aggregateStock
     return refreshed;
 }
 function mapProductStockForResponse(rows, providerId) {
-    const allowedNames = new Set((0, branches_constants_1.getPurchasableBranchNames)(providerId));
+    const allowedNames = new Set((0, branches_constants_1.getAllowedBranchNames)(providerId));
     return rows
         .filter((row) => allowedNames.has(row.branches?.name || ""))
         .map((productStock) => ({
