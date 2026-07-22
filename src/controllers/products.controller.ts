@@ -1252,8 +1252,8 @@ const getCachedSearchProducts = async () => {
   return cachedSearchProducts;
 };
 
-const normalizarText = (textProp: string): string => {
-  return textProp
+const normalizarText = (textProp: any): string => {
+  return String(textProp ?? "")
     .toLowerCase()
     .trim()
     .normalize("NFD")
@@ -1286,15 +1286,34 @@ const scoreSearchProduct = (
   // Calcular la similitud del token con las partes del producto
   tokens.forEach((rawToken) => {
     const token = normalizarText(rawToken);
-    if (token.length < 2) return; // ignorar palabras muy cortas para fuzzy
+    if (token.length < 1) return; // Permitir buscar letras solas o números cortos si es necesario
 
-    // Si contiene la palabra exacta, muchos puntos
-    if (name.includes(token)) score += 30;
-    else if (marcaName.includes(token)) score += 20;
-    else if (sku.includes(token) || upc.includes(token)) score += 25;
-    else if (description.includes(token)) score += 8;
-    else if (idExt.includes(token)) score += 10;
-    else {
+    let tokenMatched = false;
+
+    // Si contiene la palabra exacta o parcial, sumar puntos acumulativos
+    if (name.includes(token)) {
+      score += 30;
+      tokenMatched = true;
+    }
+    if (marcaName.includes(token)) {
+      score += 20;
+      tokenMatched = true;
+    }
+    if (sku.includes(token) || upc.includes(token)) {
+      score += 35; // Aumentamos peso para SKU/UPC parcial
+      tokenMatched = true;
+    }
+    if (idExt.includes(token)) {
+      score += 10;
+      tokenMatched = true;
+    }
+    if (description.includes(token)) {
+      score += 8;
+      tokenMatched = true;
+    }
+
+    // Si no hubo coincidencia exacta del token, o como apoyo, usamos fuzzy (difusa)
+    if (!tokenMatched) {
       // Búsqueda difusa (Fuzzy)
       const similarityName = stringSimilarity.compareTwoStrings(token, name);
       const similarityMarca = stringSimilarity.compareTwoStrings(token, marcaName);
@@ -1311,15 +1330,15 @@ const scoreSearchProduct = (
           }
         });
 
-        if (maxWordSimilarity > 0.65) {
-          score += 15 * maxWordSimilarity; // Sumar puntos proporcionales
+        if (maxWordSimilarity > 0.6) {
+          score += 25 * maxWordSimilarity; // Sumar puntos proporcionales
         }
       } else {
-        score += 20 * similarityName;
+        score += 30 * similarityName;
       }
 
-      if (similarityMarca > 0.65) {
-        score += 15 * similarityMarca;
+      if (similarityMarca > 0.6) {
+        score += 25 * similarityMarca;
       }
     }
   });
@@ -1331,10 +1350,10 @@ export const searchProductInput = async (req: Request, res: Response) => {
   try {
     const q = String(req.query.q ?? "").trim();
 
-    if (q.length < 3) {
+    if (q.length < 2) {
       return res
         .status(400)
-        .json({ ok: false, message: "Mínimo 3 caracteres" });
+        .json({ ok: false, message: "Mínimo 2 caracteres" });
     }
 
     const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
