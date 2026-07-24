@@ -357,7 +357,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           }
 
           if (
-            Number(providerId) === TECHSMART_PROVIDER_ID &&
+            Number(providerId) !== PCINBOX_PROVIDER_ID &&
             productInUsd &&
             !alreadyConverted
           ) {
@@ -385,12 +385,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               peso: peso == "null" || peso == null ? null : Number(peso),
               active: 1,
               caracteristicas: [],
-              dolares:
-                Number(providerId) === DICOTECH_PROVIDER_ID
-                  ? 0
-                  : productInUsd
-                    ? 1
-                    : 0,
+              dolares: productInUsd ? 1 : 0,
               height: Number(height),
               width: Number(width),
               isPC: 0,
@@ -407,11 +402,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         const precioFinalRedondeado =
           Number(providerId) !== PCINBOX_PROVIDER_ID
             ? calculateRetailPrice(
-              Number(providerId) === TECHSMART_PROVIDER_ID
-                ? originMxn
-                : Number(originPrice),
-              Number(profitMargin),
-            )
+                originMxn,
+                Number(profitMargin),
+              )
             : Number(newPrice);
 
         const insertProduct = await prisma.products.create({

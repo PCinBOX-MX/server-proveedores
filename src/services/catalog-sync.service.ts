@@ -201,7 +201,7 @@ async function syncTechSmartCatalog(
   }
 }
 
-async function syncDicotechCatalog(stats: CatalogSyncStats): Promise<void> {
+async function syncDicotechCatalog(tipoCambio: number, stats: CatalogSyncStats): Promise<void> {
   const ftpItems = await fetchDicotechFtpCatalog();
   const ftpByClave = new Map(
     ftpItems.map((item) => [String(item.Clave), item]),
@@ -228,7 +228,11 @@ async function syncDicotechCatalog(stats: CatalogSyncStats): Promise<void> {
     }
 
     const inUsd = isUsdMoneda(ftpItem.Moneda);
-    const basePriceMxn = roundMoney(Number(ftpItem.Precio));
+    const basePriceMxn = resolveOriginPriceMxn({
+      precio: Number(ftpItem.Precio),
+      moneda: ftpItem.Moneda,
+      usdToMxn: tipoCambio,
+    });
     const branchStockHint = buildDicotechBranchHint(ftpItem.Disponibilidad);
     const aggregateStock = sumBranchHint(branchStockHint);
     const profitMargin = Number(row.profitMargin ?? 0);
@@ -281,20 +285,22 @@ export async function recalculateProviderCatalog(
     errors: [],
   };
 
+  const rate = tipoCambio ?? (await getUsdToMxnRate());
+  if (rate <= 0) {
+    throw new Error(
+      "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+    );
+  }
+
   if (providerId === TECHSMART_PROVIDER_ID) {
-    const rate = tipoCambio ?? (await getUsdToMxnRate());
-    if (rate <= 0) {
-      throw new Error(
-        "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
-      );
-    }
     stats.tipoCambio = rate;
     await syncTechSmartCatalog(rate, stats);
     return stats;
   }
 
   if (providerId === DICOTECH_PROVIDER_ID) {
-    await syncDicotechCatalog(stats);
+    stats.tipoCambio = rate;
+    await syncDicotechCatalog(rate, stats);
     return stats;
   }
 

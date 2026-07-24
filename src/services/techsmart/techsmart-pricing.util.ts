@@ -32,7 +32,7 @@ export function resolveOriginPriceMxn(params: {
   return roundMoney(precio);
 }
 
-/** Precio de venta: origen MXN + IVA + margen + comisión OpenPay. */
+/** Precio de venta: origen MXN + margen + comisin OpenPay. (Sin agregar IVA extra al base para cuadrar con Excel) */
 export function calculateRetailPrice(
   originPriceMxn: number,
   profitMargin = 0,
