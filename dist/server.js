@@ -48,7 +48,9 @@ const allowedOrigins = [
     "http://2.25.81.247:8080",
     "http://2.25.81.247",
     "https://admin-qa.pcinbox.com.mx",
-    "https://client-qa.pcinbox.com.mx"
+    "https://client-qa.pcinbox.com.mx",
+    "https://admon.pcinbox.com.mx",
+    "http://2.25.81.247:3004"
 ];
 app.use(security_middleware_1.securityHeadersMiddleware);
 app.use(security_middleware_1.blockMaliciousProbePaths);

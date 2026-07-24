@@ -903,7 +903,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/var/www/pcinbox/qa/server-proveedores/generated/prisma",
+      "value": "/var/www/pcinbox/prod/server-proveedores/generated/prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -921,7 +921,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/var/www/pcinbox/qa/server-proveedores/prisma/schema.prisma",
+    "sourceFilePath": "/var/www/pcinbox/prod/server-proveedores/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
