@@ -1111,7 +1111,7 @@ export const getProductByCategoryIdAndIdProduct = async (
 
       // Traer todos los productos de la misma categoría
       products = await prisma.products.findMany({
-        where: { categoryId: product.categoryId, active: 1, stock: { gt: 0 } },
+        where: { categoryId: product.categoryId, active: 1 },
         include: {
           reviews: true,
           marca: true,
@@ -1144,8 +1144,7 @@ export const getProductByCategoryIdAndIdProduct = async (
         products = await prisma.products.findMany({
           where: {
             idProduct: { in: rankedIds },
-            active: 1,
-            stock: { gt: 0 }
+            active: 1
           },
           include: {
             reviews: true,
@@ -1169,7 +1168,7 @@ export const getProductByCategoryIdAndIdProduct = async (
     } else if (parsedCategoryId) {
       // Buscar por categoría
       products = await prisma.products.findMany({
-        where: { categoryId: parsedCategoryId, active: 1, stock: { gt: 0 } },
+        where: { categoryId: parsedCategoryId, active: 1 },
         include: {
           reviews: true,
           marca: true,
@@ -1229,7 +1228,7 @@ const getCachedSearchProducts = async () => {
   // Recargar caché si está vacío o pasaron más de 30 minutos
   if (cachedSearchProducts.length === 0 || now - lastCacheTime > 1000 * 60 * 30) {
     const products = await prisma.products.findMany({
-      where: { active: 1, stock: { gt: 0 } },
+      where: { active: 1 },
       include: { marca: true, categories: true }
     });
     cachedSearchProducts = bigIntToNumber(products).map((product: any) => ({
@@ -1238,7 +1237,7 @@ const getCachedSearchProducts = async () => {
       categoryId: product.categoryId ? Number(product.categoryId) : null,
       nameMarca: product.marca?.name ?? null,
       nameCategory: product.categories?.name ?? null,
-      searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku} ${product.idProductExt}`.toLowerCase()
+      searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku ?? ""} ${product.upc ?? ""} ${product.idProductExt ?? ""}`.toLowerCase()
     }));
     lastCacheTime = now;
   }
