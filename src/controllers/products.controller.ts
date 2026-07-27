@@ -1092,7 +1092,13 @@ export const getProductByCategoryIdAndIdProduct = async (
     if (parsedIdProduct) {
       // Buscar por ID de producto
       const product = await prisma.products.findFirst({
-        where: { idProduct: parsedIdProduct, active: 1 },
+        where: { 
+          idProduct: parsedIdProduct, 
+          active: 1,
+          stock: { gt: 0 },
+          providerId: { in: [1, 3] },
+          OR: [{ isPC: 0 }, { isPC: null }]
+        },
         include: {
           favorites: true,
           product_stock: {
@@ -1111,7 +1117,13 @@ export const getProductByCategoryIdAndIdProduct = async (
 
       // Traer todos los productos de la misma categoría
       products = await prisma.products.findMany({
-        where: { categoryId: product.categoryId, active: 1 },
+        where: { 
+          categoryId: product.categoryId, 
+          active: 1,
+          stock: { gt: 0 },
+          providerId: { in: [1, 3] },
+          OR: [{ isPC: 0 }, { isPC: null }]
+        },
         include: {
           reviews: true,
           marca: true,
@@ -1144,7 +1156,10 @@ export const getProductByCategoryIdAndIdProduct = async (
         products = await prisma.products.findMany({
           where: {
             idProduct: { in: rankedIds },
-            active: 1
+            active: 1,
+            stock: { gt: 0 },
+            providerId: { in: [1, 3] },
+            OR: [{ isPC: 0 }, { isPC: null }]
           },
           include: {
             reviews: true,
@@ -1168,7 +1183,13 @@ export const getProductByCategoryIdAndIdProduct = async (
     } else if (parsedCategoryId) {
       // Buscar por categoría
       products = await prisma.products.findMany({
-        where: { categoryId: parsedCategoryId, active: 1 },
+        where: { 
+          categoryId: parsedCategoryId, 
+          active: 1,
+          stock: { gt: 0 },
+          providerId: { in: [1, 3] },
+          OR: [{ isPC: 0 }, { isPC: null }]
+        },
         include: {
           reviews: true,
           marca: true,
@@ -1228,7 +1249,12 @@ const getCachedSearchProducts = async () => {
   // Recargar caché si está vacío o pasaron más de 30 minutos
   if (cachedSearchProducts.length === 0 || now - lastCacheTime > 1000 * 60 * 30) {
     const products = await prisma.products.findMany({
-      where: { active: 1 },
+      where: { 
+        active: 1,
+        stock: { gt: 0 },
+        providerId: { in: [1, 3] },
+        OR: [{ isPC: 0 }, { isPC: null }]
+      },
       include: { marca: true, categories: true }
     });
     cachedSearchProducts = bigIntToNumber(products).map((product: any) => ({

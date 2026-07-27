@@ -78,7 +78,6 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       const recordProducts = await prisma.products.findMany({
         where: {
           providerId: Number(idProveedor),
-          active: 1,
         },
       });
 
@@ -255,8 +254,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       dataExist = getProductsProvider
         .filter(
           (getProductFilter) =>
-            Number(getProductFilter.providerId) == Number(2) &&
-            getProductFilter.active == 1,
+            Number(getProductFilter.providerId) == Number(2)
         )
         .map((getProductMap) => ({
           idProduct: Number(getProductMap.idProduct),
