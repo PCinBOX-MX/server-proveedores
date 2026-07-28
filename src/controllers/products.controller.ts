@@ -830,6 +830,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
       idProduct,
+      idProductExt,
       name,
       description,
       stock,
@@ -840,6 +841,9 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       upc,
       providerId,
       image_url,
+      categoryId,
+      marcaId,
+      profitMargin,
     } = req.body;
 
     const recordProduct = await prisma.products.findFirst({
@@ -854,43 +858,41 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       });
     }
 
-    // const uploadedUrls: string[] = [];
+    if (profitMargin != null && idProductExt && providerId) {
+      await prisma.products_providers.updateMany({
+        where: {
+          idProductExt: idProductExt,
+          providerId: Number(providerId),
+        },
+        data: {
+          profitMargin: Number(profitMargin),
+        },
+      });
+    }
 
-    // for (let i = 0; i < image_url.length; i++) {
-    //   const file = image_url[i];
+    const updateData: any = {
+      name,
+      description,
+      price: Number(price),
+      sku,
+      stock: Number(stock),
+      caracteristicas: caracteristicas,
+      upc,
+      providerId: Number(providerId),
+    };
 
-    //   // Si es una URL de ImageKit, la dejamos tal cual
-    //   if (
-    //     typeof file === "string" &&
-    //     file.startsWith("https://ik.imagekit.io")
-    //   ) {
-    //     uploadedUrls.push(file);
-    //   } else {
-    //     // Subimos solo archivos locales (File o blob)
-    //     const uploadImagePromise = await imageKit.upload({
-    //       file, // File o blob
-    //       fileName: `Imagen${i}`,
-    //       folder: `/local/proveedores/${providerId}/productos/${recordProduct.idProduct}`,
-    //     });
+    if (categoryId != null) {
+      updateData.categoryId = Number(categoryId);
+    }
+    if (marcaId != null) {
+      updateData.marcaId = Number(marcaId);
+    }
 
-    //     uploadedUrls.push(uploadImagePromise.url);
-    //   }
-    // }
     const updateProduct = await prisma.products.update({
       where: {
         idProduct: Number(idProduct),
       },
-      data: {
-        name,
-        description,
-        price: Number(price),
-        sku,
-        stock: Number(stock),
-        caracteristicas: caracteristicas,
-        upc,
-        providerId: Number(providerId),
-        // image_url: uploadedUrls,
-      },
+      data: updateData,
     });
 
     if (updateProduct) {

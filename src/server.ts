@@ -73,8 +73,8 @@ app.use(
     credentials: true,
   }),
 );
-app.use(express.urlencoded({ extended: false, limit: "2mb" }));
-app.use(bodyParser.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: false, limit: "50mb" }));
+app.use(bodyParser.json({ limit: "50mb" }));
 
 const io = new Server(server, {
   cors: {
