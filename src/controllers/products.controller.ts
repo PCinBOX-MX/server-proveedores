@@ -881,11 +881,11 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       providerId: Number(providerId),
     };
 
-    if (categoryId != null) {
-      updateData.categoryId = Number(categoryId);
+    if (categoryId !== undefined) {
+      updateData.categoryId = categoryId ? Number(categoryId) : null;
     }
-    if (marcaId != null) {
-      updateData.marcaId = Number(marcaId);
+    if (marcaId !== undefined) {
+      updateData.marcaId = marcaId ? Number(marcaId) : null;
     }
 
     const updateProduct = await prisma.products.update({
