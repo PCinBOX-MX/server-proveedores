@@ -78,6 +78,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       const recordProducts = await prisma.products.findMany({
         where: {
           providerId: Number(idProveedor),
+          active: 1,
         },
       });
 
