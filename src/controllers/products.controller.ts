@@ -998,7 +998,7 @@ export const getProductByCategoryIdAndIdProduct = async (
   req: Request,
   res: Response,
 ) => {
-  const { idProduct, categoryId, name } = req.body;
+  const { idProduct, categoryId, name, marcaName } = req.body;
   const authHeader = req.headers.authorization;
 
   let decoded: any = null;
@@ -1021,9 +1021,10 @@ export const getProductByCategoryIdAndIdProduct = async (
     const parsedIdProduct = idProduct === "null" ? null : Number(idProduct);
     const parsedCategoryId = categoryId === "null" ? null : Number(categoryId);
     const parsedName = name === "null" ? null : name;
+    const parsedMarcaName = marcaName === "null" ? null : marcaName;
 
     // Caso: todos los filtros vacíos => retornar array vacío
-    if (!parsedIdProduct && !parsedCategoryId && !parsedName) {
+    if (!parsedIdProduct && !parsedCategoryId && !parsedName && !parsedMarcaName) {
       return res.status(200).json({
         ok: true,
         message: "OK!",
@@ -1189,6 +1190,31 @@ export const getProductByCategoryIdAndIdProduct = async (
           categoryId: parsedCategoryId, 
           active: 1,
           stock: { gt: 0 },
+          providerId: { in: [1, 3] },
+          OR: [{ isPC: 0 }, { isPC: null }]
+        },
+        include: {
+          reviews: true,
+          marca: true,
+          favorites: true,
+          categories: true,
+          product_stock: {
+            include: {
+              branches: true,
+            },
+          },
+        },
+      });
+    } else if (parsedMarcaName) {
+      // Buscar por marca (contains)
+      products = await prisma.products.findMany({
+        where: { 
+          marca: {
+            name: {
+              contains: parsedMarcaName
+            }
+          },
+          active: 1,
           providerId: { in: [1, 3] },
           OR: [{ isPC: 0 }, { isPC: null }]
         },
