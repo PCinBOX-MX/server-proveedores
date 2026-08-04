@@ -229,85 +229,88 @@ export const getAllSales = async (req: Request, res: Response) => {
     const [totalSales, sales, branches] = await Promise.all([
       prisma.order.count({ where }),
       prisma.order.findMany({
-      where,
-      take,
-      skip,
-      orderBy: { idOrder: "desc" },
+        where,
+        take,
+        skip,
+        orderBy: { idOrder: "desc" },
 
-      include: {
-        users: {
-          // singular, según convención
-          select: {
-            idUser: true,
-            name: true,
-            lastname: true,
-            email: true,
-            addresses: { select: { phone1: true, phone2: true } },
-            billing: {
-              select: {
-                companyName: true,
-                rfc: true,
-                cfdi: true,
-                taxRegimen: true,
-                methodPay: true,
-                codePostal: true,
-                state: true,
-                city: true,
+        include: {
+          users: {
+            // singular, según convención
+            select: {
+              idUser: true,
+              name: true,
+              lastname: true,
+              email: true,
+              addresses: { select: { phone1: true, phone2: true } },
+              billing: {
+                select: {
+                  companyName: true,
+                  rfc: true,
+                  cfdi: true,
+                  taxRegimen: true,
+                  methodPay: true,
+                  codePostal: true,
+                  state: true,
+                  city: true,
+                },
+              },
+            },
+          },
+
+          sales: {
+            select: {
+              orderId: true,
+              createdAt: true,
+              idSale: true,
+              quantity: true,
+              status: true,
+              products: {
+                select: {
+                  idProduct: true,
+                  name: true,
+                  description: true,
+                  upc: true,
+                  sku: true,
+                  providerId: true,
+                  image_url: true
+                },
+              },
+              shipmentId: true,
+            },
+          },
+
+
+
+          shipments: {
+            select: {
+              idShipment: true,
+              orderId: true,
+              status: true,
+              storeId: true,
+              requireInsurance: true,
+              shipping_method: true,
+              trackingNumber: true,
+              shippingCost: true,
+              insuranceCost: true,
+              addressId: true,
+              addresses: {
+                // singular
+                select: {
+                  street: true,
+                  noExt: true,
+                  noInt: true,
+                  cologne: true,
+                  city: true,
+                  state: true,
+                  country: true,
+                  postalCode: true,
+                },
               },
             },
           },
         },
-
-        sales: {
-          select: {
-            orderId: true,
-            createdAt: true,
-            idSale: true,
-            quantity: true,
-            status: true,
-            products: {
-              select: {
-                idProduct: true,
-                name: true,
-                description: true,
-                upc: true,
-                sku: true,
-                providerId: true,
-              },
-            },
-            shipmentId: true,
-          },
-        },
-
-        shipments: {
-          select: {
-            idShipment: true,
-            orderId: true,
-            status: true,
-            storeId: true,
-            requireInsurance: true,
-            shipping_method: true,
-            trackingNumber: true,
-            shippingCost: true,
-            insuranceCost: true,
-            addressId: true,
-            addresses: {
-              // singular
-              select: {
-                street: true,
-                noExt: true,
-                noInt: true,
-                cologne: true,
-                city: true,
-                state: true,
-                country: true,
-                postalCode: true,
-              },
-            },
-          },
-        },
-      },
-    }),
+      }),
       prisma.branches.findMany(),
     ]);
 
@@ -354,24 +357,25 @@ export const getAllSales = async (req: Request, res: Response) => {
           providerId: Number(s.products.providerId),
           statusShip: shipment?.status || null,
           idShipment: shipment ? Number(shipment.idShipment) : null,
+          image_url: s.products.image_url,
           address: shipment?.addresses
             ? {
-                street: shipment.addresses?.street || null,
-                noExt: shipment.addresses?.noExt || null,
-                noInt: shipment.addresses?.noInt || null,
-                cologne: shipment.addresses?.cologne || null,
-                cp: shipment.addresses?.postalCode || null,
-                city: shipment.addresses?.city || null,
-                state: shipment.addresses?.state || null,
-                country: shipment.addresses?.country || null,
-                storeId: shipment.storeId,
-                shipping_method: shipment.shipping_method,
-                requireInsurance: shipment.requireInsurance,
-                shippingCost: toMoneyNumber(shipment.shippingCost),
-                insuranceCost: toMoneyNumber(shipment.insuranceCost),
-                trackingNumber: shipment.trackingNumber,
-                branche: nameBranche?.name || null,
-              }
+              street: shipment.addresses?.street || null,
+              noExt: shipment.addresses?.noExt || null,
+              noInt: shipment.addresses?.noInt || null,
+              cologne: shipment.addresses?.cologne || null,
+              cp: shipment.addresses?.postalCode || null,
+              city: shipment.addresses?.city || null,
+              state: shipment.addresses?.state || null,
+              country: shipment.addresses?.country || null,
+              storeId: shipment.storeId,
+              shipping_method: shipment.shipping_method,
+              requireInsurance: shipment.requireInsurance,
+              shippingCost: toMoneyNumber(shipment.shippingCost),
+              insuranceCost: toMoneyNumber(shipment.insuranceCost),
+              trackingNumber: shipment.trackingNumber,
+              branche: nameBranche?.name || null,
+            }
             : null,
         });
       });
