@@ -36,6 +36,7 @@ model products {
   marcaId         BigInt?
   providerId      BigInt
   isPC            Int?            @db.TinyInt
+  licenseType     String?         @db.VarChar(20)
   createdAt       DateTime?       @default(now()) @db.DateTime(0)
   active          Int?            @default(1) @db.TinyInt
   cartItems       cartItems[]
@@ -50,6 +51,7 @@ model products {
   @@index([providerId], map: "fk_providerId_products_idx")
   @@index([marcaId], map: "fk_marcaId_products_idx")
   @@index([categoryId], map: "fk_categoriaId_products_idx")
+  @@index([categoryId, providerId, licenseType, active], map: "products_software_license_idx")
 }
 
 model providers {

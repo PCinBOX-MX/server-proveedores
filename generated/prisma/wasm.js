@@ -145,6 +145,7 @@ exports.Prisma.ProductsScalarFieldEnum = {
   marcaId: 'marcaId',
   providerId: 'providerId',
   isPC: 'isPC',
+  licenseType: 'licenseType',
   createdAt: 'createdAt',
   active: 'active'
 };
@@ -554,7 +555,8 @@ exports.Prisma.productsOrderByRelevanceFieldEnum = {
   name: 'name',
   description: 'description',
   sku: 'sku',
-  upc: 'upc'
+  upc: 'upc',
+  licenseType: 'licenseType'
 };
 
 exports.Prisma.providersOrderByRelevanceFieldEnum = {

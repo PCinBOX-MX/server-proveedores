@@ -14,6 +14,17 @@ import {
 } from "../services/branch-stock.service";
 import { getUsdToMxnRate } from "../services/exchange-rate.service";
 import { calculateRetailPrice, roundMoney } from "../services/techsmart/techsmart-pricing.util";
+import {
+  buildSoftwareLicenseOrder,
+  buildSoftwareLicenseWhere,
+  ensureSoftwareCategory,
+  isLicenseType,
+  parseSoftwareLicenseFilters,
+} from "../services/software-category.service";
+import {
+  buildPaginationMeta,
+  parsePaginationQuery,
+} from "../utils/pagination.util";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
@@ -210,6 +221,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       peso,
       isDolares,
       originPriceMxn: originPriceMxnFlag,
+      licenseType,
     } = req.body;
 
     const r = (n: number) => Math.round(n * 100) / 100;
@@ -225,6 +237,27 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
 
     if (!files || files.length === 0) {
       return res.status(400).json({ message: "No se enviaron imágenes." });
+    }
+
+    const normalizedLicenseType = licenseType
+      ? String(licenseType).toLowerCase()
+      : null;
+    if (normalizedLicenseType && !isLicenseType(normalizedLicenseType)) {
+      return res.status(400).json({
+        ok: false,
+        message: "El tipo de licencia es inválido",
+      });
+    }
+    if (
+      normalizedLicenseType &&
+      (Number(providerId) !== PCINBOX_PROVIDER_ID ||
+        isPc == "1" ||
+        isPc == "true")
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message: "Las licencias solo pueden registrarse para PCInBOX",
+      });
     }
 
     if (clave || idProductExt) {
@@ -315,6 +348,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
     } else {
       let marcaIdVar = marcaId ?? null;
       let categoryIdVar = categoryId ?? null;
+
+      if (normalizedLicenseType) {
+        const softwareCategory = await ensureSoftwareCategory();
+        categoryIdVar = softwareCategory.idCategorie;
+      }
 
       if (!marcaIdVar && nameMarca) {
         marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
@@ -425,6 +463,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
                 : idProductExt || clave,
             caracteristicas: caracteristicas,
             isPC: 0,
+            licenseType: normalizedLicenseType,
             upc: upc,
             width: Number(width),
             height: Number(height),
@@ -826,6 +865,109 @@ export const getProduct = async (req: Request, res: Response) => {
   }
 };
 
+export const getSoftwareLicenses = async (req: Request, res: Response) => {
+  try {
+    const type = String(req.query.type || "").toLowerCase();
+    if (!isLicenseType(type)) {
+      return res.status(400).json({
+        ok: false,
+        message: "El bloque de licencias solicitado es inválido",
+      });
+    }
+    const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
+    let filters;
+    try {
+      filters = parseSoftwareLicenseFilters(req.query);
+    } catch (error) {
+      return res.status(400).json({
+        ok: false,
+        message:
+          error instanceof Error ? error.message : "Los filtros son inválidos",
+      });
+    }
+    const softwareCategory = await ensureSoftwareCategory();
+    const where = buildSoftwareLicenseWhere({
+      categoryId: softwareCategory.idCategorie,
+      providerId: BigInt(PCINBOX_PROVIDER_ID),
+      type,
+      filters,
+    });
+    const [records, totalRows] = await prisma.$transaction([
+      prisma.products.findMany({
+        where,
+        include: {
+          reviews: true,
+          marca: true,
+          categories: true,
+          product_stock: { include: { branches: true } },
+        },
+        orderBy: buildSoftwareLicenseOrder(filters.order),
+        skip,
+        take,
+      }),
+      prisma.products.count({ where }),
+    ]);
+
+    const data = records.map((item) =>
+      addReviewMetrics(
+        bigIntToNumber({
+          ...item,
+          imageUrl: item.image_url,
+          nameCategoria: item.categories?.name,
+          nameMarca: item.marca?.name,
+          isFavorite: false,
+        }),
+      ),
+    );
+    return res.status(200).json({
+      ok: true,
+      data,
+      pagination: buildPaginationMeta(page, pageSize, totalRows),
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible consultar las licencias",
+      error: error.message,
+    });
+  }
+};
+
+export const getSoftwareLicenseFilters = async (
+  _req: Request,
+  res: Response,
+) => {
+  try {
+    const softwareCategory = await ensureSoftwareCategory();
+    const where = buildSoftwareLicenseWhere({
+      categoryId: softwareCategory.idCategorie,
+      providerId: BigInt(PCINBOX_PROVIDER_ID),
+    });
+    const brands = await prisma.marca.findMany({
+      where: {
+        AND: [
+          { products: { some: where } },
+          { name: { not: null } },
+          { NOT: { name: "" } },
+        ],
+      },
+      select: { idMarca: true, name: true },
+      orderBy: { name: "asc" },
+    });
+
+    return res.status(200).json({
+      ok: true,
+      data: brands.map((brand) => bigIntToNumber(brand)),
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible consultar los filtros de licencias",
+      error: error.message,
+    });
+  }
+};
+
 export const editProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
@@ -844,6 +986,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       categoryId,
       marcaId,
       profitMargin,
+      licenseType,
     } = req.body;
 
     const recordProduct = await prisma.products.findFirst({
@@ -855,6 +998,28 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({
         ok: false,
         message: "Producto no encontrado " + name,
+      });
+    }
+
+    const normalizedLicenseType =
+      licenseType === null || licenseType === ""
+        ? null
+        : licenseType
+          ? String(licenseType).toLowerCase()
+          : recordProduct.licenseType;
+    if (normalizedLicenseType && !isLicenseType(normalizedLicenseType)) {
+      return res.status(400).json({
+        ok: false,
+        message: "El tipo de licencia es inválido",
+      });
+    }
+    if (
+      normalizedLicenseType &&
+      Number(providerId ?? recordProduct.providerId) !== PCINBOX_PROVIDER_ID
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message: "Las licencias solo pueden pertenecer a PCInBOX",
       });
     }
 
@@ -879,6 +1044,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       caracteristicas: caracteristicas,
       upc,
       providerId: Number(providerId),
+      licenseType: normalizedLicenseType,
     };
 
     if (categoryId !== undefined) {
@@ -886,6 +1052,11 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
     }
     if (marcaId !== undefined) {
       updateData.marcaId = (marcaId && Number(marcaId) !== 0) ? Number(marcaId) : null;
+    }
+    if (normalizedLicenseType) {
+      const softwareCategory = await ensureSoftwareCategory();
+      updateData.categoryId = softwareCategory.idCategorie;
+      updateData.isPC = 0;
     }
 
     const updateProduct = await prisma.products.update({

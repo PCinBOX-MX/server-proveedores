@@ -8,6 +8,8 @@ import {
   getProductReviews,
   getProductByCategoryIdAndIdProduct,
   getProductGoogleSearchConsole,
+  getSoftwareLicenseFilters,
+  getSoftwareLicenses,
   newProductPcinbox,
   removeProductPcinbox,
   searchProductInput,
@@ -29,6 +31,8 @@ router.get(
   getProductGoogleSearchConsole,
 );
 router.get("/getAllProductsForSitemap", getAllProductsForSitemap);
+router.get("/getSoftwareLicenses", getSoftwareLicenses);
+router.get("/getSoftwareLicenseFilters", getSoftwareLicenseFilters);
 
 //Privadas
 router.post(
