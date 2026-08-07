@@ -74,11 +74,10 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
     }
 
     if (Number(getIdProvider.idProvider) == 1) {
-      //Consultar API del proveedor correspondiente en vez de la base de datos de PCInbox
+      // Activos e inactivos: los de active=0 pueden reactivarse con "Dar de alta"
       const recordProducts = await prisma.products.findMany({
         where: {
           providerId: Number(idProveedor),
-          active: 1,
         },
       });
 
@@ -87,6 +86,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
         categoryId: Number(product.categoryId),
         idProduct: Number(product.idProduct),
         providerId: Number(product.providerId),
+        active: Number(product.active),
       }));
     } else if (Number(getIdProvider.idProvider) == 2) {
       const getProductsProvider = await prisma.products.findMany();
@@ -172,7 +172,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     isPC: 0,
                     isPc: 0,
                     createdAt: findProduct?.createdAt ?? new Date(),
-                    active: findProduct?.active ?? 1,
+                    // Sin registro en products → no está dado de alta
+                    active: findProduct ? Number(findProduct.active) : 0,
                     upc: item?.codigoUPC,
                     isManual: false,
                     nameMarca: item?.marca,
@@ -354,7 +355,8 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                     isPC: 0,
                     isPc: 0,
                     createdAt: findProduct?.createdAt ?? new Date(),
-                    active: findProduct?.active ?? 1,
+                    // Sin registro en products → no está dado de alta
+                    active: findProduct ? Number(findProduct.active) : 0,
                     upc: product?.UPC,
                     isManual: false,
                     nameMarca: product?.Marca,

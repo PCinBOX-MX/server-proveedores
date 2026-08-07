@@ -8,6 +8,8 @@ import {
   getProductReviews,
   getProductByCategoryIdAndIdProduct,
   getProductGoogleSearchConsole,
+  getSoftwareLicenseFilters,
+  getSoftwareLicenses,
   newProductPcinbox,
   removeProductPcinbox,
   searchProductInput,
@@ -29,6 +31,8 @@ router.get(
   getProductGoogleSearchConsole,
 );
 router.get("/getAllProductsForSitemap", getAllProductsForSitemap);
+router.get("/getSoftwareLicenses", getSoftwareLicenses);
+router.get("/getSoftwareLicenseFilters", getSoftwareLicenseFilters);
 
 //Privadas
 router.post(
@@ -37,7 +41,12 @@ router.post(
   upload.array("files", 5),
   newProductPcinbox,
 );
-router.post("/editProductPcinbox", MiddleAuthRoute, editProductPcinbox);
+router.post(
+  "/editProductPcinbox",
+  MiddleAuthRoute,
+  upload.array("files", 5),
+  editProductPcinbox,
+);
 router.post("/removeProductPcinbox", MiddleAuthRoute, removeProductPcinbox);
 // router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
 

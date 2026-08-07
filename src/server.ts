@@ -101,7 +101,14 @@ app.use("/api/v1", [
   routesBranches,
 ]);
 
-server.listen(process.env.PORT, () => {
-  console.log(`Server de proveedor running in the port ${process.env.PORT}`);
-  console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
+const startServer = async () => {
+  server.listen(process.env.PORT, () => {
+    console.log(`Server de proveedor running in the port ${process.env.PORT}`);
+    console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
+  });
+};
+
+void startServer().catch((error) => {
+  console.error("No fue posible iniciar server-proveedores", error);
+  process.exit(1);
 });

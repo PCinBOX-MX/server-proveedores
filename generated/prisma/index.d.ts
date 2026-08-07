@@ -5244,6 +5244,7 @@ export namespace Prisma {
     marcaId: bigint | null
     providerId: bigint | null
     isPC: number | null
+    licenseType: string | null
     createdAt: Date | null
     active: number | null
   }
@@ -5266,6 +5267,7 @@ export namespace Prisma {
     marcaId: bigint | null
     providerId: bigint | null
     isPC: number | null
+    licenseType: string | null
     createdAt: Date | null
     active: number | null
   }
@@ -5290,6 +5292,7 @@ export namespace Prisma {
     marcaId: number
     providerId: number
     isPC: number
+    licenseType: number
     createdAt: number
     active: number
     _all: number
@@ -5346,6 +5349,7 @@ export namespace Prisma {
     marcaId?: true
     providerId?: true
     isPC?: true
+    licenseType?: true
     createdAt?: true
     active?: true
   }
@@ -5368,6 +5372,7 @@ export namespace Prisma {
     marcaId?: true
     providerId?: true
     isPC?: true
+    licenseType?: true
     createdAt?: true
     active?: true
   }
@@ -5392,6 +5397,7 @@ export namespace Prisma {
     marcaId?: true
     providerId?: true
     isPC?: true
+    licenseType?: true
     createdAt?: true
     active?: true
     _all?: true
@@ -5503,6 +5509,7 @@ export namespace Prisma {
     marcaId: bigint | null
     providerId: bigint
     isPC: number | null
+    licenseType: string | null
     createdAt: Date | null
     active: number | null
     _count: ProductsCountAggregateOutputType | null
@@ -5546,6 +5553,7 @@ export namespace Prisma {
     marcaId?: boolean
     providerId?: boolean
     isPC?: boolean
+    licenseType?: boolean
     createdAt?: boolean
     active?: boolean
     cartItems?: boolean | products$cartItemsArgs<ExtArgs>
@@ -5581,11 +5589,12 @@ export namespace Prisma {
     marcaId?: boolean
     providerId?: boolean
     isPC?: boolean
+    licenseType?: boolean
     createdAt?: boolean
     active?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "upc" | "width" | "height" | "largo" | "peso" | "rating" | "image_url" | "categoryId" | "marcaId" | "providerId" | "isPC" | "createdAt" | "active", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "upc" | "width" | "height" | "largo" | "peso" | "rating" | "image_url" | "categoryId" | "marcaId" | "providerId" | "isPC" | "licenseType" | "createdAt" | "active", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cartItems?: boolean | products$cartItemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
@@ -5630,6 +5639,7 @@ export namespace Prisma {
       marcaId: bigint | null
       providerId: bigint
       isPC: number | null
+      licenseType: string | null
       createdAt: Date | null
       active: number | null
     }, ExtArgs["result"]["products"]>
@@ -6028,6 +6038,7 @@ export namespace Prisma {
     readonly marcaId: FieldRef<"products", 'BigInt'>
     readonly providerId: FieldRef<"products", 'BigInt'>
     readonly isPC: FieldRef<"products", 'Int'>
+    readonly licenseType: FieldRef<"products", 'String'>
     readonly createdAt: FieldRef<"products", 'DateTime'>
     readonly active: FieldRef<"products", 'Int'>
   }
@@ -37150,6 +37161,7 @@ export namespace Prisma {
     marcaId: 'marcaId',
     providerId: 'providerId',
     isPC: 'isPC',
+    licenseType: 'licenseType',
     createdAt: 'createdAt',
     active: 'active'
   };
@@ -37667,7 +37679,8 @@ export namespace Prisma {
     name: 'name',
     description: 'description',
     sku: 'sku',
-    upc: 'upc'
+    upc: 'upc',
+    licenseType: 'licenseType'
   };
 
   export type productsOrderByRelevanceFieldEnum = (typeof productsOrderByRelevanceFieldEnum)[keyof typeof productsOrderByRelevanceFieldEnum]
@@ -38206,6 +38219,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     providerId?: BigIntFilter<"products"> | bigint | number
     isPC?: IntNullableFilter<"products"> | number | null
+    licenseType?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     cartItems?: CartItemsListRelationFilter
@@ -38238,6 +38252,7 @@ export namespace Prisma {
     marcaId?: SortOrderInput | SortOrder
     providerId?: SortOrder
     isPC?: SortOrderInput | SortOrder
+    licenseType?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     cartItems?: cartItemsOrderByRelationAggregateInput
@@ -38274,6 +38289,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     providerId?: BigIntFilter<"products"> | bigint | number
     isPC?: IntNullableFilter<"products"> | number | null
+    licenseType?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     cartItems?: CartItemsListRelationFilter
@@ -38306,6 +38322,7 @@ export namespace Prisma {
     marcaId?: SortOrderInput | SortOrder
     providerId?: SortOrder
     isPC?: SortOrderInput | SortOrder
+    licenseType?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     _count?: productsCountOrderByAggregateInput
@@ -38338,6 +38355,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableWithAggregatesFilter<"products"> | bigint | number | null
     providerId?: BigIntWithAggregatesFilter<"products"> | bigint | number
     isPC?: IntNullableWithAggregatesFilter<"products"> | number | null
+    licenseType?: StringNullableWithAggregatesFilter<"products"> | string | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
     active?: IntNullableWithAggregatesFilter<"products"> | number | null
   }
@@ -40863,6 +40881,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -40895,6 +40914,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -40921,6 +40941,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -40953,6 +40974,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -40982,6 +41004,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -41003,6 +41026,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -41027,6 +41051,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -44004,6 +44029,7 @@ export namespace Prisma {
     marcaId?: SortOrder
     providerId?: SortOrder
     isPC?: SortOrder
+    licenseType?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -44042,6 +44068,7 @@ export namespace Prisma {
     marcaId?: SortOrder
     providerId?: SortOrder
     isPC?: SortOrder
+    licenseType?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -44064,6 +44091,7 @@ export namespace Prisma {
     marcaId?: SortOrder
     providerId?: SortOrder
     isPC?: SortOrder
+    licenseType?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -49401,6 +49429,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -49431,6 +49460,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -49516,6 +49546,7 @@ export namespace Prisma {
     marcaId?: BigIntNullableFilter<"products"> | bigint | number | null
     providerId?: BigIntFilter<"products"> | bigint | number
     isPC?: IntNullableFilter<"products"> | number | null
+    licenseType?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
   }
@@ -50044,6 +50075,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -50074,6 +50106,7 @@ export namespace Prisma {
     categoryId?: bigint | number | null
     marcaId?: bigint | number | null
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -51073,6 +51106,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesCreateNestedManyWithoutProductsInput
@@ -51104,6 +51138,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
@@ -51170,6 +51205,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
@@ -51201,6 +51237,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
@@ -51764,6 +51801,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -51795,6 +51833,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -51836,6 +51875,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -51867,6 +51907,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -51941,6 +51982,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -51972,6 +52014,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -52068,6 +52111,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -52099,6 +52143,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -53399,6 +53444,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -53429,6 +53475,7 @@ export namespace Prisma {
     categoryId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -53550,6 +53597,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -53581,6 +53629,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -53817,6 +53866,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -53848,6 +53898,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -54322,6 +54373,7 @@ export namespace Prisma {
     rating?: number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -54353,6 +54405,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -54419,6 +54472,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -54450,6 +54504,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -54764,6 +54819,7 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -54806,6 +54862,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -54836,6 +54893,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -54864,6 +54922,7 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -55089,6 +55148,7 @@ export namespace Prisma {
     categoryId?: bigint | number | null
     marcaId?: bigint | number | null
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -55193,6 +55253,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -55223,6 +55284,7 @@ export namespace Prisma {
     categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -55251,6 +55313,7 @@ export namespace Prisma {
     categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -56291,6 +56354,7 @@ export namespace Prisma {
     categoryId?: bigint | number | null
     providerId: bigint | number
     isPC?: number | null
+    licenseType?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -56333,6 +56397,7 @@ export namespace Prisma {
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -56363,6 +56428,7 @@ export namespace Prisma {
     categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -56391,6 +56457,7 @@ export namespace Prisma {
     categoryId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseType?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }

@@ -2,7 +2,6 @@ import { Request, Response } from "express";
 import { prisma } from "../db/prismaClient";
 import { processFrontEndData } from "./../services/webhook";
 import * as stringSimilarity from "string-similarity";
-import imageKit from "../services/imagekit.service";
 import jwt from "jsonwebtoken";
 import { enrichProductWithTechSmartWs } from "../services/techsmart/techsmart.service";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
@@ -14,6 +13,23 @@ import {
 } from "../services/branch-stock.service";
 import { getUsdToMxnRate } from "../services/exchange-rate.service";
 import { calculateRetailPrice, roundMoney } from "../services/techsmart/techsmart-pricing.util";
+import {
+  buildSoftwareLicenseOrder,
+  buildSoftwareLicenseWhere,
+  getSoftwareCategory,
+  isLicenseType,
+  parseSoftwareLicenseFilters,
+  SoftwareCategoryMissingError,
+} from "../services/software-category.service";
+import {
+  buildPaginationMeta,
+  parsePaginationQuery,
+} from "../utils/pagination.util";
+import {
+  parseMaybeJson,
+  resolveEditedProductImages,
+  uploadProductImageFiles,
+} from "../utils/product-images.util";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
@@ -210,6 +226,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       peso,
       isDolares,
       originPriceMxn: originPriceMxnFlag,
+      licenseType,
     } = req.body;
 
     const r = (n: number) => Math.round(n * 100) / 100;
@@ -227,19 +244,220 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
-    if (clave || idProductExt) {
-      const existProductIdExt = await prisma.products.findFirst({
+    const normalizedLicenseType = licenseType
+      ? String(licenseType).toLowerCase()
+      : null;
+    if (normalizedLicenseType && !isLicenseType(normalizedLicenseType)) {
+      return res.status(400).json({
+        ok: false,
+        message: "El tipo de licencia es inválido",
+      });
+    }
+    if (
+      normalizedLicenseType &&
+      (Number(providerId) !== PCINBOX_PROVIDER_ID ||
+        isPc == "1" ||
+        isPc == "true")
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message: "Las licencias solo pueden registrarse para PCInBOX",
+      });
+    }
+
+    const productKey = clave || idProductExt;
+
+    if (productKey) {
+      const existProductActive = await prisma.products.findFirst({
         where: {
-          idProductExt: clave || idProductExt,
+          idProductExt: productKey,
           providerId: Number(providerId),
           active: 1,
         },
       });
 
-      if (existProductIdExt) {
+      if (existProductActive) {
         return res.status(400).json({
           ok: false,
-          message: `La clave ${clave || idProductExt} ya existe en el sistema.`,
+          message: `La clave ${productKey} ya existe en el sistema.`,
+        });
+      }
+
+      const existProductInactive = await prisma.products.findFirst({
+        where: {
+          idProductExt: productKey,
+          providerId: Number(providerId),
+          active: 0,
+        },
+      });
+
+      // Reactivar registro dado de baja (no crear duplicado)
+      if (existProductInactive) {
+        const parsedCaracteristicas = parseMaybeJson(
+          caracteristicas,
+          caracteristicas,
+        );
+        const imageUrls = await uploadProductImageFiles(
+          files,
+          providerId,
+          existProductInactive.idProduct,
+        );
+
+        let originMxn = Number(originPrice);
+        const productInUsd =
+          isDolares == "true" || isDolares == true || isDolares == 1;
+        const alreadyConverted =
+          originPriceMxnFlag == "true" ||
+          originPriceMxnFlag === true ||
+          originPriceMxnFlag == 1;
+
+        if (
+          Number(providerId) !== PCINBOX_PROVIDER_ID &&
+          productInUsd &&
+          !alreadyConverted
+        ) {
+          const tipoCambio = await getUsdToMxnRate();
+          if (tipoCambio <= 0) {
+            return res.status(503).json({
+              ok: false,
+              message:
+                "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+            });
+          }
+          originMxn = Number(originPrice) * tipoCambio;
+        }
+
+        const precioFinalRedondeado =
+          Number(providerId) !== PCINBOX_PROVIDER_ID
+            ? calculateRetailPrice(originMxn, Number(profitMargin))
+            : Number(newPrice);
+
+        let marcaIdVar = marcaId ?? existProductInactive.marcaId;
+        let categoryIdVar = categoryId ?? existProductInactive.categoryId;
+
+        if (normalizedLicenseType) {
+          const softwareCategory = await getSoftwareCategory();
+          categoryIdVar = softwareCategory.idCategorie;
+        } else if (isPc != "1" && isPc != "true") {
+          if (!marcaIdVar && nameMarca) {
+            marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
+          }
+          if (!categoryIdVar && nameCategory) {
+            categoryIdVar = await getOrCreateCategoryId(
+              nameCategory,
+              providerId,
+              res,
+            );
+          }
+        }
+
+        if (Number(providerId) !== PCINBOX_PROVIDER_ID) {
+          const existingProviderRow =
+            await prisma.products_providers.findFirst({
+              where: {
+                idProductExt: productKey,
+                providerId: Number(providerId),
+              },
+            });
+
+          if (existingProviderRow) {
+            await prisma.products_providers.update({
+              where: {
+                idProductProvider: existingProviderRow.idProductProvider,
+              },
+              data: {
+                active: 1,
+                name,
+                description: description || "",
+                price: roundMoney(originMxn || Number(originPrice) || 0),
+                stock: Number(stock),
+                sku,
+                upc,
+                image_url: imageUrls,
+                profitMargin: Number(profitMargin),
+                peso: peso == "null" || peso == null ? null : Number(peso),
+              },
+            });
+          } else {
+            await prisma.products_providers.create({
+              data: {
+                idProductExt: productKey,
+                providerId: Number(providerId),
+                name,
+                description: description || "",
+                price: roundMoney(originMxn || Number(originPrice) || 0),
+                peso: peso == "null" || peso == null ? null : Number(peso),
+                active: 1,
+                caracteristicas: [],
+                dolares: productInUsd ? 1 : 0,
+                height: Number(height),
+                width: Number(width),
+                isPC: 0,
+                upc,
+                image_url: imageUrls,
+                largo: Number(length),
+                sku,
+                stock: Number(stock),
+                profitMargin: Number(profitMargin),
+              },
+            });
+          }
+        }
+
+        const updateProduct = await prisma.products.update({
+          where: { idProduct: existProductInactive.idProduct },
+          data: {
+            active: 1,
+            name,
+            description,
+            price: Number(precioFinalRedondeado) || Number(existProductInactive.price),
+            stock: Number(stock),
+            sku,
+            upc,
+            image_url: imageUrls,
+            caracteristicas: parsedCaracteristicas,
+            licenseType: normalizedLicenseType,
+            isPC: isPc == "1" || isPc == "true" ? 1 : 0,
+            ...(categoryIdVar != null
+              ? { categoryId: Number(categoryIdVar) }
+              : {}),
+            ...(marcaIdVar != null ? { marcaId: Number(marcaIdVar) } : {}),
+            peso: peso == "null" || peso == null ? null : Number(peso),
+          },
+        });
+
+        processFrontEndData(
+          {
+            idProduct: Number(updateProduct.idProduct),
+            idProductExt: updateProduct.idProductExt,
+            name: updateProduct.name,
+            description: updateProduct.description,
+            price: updateProduct.price,
+            stock: updateProduct.stock,
+            sku: updateProduct.sku,
+            upc: updateProduct.upc,
+            rating: updateProduct.rating,
+            imageUrl: imageUrls,
+            createdAt: updateProduct.createdAt,
+            categoryId: Number(updateProduct.categoryId),
+            providerId: Number(updateProduct.providerId),
+            caracteristicas: updateProduct.caracteristicas,
+          },
+          isPc == null || isPc == "0" || isPc == "false"
+            ? "newProductComponent"
+            : "newProduct",
+        );
+
+        return res.status(200).json({
+          ok: true,
+          message: "Producto reactivado correctamente",
+          data: {
+            data: bigIntToNumber({
+              ...updateProduct,
+              image_url: imageUrls,
+              imageUrls,
+            }),
+          },
         });
       }
     }
@@ -265,15 +483,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       });
 
       if (insertProduct) {
-        const uploadPromises = files.map((file) =>
-          imageKit.upload({
-            file: file.buffer,
-            fileName: file.originalname,
-            folder: `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
-          }),
+        const imageUrls = await uploadProductImageFiles(
+          files,
+          providerId,
+          insertProduct.idProduct,
         );
-        const results = await Promise.all(uploadPromises);
-        const imageUrls = results.map((img) => img.url);
         await prisma.products.update({
           where: {
             idProduct: insertProduct.idProduct,
@@ -315,6 +529,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
     } else {
       let marcaIdVar = marcaId ?? null;
       let categoryIdVar = categoryId ?? null;
+
+      if (normalizedLicenseType) {
+        const softwareCategory = await getSoftwareCategory();
+        categoryIdVar = softwareCategory.idCategorie;
+      }
 
       if (!marcaIdVar && nameMarca) {
         marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
@@ -425,6 +644,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
                 : idProductExt || clave,
             caracteristicas: caracteristicas,
             isPC: 0,
+            licenseType: normalizedLicenseType,
             upc: upc,
             width: Number(width),
             height: Number(height),
@@ -434,15 +654,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         });
 
         if (insertProduct) {
-          const uploadPromises = files.map((file) =>
-            imageKit.upload({
-              file: file.buffer,
-              fileName: file.originalname,
-              folder: `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
-            }),
+          const imageUrls = await uploadProductImageFiles(
+            files,
+            providerId,
+            insertProduct.idProduct,
           );
-          const results = await Promise.all(uploadPromises);
-          const imageUrls = results.map((img) => img.url);
           await prisma.products.update({
             where: {
               idProduct: insertProduct.idProduct,
@@ -562,6 +778,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
 
     //}
   } catch (error: any) {
+    if (error instanceof SoftwareCategoryMissingError) {
+      return res.status(503).json({
+        ok: false,
+        message: error.message,
+      });
+    }
     console.log("error en dar de alta producto");
     console.log(error);
     return res.status(500).json({
@@ -826,6 +1048,121 @@ export const getProduct = async (req: Request, res: Response) => {
   }
 };
 
+export const getSoftwareLicenses = async (req: Request, res: Response) => {
+  try {
+    const type = String(req.query.type || "").toLowerCase();
+    if (!isLicenseType(type)) {
+      return res.status(400).json({
+        ok: false,
+        message: "El bloque de licencias solicitado es inválido",
+      });
+    }
+    const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
+    let filters;
+    try {
+      filters = parseSoftwareLicenseFilters(req.query);
+    } catch (error) {
+      return res.status(400).json({
+        ok: false,
+        message:
+          error instanceof Error ? error.message : "Los filtros son inválidos",
+      });
+    }
+    const softwareCategory = await getSoftwareCategory();
+    const where = buildSoftwareLicenseWhere({
+      categoryId: softwareCategory.idCategorie,
+      providerId: BigInt(PCINBOX_PROVIDER_ID),
+      type,
+      filters,
+    });
+    const [records, totalRows] = await prisma.$transaction([
+      prisma.products.findMany({
+        where,
+        include: {
+          reviews: true,
+          marca: true,
+          categories: true,
+          product_stock: { include: { branches: true } },
+        },
+        orderBy: buildSoftwareLicenseOrder(filters.order),
+        skip,
+        take,
+      }),
+      prisma.products.count({ where }),
+    ]);
+
+    const data = records.map((item) =>
+      addReviewMetrics(
+        bigIntToNumber({
+          ...item,
+          imageUrl: item.image_url,
+          nameCategoria: item.categories?.name,
+          nameMarca: item.marca?.name,
+          isFavorite: false,
+        }),
+      ),
+    );
+    return res.status(200).json({
+      ok: true,
+      data,
+      pagination: buildPaginationMeta(page, pageSize, totalRows),
+    });
+  } catch (error: any) {
+    if (error instanceof SoftwareCategoryMissingError) {
+      return res.status(503).json({
+        ok: false,
+        message: error.message,
+      });
+    }
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible consultar las licencias",
+      error: error.message,
+    });
+  }
+};
+
+export const getSoftwareLicenseFilters = async (
+  _req: Request,
+  res: Response,
+) => {
+  try {
+    const softwareCategory = await getSoftwareCategory();
+    const where = buildSoftwareLicenseWhere({
+      categoryId: softwareCategory.idCategorie,
+      providerId: BigInt(PCINBOX_PROVIDER_ID),
+    });
+    const brands = await prisma.marca.findMany({
+      where: {
+        AND: [
+          { products: { some: where } },
+          { name: { not: null } },
+          { NOT: { name: "" } },
+        ],
+      },
+      select: { idMarca: true, name: true },
+      orderBy: { name: "asc" },
+    });
+
+    return res.status(200).json({
+      ok: true,
+      data: brands.map((brand) => bigIntToNumber(brand)),
+    });
+  } catch (error: any) {
+    if (error instanceof SoftwareCategoryMissingError) {
+      return res.status(503).json({
+        ok: false,
+        message: error.message,
+      });
+    }
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible consultar los filtros de licencias",
+      error: error.message,
+    });
+  }
+};
+
 export const editProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
@@ -844,6 +1181,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       categoryId,
       marcaId,
       profitMargin,
+      licenseType,
     } = req.body;
 
     const recordProduct = await prisma.products.findFirst({
@@ -855,6 +1193,40 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({
         ok: false,
         message: "Producto no encontrado " + name,
+      });
+    }
+
+    const parsedCaracteristicas = parseMaybeJson(
+      caracteristicas,
+      caracteristicas,
+    );
+    const files = (req.files as Express.Multer.File[] | undefined) || [];
+    const finalImageUrls = await resolveEditedProductImages({
+      imageUrl: image_url,
+      files,
+      providerId: providerId ?? recordProduct.providerId,
+      productId: idProduct,
+    });
+
+    const normalizedLicenseType =
+      licenseType === null || licenseType === ""
+        ? null
+        : licenseType
+          ? String(licenseType).toLowerCase()
+          : recordProduct.licenseType;
+    if (normalizedLicenseType && !isLicenseType(normalizedLicenseType)) {
+      return res.status(400).json({
+        ok: false,
+        message: "El tipo de licencia es inválido",
+      });
+    }
+    if (
+      normalizedLicenseType &&
+      Number(providerId ?? recordProduct.providerId) !== PCINBOX_PROVIDER_ID
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message: "Las licencias solo pueden pertenecer a PCInBOX",
       });
     }
 
@@ -876,16 +1248,26 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       price: Number(price),
       sku,
       stock: Number(stock),
-      caracteristicas: caracteristicas,
+      caracteristicas: parsedCaracteristicas,
       upc,
       providerId: Number(providerId),
+      licenseType: normalizedLicenseType,
     };
+
+    if (finalImageUrls !== undefined) {
+      updateData.image_url = finalImageUrls;
+    }
 
     if (categoryId !== undefined) {
       updateData.categoryId = (categoryId && Number(categoryId) !== 0) ? Number(categoryId) : null;
     }
     if (marcaId !== undefined) {
       updateData.marcaId = (marcaId && Number(marcaId) !== 0) ? Number(marcaId) : null;
+    }
+    if (normalizedLicenseType) {
+      const softwareCategory = await getSoftwareCategory();
+      updateData.categoryId = softwareCategory.idCategorie;
+      updateData.isPC = 0;
     }
 
     const updateProduct = await prisma.products.update({
@@ -908,13 +1290,15 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
           sku: updateProduct.sku,
           rating: updateProduct.rating,
           upc: updateProduct.upc,
-          // image_url: updateProduct.image_url,
+          imageUrl: updateProduct.image_url,
           categoryId: Number(updateProduct.categoryId),
           providerId: Number(updateProduct.providerId),
           createdAt: updateProduct.createdAt,
           active: updateProduct.active,
         },
-        isPc == null || isPc == 0 ? "updateProductComponent" : "updateProduct",
+        isPc == null || isPc == 0 || isPc == "0" || isPc == "false"
+          ? "updateProductComponent"
+          : "updateProduct",
       );
 
       processFrontEndData(
@@ -934,6 +1318,12 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       });
     }
   } catch (error: any) {
+    if (error instanceof SoftwareCategoryMissingError) {
+      return res.status(503).json({
+        ok: false,
+        message: error.message,
+      });
+    }
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
