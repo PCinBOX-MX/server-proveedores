@@ -41,7 +41,12 @@ router.post(
   upload.array("files", 5),
   newProductPcinbox,
 );
-router.post("/editProductPcinbox", MiddleAuthRoute, editProductPcinbox);
+router.post(
+  "/editProductPcinbox",
+  MiddleAuthRoute,
+  upload.array("files", 5),
+  editProductPcinbox,
+);
 router.post("/removeProductPcinbox", MiddleAuthRoute, removeProductPcinbox);
 // router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
 

@@ -91,35 +91,22 @@ export function buildSoftwareLicenseOrder(
   return [{ idProduct: "desc" }];
 }
 
-export async function ensureSoftwareCategory() {
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      return await prisma.$transaction(
-        async (tx) => {
-          const existing = await tx.categories.findFirst({
-            where: { name: { equals: SOFTWARE_CATEGORY_NAME } },
-          });
-          if (existing) return existing;
-          return tx.categories.create({
-            data: { name: SOFTWARE_CATEGORY_NAME },
-          });
-        },
-        {
-          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
-          maxWait: 5_000,
-          timeout: 10_000,
-        },
-      );
-    } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2034" &&
-        attempt < 2
-      ) {
-        continue;
-      }
-      throw error;
-    }
+export class SoftwareCategoryMissingError extends Error {
+  constructor() {
+    super(
+      `La categoría ${SOFTWARE_CATEGORY_NAME} no existe. Agrégala en la tabla categories (migración 20260807_software_licenses).`,
+    );
+    this.name = "SoftwareCategoryMissingError";
   }
-  throw new Error("No fue posible asegurar la categoría SOFTWARE");
+}
+
+/** Solo lectura. La categoría se inserta por migración / SQL manual. */
+export async function getSoftwareCategory() {
+  const existing = await prisma.categories.findFirst({
+    where: { name: SOFTWARE_CATEGORY_NAME },
+  });
+  if (!existing) {
+    throw new SoftwareCategoryMissingError();
+  }
+  return existing;
 }

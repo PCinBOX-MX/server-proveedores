@@ -7,6 +7,7 @@ import {
   LICENSE_TYPES,
   parseSoftwareLicenseFilters,
   SOFTWARE_CATEGORY_NAME,
+  SoftwareCategoryMissingError,
 } from "./software-category.service";
 
 test("normaliza el contrato de categoría y tipos de licencia", () => {
@@ -16,6 +17,9 @@ test("normaliza el contrato de categoría y tipos de licencia", () => {
   assert.equal(isLicenseType("antivirus"), true);
   assert.equal(isLicenseType("office"), true);
   assert.equal(isLicenseType("hardware"), false);
+  const missing = new SoftwareCategoryMissingError();
+  assert.equal(missing.name, "SoftwareCategoryMissingError");
+  assert.match(missing.message, /SOFTWARE/);
 });
 
 test("normaliza búsqueda, marca y orden de precio", () => {
