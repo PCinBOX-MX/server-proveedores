@@ -11,6 +11,7 @@ import {
   getSoftwareLicenseFilters,
   getSoftwareLicenses,
   newProductPcinbox,
+  reactivateProductPcinbox,
   removeProductPcinbox,
   searchProductInput,
 } from "./../controllers/products.controller";
@@ -48,6 +49,11 @@ router.post(
   editProductPcinbox,
 );
 router.post("/removeProductPcinbox", MiddleAuthRoute, removeProductPcinbox);
+router.post(
+  "/reactivateProductPcinbox",
+  MiddleAuthRoute,
+  reactivateProductPcinbox,
+);
 // router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
 
 //Publicas

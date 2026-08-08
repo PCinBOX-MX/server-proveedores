@@ -1384,6 +1384,72 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
   }
 };
 
+/** Reactiva un producto ya existente (solo active = 1). No pide imágenes ni datos de alta. */
+export const reactivateProductPcinbox = async (req: Request, res: Response) => {
+  try {
+    const { idProduct } = req.body;
+
+    if (!idProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: "Faltan campos por enviar",
+      });
+    }
+
+    const slcProduct = await prisma.products.findFirst({
+      where: {
+        idProduct: Number(idProduct),
+      },
+    });
+
+    if (!slcProduct) {
+      return res.status(400).json({
+        ok: false,
+        message: `Producto no encontrado idProduct=${idProduct}`,
+      });
+    }
+
+    if (Number(slcProduct.active) === 1) {
+      return res.status(400).json({
+        ok: false,
+        message: "El producto ya está activo en el sistema.",
+      });
+    }
+
+    await prisma.products.update({
+      where: {
+        idProduct: Number(idProduct),
+      },
+      data: {
+        active: 1,
+      },
+    });
+
+    if (slcProduct.idProductExt && slcProduct.providerId) {
+      await prisma.products_providers.updateMany({
+        where: {
+          idProductExt: slcProduct.idProductExt,
+          providerId: slcProduct.providerId,
+        },
+        data: {
+          active: 1,
+        },
+      });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      message: "Producto dado de alta correctamente",
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error?.message,
+    });
+  }
+};
+
 export const getProductByCategoryIdAndIdProduct = async (
   req: Request,
   res: Response,
