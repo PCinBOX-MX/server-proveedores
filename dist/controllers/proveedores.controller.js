@@ -219,8 +219,7 @@ const getProductsByProveedor = async (req, res) => {
                 });
             });
             dataExist = getProductsProvider
-                .filter((getProductFilter) => Number(getProductFilter.providerId) == Number(2) &&
-                getProductFilter.active == 1)
+                .filter((getProductFilter) => Number(getProductFilter.providerId) == Number(2))
                 .map((getProductMap) => ({
                 idProduct: Number(getProductMap.idProduct),
                 idProductExt: getProductMap.idProductExt,

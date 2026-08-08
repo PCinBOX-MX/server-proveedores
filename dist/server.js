@@ -61,8 +61,8 @@ app.use((0, cors_1.default)({
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
 }));
-app.use(express_1.default.urlencoded({ extended: false, limit: "2mb" }));
-app.use(body_parser_1.default.json({ limit: "2mb" }));
+app.use(express_1.default.urlencoded({ extended: false, limit: "50mb" }));
+app.use(body_parser_1.default.json({ limit: "50mb" }));
 const io = new socket_io_1.Server(server, {
     cors: {
         origin: allowedOrigins,

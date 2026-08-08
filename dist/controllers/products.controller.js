@@ -252,7 +252,7 @@ const newProductPcinbox = async (req, res) => {
                 const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                     file: file.buffer,
                     fileName: file.originalname,
-                    folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                    folder: `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                 }));
                 const results = await Promise.all(uploadPromises);
                 const imageUrls = results.map((img) => img.url);
@@ -321,7 +321,7 @@ const newProductPcinbox = async (req, res) => {
                             message: `La clave ${idProductExt || clave} ya existe en la tabla products_providers`,
                         });
                     }
-                    if (Number(providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID &&
+                    if (Number(providerId) !== core_1.PCINBOX_PROVIDER_ID &&
                         productInUsd &&
                         !alreadyConverted) {
                         const tipoCambio = await (0, exchange_rate_service_1.getUsdToMxnRate)();
@@ -345,11 +345,7 @@ const newProductPcinbox = async (req, res) => {
                             peso: peso == "null" || peso == null ? null : Number(peso),
                             active: 1,
                             caracteristicas: [],
-                            dolares: Number(providerId) === branches_constants_1.DICOTECH_PROVIDER_ID
-                                ? 0
-                                : productInUsd
-                                    ? 1
-                                    : 0,
+                            dolares: productInUsd ? 1 : 0,
                             height: Number(height),
                             width: Number(width),
                             isPC: 0,
@@ -363,9 +359,7 @@ const newProductPcinbox = async (req, res) => {
                     });
                 }
                 const precioFinalRedondeado = Number(providerId) !== core_1.PCINBOX_PROVIDER_ID
-                    ? (0, techsmart_pricing_util_1.calculateRetailPrice)(Number(providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID
-                        ? originMxn
-                        : Number(originPrice), Number(profitMargin))
+                    ? (0, techsmart_pricing_util_1.calculateRetailPrice)(originMxn, Number(profitMargin))
                     : Number(newPrice);
                 const insertProduct = await prismaClient_1.prisma.products.create({
                     data: {
@@ -395,7 +389,7 @@ const newProductPcinbox = async (req, res) => {
                     const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
                         file: file.buffer,
                         fileName: file.originalname,
-                        folder: `/prod/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
+                        folder: `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
                     }));
                     const results = await Promise.all(uploadPromises);
                     const imageUrls = results.map((img) => img.url);
@@ -735,7 +729,7 @@ const getProduct = async (req, res) => {
 exports.getProduct = getProduct;
 const editProductPcinbox = async (req, res) => {
     try {
-        const { idProduct, name, description, stock, price, sku, isPc, caracteristicas, upc, providerId, image_url, } = req.body;
+        const { idProduct, idProductExt, name, description, stock, price, sku, isPc, caracteristicas, upc, providerId, image_url, categoryId, marcaId, profitMargin, } = req.body;
         const recordProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
                 idProduct: Number(idProduct),
@@ -747,40 +741,38 @@ const editProductPcinbox = async (req, res) => {
                 message: "Producto no encontrado " + name,
             });
         }
-        // const uploadedUrls: string[] = [];
-        // for (let i = 0; i < image_url.length; i++) {
-        //   const file = image_url[i];
-        //   // Si es una URL de ImageKit, la dejamos tal cual
-        //   if (
-        //     typeof file === "string" &&
-        //     file.startsWith("https://ik.imagekit.io")
-        //   ) {
-        //     uploadedUrls.push(file);
-        //   } else {
-        //     // Subimos solo archivos locales (File o blob)
-        //     const uploadImagePromise = await imageKit.upload({
-        //       file, // File o blob
-        //       fileName: `Imagen${i}`,
-        //       folder: `/local/proveedores/${providerId}/productos/${recordProduct.idProduct}`,
-        //     });
-        //     uploadedUrls.push(uploadImagePromise.url);
-        //   }
-        // }
+        if (profitMargin != null && idProductExt && providerId) {
+            await prismaClient_1.prisma.products_providers.updateMany({
+                where: {
+                    idProductExt: idProductExt,
+                    providerId: Number(providerId),
+                },
+                data: {
+                    profitMargin: Number(profitMargin),
+                },
+            });
+        }
+        const updateData = {
+            name,
+            description,
+            price: Number(price),
+            sku,
+            stock: Number(stock),
+            caracteristicas: caracteristicas,
+            upc,
+            providerId: Number(providerId),
+        };
+        if (categoryId !== undefined) {
+            updateData.categoryId = (categoryId && Number(categoryId) !== 0) ? Number(categoryId) : null;
+        }
+        if (marcaId !== undefined) {
+            updateData.marcaId = (marcaId && Number(marcaId) !== 0) ? Number(marcaId) : null;
+        }
         const updateProduct = await prismaClient_1.prisma.products.update({
             where: {
                 idProduct: Number(idProduct),
             },
-            data: {
-                name,
-                description,
-                price: Number(price),
-                sku,
-                stock: Number(stock),
-                caracteristicas: caracteristicas,
-                upc,
-                providerId: Number(providerId),
-                // image_url: uploadedUrls,
-            },
+            data: updateData,
         });
         if (updateProduct) {
             (0, webhook_1.processFrontEndData)({
@@ -871,7 +863,7 @@ const removeProductPcinbox = async (req, res) => {
 };
 exports.removeProductPcinbox = removeProductPcinbox;
 const getProductByCategoryIdAndIdProduct = async (req, res) => {
-    const { idProduct, categoryId, name } = req.body;
+    const { idProduct, categoryId, name, marcaName } = req.body;
     const authHeader = req.headers.authorization;
     let decoded = null;
     if (authHeader && authHeader.startsWith("Bearer ")) {
@@ -891,8 +883,9 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
         const parsedIdProduct = idProduct === "null" ? null : Number(idProduct);
         const parsedCategoryId = categoryId === "null" ? null : Number(categoryId);
         const parsedName = name === "null" ? null : name;
+        const parsedMarcaName = marcaName === "null" ? null : marcaName;
         // Caso: todos los filtros vacíos => retornar array vacío
-        if (!parsedIdProduct && !parsedCategoryId && !parsedName) {
+        if (!parsedIdProduct && !parsedCategoryId && !parsedName && !parsedMarcaName) {
             return res.status(200).json({
                 ok: true,
                 message: "OK!",
@@ -953,7 +946,13 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
         if (parsedIdProduct) {
             // Buscar por ID de producto
             const product = await prismaClient_1.prisma.products.findFirst({
-                where: { idProduct: parsedIdProduct, active: 1 },
+                where: {
+                    idProduct: parsedIdProduct,
+                    active: 1,
+                    stock: { gt: 0 },
+                    providerId: { in: [1, 3] },
+                    OR: [{ isPC: 0 }, { isPC: null }]
+                },
                 include: {
                     favorites: true,
                     product_stock: {
@@ -970,7 +969,13 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             }
             // Traer todos los productos de la misma categoría
             products = await prismaClient_1.prisma.products.findMany({
-                where: { categoryId: product.categoryId, active: 1, stock: { gt: 0 } },
+                where: {
+                    categoryId: product.categoryId,
+                    active: 1,
+                    stock: { gt: 0 },
+                    providerId: { in: [1, 3] },
+                    OR: [{ isPC: 0 }, { isPC: null }]
+                },
                 include: {
                     reviews: true,
                     marca: true,
@@ -1002,7 +1007,9 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     where: {
                         idProduct: { in: rankedIds },
                         active: 1,
-                        stock: { gt: 0 }
+                        stock: { gt: 0 },
+                        providerId: { in: [1, 3] },
+                        OR: [{ isPC: 0 }, { isPC: null }]
                     },
                     include: {
                         reviews: true,
@@ -1027,7 +1034,39 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
         else if (parsedCategoryId) {
             // Buscar por categoría
             products = await prismaClient_1.prisma.products.findMany({
-                where: { categoryId: parsedCategoryId, active: 1, stock: { gt: 0 } },
+                where: {
+                    categoryId: parsedCategoryId,
+                    active: 1,
+                    stock: { gt: 0 },
+                    providerId: { in: [1, 3] },
+                    OR: [{ isPC: 0 }, { isPC: null }]
+                },
+                include: {
+                    reviews: true,
+                    marca: true,
+                    favorites: true,
+                    categories: true,
+                    product_stock: {
+                        include: {
+                            branches: true,
+                        },
+                    },
+                },
+            });
+        }
+        else if (parsedMarcaName) {
+            // Buscar por marca (contains)
+            products = await prismaClient_1.prisma.products.findMany({
+                where: {
+                    marca: {
+                        name: {
+                            contains: parsedMarcaName
+                        }
+                    },
+                    active: 1,
+                    providerId: { in: [1, 3] },
+                    OR: [{ isPC: 0 }, { isPC: null }]
+                },
                 include: {
                     reviews: true,
                     marca: true,
@@ -1080,7 +1119,12 @@ const getCachedSearchProducts = async () => {
     // Recargar caché si está vacío o pasaron más de 30 minutos
     if (cachedSearchProducts.length === 0 || now - lastCacheTime > 1000 * 60 * 30) {
         const products = await prismaClient_1.prisma.products.findMany({
-            where: { active: 1, stock: { gt: 0 } },
+            where: {
+                active: 1,
+                stock: { gt: 0 },
+                providerId: { in: [1, 3] },
+                OR: [{ isPC: 0 }, { isPC: null }]
+            },
             include: { marca: true, categories: true }
         });
         cachedSearchProducts = bigIntToNumber(products).map((product) => ({
@@ -1089,14 +1133,14 @@ const getCachedSearchProducts = async () => {
             categoryId: product.categoryId ? Number(product.categoryId) : null,
             nameMarca: product.marca?.name ?? null,
             nameCategory: product.categories?.name ?? null,
-            searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku} ${product.idProductExt}`.toLowerCase()
+            searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku ?? ""} ${product.upc ?? ""} ${product.idProductExt ?? ""}`.toLowerCase()
         }));
         lastCacheTime = now;
     }
     return cachedSearchProducts;
 };
 const normalizarText = (textProp) => {
-    return textProp
+    return String(textProp ?? "")
         .toLowerCase()
         .trim()
         .normalize("NFD")
@@ -1128,20 +1172,32 @@ const scoreSearchProduct = (product, query, tokens) => {
     // Calcular la similitud del token con las partes del producto
     tokens.forEach((rawToken) => {
         const token = normalizarText(rawToken);
-        if (token.length < 2)
-            return; // ignorar palabras muy cortas para fuzzy
-        // Si contiene la palabra exacta, muchos puntos
-        if (name.includes(token))
+        if (token.length < 1)
+            return; // Permitir buscar letras solas o números cortos si es necesario
+        let tokenMatched = false;
+        // Si contiene la palabra exacta o parcial, sumar puntos acumulativos
+        if (name.includes(token)) {
             score += 30;
-        else if (marcaName.includes(token))
+            tokenMatched = true;
+        }
+        if (marcaName.includes(token)) {
             score += 20;
-        else if (sku.includes(token) || upc.includes(token))
-            score += 25;
-        else if (description.includes(token))
-            score += 8;
-        else if (idExt.includes(token))
+            tokenMatched = true;
+        }
+        if (sku.includes(token) || upc.includes(token)) {
+            score += 35; // Aumentamos peso para SKU/UPC parcial
+            tokenMatched = true;
+        }
+        if (idExt.includes(token)) {
             score += 10;
-        else {
+            tokenMatched = true;
+        }
+        if (description.includes(token)) {
+            score += 8;
+            tokenMatched = true;
+        }
+        // Si no hubo coincidencia exacta del token, o como apoyo, usamos fuzzy (difusa)
+        if (!tokenMatched) {
             // Búsqueda difusa (Fuzzy)
             const similarityName = stringSimilarity.compareTwoStrings(token, name);
             const similarityMarca = stringSimilarity.compareTwoStrings(token, marcaName);
@@ -1157,15 +1213,15 @@ const scoreSearchProduct = (product, query, tokens) => {
                             maxWordSimilarity = sim;
                     }
                 });
-                if (maxWordSimilarity > 0.65) {
-                    score += 15 * maxWordSimilarity; // Sumar puntos proporcionales
+                if (maxWordSimilarity > 0.6) {
+                    score += 25 * maxWordSimilarity; // Sumar puntos proporcionales
                 }
             }
             else {
-                score += 20 * similarityName;
+                score += 30 * similarityName;
             }
-            if (similarityMarca > 0.65) {
-                score += 15 * similarityMarca;
+            if (similarityMarca > 0.6) {
+                score += 25 * similarityMarca;
             }
         }
     });
@@ -1174,10 +1230,10 @@ const scoreSearchProduct = (product, query, tokens) => {
 const searchProductInput = async (req, res) => {
     try {
         const q = String(req.query.q ?? "").trim();
-        if (q.length < 3) {
+        if (q.length < 2) {
             return res
                 .status(400)
-                .json({ ok: false, message: "Mínimo 3 caracteres" });
+                .json({ ok: false, message: "Mínimo 2 caracteres" });
         }
         const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
         // Obtener catálogo en caché

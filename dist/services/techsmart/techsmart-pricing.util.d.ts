@@ -9,7 +9,7 @@ export declare function resolveOriginPriceMxn(params: {
     moneda?: string | null;
     usdToMxn: number;
 }): number;
-/** Precio de venta: origen MXN + IVA + margen + comisión OpenPay. */
+/** Precio de venta: origen MXN + margen + comisin OpenPay. (Sin agregar IVA extra al base para cuadrar con Excel) */
 export declare function calculateRetailPrice(originPriceMxn: number, profitMargin?: number): number;
 export declare function mapTechSmartPrice(precio: number, moneda: string | null | undefined, usdToMxn: number): number;
 //# sourceMappingURL=techsmart-pricing.util.d.ts.map
