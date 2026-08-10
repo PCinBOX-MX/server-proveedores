@@ -36,11 +36,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAllProductsForSitemap = exports.getProductGoogleSearchConsole = exports.searchProductInput = exports.getProductByCategoryIdAndIdProduct = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getProduct = exports.getProductReviews = exports.newProductPcinbox = exports.getAllProduct = void 0;
+exports.getAllProductsForSitemap = exports.getProductGoogleSearchConsole = exports.searchProductInput = exports.getProductByCategoryIdAndIdProduct = exports.reactivateProductPcinbox = exports.removeProductPcinbox = exports.editProductPcinbox = exports.getSoftwareLicenseFilters = exports.getSoftwareLicenses = exports.getProduct = exports.getProductReviews = exports.newProductPcinbox = exports.getAllProduct = void 0;
 const prismaClient_1 = require("../db/prismaClient");
 const webhook_1 = require("./../services/webhook");
 const stringSimilarity = __importStar(require("string-similarity"));
-const imagekit_service_1 = __importDefault(require("../services/imagekit.service"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const techsmart_service_1 = require("../services/techsmart/techsmart.service");
 const techsmart_constants_1 = require("../constants/techsmart.constants");
@@ -49,6 +48,9 @@ const core_1 = require("@pcinbox/core");
 const branch_stock_service_1 = require("../services/branch-stock.service");
 const exchange_rate_service_1 = require("../services/exchange-rate.service");
 const techsmart_pricing_util_1 = require("../services/techsmart/techsmart-pricing.util");
+const software_category_service_1 = require("../services/software-category.service");
+const pagination_util_1 = require("../utils/pagination.util");
+const product_images_util_1 = require("../utils/product-images.util");
 const getAllProduct = async (req, res) => {
     try {
         // const { page = 1, limit = 8 } = req.query;
@@ -202,7 +204,7 @@ const getAllProduct = async (req, res) => {
 exports.getAllProduct = getAllProduct;
 const newProductPcinbox = async (req, res) => {
     try {
-        const { idProductExt, name, description, newPrice, originPrice, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, clave, categoryId, marcaId, width, height, length, branches, profitMargin, peso, isDolares, originPriceMxn: originPriceMxnFlag, } = req.body;
+        const { idProductExt, name, description, newPrice, originPrice, sku, stock, upc, providerId, nameMarca, nameCategory, isPc, caracteristicas, clave, categoryId, marcaId, width, height, length, branches, profitMargin, peso, isDolares, originPriceMxn: originPriceMxnFlag, licenseType, } = req.body;
         const r = (n) => Math.round(n * 100) / 100;
         if (!name || !sku || !stock || !providerId) {
             return res.status(400).json({
@@ -214,18 +216,184 @@ const newProductPcinbox = async (req, res) => {
         if (!files || files.length === 0) {
             return res.status(400).json({ message: "No se enviaron imágenes." });
         }
-        if (clave || idProductExt) {
-            const existProductIdExt = await prismaClient_1.prisma.products.findFirst({
+        const normalizedLicenseType = licenseType
+            ? String(licenseType).toLowerCase()
+            : null;
+        if (normalizedLicenseType && !(0, software_category_service_1.isLicenseType)(normalizedLicenseType)) {
+            return res.status(400).json({
+                ok: false,
+                message: "El tipo de licencia es inválido",
+            });
+        }
+        if (normalizedLicenseType &&
+            (Number(providerId) !== core_1.PCINBOX_PROVIDER_ID ||
+                isPc == "1" ||
+                isPc == "true")) {
+            return res.status(400).json({
+                ok: false,
+                message: "Las licencias solo pueden registrarse para PCInBOX",
+            });
+        }
+        const productKey = clave || idProductExt;
+        if (productKey) {
+            const existProductActive = await prismaClient_1.prisma.products.findFirst({
                 where: {
-                    idProductExt: clave || idProductExt,
+                    idProductExt: productKey,
                     providerId: Number(providerId),
                     active: 1,
                 },
             });
-            if (existProductIdExt) {
+            if (existProductActive) {
                 return res.status(400).json({
                     ok: false,
-                    message: `La clave ${clave || idProductExt} ya existe en el sistema.`,
+                    message: `La clave ${productKey} ya existe en el sistema.`,
+                });
+            }
+            const existProductInactive = await prismaClient_1.prisma.products.findFirst({
+                where: {
+                    idProductExt: productKey,
+                    providerId: Number(providerId),
+                    active: 0,
+                },
+            });
+            // Reactivar registro dado de baja (no crear duplicado)
+            if (existProductInactive) {
+                const parsedCaracteristicas = (0, product_images_util_1.parseMaybeJson)(caracteristicas, caracteristicas);
+                const imageUrls = await (0, product_images_util_1.uploadProductImageFiles)(files, providerId, existProductInactive.idProduct);
+                let originMxn = Number(originPrice);
+                const productInUsd = isDolares == "true" || isDolares == true || isDolares == 1;
+                const alreadyConverted = originPriceMxnFlag == "true" ||
+                    originPriceMxnFlag === true ||
+                    originPriceMxnFlag == 1;
+                if (Number(providerId) !== core_1.PCINBOX_PROVIDER_ID &&
+                    productInUsd &&
+                    !alreadyConverted) {
+                    const tipoCambio = await (0, exchange_rate_service_1.getUsdToMxnRate)();
+                    if (tipoCambio <= 0) {
+                        return res.status(503).json({
+                            ok: false,
+                            message: "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+                        });
+                    }
+                    originMxn = Number(originPrice) * tipoCambio;
+                }
+                const precioFinalRedondeado = Number(providerId) !== core_1.PCINBOX_PROVIDER_ID
+                    ? (0, techsmart_pricing_util_1.calculateRetailPrice)(originMxn, Number(profitMargin))
+                    : Number(newPrice);
+                let marcaIdVar = marcaId ?? existProductInactive.marcaId;
+                let categoryIdVar = categoryId ?? existProductInactive.categoryId;
+                if (normalizedLicenseType) {
+                    const softwareCategory = await (0, software_category_service_1.getSoftwareCategory)();
+                    categoryIdVar = softwareCategory.idCategorie;
+                }
+                else if (isPc != "1" && isPc != "true") {
+                    if (!marcaIdVar && nameMarca) {
+                        marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
+                    }
+                    if (!categoryIdVar && nameCategory) {
+                        categoryIdVar = await getOrCreateCategoryId(nameCategory, providerId, res);
+                    }
+                }
+                if (Number(providerId) !== core_1.PCINBOX_PROVIDER_ID) {
+                    const existingProviderRow = await prismaClient_1.prisma.products_providers.findFirst({
+                        where: {
+                            idProductExt: productKey,
+                            providerId: Number(providerId),
+                        },
+                    });
+                    if (existingProviderRow) {
+                        await prismaClient_1.prisma.products_providers.update({
+                            where: {
+                                idProductProvider: existingProviderRow.idProductProvider,
+                            },
+                            data: {
+                                active: 1,
+                                name,
+                                description: description || "",
+                                price: (0, techsmart_pricing_util_1.roundMoney)(originMxn || Number(originPrice) || 0),
+                                stock: Number(stock),
+                                sku,
+                                upc,
+                                image_url: imageUrls,
+                                profitMargin: Number(profitMargin),
+                                peso: peso == "null" || peso == null ? null : Number(peso),
+                            },
+                        });
+                    }
+                    else {
+                        await prismaClient_1.prisma.products_providers.create({
+                            data: {
+                                idProductExt: productKey,
+                                providerId: Number(providerId),
+                                name,
+                                description: description || "",
+                                price: (0, techsmart_pricing_util_1.roundMoney)(originMxn || Number(originPrice) || 0),
+                                peso: peso == "null" || peso == null ? null : Number(peso),
+                                active: 1,
+                                caracteristicas: [],
+                                dolares: productInUsd ? 1 : 0,
+                                height: Number(height),
+                                width: Number(width),
+                                isPC: 0,
+                                upc,
+                                image_url: imageUrls,
+                                largo: Number(length),
+                                sku,
+                                stock: Number(stock),
+                                profitMargin: Number(profitMargin),
+                            },
+                        });
+                    }
+                }
+                const updateProduct = await prismaClient_1.prisma.products.update({
+                    where: { idProduct: existProductInactive.idProduct },
+                    data: {
+                        active: 1,
+                        name,
+                        description,
+                        price: Number(precioFinalRedondeado) || Number(existProductInactive.price),
+                        stock: Number(stock),
+                        sku,
+                        upc,
+                        image_url: imageUrls,
+                        caracteristicas: parsedCaracteristicas,
+                        licenseType: normalizedLicenseType,
+                        isPC: isPc == "1" || isPc == "true" ? 1 : 0,
+                        ...(categoryIdVar != null
+                            ? { categoryId: Number(categoryIdVar) }
+                            : {}),
+                        ...(marcaIdVar != null ? { marcaId: Number(marcaIdVar) } : {}),
+                        peso: peso == "null" || peso == null ? null : Number(peso),
+                    },
+                });
+                (0, webhook_1.processFrontEndData)({
+                    idProduct: Number(updateProduct.idProduct),
+                    idProductExt: updateProduct.idProductExt,
+                    name: updateProduct.name,
+                    description: updateProduct.description,
+                    price: updateProduct.price,
+                    stock: updateProduct.stock,
+                    sku: updateProduct.sku,
+                    upc: updateProduct.upc,
+                    rating: updateProduct.rating,
+                    imageUrl: imageUrls,
+                    createdAt: updateProduct.createdAt,
+                    categoryId: Number(updateProduct.categoryId),
+                    providerId: Number(updateProduct.providerId),
+                    caracteristicas: updateProduct.caracteristicas,
+                }, isPc == null || isPc == "0" || isPc == "false"
+                    ? "newProductComponent"
+                    : "newProduct");
+                return res.status(200).json({
+                    ok: true,
+                    message: "Producto reactivado correctamente",
+                    data: {
+                        data: bigIntToNumber({
+                            ...updateProduct,
+                            image_url: imageUrls,
+                            imageUrls,
+                        }),
+                    },
                 });
             }
         }
@@ -249,13 +417,7 @@ const newProductPcinbox = async (req, res) => {
                 },
             });
             if (insertProduct) {
-                const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
-                    file: file.buffer,
-                    fileName: file.originalname,
-                    folder: `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
-                }));
-                const results = await Promise.all(uploadPromises);
-                const imageUrls = results.map((img) => img.url);
+                const imageUrls = await (0, product_images_util_1.uploadProductImageFiles)(files, providerId, insertProduct.idProduct);
                 await prismaClient_1.prisma.products.update({
                     where: {
                         idProduct: insertProduct.idProduct,
@@ -294,6 +456,10 @@ const newProductPcinbox = async (req, res) => {
         else {
             let marcaIdVar = marcaId ?? null;
             let categoryIdVar = categoryId ?? null;
+            if (normalizedLicenseType) {
+                const softwareCategory = await (0, software_category_service_1.getSoftwareCategory)();
+                categoryIdVar = softwareCategory.idCategorie;
+            }
             if (!marcaIdVar && nameMarca) {
                 marcaIdVar = await getOrCreateMarcaId(nameMarca, providerId, res);
             }
@@ -378,6 +544,7 @@ const newProductPcinbox = async (req, res) => {
                             : idProductExt || clave,
                         caracteristicas: caracteristicas,
                         isPC: 0,
+                        licenseType: normalizedLicenseType,
                         upc: upc,
                         width: Number(width),
                         height: Number(height),
@@ -386,13 +553,7 @@ const newProductPcinbox = async (req, res) => {
                     },
                 });
                 if (insertProduct) {
-                    const uploadPromises = files.map((file) => imagekit_service_1.default.upload({
-                        file: file.buffer,
-                        fileName: file.originalname,
-                        folder: `/${process.env.NODE_ENV === "local" ? "local" : "prod"}/proveedores/${providerId}/productos/${insertProduct.idProduct}`,
-                    }));
-                    const results = await Promise.all(uploadPromises);
-                    const imageUrls = results.map((img) => img.url);
+                    const imageUrls = await (0, product_images_util_1.uploadProductImageFiles)(files, providerId, insertProduct.idProduct);
                     await prismaClient_1.prisma.products.update({
                         where: {
                             idProduct: insertProduct.idProduct,
@@ -502,6 +663,12 @@ const newProductPcinbox = async (req, res) => {
         //}
     }
     catch (error) {
+        if (error instanceof software_category_service_1.SoftwareCategoryMissingError) {
+            return res.status(503).json({
+                ok: false,
+                message: error.message,
+            });
+        }
         console.log("error en dar de alta producto");
         console.log(error);
         return res.status(500).json({
@@ -727,9 +894,117 @@ const getProduct = async (req, res) => {
     }
 };
 exports.getProduct = getProduct;
+const getSoftwareLicenses = async (req, res) => {
+    try {
+        const type = String(req.query.type || "").toLowerCase();
+        if (!(0, software_category_service_1.isLicenseType)(type)) {
+            return res.status(400).json({
+                ok: false,
+                message: "El bloque de licencias solicitado es inválido",
+            });
+        }
+        const { page, pageSize, skip, take } = (0, pagination_util_1.parsePaginationQuery)(req.query);
+        let filters;
+        try {
+            filters = (0, software_category_service_1.parseSoftwareLicenseFilters)(req.query);
+        }
+        catch (error) {
+            return res.status(400).json({
+                ok: false,
+                message: error instanceof Error ? error.message : "Los filtros son inválidos",
+            });
+        }
+        const softwareCategory = await (0, software_category_service_1.getSoftwareCategory)();
+        const where = (0, software_category_service_1.buildSoftwareLicenseWhere)({
+            categoryId: softwareCategory.idCategorie,
+            providerId: BigInt(core_1.PCINBOX_PROVIDER_ID),
+            type,
+            filters,
+        });
+        const [records, totalRows] = await prismaClient_1.prisma.$transaction([
+            prismaClient_1.prisma.products.findMany({
+                where,
+                include: {
+                    reviews: true,
+                    marca: true,
+                    categories: true,
+                    product_stock: { include: { branches: true } },
+                },
+                orderBy: (0, software_category_service_1.buildSoftwareLicenseOrder)(filters.order),
+                skip,
+                take,
+            }),
+            prismaClient_1.prisma.products.count({ where }),
+        ]);
+        const data = records.map((item) => addReviewMetrics(bigIntToNumber({
+            ...item,
+            imageUrl: item.image_url,
+            nameCategoria: item.categories?.name,
+            nameMarca: item.marca?.name,
+            isFavorite: false,
+        })));
+        return res.status(200).json({
+            ok: true,
+            data,
+            pagination: (0, pagination_util_1.buildPaginationMeta)(page, pageSize, totalRows),
+        });
+    }
+    catch (error) {
+        if (error instanceof software_category_service_1.SoftwareCategoryMissingError) {
+            return res.status(503).json({
+                ok: false,
+                message: error.message,
+            });
+        }
+        return res.status(500).json({
+            ok: false,
+            message: "No fue posible consultar las licencias",
+            error: error.message,
+        });
+    }
+};
+exports.getSoftwareLicenses = getSoftwareLicenses;
+const getSoftwareLicenseFilters = async (_req, res) => {
+    try {
+        const softwareCategory = await (0, software_category_service_1.getSoftwareCategory)();
+        const where = (0, software_category_service_1.buildSoftwareLicenseWhere)({
+            categoryId: softwareCategory.idCategorie,
+            providerId: BigInt(core_1.PCINBOX_PROVIDER_ID),
+        });
+        const brands = await prismaClient_1.prisma.marca.findMany({
+            where: {
+                AND: [
+                    { products: { some: where } },
+                    { name: { not: null } },
+                    { NOT: { name: "" } },
+                ],
+            },
+            select: { idMarca: true, name: true },
+            orderBy: { name: "asc" },
+        });
+        return res.status(200).json({
+            ok: true,
+            data: brands.map((brand) => bigIntToNumber(brand)),
+        });
+    }
+    catch (error) {
+        if (error instanceof software_category_service_1.SoftwareCategoryMissingError) {
+            return res.status(503).json({
+                ok: false,
+                message: error.message,
+            });
+        }
+        return res.status(500).json({
+            ok: false,
+            message: "No fue posible consultar los filtros de licencias",
+            error: error.message,
+        });
+    }
+};
+exports.getSoftwareLicenseFilters = getSoftwareLicenseFilters;
 const editProductPcinbox = async (req, res) => {
     try {
-        const { idProduct, idProductExt, name, description, stock, price, sku, isPc, caracteristicas, upc, providerId, image_url, categoryId, marcaId, profitMargin, } = req.body;
+        const { idProduct, idProductExt, name, description, stock, price, sku, isPc, caracteristicas, upc, providerId, image_url, categoryId, marcaId, profitMargin, licenseType, } = req.body;
         const recordProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
                 idProduct: Number(idProduct),
@@ -739,6 +1014,32 @@ const editProductPcinbox = async (req, res) => {
             return res.status(400).json({
                 ok: false,
                 message: "Producto no encontrado " + name,
+            });
+        }
+        const parsedCaracteristicas = (0, product_images_util_1.parseMaybeJson)(caracteristicas, caracteristicas);
+        const files = req.files || [];
+        const finalImageUrls = await (0, product_images_util_1.resolveEditedProductImages)({
+            imageUrl: image_url,
+            files,
+            providerId: providerId ?? recordProduct.providerId,
+            productId: idProduct,
+        });
+        const normalizedLicenseType = licenseType === null || licenseType === ""
+            ? null
+            : licenseType
+                ? String(licenseType).toLowerCase()
+                : recordProduct.licenseType;
+        if (normalizedLicenseType && !(0, software_category_service_1.isLicenseType)(normalizedLicenseType)) {
+            return res.status(400).json({
+                ok: false,
+                message: "El tipo de licencia es inválido",
+            });
+        }
+        if (normalizedLicenseType &&
+            Number(providerId ?? recordProduct.providerId) !== core_1.PCINBOX_PROVIDER_ID) {
+            return res.status(400).json({
+                ok: false,
+                message: "Las licencias solo pueden pertenecer a PCInBOX",
             });
         }
         if (profitMargin != null && idProductExt && providerId) {
@@ -758,15 +1059,24 @@ const editProductPcinbox = async (req, res) => {
             price: Number(price),
             sku,
             stock: Number(stock),
-            caracteristicas: caracteristicas,
+            caracteristicas: parsedCaracteristicas,
             upc,
             providerId: Number(providerId),
+            licenseType: normalizedLicenseType,
         };
+        if (finalImageUrls !== undefined) {
+            updateData.image_url = finalImageUrls;
+        }
         if (categoryId !== undefined) {
             updateData.categoryId = (categoryId && Number(categoryId) !== 0) ? Number(categoryId) : null;
         }
         if (marcaId !== undefined) {
             updateData.marcaId = (marcaId && Number(marcaId) !== 0) ? Number(marcaId) : null;
+        }
+        if (normalizedLicenseType) {
+            const softwareCategory = await (0, software_category_service_1.getSoftwareCategory)();
+            updateData.categoryId = softwareCategory.idCategorie;
+            updateData.isPC = 0;
         }
         const updateProduct = await prismaClient_1.prisma.products.update({
             where: {
@@ -786,12 +1096,14 @@ const editProductPcinbox = async (req, res) => {
                 sku: updateProduct.sku,
                 rating: updateProduct.rating,
                 upc: updateProduct.upc,
-                // image_url: updateProduct.image_url,
+                imageUrl: updateProduct.image_url,
                 categoryId: Number(updateProduct.categoryId),
                 providerId: Number(updateProduct.providerId),
                 createdAt: updateProduct.createdAt,
                 active: updateProduct.active,
-            }, isPc == null || isPc == 0 ? "updateProductComponent" : "updateProduct");
+            }, isPc == null || isPc == 0 || isPc == "0" || isPc == "false"
+                ? "updateProductComponent"
+                : "updateProduct");
             (0, webhook_1.processFrontEndData)({
                 idProduct: Number(updateProduct.idProduct),
                 price: updateProduct.price,
@@ -807,6 +1119,12 @@ const editProductPcinbox = async (req, res) => {
         }
     }
     catch (error) {
+        if (error instanceof software_category_service_1.SoftwareCategoryMissingError) {
+            return res.status(503).json({
+                ok: false,
+                message: error.message,
+            });
+        }
         return res.status(500).json({
             ok: false,
             message: "Error interno del servidor",
@@ -862,6 +1180,66 @@ const removeProductPcinbox = async (req, res) => {
     }
 };
 exports.removeProductPcinbox = removeProductPcinbox;
+/** Reactiva un producto ya existente (solo active = 1). No pide imágenes ni datos de alta. */
+const reactivateProductPcinbox = async (req, res) => {
+    try {
+        const { idProduct } = req.body;
+        if (!idProduct) {
+            return res.status(400).json({
+                ok: false,
+                message: "Faltan campos por enviar",
+            });
+        }
+        const slcProduct = await prismaClient_1.prisma.products.findFirst({
+            where: {
+                idProduct: Number(idProduct),
+            },
+        });
+        if (!slcProduct) {
+            return res.status(400).json({
+                ok: false,
+                message: `Producto no encontrado idProduct=${idProduct}`,
+            });
+        }
+        if (Number(slcProduct.active) === 1) {
+            return res.status(400).json({
+                ok: false,
+                message: "El producto ya está activo en el sistema.",
+            });
+        }
+        await prismaClient_1.prisma.products.update({
+            where: {
+                idProduct: Number(idProduct),
+            },
+            data: {
+                active: 1,
+            },
+        });
+        if (slcProduct.idProductExt && slcProduct.providerId) {
+            await prismaClient_1.prisma.products_providers.updateMany({
+                where: {
+                    idProductExt: slcProduct.idProductExt,
+                    providerId: slcProduct.providerId,
+                },
+                data: {
+                    active: 1,
+                },
+            });
+        }
+        return res.status(200).json({
+            ok: true,
+            message: "Producto dado de alta correctamente",
+        });
+    }
+    catch (error) {
+        return res.status(500).json({
+            ok: false,
+            message: "Error interno del servidor",
+            error: error?.message,
+        });
+    }
+};
+exports.reactivateProductPcinbox = reactivateProductPcinbox;
 const getProductByCategoryIdAndIdProduct = async (req, res) => {
     const { idProduct, categoryId, name, marcaName } = req.body;
     const authHeader = req.headers.authorization;

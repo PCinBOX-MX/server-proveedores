@@ -16,10 +16,13 @@ router.get("/getAllProduct", products_controller_1.getAllProduct);
 router.get("/searchProductInput", products_controller_1.searchProductInput);
 router.get("/getProductGoogleSearchConsole/:identifier", products_controller_1.getProductGoogleSearchConsole);
 router.get("/getAllProductsForSitemap", products_controller_1.getAllProductsForSitemap);
+router.get("/getSoftwareLicenses", products_controller_1.getSoftwareLicenses);
+router.get("/getSoftwareLicenseFilters", products_controller_1.getSoftwareLicenseFilters);
 //Privadas
 router.post("/newProductPcinbox", index_middleware_1.MiddleAuthRoute, upload.array("files", 5), products_controller_1.newProductPcinbox);
-router.post("/editProductPcinbox", index_middleware_1.MiddleAuthRoute, products_controller_1.editProductPcinbox);
+router.post("/editProductPcinbox", index_middleware_1.MiddleAuthRoute, upload.array("files", 5), products_controller_1.editProductPcinbox);
 router.post("/removeProductPcinbox", index_middleware_1.MiddleAuthRoute, products_controller_1.removeProductPcinbox);
+router.post("/reactivateProductPcinbox", index_middleware_1.MiddleAuthRoute, products_controller_1.reactivateProductPcinbox);
 // router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
 //Publicas
 router.post("/getProductByCategoryIdAndIdProduct", products_controller_1.getProductByCategoryIdAndIdProduct);
