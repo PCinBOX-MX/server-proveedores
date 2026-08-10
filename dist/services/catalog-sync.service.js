@@ -121,7 +121,7 @@ async function syncTechSmartCatalog(tipoCambio, stats) {
         }
     }
 }
-async function syncDicotechCatalog(stats) {
+async function syncDicotechCatalog(tipoCambio, stats) {
     const ftpItems = await (0, ftp_catalog_service_1.fetchDicotechFtpCatalog)();
     const ftpByClave = new Map(ftpItems.map((item) => [String(item.Clave), item]));
     stats.catalogRows = ftpItems.length;
@@ -138,7 +138,11 @@ async function syncDicotechCatalog(stats) {
             continue;
         }
         const inUsd = (0, techsmart_pricing_util_1.isUsdMoneda)(ftpItem.Moneda);
-        const basePriceMxn = (0, techsmart_pricing_util_1.roundMoney)(Number(ftpItem.Precio));
+        const basePriceMxn = (0, techsmart_pricing_util_1.resolveOriginPriceMxn)({
+            precio: Number(ftpItem.Precio),
+            moneda: ftpItem.Moneda,
+            usdToMxn: tipoCambio,
+        });
         const branchStockHint = buildDicotechBranchHint(ftpItem.Disponibilidad);
         const aggregateStock = sumBranchHint(branchStockHint);
         const profitMargin = Number(row.profitMargin ?? 0);
@@ -183,17 +187,18 @@ async function recalculateProviderCatalog(providerId, tipoCambio) {
         branchStockUpdated: 0,
         errors: [],
     };
+    const rate = tipoCambio ?? (await (0, exchange_rate_service_1.getUsdToMxnRate)());
+    if (rate <= 0) {
+        throw new Error("No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.");
+    }
     if (providerId === techsmart_constants_1.TECHSMART_PROVIDER_ID) {
-        const rate = tipoCambio ?? (await (0, exchange_rate_service_1.getUsdToMxnRate)());
-        if (rate <= 0) {
-            throw new Error("No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.");
-        }
         stats.tipoCambio = rate;
         await syncTechSmartCatalog(rate, stats);
         return stats;
     }
     if (providerId === branches_constants_1.DICOTECH_PROVIDER_ID) {
-        await syncDicotechCatalog(stats);
+        stats.tipoCambio = rate;
+        await syncDicotechCatalog(rate, stats);
         return stats;
     }
     throw new Error(`Proveedor ${providerId} no soportado para recálculo masivo`);

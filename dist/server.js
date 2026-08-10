@@ -61,8 +61,8 @@ app.use((0, cors_1.default)({
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
 }));
-app.use(express_1.default.urlencoded({ extended: false, limit: "2mb" }));
-app.use(body_parser_1.default.json({ limit: "2mb" }));
+app.use(express_1.default.urlencoded({ extended: false, limit: "50mb" }));
+app.use(body_parser_1.default.json({ limit: "50mb" }));
 const io = new socket_io_1.Server(server, {
     cors: {
         origin: allowedOrigins,
@@ -85,8 +85,14 @@ app.use("/api/v1", [
     orders_route_1.default,
     branches_route_1.default,
 ]);
-server.listen(process.env.PORT, () => {
-    console.log(`Server de proveedor running in the port ${process.env.PORT}`);
-    console.log(`[server-proveedores] Base de datos: ${(0, loadEnv_1.getDatabaseHostLabel)()}`);
+const startServer = async () => {
+    server.listen(process.env.PORT, () => {
+        console.log(`Server de proveedor running in the port ${process.env.PORT}`);
+        console.log(`[server-proveedores] Base de datos: ${(0, loadEnv_1.getDatabaseHostLabel)()}`);
+    });
+};
+void startServer().catch((error) => {
+    console.error("No fue posible iniciar server-proveedores", error);
+    process.exit(1);
 });
 //# sourceMappingURL=server.js.map

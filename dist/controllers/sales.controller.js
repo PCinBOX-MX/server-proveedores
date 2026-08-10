@@ -230,6 +230,7 @@ const getAllSales = async (req, res) => {
                                     upc: true,
                                     sku: true,
                                     providerId: true,
+                                    image_url: true
                                 },
                             },
                             shipmentId: true,
@@ -295,6 +296,7 @@ const getAllSales = async (req, res) => {
                     providerId: Number(s.products.providerId),
                     statusShip: shipment?.status || null,
                     idShipment: shipment ? Number(shipment.idShipment) : null,
+                    image_url: s.products.image_url,
                     address: shipment?.addresses
                         ? {
                             street: shipment.addresses?.street || null,
