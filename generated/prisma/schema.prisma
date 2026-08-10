@@ -640,6 +640,7 @@ enum shipments_shipping_method {
   estafeta
   envioLeon
   sucursalExt
+  digital
 }
 
 enum reservas_deviceType {

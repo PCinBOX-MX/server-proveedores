@@ -303,7 +303,8 @@ export const shipments_shipping_method: {
   dhl: 'dhl',
   estafeta: 'estafeta',
   envioLeon: 'envioLeon',
-  sucursalExt: 'sucursalExt'
+  sucursalExt: 'sucursalExt',
+  digital: 'digital'
 };
 
 export type shipments_shipping_method = (typeof shipments_shipping_method)[keyof typeof shipments_shipping_method]

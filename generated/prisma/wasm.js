@@ -822,7 +822,8 @@ exports.shipments_shipping_method = exports.$Enums.shipments_shipping_method = {
   dhl: 'dhl',
   estafeta: 'estafeta',
   envioLeon: 'envioLeon',
-  sucursalExt: 'sucursalExt'
+  sucursalExt: 'sucursalExt',
+  digital: 'digital'
 };
 
 exports.refunds_status = exports.$Enums.refunds_status = {
