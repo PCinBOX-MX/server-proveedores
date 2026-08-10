@@ -273,7 +273,8 @@ export const getAllSales = async (req: Request, res: Response) => {
                   upc: true,
                   sku: true,
                   providerId: true,
-                  image_url: true
+                  image_url: true,
+                  licenseType: true,
                 },
               },
               shipmentId: true,
@@ -336,17 +337,20 @@ export const getAllSales = async (req: Request, res: Response) => {
       o.sales.forEach((s) => {
         if (!s.products) return;
 
+        // Preferir el shipment ligado a la sale; no forzar "sucursal".
         const shipment =
           (s.shipmentId
             ? shipmentById.get(Number(s.shipmentId))
             : null) ||
-          o.shipments.find((sh) => sh.shipping_method === "sucursal") ||
           o.shipments[0] ||
           null;
 
         const nameBranche = branches.find(
           (br) => Number(br.idBranche) === Number(shipment?.storeId),
         );
+
+        const shippingMethod = shipment?.shipping_method ?? null;
+        const licenseType = (s.products as any).licenseType ?? null;
 
         products.push({
           productName: s.products.name,
@@ -355,10 +359,14 @@ export const getAllSales = async (req: Request, res: Response) => {
           upc: s.products.upc,
           sku: s.products.sku,
           providerId: Number(s.products.providerId),
+          licenseType,
+          shipping_method: shippingMethod,
           statusShip: shipment?.status || null,
           idShipment: shipment ? Number(shipment.idShipment) : null,
           image_url: s.products.image_url,
-          address: shipment?.addresses
+          // Siempre incluir shipping_method aunque no haya dirección
+          // (caso típico: entrega digital de licencias).
+          address: shipment
             ? {
               street: shipment.addresses?.street || null,
               noExt: shipment.addresses?.noExt || null,
@@ -369,7 +377,7 @@ export const getAllSales = async (req: Request, res: Response) => {
               state: shipment.addresses?.state || null,
               country: shipment.addresses?.country || null,
               storeId: shipment.storeId,
-              shipping_method: shipment.shipping_method,
+              shipping_method: shippingMethod,
               requireInsurance: shipment.requireInsurance,
               shippingCost: toMoneyNumber(shipment.shippingCost),
               insuranceCost: toMoneyNumber(shipment.insuranceCost),
