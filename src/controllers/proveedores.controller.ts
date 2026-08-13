@@ -16,6 +16,10 @@ import {
   isUsdMoneda,
   resolveOriginPriceMxn,
 } from "../services/techsmart/techsmart-pricing.util";
+import {
+  buildPaginationMeta,
+  parsePaginationQuery,
+} from "../utils/pagination.util";
 const parser = new xml2js.Parser();
 
 export const getAllProveedores = async (req: Request, res: Response) => {
@@ -46,10 +50,15 @@ export const getAllProveedores = async (req: Request, res: Response) => {
 
 export const getProductsByProveedor = async (req: Request, res: Response) => {
   try {
-    const { idProveedor } = req.body;
-    let recordProductsProveedor = null;
+    const { idProveedor, search: searchRaw } = req.body;
+    const { page, pageSize, skip, take } = parsePaginationQuery({
+      page: req.body.page,
+      pageSize: req.body.pageSize ?? req.body.limit,
+    });
+    const search = String(searchRaw ?? "").trim();
 
-    let dataExist = null;
+    let recordProductsProveedor: any[] | null = null;
+    let dataExist: any[] | null = null;
 
     const valueDolartoMxn = await getUsdToMxnRate();
 
@@ -74,20 +83,48 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
     }
 
     if (Number(getIdProvider.idProvider) == 1) {
-      // Activos e inactivos: los de active=0 pueden reactivarse con "Dar de alta"
-      const recordProducts = await prisma.products.findMany({
-        where: {
-          providerId: Number(idProveedor),
-        },
-      });
+      // Paginación real en DB (activos e inactivos).
+      const where: Record<string, unknown> = {
+        providerId: Number(idProveedor),
+      };
+      if (search) {
+        where.OR = [
+          { name: { contains: search } },
+          { description: { contains: search } },
+          { upc: { contains: search } },
+          { idProductExt: { contains: search } },
+          { sku: { contains: search } },
+        ];
+      }
 
-      recordProductsProveedor = recordProducts.map((product) => ({
+      const [totalRows, recordProducts] = await Promise.all([
+        prisma.products.count({ where: where as any }),
+        prisma.products.findMany({
+          where: where as any,
+          skip,
+          take,
+          orderBy: { idProduct: "desc" },
+        }),
+      ]);
+
+      const mapped = recordProducts.map((product) => ({
         ...product,
         categoryId: Number(product.categoryId),
         idProduct: Number(product.idProduct),
         providerId: Number(product.providerId),
         active: Number(product.active),
       }));
+
+      return res.status(200).json({
+        ok: true,
+        message: "OK!",
+        data: {
+          data: bigIntToNumber(mapped),
+          dataExist: [],
+          totalRows,
+          pagination: buildPaginationMeta(page, pageSize, totalRows),
+        },
+      });
     } else if (Number(getIdProvider.idProvider) == 2) {
       const getProductsProvider = await prisma.products.findMany();
 
@@ -401,12 +438,24 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
       });
     }
 
+    // Proveedores FTP (2/3): merge + search + page en server (payload acotado al cliente).
+    const originals = Array.isArray(recordProductsProveedor)
+      ? recordProductsProveedor
+      : [];
+    const updates = Array.isArray(dataExist) ? dataExist : [];
+    const merged = mergeProviderCatalog(originals, updates);
+    const filtered = filterProviderCatalog(merged, search);
+    const totalRows = filtered.length;
+    const pageData = filtered.slice(skip, skip + take);
+
     return res.status(200).json({
       ok: true,
       message: "OK!",
       data: {
-        data: bigIntToNumber(recordProductsProveedor),
-        dataExist: bigIntToNumber(dataExist),
+        data: bigIntToNumber(pageData),
+        dataExist: [],
+        totalRows,
+        pagination: buildPaginationMeta(page, pageSize, totalRows),
       },
     });
   } catch (error: any) {
@@ -475,6 +524,56 @@ export const registerProveedor = async (req: Request, res: Response) => {
     });
   }
 };
+
+function productsMatchForMerge(a: any, b: any): boolean {
+  if (
+    a?.idProductExt != null &&
+    b?.idProductExt != null &&
+    String(a.idProductExt) !== "" &&
+    String(b.idProductExt) !== ""
+  ) {
+    return String(a.idProductExt) === String(b.idProductExt);
+  }
+  const idA = Number(a?.idProduct);
+  const idB = Number(b?.idProduct);
+  return (
+    Number.isFinite(idA) &&
+    Number.isFinite(idB) &&
+    idA > 0 &&
+    idB > 0 &&
+    idA === idB
+  );
+}
+
+function mergeProviderCatalog(originals: any[], updates: any[]): any[] {
+  const merged = originals.map((item) => {
+    const match = updates.find((u) => productsMatchForMerge(u, item));
+    return match ? { ...item, ...match } : item;
+  });
+  const newOnes = updates.filter(
+    (u) => !originals.some((o) => productsMatchForMerge(o, u)),
+  );
+  return [...merged, ...newOnes];
+}
+
+function filterProviderCatalog(products: any[], search: string): any[] {
+  const q = search.trim().toLowerCase();
+  if (!q) return products;
+  return products.filter((item) => {
+    const fields = [
+      item?.name,
+      item?.description,
+      item?.upc,
+      item?.idProductExt,
+      item?.sku,
+    ];
+    return fields.some((field) =>
+      String(field ?? "")
+        .toLowerCase()
+        .includes(q),
+    );
+  });
+}
 
 function bigIntToNumber(obj: any): any {
   if (typeof obj === "bigint") return Number(obj);

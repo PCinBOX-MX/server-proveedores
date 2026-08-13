@@ -460,10 +460,30 @@ export const getAllSales = async (req: Request, res: Response) => {
 export const getAllSalesInvitados = async (req: Request, res: Response) => {
   try {
     const { page, pageSize, skip, take } = parsePaginationQuery(req.query);
+    const search = String(req.query.search ?? "").trim();
+    const statusRaw = String(req.query.status ?? "").trim();
+    const status =
+      statusRaw && statusRaw !== "all" ? statusRaw : "";
+
+    const where: Prisma.link_pagosWhereInput = {};
+
+    if (status) {
+      where.status = status as any;
+    }
+
+    if (search) {
+      where.OR = [
+        { referencia: { contains: search } },
+        { email: { contains: search } },
+        { name: { contains: search } },
+        { lastname: { contains: search } },
+      ];
+    }
 
     const [totalRows, rows] = await Promise.all([
-      prisma.link_pagos.count(),
+      prisma.link_pagos.count({ where }),
       prisma.link_pagos.findMany({
+        where,
         skip,
         take,
         orderBy: { idLinkPago: "desc" },
@@ -477,6 +497,7 @@ export const getAllSalesInvitados = async (req: Request, res: Response) => {
       return {
         ...normalized,
         id: item.idLinkPago,
+        statusPay: item.status,
         dataUser: [
           {
             name: item.name,
