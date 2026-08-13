@@ -103,7 +103,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           where: where as any,
           skip,
           take,
-          orderBy: { idProduct: "desc" },
+          orderBy: [{ createdAt: "desc" }, { idProduct: "desc" }],
         }),
       ]);
 
