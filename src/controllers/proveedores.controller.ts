@@ -83,9 +83,10 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
     }
 
     if (Number(getIdProvider.idProvider) == 1) {
-      // Paginación real en DB (activos e inactivos).
+      // Solo productos activos de PCInbox (dados de baja no se listan).
       const where: Record<string, unknown> = {
         providerId: Number(idProveedor),
+        active: 1,
       };
       if (search) {
         where.OR = [
