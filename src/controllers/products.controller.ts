@@ -31,6 +31,13 @@ import {
   uploadProductImageFiles,
 } from "../utils/product-images.util";
 
+/** Proveedores visibles en catálogo del client (PCInBOX, TechSmart, Dicotech). */
+const CATALOG_VISIBLE_PROVIDER_IDS = [
+  PCINBOX_PROVIDER_ID,
+  TECHSMART_PROVIDER_ID,
+  DICOTECH_PROVIDER_ID,
+] as const;
+
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
     // const { page = 1, limit = 8 } = req.query;
@@ -39,7 +46,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
     // const pageSize = Number(limit);
     const whereCondition: any = {
       active: 1,
-      providerId: PCINBOX_PROVIDER_ID,
+      providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
     };
 
     const [products, total] = await Promise.all([
@@ -1555,7 +1562,7 @@ export const getProductByCategoryIdAndIdProduct = async (
           idProduct: parsedIdProduct, 
           active: 1,
           stock: { gt: 0 },
-          providerId: { in: [1, 3] },
+          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
           OR: [{ isPC: 0 }, { isPC: null }]
         },
         include: {
@@ -1580,7 +1587,7 @@ export const getProductByCategoryIdAndIdProduct = async (
           categoryId: product.categoryId, 
           active: 1,
           stock: { gt: 0 },
-          providerId: { in: [1, 3] },
+          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
           OR: [{ isPC: 0 }, { isPC: null }]
         },
         include: {
@@ -1617,7 +1624,7 @@ export const getProductByCategoryIdAndIdProduct = async (
             idProduct: { in: rankedIds },
             active: 1,
             stock: { gt: 0 },
-            providerId: { in: [1, 3] },
+            providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
             OR: [{ isPC: 0 }, { isPC: null }]
           },
           include: {
@@ -1646,7 +1653,7 @@ export const getProductByCategoryIdAndIdProduct = async (
           categoryId: parsedCategoryId, 
           active: 1,
           stock: { gt: 0 },
-          providerId: { in: [1, 3] },
+          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
           OR: [{ isPC: 0 }, { isPC: null }]
         },
         include: {
@@ -1671,7 +1678,7 @@ export const getProductByCategoryIdAndIdProduct = async (
             }
           },
           active: 1,
-          providerId: { in: [1, 3] },
+          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
           OR: [{ isPC: 0 }, { isPC: null }]
         },
         include: {
@@ -1736,7 +1743,7 @@ const getCachedSearchProducts = async () => {
       where: { 
         active: 1,
         stock: { gt: 0 },
-        providerId: { in: [1, 3] },
+        providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
         OR: [{ isPC: 0 }, { isPC: null }]
       },
       include: { marca: true, categories: true }
