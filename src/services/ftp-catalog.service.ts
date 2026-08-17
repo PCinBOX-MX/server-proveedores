@@ -5,13 +5,19 @@ import {
   ProductsTechSmartI,
 } from "../interfaces/providers/products.interface";
 
+/** Tope para evitar OOM al bajar catálogos XML (antes crecía sin límite). */
+const MAX_FTP_BYTES = 200 * 1024 * 1024; // 200 MB
+
 function downloadFtpFile(config: {
   host: string;
   user: string;
   password: string;
   secure?: boolean;
   remotePath: string;
+  maxBytes?: number;
 }): Promise<string> {
+  const maxBytes = config.maxBytes ?? MAX_FTP_BYTES;
+
   return new Promise((resolve, reject) => {
     const client = new FTP();
 
@@ -22,17 +28,44 @@ function downloadFtpFile(config: {
           return reject(err);
         }
 
-        let contenido = "";
-        stream.on("data", (chunk) => {
-          contenido += chunk.toString();
+        const chunks: Buffer[] = [];
+        let total = 0;
+        let rejected = false;
+
+        const fail = (error: Error) => {
+          if (rejected) return;
+          rejected = true;
+          try {
+            (stream as NodeJS.ReadableStream & { destroy?: () => void }).destroy?.();
+          } catch {
+            /* ignore */
+          }
+          client.end();
+          reject(error);
+        };
+
+        stream.on("data", (chunk: Buffer | string) => {
+          const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+          total += buf.length;
+          if (total > maxBytes) {
+            fail(
+              new Error(
+                `Archivo FTP ${config.remotePath} supera el límite de ${maxBytes} bytes`,
+              ),
+            );
+            return;
+          }
+          chunks.push(buf);
         });
+
         stream.on("end", () => {
+          if (rejected) return;
           client.end();
-          resolve(contenido);
+          resolve(Buffer.concat(chunks).toString("utf8"));
         });
+
         stream.on("error", (streamErr) => {
-          client.end();
-          reject(streamErr);
+          fail(streamErr);
         });
       });
     });
