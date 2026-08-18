@@ -83,7 +83,7 @@ export async function validateTechSmartStockForCheckoutItems(
           continue;
         }
         throw new TechSmartValidationError(
-          "La sucursal CDMX no está disponible para compras de productos TechSmart.",
+          "Hay una sucursal  no disponible para compras.",
         );
       }
     }

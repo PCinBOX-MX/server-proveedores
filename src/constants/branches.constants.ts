@@ -3,11 +3,11 @@ import { DICOTECH_PROVIDER_ID } from "@pcinbox/core";
 
 export { DICOTECH_PROVIDER_ID };
 
-/** Sucursales TechSmart visibles (incluye las no disponibles para compra). */
+/** Sucursales TechSmart visibles y comprables. */
 export const TECHSMART_BRANCH_NAMES = ["GDL", "CDMX"] as const;
 
 /** Sucursales TechSmart no disponibles para compra. */
-export const TECHSMART_DISABLED_BRANCH_NAMES = ["CDMX"] as const;
+export const TECHSMART_DISABLED_BRANCH_NAMES = [] as const;
 
 export function normalizeBranchName(name?: string | null): string {
   return String(name || "").trim().toUpperCase();
@@ -62,7 +62,7 @@ export function getAllowedBranchNames(providerId: number): string[] {
   return [];
 }
 
-/** Sucursales que el cliente puede elegir en checkout (TechSmart excluye CDMX). */
+/** Sucursales que el cliente puede elegir en checkout. */
 export function getPurchasableBranchNames(providerId: number): string[] {
   const allowed = getAllowedBranchNames(providerId);
   if (providerId === TECHSMART_PROVIDER_ID) {
