@@ -1,16 +1,9 @@
 import { TECHSMART_PROVIDER_ID } from "../../constants/techsmart.constants";
-import {
-  isTechSmartBranchDisabled,
-} from "../../constants/branches.constants";
+import { isTechSmartBranchDisabled } from "../../constants/branches.constants";
 import { prisma } from "../../db/prismaClient";
-import { consultarExistenciaProducto } from "./techsmart.service";
 import { TechSmartValidationError } from "./techsmart.service";
 import { logTechSmartService } from "../../utils/techsmart-logger.util";
-import {
-  mapBranchNameToCveSucursal,
-  resolveTechSmartCveSucursalFromStoreId,
-  shouldUseStrictTechSmartWsStock,
-} from "./techsmart-stock.util";
+import { resolveTechSmartDbStock } from "./techsmart-stock.util";
 
 export type TechSmartCheckoutItem = {
   idProduct: number;
@@ -34,7 +27,6 @@ export async function validateTechSmartStockForCheckoutItems(
   logTechSmartService("validateTechSmartStockForCheckoutItems", "in", {
     itemCount: items.length,
     items,
-    strictWsStock: options.strictWsStock ?? shouldUseStrictTechSmartWsStock(),
     remapDisabledBranches: options.remapDisabledBranches === true,
   });
 
@@ -83,7 +75,7 @@ export async function validateTechSmartStockForCheckoutItems(
           continue;
         }
         throw new TechSmartValidationError(
-          "Hay una sucursal  no disponible para compras.",
+          "Hay una sucursal no disponible para compras.",
         );
       }
     }
@@ -93,46 +85,13 @@ export async function validateTechSmartStockForCheckoutItems(
 
   for (const item of techSmartItems) {
     const quantity = Number(item.quantity);
-    let cveSucursal =
-      item.storeId != null && item.storeId !== ""
-        ? mapBranchNameToCveSucursal(
-            branchNameById.get(Number(item.storeId)),
-          )
-        : await resolveTechSmartCveSucursalFromStoreId(item.storeId);
-
-    if (
-      options.remapDisabledBranches &&
-      item.storeId != null &&
-      isTechSmartBranchDisabled(branchNameById.get(Number(item.storeId)))
-    ) {
-      cveSucursal = process.env.TECHSMART_CVE_SUCURSAL_DEFAULT || "GDL";
-    }
-
-    try {
-      const data = await consultarExistenciaProducto({
-        idProduct: Number(item.idProduct),
-        storeId: item.storeId ?? null,
-        cveSucursal,
-        allowDbFallback: options.strictWsStock !== true,
-      });
-
-      const stock = Number(data.stock);
-
-      if (!Number.isFinite(stock) || stock < quantity) {
-        errors.push(
-          `${data.name || data.idProductExt}: existencia ${stock} en ${cveSucursal}, solicitado ${quantity}`,
-        );
-      }
-    } catch (error) {
-      const message =
-        error instanceof TechSmartValidationError
-          ? error.message
-          : error instanceof Error
-            ? error.message
-            : "Error al consultar existencia";
-
+    const dbStock = await resolveTechSmartDbStock(
+      Number(item.idProduct),
+      item.storeId,
+    );
+    if (dbStock == null || dbStock < quantity) {
       errors.push(
-        `${item.idProductExt || item.idProduct}: ${message}`,
+        `${item.idProductExt || item.idProduct}: existencia local ${dbStock ?? 0}, solicitado ${quantity}`,
       );
     }
   }
@@ -166,7 +125,6 @@ export async function validateTechSmartStockForOrderSales(
 ): Promise<void> {
   logTechSmartService("validateTechSmartStockForOrderSales", "in", {
     salesCount: sales.length,
-    strictWsStock: options.strictWsStock ?? shouldUseStrictTechSmartWsStock(),
   });
 
   const techSmartSales = sales.filter(

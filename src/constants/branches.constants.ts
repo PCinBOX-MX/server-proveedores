@@ -9,6 +9,9 @@ export const TECHSMART_BRANCH_NAMES = ["GDL", "CDMX"] as const;
 /** Sucursales TechSmart no disponibles para compra. */
 export const TECHSMART_DISABLED_BRANCH_NAMES = [] as const;
 
+/** Ninguna sucursal TechSmart usa el webservice (stock y pedido son locales). */
+export const TECHSMART_WEB_SERVICE_BRANCH_NAMES = [] as const;
+
 export function normalizeBranchName(name?: string | null): string {
   return String(name || "").trim().toUpperCase();
 }
@@ -17,6 +20,14 @@ export function isTechSmartBranchDisabled(
   branchName?: string | null,
 ): boolean {
   return (TECHSMART_DISABLED_BRANCH_NAMES as readonly string[]).includes(
+    normalizeBranchName(branchName),
+  );
+}
+
+export function usesTechSmartWebService(
+  branchName?: string | null,
+): boolean {
+  return (TECHSMART_WEB_SERVICE_BRANCH_NAMES as readonly string[]).includes(
     normalizeBranchName(branchName),
   );
 }

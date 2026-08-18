@@ -12,6 +12,34 @@ import {
   toMoneyNumber,
 } from "../utils/shipmentCosts";
 
+const HOME_DELIVERY_SHIPPING_METHODS = new Set([
+  "envioleon",
+  "estafeta",
+  "paqueteexpress",
+]);
+
+function isHomeDeliveryShippingMethod(method?: string | null): boolean {
+  return HOME_DELIVERY_SHIPPING_METHODS.has(String(method ?? "").toLowerCase());
+}
+
+function uniquePhones(
+  ...values: Array<string | null | undefined>
+): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const value of values) {
+    const phone = String(value ?? "").trim();
+    if (!phone) continue;
+    const key = phone.replace(/\s+/g, "");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(phone);
+  }
+
+  return result;
+}
+
 type TechsmartOrderRow = {
   idTechsmartOrder: bigint;
   idOrder: bigint;
@@ -242,7 +270,7 @@ export const getAllSales = async (req: Request, res: Response) => {
               name: true,
               lastname: true,
               email: true,
-              addresses: { select: { phone1: true, phone2: true } },
+              phone: true,
               billing: {
                 select: {
                   companyName: true,
@@ -306,6 +334,8 @@ export const getAllSales = async (req: Request, res: Response) => {
                   state: true,
                   country: true,
                   postalCode: true,
+                  phone1: true,
+                  phone2: true,
                 },
               },
             },
@@ -351,6 +381,11 @@ export const getAllSales = async (req: Request, res: Response) => {
 
         const shippingMethod = shipment?.shipping_method ?? null;
         const licenseType = (s.products as any).licenseType ?? null;
+        const isPickup =
+          String(shippingMethod ?? "").toLowerCase() === "sucursal" ||
+          String(shippingMethod ?? "").toLowerCase() === "sucursalext";
+        const originBranche = nameBranche?.name || null;
+        const deliveryBranche = isPickup ? "PCinBOX-León" : originBranche;
 
         products.push({
           productName: s.products.name,
@@ -382,11 +417,22 @@ export const getAllSales = async (req: Request, res: Response) => {
               shippingCost: toMoneyNumber(shipment.shippingCost),
               insuranceCost: toMoneyNumber(shipment.insuranceCost),
               trackingNumber: shipment.trackingNumber,
-              branche: nameBranche?.name || null,
+              phone1: shipment.addresses?.phone1 || null,
+              phone2: shipment.addresses?.phone2 || null,
+              branche: deliveryBranche,
+              originBranche: originBranche,
             }
             : null,
         });
       });
+
+      const homeDeliveryPhones = uniquePhones(
+        ...o.shipments.flatMap((shipment) =>
+          isHomeDeliveryShippingMethod(shipment.shipping_method)
+            ? [shipment.addresses?.phone1, shipment.addresses?.phone2]
+            : [],
+        ),
+      );
 
       return {
         idOrder: Number(o.idOrder),
@@ -395,8 +441,10 @@ export const getAllSales = async (req: Request, res: Response) => {
           name: o.users.name,
           lastName: o.users.lastname,
           email: o.users.email,
-          phone1: o.users.addresses?.[0]?.phone1 || null,
-          phone2: o.users.addresses?.[0]?.phone2 || null,
+          phone: o.users.phone || null,
+          phone1: homeDeliveryPhones[0] || null,
+          phone2: homeDeliveryPhones[1] || null,
+          addressPhones: homeDeliveryPhones,
         },
         method_pay: o.pay_method,
         products,

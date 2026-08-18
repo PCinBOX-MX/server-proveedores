@@ -1,6 +1,7 @@
 import {
   TECHSMART_PROVIDER_ID,
 } from "../../constants/techsmart.constants";
+import { TECHSMART_WEB_SERVICE_BRANCH_NAMES } from "../../constants/branches.constants";
 import { prisma } from "../../db/prismaClient";
 import { TechSmartWsError } from "../../providers/techsmart/techsmart.client";
 import { generateUniqueTrackingNumber } from "../../utils/shipping.utils";
@@ -92,6 +93,12 @@ async function resolveCveSucursalForOrder(
   }
 
   return mapBranchNameToCveSucursal(null);
+}
+
+async function orderHasTechSmartWebServiceItems(
+  _order: Awaited<ReturnType<typeof loadOrderForTechSmart>>,
+): Promise<boolean> {
+  return TECHSMART_WEB_SERVICE_BRANCH_NAMES.length > 0;
 }
 
 async function ensureTechSmartOrderProductCodes(
@@ -488,6 +495,19 @@ export async function generarPedidoFromOrder(
       reason: "no TechSmart products",
     });
     return null;
+  }
+
+  if (!(await orderHasTechSmartWebServiceItems(orderReady))) {
+    logTechSmartService("generarPedidoFromOrder", "out", {
+      idOrder,
+      skipped: true,
+      reason: "TechSmart without webservice",
+    });
+    return {
+      idOrder,
+      skipped: true as const,
+      reason: "local-techsmart",
+    };
   }
 
   if (options.sendToWs === false) {
