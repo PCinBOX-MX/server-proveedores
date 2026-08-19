@@ -22,6 +22,39 @@ function isHomeDeliveryShippingMethod(method?: string | null): boolean {
   return HOME_DELIVERY_SHIPPING_METHODS.has(String(method ?? "").toLowerCase());
 }
 
+function isDigitalLicenseType(licenseType?: string | null): boolean {
+  const value = String(licenseType ?? "").toLowerCase();
+  return value === "windows" || value === "antivirus" || value === "office";
+}
+
+function isDigitalLicenseProduct(params: {
+  licenseType?: string | null;
+  shippingMethod?: string | null;
+}): boolean {
+  return (
+    String(params.shippingMethod ?? "").toLowerCase() === "digital" ||
+    isDigitalLicenseType(params.licenseType)
+  );
+}
+
+function resolveProductShipStatus(params: {
+  licenseType?: string | null;
+  shippingMethod?: string | null;
+  licenseDeliveredAt?: Date | string | null;
+  shipmentStatus?: string | null;
+}): string | null {
+  if (
+    isDigitalLicenseProduct({
+      licenseType: params.licenseType,
+      shippingMethod: params.shippingMethod,
+    }) &&
+    params.licenseDeliveredAt
+  ) {
+    return "entregado";
+  }
+  return params.shipmentStatus || null;
+}
+
 function uniquePhones(
   ...values: Array<string | null | undefined>
 ): string[] {
@@ -293,6 +326,7 @@ export const getAllSales = async (req: Request, res: Response) => {
               idSale: true,
               quantity: true,
               status: true,
+              licenseDeliveredAt: true,
               products: {
                 select: {
                   idProduct: true,
@@ -388,6 +422,7 @@ export const getAllSales = async (req: Request, res: Response) => {
         const deliveryBranche = isPickup ? "PCinBOX-León" : originBranche;
 
         products.push({
+          idSale: Number(s.idSale),
           productName: s.products.name,
           description: s.products.description,
           quantity: s.quantity,
@@ -396,7 +431,13 @@ export const getAllSales = async (req: Request, res: Response) => {
           providerId: Number(s.products.providerId),
           licenseType,
           shipping_method: shippingMethod,
-          statusShip: shipment?.status || null,
+          statusShip: resolveProductShipStatus({
+            licenseType,
+            shippingMethod,
+            licenseDeliveredAt: s.licenseDeliveredAt,
+            shipmentStatus: shipment?.status || null,
+          }),
+          licenseDeliveredAt: s.licenseDeliveredAt,
           idShipment: shipment ? Number(shipment.idShipment) : null,
           image_url: s.products.image_url,
           // Siempre incluir shipping_method aunque no haya dirección
