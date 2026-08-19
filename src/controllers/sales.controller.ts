@@ -28,8 +28,8 @@ function isDigitalLicenseType(licenseType?: string | null): boolean {
 }
 
 function isDigitalLicenseProduct(params: {
-  licenseType?: string | null;
-  shippingMethod?: string | null;
+  licenseType?: string | null | undefined;
+  shippingMethod?: string | null | undefined;
 }): boolean {
   return (
     String(params.shippingMethod ?? "").toLowerCase() === "digital" ||
@@ -38,10 +38,10 @@ function isDigitalLicenseProduct(params: {
 }
 
 function resolveProductShipStatus(params: {
-  licenseType?: string | null;
-  shippingMethod?: string | null;
-  licenseDeliveredAt?: Date | string | null;
-  shipmentStatus?: string | null;
+  licenseType?: string | null | undefined;
+  shippingMethod?: string | null | undefined;
+  licenseDeliveredAt?: Date | string | null | undefined;
+  shipmentStatus?: string | null | undefined;
 }): string | null {
   if (
     isDigitalLicenseProduct({
