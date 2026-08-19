@@ -30,6 +30,10 @@ import {
   resolveEditedProductImages,
   uploadProductImageFiles,
 } from "../utils/product-images.util";
+import {
+  findCatalogProductsForClient,
+  loadProfitMarginByExtId,
+} from "../utils/catalog-product-query";
 
 /** Proveedores visibles en catálogo del client (PCInBOX, TechSmart, Dicotech). */
 const CATALOG_VISIBLE_PROVIDER_IDS = [
@@ -40,38 +44,25 @@ const CATALOG_VISIBLE_PROVIDER_IDS = [
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
-    // const { page = 1, limit = 8 } = req.query;
-
-    // const pageNumber = Number(page);
-    // const pageSize = Number(limit);
+    const { isPc, tipo } = req.query;
     const whereCondition: any = {
       active: 1,
       providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
     };
 
-    const [products, total] = await Promise.all([
-      prisma.products.findMany({
-        where: whereCondition,
-        // skip: (pageNumber - 1) * pageSize,
-        // take: pageSize,
-        include: {
-          reviews: true,
-          providers: {
-            include: {
-              products_providers: true,
-            },
-          },
-          product_stock: {
-            include: {
-              branches: true,
-            },
-          },
-        },
-      }),
-      prisma.products.count({
-        where: whereCondition,
-      }),
-    ]);
+    if (
+      isPc === "1" ||
+      isPc === "true" ||
+      (typeof tipo === "string" && tipo.trim() !== "")
+    ) {
+      whereCondition.isPC = 1;
+    }
+
+    const products = await findCatalogProductsForClient(whereCondition);
+
+    const profitByExtId = await loadProfitMarginByExtId(
+      products.map((item) => item.idProductExt),
+    );
 
     return res.status(200).json({
       ok: true,
@@ -80,9 +71,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
           (item) =>
             addReviewMetrics({
               ...item,
-              // marcaId: Number(item.marcaId),
-
-              product_stock: item.product_stock.map((productStock) => ({
+              product_stock: (item.product_stock ?? []).map((productStock) => ({
                 ...productStock,
                 idProductStock: Number(productStock.idProductStock),
                 branchId: Number(productStock?.branchId),
@@ -101,16 +90,9 @@ export const getAllProduct = async (req: Request, res: Response) => {
               idProduct: Number(item.idProduct.toString()),
               marcaId: item?.marcaId ? Number(item.marcaId) : null,
               categoryId: item?.categoryId ? Number(item.categoryId) : null,
-              profitMargin: Number(
-                item.providers.products_providers &&
-                  item?.providers?.products_providers?.length > 0
-                  ? (item?.providers?.products_providers?.find(
-                    (pp) => pp.idProductExt?.trim() === item?.idProductExt,
-                  )?.profitMargin ?? 0)
-                  : 0,
-              ),
+              profitMargin: profitByExtId.get(String(item.idProductExt ?? "").trim()) ?? 0,
 
-              reviews: item.reviews.map((review) => ({
+              reviews: (item.reviews ?? []).map((review) => ({
                 ...review,
                 idReview: Number(review.idReview),
                 userId: Number(review.userId),
@@ -119,8 +101,6 @@ export const getAllProduct = async (req: Request, res: Response) => {
             }) as any,
         ),
       ),
-      // totalPages: Math.ceil(total / pageSize),
-      // currentPage: pageNumber,
     });
   } catch (error: any) {
     console.log(error);
@@ -129,6 +109,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
       message: "Error interno del servidor",
     });
   }
+};
   // try {
   //   const product = await prisma.products.findMany({
   //     where: {
