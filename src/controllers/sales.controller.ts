@@ -41,6 +41,7 @@ function resolveProductShipStatus(params: {
   licenseType?: string | null | undefined;
   shippingMethod?: string | null | undefined;
   licenseDeliveredAt?: Date | string | null | undefined;
+  saleShipStatus?: string | null | undefined;
   shipmentStatus?: string | null | undefined;
 }): string | null {
   if (
@@ -52,6 +53,12 @@ function resolveProductShipStatus(params: {
   ) {
     return "entregado";
   }
+
+  const lineStatus = String(params.saleShipStatus ?? "").trim();
+  if (lineStatus) {
+    return lineStatus;
+  }
+
   return params.shipmentStatus || null;
 }
 
@@ -327,6 +334,7 @@ export const getAllSales = async (req: Request, res: Response) => {
               quantity: true,
               status: true,
               licenseDeliveredAt: true,
+              shipStatus: true,
               products: {
                 select: {
                   idProduct: true,
@@ -435,6 +443,7 @@ export const getAllSales = async (req: Request, res: Response) => {
             licenseType,
             shippingMethod,
             licenseDeliveredAt: s.licenseDeliveredAt,
+            saleShipStatus: s.shipStatus,
             shipmentStatus: shipment?.status || null,
           }),
           licenseDeliveredAt: s.licenseDeliveredAt,
