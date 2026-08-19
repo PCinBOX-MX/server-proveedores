@@ -68,10 +68,10 @@ export const getAllProduct = async (req: Request, res: Response) => {
       ok: true,
       data: bigIntToNumber(
         products.map(
-          (item) =>
+          (item: any) =>
             addReviewMetrics({
               ...item,
-              product_stock: (item.product_stock ?? []).map((productStock) => ({
+              product_stock: (item.product_stock ?? []).map((productStock: any) => ({
                 ...productStock,
                 idProductStock: Number(productStock.idProductStock),
                 branchId: Number(productStock?.branchId),
@@ -92,7 +92,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
               categoryId: item?.categoryId ? Number(item.categoryId) : null,
               profitMargin: profitByExtId.get(String(item.idProductExt ?? "").trim()) ?? 0,
 
-              reviews: (item.reviews ?? []).map((review) => ({
+              reviews: (item.reviews ?? []).map((review: any) => ({
                 ...review,
                 idReview: Number(review.idReview),
                 userId: Number(review.userId),
