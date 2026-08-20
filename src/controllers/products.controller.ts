@@ -233,7 +233,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             return res.status(503).json({
               ok: false,
               message:
-                "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+                "No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.",
             });
           }
           originMxn = Number(originPrice) * tipoCambio;
@@ -497,7 +497,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
               return res.status(503).json({
                 ok: false,
                 message:
-                  "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+                  "No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.",
               });
             }
             originMxn = Number(originPrice) * tipoCambio;

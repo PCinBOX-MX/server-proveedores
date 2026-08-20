@@ -288,7 +288,7 @@ export async function recalculateProviderCatalog(
   const rate = tipoCambio ?? (await getUsdToMxnRate());
   if (rate <= 0) {
     throw new Error(
-      "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+      "No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.",
     );
   }
 
@@ -313,7 +313,7 @@ export async function recalculateAllProviderCatalogs(): Promise<
   const tipoCambio = await getUsdToMxnRate();
   if (tipoCambio <= 0) {
     throw new Error(
-      "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+      "No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.",
     );
   }
 

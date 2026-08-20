@@ -7,6 +7,7 @@ import {
   parsePaginationQuery,
 } from "../utils/pagination.util";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
+import { DICOTECH_PROVIDER_ID } from "../constants/branches.constants";
 import {
   sumShipmentCostTotals,
   toMoneyNumber,
@@ -286,6 +287,18 @@ function buildSalesWhere(query: Request["query"]): Prisma.orderWhereInput {
     ];
   }
 
+  if (String(query.dicotechPending || "").toLowerCase() === "true") {
+    where.sales = {
+      some: {
+        status: "paid",
+        products: {
+          providerId: DICOTECH_PROVIDER_ID,
+        },
+        OR: [{ purchaseId: null }, { purchaseId: "" }],
+      },
+    };
+  }
+
   return where;
 }
 
@@ -335,6 +348,7 @@ export const getAllSales = async (req: Request, res: Response) => {
               status: true,
               licenseDeliveredAt: true,
               shipStatus: true,
+              purchaseId: true,
               products: {
                 select: {
                   idProduct: true,
@@ -437,6 +451,7 @@ export const getAllSales = async (req: Request, res: Response) => {
           upc: s.products.upc,
           sku: s.products.sku,
           providerId: Number(s.products.providerId),
+          purchaseId: s.purchaseId ?? null,
           licenseType,
           shipping_method: shippingMethod,
           statusShip: resolveProductShipStatus({
@@ -528,6 +543,12 @@ export const getAllSales = async (req: Request, res: Response) => {
         })(),
         hasTechsmartProducts: products.some(
           (product) => Number(product.providerId) === TECHSMART_PROVIDER_ID,
+        ),
+        hasDicotechPendingProducts: o.sales.some(
+          (sale) =>
+            Number(sale.products?.providerId) === DICOTECH_PROVIDER_ID &&
+            String(sale.status) === "paid" &&
+            (!sale.purchaseId || String(sale.purchaseId).trim() === ""),
         ),
       };
     });

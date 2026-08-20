@@ -1,49 +1,72 @@
 import axios from "axios";
-import https from "https";
 
-/** Banxico a veces falla verificación TLS en entornos Windows/dev. */
-const banxicoHttpsAgent = new https.Agent({ rejectUnauthorized: false });
+/** Página embebida en https://www.bbva.mx/personas/informacion-financiera-al-dia.html */
+const BBVA_DIVISAS_URL =
+  "https://divisas.terraempresas.com.mx/divisasbbva/default.aspx";
 
-/** Serie Banxico: tipo de cambio FIX (USD/MXN). */
-const BANXICO_SERIES_FIX = "SF43718";
-const BANXICO_API_BASE =
-  "https://www.banxico.org.mx/SieAPIRest/service/v1/series";
+/** Margen adicional sobre la Venta BBVA del dólar (USD→MXN). */
+const BBVA_RATE_SURCHARGE = 0.2;
+
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
 let cachedRate: { value: number; fetchedAt: number } | null = null;
 
-function parseBanxicoRate(dato: unknown): number {
-  const raw = String(dato ?? "").replace(/,/g, "").trim();
-  if (!raw || raw === "N/E") {
-    throw new Error("Banxico no devolvió tipo de cambio FIX");
+function parseBbvaUsdVenta(html: string): number {
+  const normalized = String(html)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  const start = normalized.search(/Dolar\s*\(USA\)/i);
+  if (start < 0) {
+    throw new Error("No se encontró Dólar (USA) en BBVA");
   }
-  const rate = Number(raw);
-  if (!Number.isFinite(rate) || rate <= 0) {
-    throw new Error(`Tipo de cambio Banxico inválido: ${dato}`);
+
+  const euro = normalized.indexOf("Euro", start);
+  const block = normalized.slice(start, euro > start ? euro : start + 1000);
+
+  const ventaMatch = block.match(/Venta[\s\S]*?([0-9]+(?:\.[0-9]+)?)/i);
+  if (!ventaMatch) {
+    throw new Error("No se encontró Venta del dólar en BBVA");
   }
-  return rate;
+
+  const venta = Number(ventaMatch[1]);
+  if (!Number.isFinite(venta) || venta <= 0) {
+    throw new Error(`Venta BBVA inválida: ${ventaMatch[1]}`);
+  }
+
+  return venta;
 }
 
-async function fetchBanxicoFixRate(): Promise<number> {
-  const token = process.env.BANXICO_TOKEN?.trim();
-  if (!token) {
-    throw new Error("BANXICO_TOKEN no configurado");
-  }
-
-  const url = `${BANXICO_API_BASE}/${BANXICO_SERIES_FIX}/datos/oportuno`;
-  const resp = await axios.get(url, {
-    headers: { "Bmx-Token": token, Accept: "application/json" },
+async function fetchBbvaUsdVentaRate(): Promise<number> {
+  const resp = await axios.get<string>(BBVA_DIVISAS_URL, {
+    headers: {
+      "User-Agent": "Mozilla/5.0",
+      Accept: "text/html",
+    },
     timeout: 15000,
-    httpsAgent: banxicoHttpsAgent,
+    responseType: "text",
+    transformResponse: [(data) => data],
   });
 
-  const dato = resp.data?.bmx?.series?.[0]?.datos?.[0]?.dato;
-  return parseBanxicoRate(dato);
+  const venta = parseBbvaUsdVenta(String(resp.data ?? ""));
+  return Math.round((venta + BBVA_RATE_SURCHARGE) * 100) / 100;
+}
+
+function resolveFallbackRate(): number {
+  const bbvaFallback = Number(process.env.BBVA_USD_MXN_FALLBACK || 0);
+  if (bbvaFallback > 0) return bbvaFallback;
+
+  // Compatibilidad con env previo.
+  const banxicoFallback = Number(process.env.BANXICO_USD_MXN_FALLBACK || 0);
+  if (banxicoFallback > 0) return banxicoFallback;
+
+  return 0;
 }
 
 /**
- * Tipo de cambio USD→MXN (FIX Banxico). Cache en memoria 1 h.
- * Si falla Banxico, usa BANXICO_USD_MXN_FALLBACK del .env.
+ * Tipo de cambio USD→MXN: Venta BBVA + 0.20.
+ * Fuente: iframe de información financiera BBVA.
+ * Cache en memoria 1 h. Si falla, usa BBVA_USD_MXN_FALLBACK (o BANXICO_USD_MXN_FALLBACK).
  */
 export async function getUsdToMxnRate(): Promise<number> {
   if (cachedRate && Date.now() - cachedRate.fetchedAt < CACHE_TTL_MS) {
@@ -51,18 +74,17 @@ export async function getUsdToMxnRate(): Promise<number> {
   }
 
   try {
-    const rate = await fetchBanxicoFixRate();
+    const rate = await fetchBbvaUsdVentaRate();
     cachedRate = { value: rate, fetchedAt: Date.now() };
+    console.log(`[exchange-rate] BBVA Venta + ${BBVA_RATE_SURCHARGE} = ${rate}`);
     return rate;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.warn(`[exchange-rate] Banxico no disponible: ${message}`);
+    console.warn(`[exchange-rate] BBVA no disponible: ${message}`);
 
-    const fallback = Number(process.env.BANXICO_USD_MXN_FALLBACK || 0);
+    const fallback = resolveFallbackRate();
     if (fallback > 0) {
-      console.warn(
-        `[exchange-rate] Usando BANXICO_USD_MXN_FALLBACK=${fallback}`,
-      );
+      console.warn(`[exchange-rate] Usando fallback USD/MXN=${fallback}`);
       return fallback;
     }
 
