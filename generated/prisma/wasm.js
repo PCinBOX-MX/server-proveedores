@@ -339,6 +339,7 @@ exports.Prisma.Techsmart_guidesScalarFieldEnum = {
 exports.Prisma.ShipmentsScalarFieldEnum = {
   idShipment: 'idShipment',
   orderId: 'orderId',
+  groupKey: 'groupKey',
   addressId: 'addressId',
   trackingNumber: 'trackingNumber',
   lastStatus: 'lastStatus',
@@ -392,6 +393,8 @@ exports.Prisma.SalesScalarFieldEnum = {
   quantity: 'quantity',
   total: 'total',
   status: 'status',
+  shipStatus: 'shipStatus',
+  licenseDeliveredAt: 'licenseDeliveredAt',
   createdAt: 'createdAt'
 };
 
@@ -655,6 +658,7 @@ exports.Prisma.techsmart_guidesOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.shipmentsOrderByRelevanceFieldEnum = {
+  groupKey: 'groupKey',
   trackingNumber: 'trackingNumber',
   lastStatus: 'lastStatus',
   lastLocation: 'lastLocation'
