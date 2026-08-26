@@ -106,6 +106,13 @@ export declare function generarPedidoFromOrder(idOrder: number, options?: BuildP
         createdAt: Date;
         updatedAt: Date;
     };
+    reason?: never;
+} | {
+    idOrder: number;
+    skipped: true;
+    reason: string;
+    folioPedido?: never;
+    techsmartOrder?: never;
 } | null>;
 export declare function getTechsmartOrderStatus(idOrder: number): Promise<{
     idOrder: number;

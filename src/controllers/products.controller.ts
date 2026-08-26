@@ -898,9 +898,7 @@ export const getProduct = async (req: Request, res: Response) => {
             : 0,
       });
 
-      if (techSmartWs.price != null) {
-        productData.price = techSmartWs.price;
-      }
+      // Precio siempre desde products.price (BD). WS solo enriquece stock/existencia.
       if (techSmartWs.stock != null) {
         productData.stock = techSmartWs.stock;
       }
@@ -1369,49 +1367,6 @@ export const reactivateProductPcinbox = async (req: Request, res: Response) => {
   }
 };
 
-/** Precio/stock en vivo TechSmart — misma lógica que GET /getProduct/:id */
-async function enrichTechSmartLivePrices(products: any[]): Promise<any[]> {
-  if (!products.length) return products;
-
-  const techSmartItems = products.filter(
-    (p) =>
-      Number(p.providerId) === TECHSMART_PROVIDER_ID &&
-      String(p.idProductExt ?? "").trim(),
-  );
-  if (!techSmartItems.length) return products;
-
-  const profitByExtId = await loadProfitMarginByExtId(
-    techSmartItems.map((p) => p.idProductExt),
-  );
-
-  const updates = new Map<number, { price?: number; stock?: number }>();
-  const BATCH_SIZE = 8;
-
-  for (let i = 0; i < techSmartItems.length; i += BATCH_SIZE) {
-    const batch = techSmartItems.slice(i, i + BATCH_SIZE);
-    await Promise.all(
-      batch.map(async (product) => {
-        const ext = String(product.idProductExt ?? "").trim();
-        const ws = await enrichProductWithTechSmartWs({
-          idProductExt: ext,
-          providerId: product.providerId,
-          profitMargin: profitByExtId.get(ext) ?? 0,
-        });
-        if (ws.price == null && ws.stock == null) return;
-        updates.set(Number(product.idProduct), {
-          ...(ws.price != null ? { price: ws.price } : {}),
-          ...(ws.stock != null ? { stock: ws.stock } : {}),
-        });
-      }),
-    );
-  }
-
-  return products.map((p) => {
-    const patch = updates.get(Number(p.idProduct));
-    return patch ? { ...p, ...patch } : p;
-  });
-}
-
 export const getProductByCategoryIdAndIdProduct = async (
   req: Request,
   res: Response,
@@ -1660,12 +1615,9 @@ export const getProductByCategoryIdAndIdProduct = async (
       },
     );
 
-    const productsWithLivePrices =
-      await enrichTechSmartLivePrices(sortedProducts);
-
     const marcas = Array.from(
       new Map(
-        productsWithLivePrices.map((p: any) => [
+        sortedProducts.map((p: any) => [
           p.marca.idMarca,
           { idMarca: p.marca.idMarca, name: p.marca.name },
         ]),
@@ -1676,7 +1628,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       ok: true,
       message: "OK!",
       data: {
-        data: productsWithLivePrices,
+        data: sortedProducts,
         marcas: marcas,
       },
     });
@@ -1839,9 +1791,7 @@ export const searchProductInput = async (req: Request, res: Response) => {
       .slice(0, 20)
       .map(({ _score, searchString, ...rest }: any) => rest);
 
-    const rankedWithLivePrices = await enrichTechSmartLivePrices(ranked);
-
-    return res.json({ data: rankedWithLivePrices });
+    return res.json({ data: ranked });
   } catch (error: any) {
     return res.status(500).json({
       ok: false,

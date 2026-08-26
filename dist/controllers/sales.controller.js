@@ -5,7 +5,53 @@ const prismaClient_1 = require("./../db/prismaClient");
 const prisma_1 = require("../../generated/prisma");
 const pagination_util_1 = require("../utils/pagination.util");
 const techsmart_constants_1 = require("../constants/techsmart.constants");
+const branches_constants_1 = require("../constants/branches.constants");
 const shipmentCosts_1 = require("../utils/shipmentCosts");
+const HOME_DELIVERY_SHIPPING_METHODS = new Set([
+    "envioleon",
+    "estafeta",
+    "paqueteexpress",
+]);
+function isHomeDeliveryShippingMethod(method) {
+    return HOME_DELIVERY_SHIPPING_METHODS.has(String(method ?? "").toLowerCase());
+}
+function isDigitalLicenseType(licenseType) {
+    const value = String(licenseType ?? "").toLowerCase();
+    return value === "windows" || value === "antivirus" || value === "office";
+}
+function isDigitalLicenseProduct(params) {
+    return (String(params.shippingMethod ?? "").toLowerCase() === "digital" ||
+        isDigitalLicenseType(params.licenseType));
+}
+function resolveProductShipStatus(params) {
+    if (isDigitalLicenseProduct({
+        licenseType: params.licenseType,
+        shippingMethod: params.shippingMethod,
+    }) &&
+        params.licenseDeliveredAt) {
+        return "entregado";
+    }
+    const lineStatus = String(params.saleShipStatus ?? "").trim();
+    if (lineStatus) {
+        return lineStatus;
+    }
+    return params.shipmentStatus || null;
+}
+function uniquePhones(...values) {
+    const seen = new Set();
+    const result = [];
+    for (const value of values) {
+        const phone = String(value ?? "").trim();
+        if (!phone)
+            continue;
+        const key = phone.replace(/\s+/g, "");
+        if (seen.has(key))
+            continue;
+        seen.add(key);
+        result.push(phone);
+    }
+    return result;
+}
 async function loadTechsmartOrdersByOrderId(orderIds) {
     if (!orderIds.length)
         return new Map();
@@ -179,6 +225,17 @@ function buildSalesWhere(query) {
             },
         ];
     }
+    if (String(query.dicotechPending || "").toLowerCase() === "true") {
+        where.sales = {
+            some: {
+                status: "paid",
+                products: {
+                    providerId: branches_constants_1.DICOTECH_PROVIDER_ID,
+                },
+                OR: [{ purchaseId: null }, { purchaseId: "" }],
+            },
+        };
+    }
     return where;
 }
 const getAllSales = async (req, res) => {
@@ -200,7 +257,7 @@ const getAllSales = async (req, res) => {
                             name: true,
                             lastname: true,
                             email: true,
-                            addresses: { select: { phone1: true, phone2: true } },
+                            phone: true,
                             billing: {
                                 select: {
                                     companyName: true,
@@ -222,6 +279,9 @@ const getAllSales = async (req, res) => {
                             idSale: true,
                             quantity: true,
                             status: true,
+                            licenseDeliveredAt: true,
+                            shipStatus: true,
+                            purchaseId: true,
                             products: {
                                 select: {
                                     idProduct: true,
@@ -230,7 +290,8 @@ const getAllSales = async (req, res) => {
                                     upc: true,
                                     sku: true,
                                     providerId: true,
-                                    image_url: true
+                                    image_url: true,
+                                    licenseType: true,
                                 },
                             },
                             shipmentId: true,
@@ -259,6 +320,8 @@ const getAllSales = async (req, res) => {
                                     state: true,
                                     country: true,
                                     postalCode: true,
+                                    phone1: true,
+                                    phone2: true,
                                 },
                             },
                         },
@@ -280,24 +343,43 @@ const getAllSales = async (req, res) => {
             o.sales.forEach((s) => {
                 if (!s.products)
                     return;
+                // Preferir el shipment ligado a la sale; no forzar "sucursal".
                 const shipment = (s.shipmentId
                     ? shipmentById.get(Number(s.shipmentId))
                     : null) ||
-                    o.shipments.find((sh) => sh.shipping_method === "sucursal") ||
                     o.shipments[0] ||
                     null;
                 const nameBranche = branches.find((br) => Number(br.idBranche) === Number(shipment?.storeId));
+                const shippingMethod = shipment?.shipping_method ?? null;
+                const licenseType = s.products.licenseType ?? null;
+                const isPickup = String(shippingMethod ?? "").toLowerCase() === "sucursal" ||
+                    String(shippingMethod ?? "").toLowerCase() === "sucursalext";
+                const originBranche = nameBranche?.name || null;
+                const deliveryBranche = isPickup ? "PCinBOX-León" : originBranche;
                 products.push({
+                    idSale: Number(s.idSale),
                     productName: s.products.name,
                     description: s.products.description,
                     quantity: s.quantity,
                     upc: s.products.upc,
                     sku: s.products.sku,
                     providerId: Number(s.products.providerId),
-                    statusShip: shipment?.status || null,
+                    purchaseId: s.purchaseId ?? null,
+                    licenseType,
+                    shipping_method: shippingMethod,
+                    statusShip: resolveProductShipStatus({
+                        licenseType,
+                        shippingMethod,
+                        licenseDeliveredAt: s.licenseDeliveredAt,
+                        saleShipStatus: s.shipStatus,
+                        shipmentStatus: shipment?.status || null,
+                    }),
+                    licenseDeliveredAt: s.licenseDeliveredAt,
                     idShipment: shipment ? Number(shipment.idShipment) : null,
                     image_url: s.products.image_url,
-                    address: shipment?.addresses
+                    // Siempre incluir shipping_method aunque no haya dirección
+                    // (caso típico: entrega digital de licencias).
+                    address: shipment
                         ? {
                             street: shipment.addresses?.street || null,
                             noExt: shipment.addresses?.noExt || null,
@@ -308,16 +390,22 @@ const getAllSales = async (req, res) => {
                             state: shipment.addresses?.state || null,
                             country: shipment.addresses?.country || null,
                             storeId: shipment.storeId,
-                            shipping_method: shipment.shipping_method,
+                            shipping_method: shippingMethod,
                             requireInsurance: shipment.requireInsurance,
                             shippingCost: (0, shipmentCosts_1.toMoneyNumber)(shipment.shippingCost),
                             insuranceCost: (0, shipmentCosts_1.toMoneyNumber)(shipment.insuranceCost),
                             trackingNumber: shipment.trackingNumber,
-                            branche: nameBranche?.name || null,
+                            phone1: shipment.addresses?.phone1 || null,
+                            phone2: shipment.addresses?.phone2 || null,
+                            branche: deliveryBranche,
+                            originBranche: originBranche,
                         }
                         : null,
                 });
             });
+            const homeDeliveryPhones = uniquePhones(...o.shipments.flatMap((shipment) => isHomeDeliveryShippingMethod(shipment.shipping_method)
+                ? [shipment.addresses?.phone1, shipment.addresses?.phone2]
+                : []));
             return {
                 idOrder: Number(o.idOrder),
                 idUser: Number(o.userId),
@@ -325,8 +413,10 @@ const getAllSales = async (req, res) => {
                     name: o.users.name,
                     lastName: o.users.lastname,
                     email: o.users.email,
-                    phone1: o.users.addresses?.[0]?.phone1 || null,
-                    phone2: o.users.addresses?.[0]?.phone2 || null,
+                    phone: o.users.phone || null,
+                    phone1: homeDeliveryPhones[0] || null,
+                    phone2: homeDeliveryPhones[1] || null,
+                    addressPhones: homeDeliveryPhones,
                 },
                 method_pay: o.pay_method,
                 products,
@@ -359,6 +449,9 @@ const getAllSales = async (req, res) => {
                     };
                 })(),
                 hasTechsmartProducts: products.some((product) => Number(product.providerId) === techsmart_constants_1.TECHSMART_PROVIDER_ID),
+                hasDicotechPendingProducts: o.sales.some((sale) => Number(sale.products?.providerId) === branches_constants_1.DICOTECH_PROVIDER_ID &&
+                    String(sale.status) === "paid" &&
+                    (!sale.purchaseId || String(sale.purchaseId).trim() === "")),
             };
         });
         return res.status(200).json({
@@ -387,9 +480,25 @@ exports.getAllSales = getAllSales;
 const getAllSalesInvitados = async (req, res) => {
     try {
         const { page, pageSize, skip, take } = (0, pagination_util_1.parsePaginationQuery)(req.query);
+        const search = String(req.query.search ?? "").trim();
+        const statusRaw = String(req.query.status ?? "").trim();
+        const status = statusRaw && statusRaw !== "all" ? statusRaw : "";
+        const where = {};
+        if (status) {
+            where.status = status;
+        }
+        if (search) {
+            where.OR = [
+                { referencia: { contains: search } },
+                { email: { contains: search } },
+                { name: { contains: search } },
+                { lastname: { contains: search } },
+            ];
+        }
         const [totalRows, rows] = await Promise.all([
-            prismaClient_1.prisma.link_pagos.count(),
+            prismaClient_1.prisma.link_pagos.count({ where }),
             prismaClient_1.prisma.link_pagos.findMany({
+                where,
                 skip,
                 take,
                 orderBy: { idLinkPago: "desc" },
@@ -401,6 +510,7 @@ const getAllSalesInvitados = async (req, res) => {
             return {
                 ...normalized,
                 id: item.idLinkPago,
+                statusPay: item.status,
                 dataUser: [
                     {
                         name: item.name,

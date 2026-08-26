@@ -1,23 +1,29 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DICOTECH_BRANCH_DISPLAY = exports.DICOTECH_EXTERNAL_STORE_BY_NAME = exports.DICOTECH_BRANCH_NAMES_BY_ENV = exports.TECHSMART_DISABLED_BRANCH_NAMES = exports.TECHSMART_BRANCH_NAMES = exports.DICOTECH_PROVIDER_ID = void 0;
+exports.DICOTECH_BRANCH_DISPLAY = exports.DICOTECH_EXTERNAL_STORE_BY_NAME = exports.DICOTECH_BRANCH_NAMES_BY_ENV = exports.TECHSMART_WEB_SERVICE_BRANCH_NAMES = exports.TECHSMART_DISABLED_BRANCH_NAMES = exports.TECHSMART_BRANCH_NAMES = exports.DICOTECH_PROVIDER_ID = void 0;
 exports.normalizeBranchName = normalizeBranchName;
 exports.isTechSmartBranchDisabled = isTechSmartBranchDisabled;
+exports.usesTechSmartWebService = usesTechSmartWebService;
 exports.getBranchEnvKey = getBranchEnvKey;
 exports.getAllowedBranchNames = getAllowedBranchNames;
 exports.getPurchasableBranchNames = getPurchasableBranchNames;
 const techsmart_constants_1 = require("./techsmart.constants");
 const core_1 = require("@pcinbox/core");
 Object.defineProperty(exports, "DICOTECH_PROVIDER_ID", { enumerable: true, get: function () { return core_1.DICOTECH_PROVIDER_ID; } });
-/** Sucursales TechSmart visibles (incluye las no disponibles para compra). */
+/** Sucursales TechSmart visibles y comprables. */
 exports.TECHSMART_BRANCH_NAMES = ["GDL", "CDMX"];
 /** Sucursales TechSmart no disponibles para compra. */
-exports.TECHSMART_DISABLED_BRANCH_NAMES = ["CDMX"];
+exports.TECHSMART_DISABLED_BRANCH_NAMES = [];
+/** Ninguna sucursal TechSmart usa el webservice (stock y pedido son locales). */
+exports.TECHSMART_WEB_SERVICE_BRANCH_NAMES = [];
 function normalizeBranchName(name) {
     return String(name || "").trim().toUpperCase();
 }
 function isTechSmartBranchDisabled(branchName) {
     return exports.TECHSMART_DISABLED_BRANCH_NAMES.includes(normalizeBranchName(branchName));
+}
+function usesTechSmartWebService(branchName) {
+    return exports.TECHSMART_WEB_SERVICE_BRANCH_NAMES.includes(normalizeBranchName(branchName));
 }
 exports.DICOTECH_BRANCH_NAMES_BY_ENV = {
     local: ["santafe", "leon2"],
@@ -54,7 +60,7 @@ function getAllowedBranchNames(providerId) {
     }
     return [];
 }
-/** Sucursales que el cliente puede elegir en checkout (TechSmart excluye CDMX). */
+/** Sucursales que el cliente puede elegir en checkout. */
 function getPurchasableBranchNames(providerId) {
     const allowed = getAllowedBranchNames(providerId);
     if (providerId === techsmart_constants_1.TECHSMART_PROVIDER_ID) {

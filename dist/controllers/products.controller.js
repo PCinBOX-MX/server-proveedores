@@ -51,44 +51,32 @@ const techsmart_pricing_util_1 = require("../services/techsmart/techsmart-pricin
 const software_category_service_1 = require("../services/software-category.service");
 const pagination_util_1 = require("../utils/pagination.util");
 const product_images_util_1 = require("../utils/product-images.util");
+const catalog_product_query_1 = require("../utils/catalog-product-query");
+/** Proveedores visibles en catálogo del client (PCInBOX, TechSmart, Dicotech). */
+const CATALOG_VISIBLE_PROVIDER_IDS = [
+    core_1.PCINBOX_PROVIDER_ID,
+    techsmart_constants_1.TECHSMART_PROVIDER_ID,
+    branches_constants_1.DICOTECH_PROVIDER_ID,
+];
 const getAllProduct = async (req, res) => {
     try {
-        // const { page = 1, limit = 8 } = req.query;
-        // const pageNumber = Number(page);
-        // const pageSize = Number(limit);
+        const { isPc, tipo } = req.query;
         const whereCondition = {
             active: 1,
-            providerId: core_1.PCINBOX_PROVIDER_ID,
+            providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
         };
-        const [products, total] = await Promise.all([
-            prismaClient_1.prisma.products.findMany({
-                where: whereCondition,
-                // skip: (pageNumber - 1) * pageSize,
-                // take: pageSize,
-                include: {
-                    reviews: true,
-                    providers: {
-                        include: {
-                            products_providers: true,
-                        },
-                    },
-                    product_stock: {
-                        include: {
-                            branches: true,
-                        },
-                    },
-                },
-            }),
-            prismaClient_1.prisma.products.count({
-                where: whereCondition,
-            }),
-        ]);
+        if (isPc === "1" ||
+            isPc === "true" ||
+            (typeof tipo === "string" && tipo.trim() !== "")) {
+            whereCondition.isPC = 1;
+        }
+        const products = await (0, catalog_product_query_1.findCatalogProductsForClient)(whereCondition);
+        const profitByExtId = await (0, catalog_product_query_1.loadProfitMarginByExtId)(products.map((item) => item.idProductExt));
         return res.status(200).json({
             ok: true,
             data: bigIntToNumber(products.map((item) => addReviewMetrics({
                 ...item,
-                // marcaId: Number(item.marcaId),
-                product_stock: item.product_stock.map((productStock) => ({
+                product_stock: (item.product_stock ?? []).map((productStock) => ({
                     ...productStock,
                     idProductStock: Number(productStock.idProductStock),
                     branchId: Number(productStock?.branchId),
@@ -107,19 +95,14 @@ const getAllProduct = async (req, res) => {
                 idProduct: Number(item.idProduct.toString()),
                 marcaId: item?.marcaId ? Number(item.marcaId) : null,
                 categoryId: item?.categoryId ? Number(item.categoryId) : null,
-                profitMargin: Number(item.providers.products_providers &&
-                    item?.providers?.products_providers?.length > 0
-                    ? (item?.providers?.products_providers?.find((pp) => pp.idProductExt?.trim() === item?.idProductExt)?.profitMargin ?? 0)
-                    : 0),
-                reviews: item.reviews.map((review) => ({
+                profitMargin: profitByExtId.get(String(item.idProductExt ?? "").trim()) ?? 0,
+                reviews: (item.reviews ?? []).map((review) => ({
                     ...review,
                     idReview: Number(review.idReview),
                     userId: Number(review.userId),
                     productId: Number(review.productId),
                 })),
             }))),
-            // totalPages: Math.ceil(total / pageSize),
-            // currentPage: pageNumber,
         });
     }
     catch (error) {
@@ -129,77 +112,6 @@ const getAllProduct = async (req, res) => {
             message: "Error interno del servidor",
         });
     }
-    // try {
-    //   const product = await prisma.products.findMany({
-    //     where: {
-    //       active: 1,
-    //     },
-    //     include: {
-    //       reviews: true,
-    //       providers: {
-    //         include: {
-    //           products_providers: true,
-    //         },
-    //       },
-    //       product_stock: {
-    //         include: {
-    //           branches: true,
-    //         },
-    //       },
-    //     },
-    //   });
-    //   return res.status(200).json({
-    //     ok: true,
-    //     data: bigIntToNumber(
-    //       product.map(
-    //         (item) =>
-    //           ({
-    //             ...item,
-    //             // marcaId: Number(item.marcaId),
-    //             product_stock: item.product_stock.map((productStock) => ({
-    //               ...productStock,
-    //               idProductStock: Number(productStock.idProductStock),
-    //               branchId: Number(productStock?.branchId),
-    //               productId: Number(productStock?.productId),
-    //               stock: Number(productStock?.stock),
-    //               branches: {
-    //                 ...productStock.branches,
-    //                 city: productStock?.branches?.city,
-    //                 idBranche: Number(productStock?.branches?.idBranche),
-    //                 name: productStock?.branches?.name,
-    //                 providerId: Number(productStock?.branches?.providerId),
-    //               },
-    //             })),
-    //             imageUrl: item.image_url,
-    //             providerId: Number(item.providerId),
-    //             idProduct: Number(item.idProduct.toString()),
-    //             marcaId: item?.marcaId ? Number(item.marcaId) : null,
-    //             categoryId: item?.categoryId ? Number(item.categoryId) : null,
-    //             profitMargin: Number(
-    //               item.providers.products_providers &&
-    //                 item?.providers?.products_providers?.length > 0
-    //                 ? (item?.providers?.products_providers?.find(
-    //                     (pp) => pp.idProductExt?.trim() === item?.idProductExt,
-    //                   )?.profitMargin ?? 0)
-    //                 : 0,
-    //             ),
-    //             reviews: item.reviews.map((review) => ({
-    //               ...review,
-    //               idReview: Number(review.idReview),
-    //               userId: Number(review.userId),
-    //               productId: Number(review.productId),
-    //             })),
-    //           }) as any,
-    //       ),
-    //     ),
-    //   });
-    // } catch (error: any) {
-    //   return res.status(500).json({
-    //     ok: false,
-    //     message: "Error interno del servidor",
-    //     error: error.message,
-    //   });
-    // }
 };
 exports.getAllProduct = getAllProduct;
 const newProductPcinbox = async (req, res) => {
@@ -213,7 +125,8 @@ const newProductPcinbox = async (req, res) => {
             });
         }
         const files = req.files;
-        if (!files || files.length === 0) {
+        const remoteImageUrls = (0, product_images_util_1.normalizeKeptImageUrls)((0, product_images_util_1.parseMaybeJson)(req.body.imageUrls, []));
+        if ((!files || files.length === 0) && remoteImageUrls.length === 0) {
             return res.status(400).json({ message: "No se enviaron imágenes." });
         }
         const normalizedLicenseType = licenseType
@@ -259,7 +172,12 @@ const newProductPcinbox = async (req, res) => {
             // Reactivar registro dado de baja (no crear duplicado)
             if (existProductInactive) {
                 const parsedCaracteristicas = (0, product_images_util_1.parseMaybeJson)(caracteristicas, caracteristicas);
-                const imageUrls = await (0, product_images_util_1.uploadProductImageFiles)(files, providerId, existProductInactive.idProduct);
+                const imageUrls = await (0, product_images_util_1.resolveProductImagesForAlta)({
+                    files,
+                    imageUrlsBody: req.body.imageUrls,
+                    providerId,
+                    productId: existProductInactive.idProduct,
+                });
                 let originMxn = Number(originPrice);
                 const productInUsd = isDolares == "true" || isDolares == true || isDolares == 1;
                 const alreadyConverted = originPriceMxnFlag == "true" ||
@@ -272,7 +190,7 @@ const newProductPcinbox = async (req, res) => {
                     if (tipoCambio <= 0) {
                         return res.status(503).json({
                             ok: false,
-                            message: "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+                            message: "No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.",
                         });
                     }
                     originMxn = Number(originPrice) * tipoCambio;
@@ -417,7 +335,12 @@ const newProductPcinbox = async (req, res) => {
                 },
             });
             if (insertProduct) {
-                const imageUrls = await (0, product_images_util_1.uploadProductImageFiles)(files, providerId, insertProduct.idProduct);
+                const imageUrls = await (0, product_images_util_1.resolveProductImagesForAlta)({
+                    files,
+                    imageUrlsBody: req.body.imageUrls,
+                    providerId,
+                    productId: insertProduct.idProduct,
+                });
                 await prismaClient_1.prisma.products.update({
                     where: {
                         idProduct: insertProduct.idProduct,
@@ -494,7 +417,7 @@ const newProductPcinbox = async (req, res) => {
                         if (tipoCambio <= 0) {
                             return res.status(503).json({
                                 ok: false,
-                                message: "No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.",
+                                message: "No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.",
                             });
                         }
                         originMxn = Number(originPrice) * tipoCambio;
@@ -553,7 +476,12 @@ const newProductPcinbox = async (req, res) => {
                     },
                 });
                 if (insertProduct) {
-                    const imageUrls = await (0, product_images_util_1.uploadProductImageFiles)(files, providerId, insertProduct.idProduct);
+                    const imageUrls = await (0, product_images_util_1.resolveProductImagesForAlta)({
+                        files,
+                        imageUrlsBody: req.body.imageUrls,
+                        providerId,
+                        productId: insertProduct.idProduct,
+                    });
                     await prismaClient_1.prisma.products.update({
                         where: {
                             idProduct: insertProduct.idProduct,
@@ -845,9 +773,7 @@ const getProduct = async (req, res) => {
                     ? Number(providerRow.profitMargin)
                     : 0,
             });
-            if (techSmartWs.price != null) {
-                productData.price = techSmartWs.price;
-            }
+            // Precio siempre desde products.price (BD). WS solo enriquece stock/existencia.
             if (techSmartWs.stock != null) {
                 productData.stock = techSmartWs.stock;
             }
@@ -1328,7 +1254,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     idProduct: parsedIdProduct,
                     active: 1,
                     stock: { gt: 0 },
-                    providerId: { in: [1, 3] },
+                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1351,7 +1277,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     categoryId: product.categoryId,
                     active: 1,
                     stock: { gt: 0 },
-                    providerId: { in: [1, 3] },
+                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1386,7 +1312,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                         idProduct: { in: rankedIds },
                         active: 1,
                         stock: { gt: 0 },
-                        providerId: { in: [1, 3] },
+                        providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
                         OR: [{ isPC: 0 }, { isPC: null }]
                     },
                     include: {
@@ -1416,7 +1342,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     categoryId: parsedCategoryId,
                     active: 1,
                     stock: { gt: 0 },
-                    providerId: { in: [1, 3] },
+                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1442,7 +1368,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                         }
                     },
                     active: 1,
-                    providerId: { in: [1, 3] },
+                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1500,7 +1426,7 @@ const getCachedSearchProducts = async () => {
             where: {
                 active: 1,
                 stock: { gt: 0 },
-                providerId: { in: [1, 3] },
+                providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
                 OR: [{ isPC: 0 }, { isPC: null }]
             },
             include: { marca: true, categories: true }

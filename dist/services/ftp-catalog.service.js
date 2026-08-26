@@ -7,7 +7,10 @@ exports.fetchTechSmartFtpCatalog = fetchTechSmartFtpCatalog;
 exports.fetchDicotechFtpCatalog = fetchDicotechFtpCatalog;
 const ftp_1 = __importDefault(require("ftp"));
 const xml2js_1 = require("xml2js");
+/** Tope para evitar OOM al bajar catálogos XML (antes crecía sin límite). */
+const MAX_FTP_BYTES = 200 * 1024 * 1024; // 200 MB
 function downloadFtpFile(config) {
+    const maxBytes = config.maxBytes ?? MAX_FTP_BYTES;
     return new Promise((resolve, reject) => {
         const client = new ftp_1.default();
         client.on("ready", () => {
@@ -16,17 +19,39 @@ function downloadFtpFile(config) {
                     client.end();
                     return reject(err);
                 }
-                let contenido = "";
+                const chunks = [];
+                let total = 0;
+                let rejected = false;
+                const fail = (error) => {
+                    if (rejected)
+                        return;
+                    rejected = true;
+                    try {
+                        stream.destroy?.();
+                    }
+                    catch {
+                        /* ignore */
+                    }
+                    client.end();
+                    reject(error);
+                };
                 stream.on("data", (chunk) => {
-                    contenido += chunk.toString();
+                    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+                    total += buf.length;
+                    if (total > maxBytes) {
+                        fail(new Error(`Archivo FTP ${config.remotePath} supera el límite de ${maxBytes} bytes`));
+                        return;
+                    }
+                    chunks.push(buf);
                 });
                 stream.on("end", () => {
+                    if (rejected)
+                        return;
                     client.end();
-                    resolve(contenido);
+                    resolve(Buffer.concat(chunks).toString("utf8"));
                 });
                 stream.on("error", (streamErr) => {
-                    client.end();
-                    reject(streamErr);
+                    fail(streamErr);
                 });
             });
         });

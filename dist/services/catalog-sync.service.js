@@ -189,7 +189,7 @@ async function recalculateProviderCatalog(providerId, tipoCambio) {
     };
     const rate = tipoCambio ?? (await (0, exchange_rate_service_1.getUsdToMxnRate)());
     if (rate <= 0) {
-        throw new Error("No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.");
+        throw new Error("No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.");
     }
     if (providerId === techsmart_constants_1.TECHSMART_PROVIDER_ID) {
         stats.tipoCambio = rate;
@@ -206,7 +206,7 @@ async function recalculateProviderCatalog(providerId, tipoCambio) {
 async function recalculateAllProviderCatalogs() {
     const tipoCambio = await (0, exchange_rate_service_1.getUsdToMxnRate)();
     if (tipoCambio <= 0) {
-        throw new Error("No se pudo obtener el tipo de cambio Banxico (FIX). Configura BANXICO_TOKEN.");
+        throw new Error("No se pudo obtener el tipo de cambio BBVA (Venta + 0.20). Configura BBVA_USD_MXN_FALLBACK.");
     }
     const techsmart = await recalculateProviderCatalog(techsmart_constants_1.TECHSMART_PROVIDER_ID, tipoCambio);
     const dicotech = await recalculateProviderCatalog(branches_constants_1.DICOTECH_PROVIDER_ID, tipoCambio);

@@ -8,6 +8,7 @@ exports.getTechsmartOrderStatus = getTechsmartOrderStatus;
 exports.relacionarGuiaFromOrder = relacionarGuiaFromOrder;
 exports.facturarPedidoFromOrder = facturarPedidoFromOrder;
 const techsmart_constants_1 = require("../../constants/techsmart.constants");
+const branches_constants_1 = require("../../constants/branches.constants");
 const prismaClient_1 = require("../../db/prismaClient");
 const techsmart_client_1 = require("../../providers/techsmart/techsmart.client");
 const shipping_utils_1 = require("../../utils/shipping.utils");
@@ -59,6 +60,9 @@ async function resolveCveSucursalForOrder(order) {
         return (0, techsmart_stock_util_1.resolveTechSmartCveSucursalFromStoreId)(shipment.storeId);
     }
     return (0, techsmart_stock_util_1.mapBranchNameToCveSucursal)(null);
+}
+async function orderHasTechSmartWebServiceItems(_order) {
+    return branches_constants_1.TECHSMART_WEB_SERVICE_BRANCH_NAMES.length > 0;
 }
 async function ensureTechSmartOrderProductCodes(order) {
     for (const sale of order.sales) {
@@ -328,6 +332,18 @@ async function generarPedidoFromOrder(idOrder, options = {}) {
             reason: "no TechSmart products",
         });
         return null;
+    }
+    if (!(await orderHasTechSmartWebServiceItems(orderReady))) {
+        (0, techsmart_logger_util_1.logTechSmartService)("generarPedidoFromOrder", "out", {
+            idOrder,
+            skipped: true,
+            reason: "TechSmart without webservice",
+        });
+        return {
+            idOrder,
+            skipped: true,
+            reason: "local-techsmart",
+        };
     }
     if (options.sendToWs === false) {
         (0, techsmart_logger_util_1.logTechSmartService)("generarPedidoFromOrder", "out", {
