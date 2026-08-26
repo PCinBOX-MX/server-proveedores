@@ -148,7 +148,10 @@ function mapCatalogIndexRow(
   if (row.kind === "ftp-techsmart") {
     return mapTechSmartItem(row.item, byExt, bySku, marginByExt, usdToMxn);
   }
-  return mapDicotechItem(row.item, byExt, marginByExt);
+  if (row.kind === "ftp-dicotech") {
+    return mapDicotechItem(row.item, byExt, marginByExt);
+  }
+  return mapDbOnlyProduct(row.product, providerId);
 }
 
 function resolveFtpProviderLookup(params: {
