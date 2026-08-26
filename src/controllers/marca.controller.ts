@@ -1,5 +1,10 @@
 import { Request, Response } from "express";
 import { prisma } from "../db/prismaClient";
+import {
+  CACHE_KEYS,
+  getCachedJson,
+  invalidateCatalogCache,
+} from "../services/catalog-cache.service";
 
 export const newMarca = async (req: Request, res: Response) => {
   try {
@@ -26,6 +31,8 @@ export const newMarca = async (req: Request, res: Response) => {
         description,
       },
     });
+
+    void invalidateCatalogCache();
 
     const allMarca = await prisma.marca.findMany();
 
@@ -55,18 +62,21 @@ export const newMarca = async (req: Request, res: Response) => {
 
 export const getAllMarca = async (req: Request, res: Response) => {
   try {
-    const recordMarca = await prisma.marca.findMany();
-
-    return res.status(200).json({
-      ok: true,
-      message: "OK!",
-      data: {
-        data: recordMarca.map((item) => ({
-          ...item,
-          idMarca: Number(item.idMarca),
-        })),
-      },
+    const payload = await getCachedJson(CACHE_KEYS.marcas, async () => {
+      const recordMarca = await prisma.marca.findMany();
+      return {
+        ok: true as const,
+        message: "OK!",
+        data: {
+          data: recordMarca.map((item) => ({
+            ...item,
+            idMarca: Number(item.idMarca),
+          })),
+        },
+      };
     });
+
+    return res.status(200).json(payload);
   } catch (error: any) {
     return res.status(500).json({
       ok: false,

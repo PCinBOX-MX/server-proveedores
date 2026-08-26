@@ -9,6 +9,7 @@ const exchange_rate_service_1 = require("./exchange-rate.service");
 const techsmart_pricing_util_1 = require("./techsmart/techsmart-pricing.util");
 const ftp_catalog_service_1 = require("./ftp-catalog.service");
 const branch_stock_service_1 = require("./branch-stock.service");
+const catalog_cache_service_1 = require("./catalog-cache.service");
 function buildTechSmartBranchHint(stock) {
     if (!stock || typeof stock !== "object") {
         return {};
@@ -210,6 +211,7 @@ async function recalculateAllProviderCatalogs() {
     }
     const techsmart = await recalculateProviderCatalog(techsmart_constants_1.TECHSMART_PROVIDER_ID, tipoCambio);
     const dicotech = await recalculateProviderCatalog(branches_constants_1.DICOTECH_PROVIDER_ID, tipoCambio);
+    await (0, catalog_cache_service_1.invalidateCatalogCache)();
     return [techsmart, dicotech];
 }
 //# sourceMappingURL=catalog-sync.service.js.map

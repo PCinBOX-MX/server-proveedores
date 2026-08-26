@@ -16,6 +16,7 @@ import {
   ensureProviderBranches,
   reconcileProductBranchStock,
 } from "./branch-stock.service";
+import { invalidateCatalogCache } from "./catalog-cache.service";
 import { ProductsDicoTechI, ProductsTechSmartI } from "../interfaces/providers/products.interface";
 
 export type CatalogSyncStats = {
@@ -325,6 +326,8 @@ export async function recalculateAllProviderCatalogs(): Promise<
     DICOTECH_PROVIDER_ID,
     tipoCambio,
   );
+
+  await invalidateCatalogCache();
 
   return [techsmart, dicotech];
 }

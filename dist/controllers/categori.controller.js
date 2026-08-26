@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getAllCategori = exports.newCategori = void 0;
 const prismaClient_1 = require("../db/prismaClient");
+const catalog_cache_service_1 = require("../services/catalog-cache.service");
 const newCategori = async (req, res) => {
     try {
         const { name } = req.body;
@@ -23,6 +24,7 @@ const newCategori = async (req, res) => {
                 name,
             },
         });
+        void (0, catalog_cache_service_1.invalidateCatalogCache)();
         const allCategori = await prismaClient_1.prisma.categories.findMany();
         return res.status(200).json({
             ok: true,
@@ -50,17 +52,20 @@ const newCategori = async (req, res) => {
 exports.newCategori = newCategori;
 const getAllCategori = async (req, res) => {
     try {
-        const recordCategori = await prismaClient_1.prisma.categories.findMany();
-        return res.status(200).json({
-            ok: true,
-            message: "OK!",
-            data: {
-                data: recordCategori.map((categori) => ({
-                    ...categori,
-                    idCategorie: Number(categori.idCategorie),
-                })),
-            },
+        const payload = await (0, catalog_cache_service_1.getCachedJson)(catalog_cache_service_1.CACHE_KEYS.categories, async () => {
+            const recordCategori = await prismaClient_1.prisma.categories.findMany();
+            return {
+                ok: true,
+                message: "OK!",
+                data: {
+                    data: recordCategori.map((categori) => ({
+                        ...categori,
+                        idCategorie: Number(categori.idCategorie),
+                    })),
+                },
+            };
         });
+        return res.status(200).json(payload);
     }
     catch (error) {
         return res.status(500).json({

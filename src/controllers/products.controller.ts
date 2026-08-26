@@ -35,27 +35,37 @@ import {
   findCatalogProductsForClient,
   loadProfitMarginByExtId,
 } from "../utils/catalog-product-query";
-
-/** Proveedores visibles en catálogo del client (PCInBOX, TechSmart, Dicotech). */
-const CATALOG_VISIBLE_PROVIDER_IDS = [
-  PCINBOX_PROVIDER_ID,
-  TECHSMART_PROVIDER_ID,
-  DICOTECH_PROVIDER_ID,
-] as const;
+import {
+  CACHE_KEYS,
+  CATALOG_VISIBLE_PROVIDER_IDS,
+  getSearchIndexProducts,
+  invalidateCatalogCache,
+} from "../services/catalog-cache.service";
+import {
+  cacheGetJson,
+  cacheSetJson,
+} from "../infra/redis/cache.util";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
     const { isPc, tipo } = req.query;
+    const isPcFiltered =
+      isPc === "1" ||
+      isPc === "true" ||
+      (typeof tipo === "string" && tipo.trim() !== "");
+    const cacheKey = `${CACHE_KEYS.allProductsPrefix}${isPcFiltered ? "pc" : "all"}:${String(tipo ?? "").trim()}`;
+
+    const cached = await cacheGetJson<{ ok: true; data: unknown }>(cacheKey);
+    if (cached) {
+      return res.status(200).json(cached);
+    }
+
     const whereCondition: any = {
       active: 1,
       providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
     };
 
-    if (
-      isPc === "1" ||
-      isPc === "true" ||
-      (typeof tipo === "string" && tipo.trim() !== "")
-    ) {
+    if (isPcFiltered) {
       whereCondition.isPC = 1;
     }
 
@@ -65,8 +75,8 @@ export const getAllProduct = async (req: Request, res: Response) => {
       products.map((item) => item.idProductExt),
     );
 
-    return res.status(200).json({
-      ok: true,
+    const payload = {
+      ok: true as const,
       data: bigIntToNumber(
         products.map(
           (item: any) =>
@@ -102,7 +112,10 @@ export const getAllProduct = async (req: Request, res: Response) => {
             }) as any,
         ),
       ),
-    });
+    };
+
+    void cacheSetJson(cacheKey, payload);
+    return res.status(200).json(payload);
   } catch (error: any) {
     console.log(error);
     return res.status(500).json({
@@ -365,6 +378,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             : "newProduct",
         );
 
+        void invalidateCatalogCache({
+          productId: Number(updateProduct.idProduct),
+        });
+
         return res.status(200).json({
           ok: true,
           message: "Producto reactivado correctamente",
@@ -435,6 +452,10 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             ? "newProductComponent"
             : "newProduct",
         );
+
+        void invalidateCatalogCache({
+          productId: Number(insertProduct.idProduct),
+        });
 
         return res.status(200).json({
           ok: true,
@@ -680,6 +701,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           //       reviews: true,
           //     },
           //   });
+          void invalidateCatalogCache({
+            productId: Number(insertProduct.idProduct),
+          });
           return res.status(200).json({
             ok: true,
             message: "OK!",
@@ -1226,6 +1250,9 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
         },
         "updateCart",
       );
+      void invalidateCatalogCache({
+        productId: Number(updateProduct.idProduct),
+      });
       return res.status(200).json({
         ok: true,
         message: "Producto actualizado correctamente",
@@ -1288,6 +1315,8 @@ export const removeProductPcinbox = async (req: Request, res: Response) => {
         idProduct: Number(idProduct),
       },
     });
+
+    void invalidateCatalogCache({ productId: Number(idProduct) });
 
     return res.status(200).json({
       ok: true,
@@ -1353,6 +1382,8 @@ export const reactivateProductPcinbox = async (req: Request, res: Response) => {
         },
       });
     }
+
+    void invalidateCatalogCache({ productId: Number(idProduct) });
 
     return res.status(200).json({
       ok: true,
@@ -1517,7 +1548,7 @@ export const getProductByCategoryIdAndIdProduct = async (
       const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
 
       // Búsqueda difusa en memoria
-      const allProducts = await getCachedSearchProducts();
+      const allProducts = await getSearchIndexProducts();
 
       const rankedIds = allProducts
         .map((product: any) => ({
@@ -1641,36 +1672,6 @@ export const getProductByCategoryIdAndIdProduct = async (
   }
 };
 
-// CACHE PARA BÚSQUEDA DIFUSA EN MEMORIA
-let cachedSearchProducts: any[] = [];
-let lastCacheTime = 0;
-
-const getCachedSearchProducts = async () => {
-  const now = Date.now();
-  // Recargar caché si está vacío o pasaron más de 30 minutos
-  if (cachedSearchProducts.length === 0 || now - lastCacheTime > 1000 * 60 * 30) {
-    const products = await prisma.products.findMany({
-      where: { 
-        active: 1,
-        stock: { gt: 0 },
-        providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-        OR: [{ isPC: 0 }, { isPC: null }]
-      },
-      include: { marca: true, categories: true }
-    });
-    cachedSearchProducts = bigIntToNumber(products).map((product: any) => ({
-      ...product,
-      idProduct: Number(product.idProduct),
-      categoryId: product.categoryId ? Number(product.categoryId) : null,
-      nameMarca: product.marca?.name ?? null,
-      nameCategory: product.categories?.name ?? null,
-      searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku ?? ""} ${product.upc ?? ""} ${product.idProductExt ?? ""}`.toLowerCase()
-    }));
-    lastCacheTime = now;
-  }
-  return cachedSearchProducts;
-};
-
 const normalizarText = (textProp: any): string => {
   return String(textProp ?? "")
     .toLowerCase()
@@ -1778,7 +1779,7 @@ export const searchProductInput = async (req: Request, res: Response) => {
     const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
 
     // Obtener catálogo en caché
-    const allProducts = await getCachedSearchProducts();
+    const allProducts = await getSearchIndexProducts();
 
     // Rankear todos los productos en memoria
     const ranked = allProducts
