@@ -26,9 +26,10 @@ import {
   parsePaginationQuery,
 } from "../utils/pagination.util";
 import {
+  normalizeKeptImageUrls,
   parseMaybeJson,
   resolveEditedProductImages,
-  uploadProductImageFiles,
+  resolveProductImagesForAlta,
 } from "../utils/product-images.util";
 import {
   findCatalogProductsForClient,
@@ -151,8 +152,11 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
     }
 
     const files = req.files as Express.Multer.File[];
+    const remoteImageUrls = normalizeKeptImageUrls(
+      parseMaybeJson(req.body.imageUrls, []),
+    );
 
-    if (!files || files.length === 0) {
+    if ((!files || files.length === 0) && remoteImageUrls.length === 0) {
       return res.status(400).json({ message: "No se enviaron imágenes." });
     }
 
@@ -209,11 +213,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           caracteristicas,
           caracteristicas,
         );
-        const imageUrls = await uploadProductImageFiles(
+        const imageUrls = await resolveProductImagesForAlta({
           files,
+          imageUrlsBody: req.body.imageUrls,
           providerId,
-          existProductInactive.idProduct,
-        );
+          productId: existProductInactive.idProduct,
+        });
 
         let originMxn = Number(originPrice);
         const productInUsd =
@@ -395,11 +400,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       });
 
       if (insertProduct) {
-        const imageUrls = await uploadProductImageFiles(
+        const imageUrls = await resolveProductImagesForAlta({
           files,
+          imageUrlsBody: req.body.imageUrls,
           providerId,
-          insertProduct.idProduct,
-        );
+          productId: insertProduct.idProduct,
+        });
         await prisma.products.update({
           where: {
             idProduct: insertProduct.idProduct,
@@ -566,11 +572,12 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
         });
 
         if (insertProduct) {
-          const imageUrls = await uploadProductImageFiles(
+          const imageUrls = await resolveProductImagesForAlta({
             files,
+            imageUrlsBody: req.body.imageUrls,
             providerId,
-            insertProduct.idProduct,
-          );
+            productId: insertProduct.idProduct,
+          });
           await prisma.products.update({
             where: {
               idProduct: insertProduct.idProduct,

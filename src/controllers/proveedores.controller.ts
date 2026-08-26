@@ -76,13 +76,120 @@ function buildProductLookupMaps(products: LeanProduct[]) {
   const bySku = new Map<string, LeanProduct>();
   for (const product of products) {
     if (product.idProductExt != null && String(product.idProductExt) !== "") {
-      byExt.set(String(product.idProductExt), product);
+      byExt.set(String(product.idProductExt).trim().toLowerCase(), product);
     }
     if (product.sku != null && String(product.sku) !== "") {
-      bySku.set(String(product.sku), product);
+      bySku.set(String(product.sku).trim().toLowerCase(), product);
     }
   }
   return { byExt, bySku };
+}
+
+function normalizeLookupKey(raw: unknown): string {
+  if (raw == null || raw === "") return "";
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    return String(Math.trunc(raw));
+  }
+  return String(raw).trim();
+}
+
+function uniqueLookupKeys(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return [
+    ...new Set(
+      raw.map(normalizeLookupKey).filter(Boolean),
+    ),
+  ];
+}
+
+function buildFtpCatalogIndexes(providerId: 2 | 3, ftpItems: unknown[]) {
+  const byExt = new Map<string, CatalogIndexItem>();
+  const byUpc = new Map<string, CatalogIndexItem>();
+
+  if (providerId === 2) {
+    for (const item of ftpItems as ProductsTechSmartI[]) {
+      const clave = normalizeLookupKey(item?.clave);
+      const sku = normalizeLookupKey(item?.codigo_fabricante);
+      const upc = normalizeLookupKey(item?.codigoUPC);
+      const row: CatalogIndexItem = {
+        kind: "ftp-techsmart",
+        item,
+        searchBlob: "",
+      };
+      if (clave) byExt.set(clave.toLowerCase(), row);
+      if (sku) byExt.set(sku.toLowerCase(), row);
+      if (upc) byUpc.set(upc.toLowerCase(), row);
+    }
+  } else {
+    for (const item of ftpItems as ProductsDicoTechI[]) {
+      const clave = normalizeLookupKey(item?.Clave);
+      const upc = normalizeLookupKey(item?.UPC);
+      const row: CatalogIndexItem = {
+        kind: "ftp-dicotech",
+        item,
+        searchBlob: "",
+      };
+      if (clave) byExt.set(clave.toLowerCase(), row);
+      if (upc) byUpc.set(upc.toLowerCase(), row);
+    }
+  }
+
+  return { byExt, byUpc };
+}
+
+function mapCatalogIndexRow(
+  row: CatalogIndexItem,
+  providerId: 2 | 3,
+  byExt: Map<string, LeanProduct>,
+  bySku: Map<string, LeanProduct>,
+  marginByExt: Map<string, number>,
+  usdToMxn: number,
+) {
+  if (row.kind === "ftp-techsmart") {
+    return mapTechSmartItem(row.item, byExt, bySku, marginByExt, usdToMxn);
+  }
+  return mapDicotechItem(row.item, byExt, marginByExt);
+}
+
+function resolveFtpProviderLookup(params: {
+  key: string;
+  preferExt: boolean;
+  providerId: 2 | 3;
+  catalogByExt: Map<string, CatalogIndexItem>;
+  catalogByUpc: Map<string, CatalogIndexItem>;
+  dbByExt: Map<string, LeanProduct>;
+  byExt: Map<string, LeanProduct>;
+  bySku: Map<string, LeanProduct>;
+  marginByExt: Map<string, number>;
+  usdToMxn: number;
+}) {
+  const {
+    key,
+    preferExt,
+    providerId,
+    catalogByExt,
+    catalogByUpc,
+    dbByExt,
+    byExt,
+    bySku,
+    marginByExt,
+    usdToMxn,
+  } = params;
+  const k = key.toLowerCase();
+
+  const primary = preferExt ? catalogByExt : catalogByUpc;
+  const secondary = preferExt ? catalogByUpc : catalogByExt;
+  const row = primary.get(k) ?? secondary.get(k);
+  if (row) {
+    return mapCatalogIndexRow(row, providerId, byExt, bySku, marginByExt, usdToMxn);
+  }
+
+  const dbHit = dbByExt.get(k);
+  if (dbHit) {
+    return mapDbOnlyProduct(dbHit, providerId);
+  }
+
+  return null;
 }
 
 async function loadProviderProducts(providerId: number) {
@@ -160,10 +267,14 @@ function mapTechSmartItem(
   usdToMxn: number,
 ) {
   const fabricanteCode = item?.codigo_fabricante || "";
+  const claveKey = String(item.clave ?? "").trim().toLowerCase();
+  const fabricanteKey = fabricanteCode
+    ? String(fabricanteCode).trim().toLowerCase()
+    : "";
   const findProduct =
-    byExt.get(String(item.clave ?? "")) ||
-    (fabricanteCode ? bySku.get(String(fabricanteCode)) : undefined) ||
-    (fabricanteCode ? byExt.get(String(fabricanteCode)) : undefined);
+    byExt.get(claveKey) ||
+    (fabricanteKey ? bySku.get(fabricanteKey) : undefined) ||
+    (fabricanteKey ? byExt.get(fabricanteKey) : undefined);
 
   const margin = marginByExt.get(String(item?.clave ?? "")) ?? 0;
   const originPriceMxn = resolveOriginPriceMxn({
@@ -224,7 +335,8 @@ function mapDicotechItem(
   byExt: Map<string, LeanProduct>,
   marginByExt: Map<string, number>,
 ) {
-  const findProduct = byExt.get(String(product?.Clave ?? ""));
+  const claveKey = String(product?.Clave ?? "").trim().toLowerCase();
+  const findProduct = byExt.get(claveKey);
   const margin = marginByExt.get(String(product?.Clave ?? "")) ?? 0;
 
   return {
@@ -531,6 +643,184 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
     return res.status(500).json({
       ok: false,
       message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
+export const lookupProductsByUpc = async (req: Request, res: Response) => {
+  try {
+    const providerId = Number(req.body.providerId);
+    const idProductExts = uniqueLookupKeys(req.body.idProductExts);
+    const upcsFromBody = uniqueLookupKeys(req.body.upcs);
+    // Compat: claves mezcladas en `upcs` cuando no se envía idProductExts
+    const legacyKeys =
+      idProductExts.length === 0 ? upcsFromBody : [];
+    const upcsOnly = idProductExts.length > 0 ? upcsFromBody : [];
+
+    const totalKeys =
+      idProductExts.length + upcsOnly.length + legacyKeys.length;
+
+    if (!Number.isFinite(providerId) || providerId <= 0) {
+      return res.status(400).json({
+        ok: false,
+        message: "providerId inválido",
+      });
+    }
+
+    if (totalKeys === 0 || totalKeys > 500) {
+      return res.status(400).json({
+        ok: false,
+        message: "Envía entre 1 y 500 claves (idProductExt o UPC)",
+      });
+    }
+
+    const provider = await prisma.providers.findUnique({
+      where: { idProvider: providerId },
+    });
+    if (!provider) {
+      return res.status(400).json({
+        ok: false,
+        message: `Proveedor ${providerId} no existe`,
+      });
+    }
+
+    const results: Record<string, unknown> = {};
+
+    if (providerId === 1) {
+      const allKeys = [...new Set([...idProductExts, ...upcsOnly, ...legacyKeys])];
+      const products = await prisma.products.findMany({
+        where: {
+          providerId: 1,
+          OR: allKeys.flatMap((key) => [
+            { idProductExt: { equals: key } },
+            { upc: { equals: key } },
+            { sku: { equals: key } },
+          ]),
+        },
+        select: PRODUCT_LOOKUP_SELECT,
+      });
+
+      const byKey = new Map<string, LeanProduct>();
+      for (const product of products as LeanProduct[]) {
+        for (const key of [product.idProductExt, product.upc, product.sku]) {
+          if (key != null && String(key) !== "") {
+            byKey.set(String(key).trim().toLowerCase(), product);
+          }
+        }
+      }
+
+      for (const ext of idProductExts) {
+        results[ext] =
+          byKey.get(ext.toLowerCase()) ?
+            mapDbOnlyProduct(byKey.get(ext.toLowerCase())!, 1)
+          : null;
+      }
+      for (const upc of [...upcsOnly, ...legacyKeys]) {
+        if (upc in results) continue;
+        results[upc] =
+          byKey.get(upc.toLowerCase()) ?
+            mapDbOnlyProduct(byKey.get(upc.toLowerCase())!, 1)
+          : null;
+      }
+    } else if (providerId === 2 || providerId === 3) {
+      const usdToMxn =
+        providerId === 2 ? await getUsdToMxnRate() : 0;
+      const [ftpItems, providerProducts] = await Promise.all([
+        providerId === 2
+          ? getTechSmartFtpCatalogCached()
+          : getDicotechFtpCatalogCached(),
+        loadProviderProducts(providerId),
+      ]);
+      const { byExt, bySku } = buildProductLookupMaps(providerProducts);
+      const dbByExt = new Map<string, LeanProduct>();
+      for (const product of providerProducts) {
+        const ext = normalizeLookupKey(product.idProductExt);
+        if (ext) dbByExt.set(ext.toLowerCase(), product);
+      }
+
+      const { byExt: catalogByExt, byUpc: catalogByUpc } = buildFtpCatalogIndexes(
+        providerId,
+        ftpItems,
+      );
+
+      const marginKeys: string[] = [];
+      for (const ext of idProductExts) {
+        const row =
+          catalogByExt.get(ext.toLowerCase()) ??
+          catalogByUpc.get(ext.toLowerCase());
+        if (!row) continue;
+        if (row.kind === "ftp-techsmart") {
+          marginKeys.push(normalizeLookupKey(row.item?.clave));
+          marginKeys.push(normalizeLookupKey(row.item?.codigo_fabricante));
+        } else if (row.kind === "ftp-dicotech") {
+          marginKeys.push(normalizeLookupKey(row.item?.Clave));
+        }
+      }
+      const marginByExt = await loadMarginsForKeys(
+        providerId,
+        [...new Set(marginKeys.filter(Boolean))],
+      );
+
+      for (const ext of idProductExts) {
+        results[ext] = resolveFtpProviderLookup({
+          key: ext,
+          preferExt: true,
+          providerId,
+          catalogByExt,
+          catalogByUpc,
+          dbByExt,
+          byExt,
+          bySku,
+          marginByExt,
+          usdToMxn,
+        });
+      }
+
+      for (const upc of upcsOnly) {
+        results[upc] = resolveFtpProviderLookup({
+          key: upc,
+          preferExt: false,
+          providerId,
+          catalogByExt,
+          catalogByUpc,
+          dbByExt,
+          byExt,
+          bySku,
+          marginByExt,
+          usdToMxn,
+        });
+      }
+
+      for (const key of legacyKeys) {
+        results[key] = resolveFtpProviderLookup({
+          key,
+          preferExt: true,
+          providerId,
+          catalogByExt,
+          catalogByUpc,
+          dbByExt,
+          byExt,
+          bySku,
+          marginByExt,
+          usdToMxn,
+        });
+      }
+    } else {
+      return res.status(400).json({
+        ok: false,
+        message: `Proveedor ${providerId} no soportado para lookup masivo`,
+      });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      data: bigIntToNumber(results),
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error al buscar productos por idProductExt",
       error: error.message,
     });
   }
