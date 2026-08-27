@@ -56,6 +56,7 @@ const allowedOrigins = [
 app.use(security_middleware_1.securityHeadersMiddleware);
 app.use(security_middleware_1.blockMaliciousProbePaths);
 app.use(security_middleware_1.globalRateLimiter.middleware);
+app.use(security_middleware_1.catalogApiPathRateLimiter);
 app.use(security_middleware_1.strictApiPathRateLimiter);
 app.use((0, cors_1.default)({
     origin: allowedOrigins,

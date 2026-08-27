@@ -633,6 +633,13 @@ const getProductReviews = async (req, res) => {
             });
         }
         const search = req.query.search ? String(req.query.search) : "";
+        const reviewsCacheKey = `${catalog_cache_service_1.CACHE_KEYS.productReviewsPrefix}${idProduct}:${page}:${limit}:${sort}`;
+        if (!search) {
+            const cachedReviews = await (0, cache_util_1.cacheGetJson)(reviewsCacheKey);
+            if (cachedReviews) {
+                return res.status(200).json(cachedReviews);
+            }
+        }
         let orderBy = {
             date: "desc",
         };
@@ -669,7 +676,7 @@ const getProductReviews = async (req, res) => {
             userId: review.userId ? Number(review.userId) : null,
         }));
         const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
-        return res.status(200).json({
+        const responsePayload = {
             ok: true,
             message: "Reseñas del producto",
             data: {
@@ -681,7 +688,11 @@ const getProductReviews = async (req, res) => {
                     totalPages,
                 },
             },
-        });
+        };
+        if (!search) {
+            void (0, cache_util_1.cacheSetJson)(reviewsCacheKey, responsePayload, (0, cache_util_1.reviewsCacheTtlSec)());
+        }
+        return res.status(200).json(responsePayload);
     }
     catch (error) {
         return res.status(500).json({
@@ -700,6 +711,11 @@ const getProduct = async (req, res) => {
                 ok: false,
                 message: "Parametro idProduct no encontrado",
             });
+        }
+        const productCacheKey = `${catalog_cache_service_1.CACHE_KEYS.productPrefix}${idProduct}`;
+        const cachedProduct = await (0, cache_util_1.cacheGetJson)(productCacheKey);
+        if (cachedProduct) {
+            return res.status(200).json(cachedProduct);
         }
         const findProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
@@ -816,13 +832,15 @@ const getProduct = async (req, res) => {
                 productData.stock = branchTotal;
             }
         }
-        return res.status(200).json({
+        const responsePayload = {
             ok: true,
             message: "Data de producto",
             data: {
                 data: productData,
             },
-        });
+        };
+        void (0, cache_util_1.cacheSetJson)(productCacheKey, responsePayload, (0, cache_util_1.productDetailCacheTtlSec)());
+        return res.status(200).json(responsePayload);
     }
     catch (error) {
         return res.status(500).json({
@@ -860,6 +878,18 @@ const getSoftwareLicenses = async (req, res) => {
             type,
             filters,
         });
+        const softwareCacheKey = `${catalog_cache_service_1.CACHE_KEYS.softwareLicensesPrefix}${(0, cache_util_1.buildCacheKey)([
+            type,
+            page,
+            pageSize,
+            filters.search,
+            filters.marcaId,
+            filters.order,
+        ])}`;
+        const cachedSoftware = await (0, cache_util_1.cacheGetJson)(softwareCacheKey);
+        if (cachedSoftware) {
+            return res.status(200).json(cachedSoftware);
+        }
         const [records, totalRows] = await prismaClient_1.prisma.$transaction([
             prismaClient_1.prisma.products.findMany({
                 where,
@@ -882,11 +912,13 @@ const getSoftwareLicenses = async (req, res) => {
             nameMarca: item.marca?.name,
             isFavorite: false,
         })));
-        return res.status(200).json({
+        const responsePayload = {
             ok: true,
             data,
             pagination: (0, pagination_util_1.buildPaginationMeta)(page, pageSize, totalRows),
-        });
+        };
+        void (0, cache_util_1.cacheSetJson)(softwareCacheKey, responsePayload, (0, cache_util_1.catalogCacheTtlSec)());
+        return res.status(200).json(responsePayload);
     }
     catch (error) {
         if (error instanceof software_category_service_1.SoftwareCategoryMissingError) {
@@ -1354,27 +1386,34 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             }
         }
         else if (parsedCategoryId) {
-            // Buscar por categoría
-            products = await prismaClient_1.prisma.products.findMany({
-                where: {
-                    categoryId: parsedCategoryId,
-                    active: 1,
-                    stock: { gt: 0 },
-                    providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
-                    OR: [{ isPC: 0 }, { isPC: null }]
-                },
-                include: {
-                    reviews: true,
-                    marca: true,
-                    favorites: true,
-                    categories: true,
-                    product_stock: {
-                        include: {
-                            branches: true,
+            const categoryCacheKey = `${catalog_cache_service_1.CACHE_KEYS.categoryProductsPrefix}${parsedCategoryId}`;
+            const cachedCategoryProducts = await (0, cache_util_1.cacheGetJson)(categoryCacheKey);
+            if (cachedCategoryProducts) {
+                products = cachedCategoryProducts;
+            }
+            else {
+                products = await prismaClient_1.prisma.products.findMany({
+                    where: {
+                        categoryId: parsedCategoryId,
+                        active: 1,
+                        stock: { gt: 0 },
+                        providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
+                        OR: [{ isPC: 0 }, { isPC: null }],
+                    },
+                    include: {
+                        reviews: true,
+                        marca: true,
+                        favorites: true,
+                        categories: true,
+                        product_stock: {
+                            include: {
+                                branches: true,
+                            },
                         },
                     },
-                },
-            });
+                });
+                void (0, cache_util_1.cacheSetJson)(categoryCacheKey, bigIntToNumber(products), (0, cache_util_1.catalogCacheTtlSec)());
+            }
         }
         else if (parsedMarcaName) {
             // Buscar por marca (contains)

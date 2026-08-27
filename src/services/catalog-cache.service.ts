@@ -1,4 +1,5 @@
 import { PCINBOX_PROVIDER_ID } from "@pcinbox/core";
+import { Prisma } from "../../generated/prisma";
 import { prisma } from "../db/prismaClient";
 import { DICOTECH_PROVIDER_ID } from "../constants/branches.constants";
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
@@ -19,9 +20,12 @@ export const CATALOG_VISIBLE_PROVIDER_IDS = [
 export const CACHE_KEYS = {
   searchIndex: "catalog:search-index:v1",
   allProductsPrefix: "catalog:all:",
+  categoryProductsPrefix: "catalog:category:",
   categories: "catalog:categories:all",
   marcas: "catalog:marcas:all",
   productPrefix: "catalog:product:",
+  productReviewsPrefix: "catalog:reviews:",
+  softwareLicensesPrefix: "catalog:software:",
 } as const;
 
 export type SearchIndexRow = {
@@ -48,8 +52,22 @@ let memSearchIndexAt = 0;
 
 function bigIntToNumber(value: unknown): unknown {
   if (typeof value === "bigint") return Number(value);
+  if (value instanceof Date) return value;
+  // Prisma Decimal → number (si no, Object.entries lo rompe a {s,e,d} → $NaN en el cliente)
+  if (value instanceof Prisma.Decimal) return value.toNumber();
   if (Array.isArray(value)) return value.map(bigIntToNumber);
   if (value && typeof value === "object") {
+    // Decimal-like ya deshidratado / serializado raro
+    const maybe = value as { s?: unknown; e?: unknown; d?: unknown; toNumber?: () => number };
+    if (
+      typeof maybe.toNumber === "function" ||
+      (typeof maybe.s === "number" &&
+        typeof maybe.e === "number" &&
+        Array.isArray(maybe.d))
+    ) {
+      const n = Number(String(value));
+      return Number.isFinite(n) ? n : 0;
+    }
     return Object.fromEntries(
       Object.entries(value as Record<string, unknown>).map(([k, v]) => [
         k,
@@ -58,6 +76,43 @@ function bigIntToNumber(value: unknown): unknown {
     );
   }
   return value;
+}
+
+function toMoneyNumber(value: unknown): number {
+  if (value instanceof Prisma.Decimal) return value.toNumber();
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  if (typeof value === "string") {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+  }
+  if (value && typeof value === "object") {
+    const maybe = value as { toNumber?: () => number; s?: number; e?: number; d?: number[] };
+    if (typeof maybe.toNumber === "function") {
+      const n = maybe.toNumber();
+      return Number.isFinite(n) ? n : 0;
+    }
+    // Decimal.js serializado como { s, e, d }
+    if (
+      typeof maybe.s === "number" &&
+      typeof maybe.e === "number" &&
+      Array.isArray(maybe.d)
+    ) {
+      try {
+        return new Prisma.Decimal(value as any).toNumber();
+      } catch {
+        return 0;
+      }
+    }
+  }
+  return 0;
+}
+
+function isBrokenMoneyValue(value: unknown): boolean {
+  if (value == null) return false;
+  if (typeof value === "number") return !Number.isFinite(value);
+  if (typeof value === "string") return !Number.isFinite(Number(value));
+  if (typeof value === "object") return true; // {s,e,d} u otro objeto
+  return true;
 }
 
 async function loadSearchIndexFromDb(): Promise<SearchIndexRow[]> {
@@ -74,6 +129,7 @@ async function loadSearchIndexFromDb(): Promise<SearchIndexRow[]> {
   return (bigIntToNumber(products) as any[]).map((product) => ({
     ...product,
     idProduct: Number(product.idProduct),
+    price: toMoneyNumber(product.price),
     categoryId: product.categoryId ? Number(product.categoryId) : null,
     providerId: Number(product.providerId),
     nameMarca: product.marca?.name ?? null,
@@ -92,9 +148,19 @@ function isMemSearchIndexFresh(): boolean {
 export async function getSearchIndexProducts(): Promise<SearchIndexRow[]> {
   const cached = await cacheGetJson<SearchIndexRow[]>(CACHE_KEYS.searchIndex);
   if (cached?.length) {
-    memSearchIndex = cached;
-    memSearchIndexAt = Date.now();
-    return cached;
+    const sampleBroken = cached
+      .slice(0, 30)
+      .some((row) => isBrokenMoneyValue(row.price));
+
+    if (sampleBroken) {
+      // Cache anterior con Decimal mal serializado → regenerar desde BD
+      await cacheDel(CACHE_KEYS.searchIndex);
+    } else {
+      const normalized = normalizeSearchIndexRows(cached);
+      memSearchIndex = normalized;
+      memSearchIndexAt = Date.now();
+      return normalized;
+    }
   }
 
   if (isMemSearchIndexFresh()) {
@@ -106,6 +172,18 @@ export async function getSearchIndexProducts(): Promise<SearchIndexRow[]> {
   memSearchIndexAt = Date.now();
   void cacheSetJson(CACHE_KEYS.searchIndex, rows, searchIndexCacheTtlSec());
   return rows;
+}
+
+function normalizeSearchIndexRows(rows: SearchIndexRow[]): SearchIndexRow[] {
+  return rows.map((row) => ({
+    ...row,
+    idProduct: Number(row.idProduct),
+    price: toMoneyNumber(row.price),
+    stock: Number(row.stock) || 0,
+    categoryId: row.categoryId != null ? Number(row.categoryId) : null,
+    marcaId: row.marcaId != null ? Number(row.marcaId) : null,
+    providerId: Number(row.providerId),
+  }));
 }
 
 export async function getCachedJson<T>(
@@ -132,7 +210,10 @@ export async function invalidateCatalogCache(options?: {
     cacheDel(CACHE_KEYS.categories),
     cacheDel(CACHE_KEYS.marcas),
     cacheDelByPrefix(CACHE_KEYS.allProductsPrefix),
+    cacheDelByPrefix(CACHE_KEYS.categoryProductsPrefix),
     cacheDelByPrefix(CACHE_KEYS.productPrefix),
+    cacheDelByPrefix(CACHE_KEYS.productReviewsPrefix),
+    cacheDelByPrefix(CACHE_KEYS.softwareLicensesPrefix),
     options?.productId != null
       ? cacheDel(`${CACHE_KEYS.productPrefix}${options.productId}`)
       : Promise.resolve(),

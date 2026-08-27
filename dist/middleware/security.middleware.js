@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.strictApiPathRateLimiter = exports.strictRateLimiter = exports.globalRateLimiter = void 0;
+exports.catalogApiPathRateLimiter = exports.strictApiPathRateLimiter = exports.catalogRateLimiter = exports.strictRateLimiter = exports.globalRateLimiter = void 0;
 exports.applySecurityBaseline = applySecurityBaseline;
 exports.securityHeadersMiddleware = securityHeadersMiddleware;
 exports.blockMaliciousProbePaths = blockMaliciousProbePaths;
@@ -20,6 +20,7 @@ const PROBE_PATTERNS = [
 ];
 exports.globalRateLimiter = new http_rate_limiter_util_1.HttpRateLimiter(Number(process.env.RATE_LIMIT_GLOBAL_MAX || 200), Number(process.env.RATE_LIMIT_GLOBAL_WINDOW_MS || 60_000), "global");
 exports.strictRateLimiter = new http_rate_limiter_util_1.HttpRateLimiter(Number(process.env.RATE_LIMIT_STRICT_MAX || 50), Number(process.env.RATE_LIMIT_STRICT_WINDOW_MS || 60_000), "strict");
+exports.catalogRateLimiter = new http_rate_limiter_util_1.HttpRateLimiter(Number(process.env.RATE_LIMIT_CATALOG_MAX || 120), Number(process.env.RATE_LIMIT_CATALOG_WINDOW_MS || 60_000), "catalog");
 function applySecurityBaseline(app) {
     app.set("trust proxy", process.env.TRUST_PROXY === "false" ? false : 1);
     app.disable("x-powered-by");
@@ -57,4 +58,12 @@ exports.strictApiPathRateLimiter = (0, http_rate_limiter_util_1.createPathPrefix
     "/api/v1/getexistenciaproducttechsmart",
     "/api/v1/getexistenciaproductstechsmart",
 ], exports.strictRateLimiter);
+exports.catalogApiPathRateLimiter = (0, http_rate_limiter_util_1.createPathPrefixRateLimiter)([
+    "/api/v1/getproduct",
+    "/api/v1/getproductreviews",
+    "/api/v1/getallproduct",
+    "/api/v1/getproductbycategoryidandidproduct",
+    "/api/v1/getsoftwarelicenses",
+    "/api/v1/searchproductinput",
+], exports.catalogRateLimiter);
 //# sourceMappingURL=security.middleware.js.map

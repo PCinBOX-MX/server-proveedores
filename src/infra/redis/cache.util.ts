@@ -11,6 +11,16 @@ export function searchIndexCacheTtlSec(): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 1800;
 }
 
+export function productDetailCacheTtlSec(): number {
+  const parsed = Number(process.env.PRODUCT_DETAIL_CACHE_TTL_SEC || 45);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 45;
+}
+
+export function reviewsCacheTtlSec(): number {
+  const parsed = Number(process.env.REVIEWS_CACHE_TTL_SEC || 120);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 120;
+}
+
 export function buildCacheKey(
   parts: Array<string | number | boolean | null | undefined>,
 ): string {

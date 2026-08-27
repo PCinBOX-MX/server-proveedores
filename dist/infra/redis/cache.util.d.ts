@@ -1,5 +1,7 @@
 export declare function catalogCacheTtlSec(): number;
 export declare function searchIndexCacheTtlSec(): number;
+export declare function productDetailCacheTtlSec(): number;
+export declare function reviewsCacheTtlSec(): number;
 export declare function buildCacheKey(parts: Array<string | number | boolean | null | undefined>): string;
 export declare function cacheGetJson<T>(key: string): Promise<T | null>;
 export declare function cacheSetJson(key: string, value: unknown, ttlSec?: number): Promise<void>;

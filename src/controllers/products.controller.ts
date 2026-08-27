@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { prisma } from "../db/prismaClient";
+import { Prisma } from "../../generated/prisma";
 import { processFrontEndData } from "./../services/webhook";
 import * as stringSimilarity from "string-similarity";
 import jwt from "jsonwebtoken";
@@ -44,6 +45,10 @@ import {
 import {
   cacheGetJson,
   cacheSetJson,
+  buildCacheKey,
+  catalogCacheTtlSec,
+  productDetailCacheTtlSec,
+  reviewsCacheTtlSec,
 } from "../infra/redis/cache.util";
 
 export const getAllProduct = async (req: Request, res: Response) => {
@@ -752,6 +757,17 @@ export const getProductReviews = async (req: Request, res: Response) => {
     }
 
     const search = req.query.search ? String(req.query.search) : "";
+    const reviewsCacheKey = `${CACHE_KEYS.productReviewsPrefix}${idProduct}:${page}:${limit}:${sort}`;
+    if (!search) {
+      const cachedReviews = await cacheGetJson<{
+        ok: true;
+        message: string;
+        data: unknown;
+      }>(reviewsCacheKey);
+      if (cachedReviews) {
+        return res.status(200).json(cachedReviews);
+      }
+    }
 
     let orderBy: { date?: "asc" | "desc"; rating?: "asc" | "desc" } = {
       date: "desc",
@@ -792,8 +808,8 @@ export const getProductReviews = async (req: Request, res: Response) => {
 
     const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
 
-    return res.status(200).json({
-      ok: true,
+    const responsePayload = {
+      ok: true as const,
       message: "Reseñas del producto",
       data: {
         reviews: bigIntToNumber(mappedReviews),
@@ -804,7 +820,13 @@ export const getProductReviews = async (req: Request, res: Response) => {
           totalPages,
         },
       },
-    });
+    };
+
+    if (!search) {
+      void cacheSetJson(reviewsCacheKey, responsePayload, reviewsCacheTtlSec());
+    }
+
+    return res.status(200).json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({
       ok: false,
@@ -823,6 +845,16 @@ export const getProduct = async (req: Request, res: Response) => {
         ok: false,
         message: "Parametro idProduct no encontrado",
       });
+    }
+
+    const productCacheKey = `${CACHE_KEYS.productPrefix}${idProduct}`;
+    const cachedProduct = await cacheGetJson<{
+      ok: true;
+      message: string;
+      data: { data: unknown };
+    }>(productCacheKey);
+    if (cachedProduct) {
+      return res.status(200).json(cachedProduct);
     }
 
     const findProduct = await prisma.products.findFirst({
@@ -973,13 +1005,17 @@ export const getProduct = async (req: Request, res: Response) => {
       }
     }
 
-    return res.status(200).json({
-      ok: true,
+    const responsePayload = {
+      ok: true as const,
       message: "Data de producto",
       data: {
         data: productData,
       },
-    });
+    };
+
+    void cacheSetJson(productCacheKey, responsePayload, productDetailCacheTtlSec());
+
+    return res.status(200).json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({
       ok: false,
@@ -1016,6 +1052,24 @@ export const getSoftwareLicenses = async (req: Request, res: Response) => {
       type,
       filters,
     });
+
+    const softwareCacheKey = `${CACHE_KEYS.softwareLicensesPrefix}${buildCacheKey([
+      type,
+      page,
+      pageSize,
+      filters.search,
+      filters.marcaId,
+      filters.order,
+    ])}`;
+    const cachedSoftware = await cacheGetJson<{
+      ok: true;
+      data: unknown;
+      pagination: unknown;
+    }>(softwareCacheKey);
+    if (cachedSoftware) {
+      return res.status(200).json(cachedSoftware);
+    }
+
     const [records, totalRows] = await prisma.$transaction([
       prisma.products.findMany({
         where,
@@ -1043,11 +1097,13 @@ export const getSoftwareLicenses = async (req: Request, res: Response) => {
         }),
       ),
     );
-    return res.status(200).json({
-      ok: true,
+    const responsePayload = {
+      ok: true as const,
       data,
       pagination: buildPaginationMeta(page, pageSize, totalRows),
-    });
+    };
+    void cacheSetJson(softwareCacheKey, responsePayload, catalogCacheTtlSec());
+    return res.status(200).json(responsePayload);
   } catch (error: any) {
     if (error instanceof SoftwareCategoryMissingError) {
       return res.status(503).json({
@@ -1588,27 +1644,38 @@ export const getProductByCategoryIdAndIdProduct = async (
         products = [];
       }
     } else if (parsedCategoryId) {
-      // Buscar por categoría
-      products = await prisma.products.findMany({
-        where: { 
-          categoryId: parsedCategoryId, 
-          active: 1,
-          stock: { gt: 0 },
-          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-          OR: [{ isPC: 0 }, { isPC: null }]
-        },
-        include: {
-          reviews: true,
-          marca: true,
-          favorites: true,
-          categories: true,
-          product_stock: {
-            include: {
-              branches: true,
+      const categoryCacheKey = `${CACHE_KEYS.categoryProductsPrefix}${parsedCategoryId}`;
+      const cachedCategoryProducts = await cacheGetJson<any[]>(categoryCacheKey);
+
+      if (cachedCategoryProducts) {
+        products = cachedCategoryProducts;
+      } else {
+        products = await prisma.products.findMany({
+          where: {
+            categoryId: parsedCategoryId,
+            active: 1,
+            stock: { gt: 0 },
+            providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+            OR: [{ isPC: 0 }, { isPC: null }],
+          },
+          include: {
+            reviews: true,
+            marca: true,
+            favorites: true,
+            categories: true,
+            product_stock: {
+              include: {
+                branches: true,
+              },
             },
           },
-        },
-      });
+        });
+        void cacheSetJson(
+          categoryCacheKey,
+          bigIntToNumber(products),
+          catalogCacheTtlSec(),
+        );
+      }
     } else if (parsedMarcaName) {
       // Buscar por marca (contains)
       products = await prisma.products.findMany({
@@ -2092,10 +2159,11 @@ function addReviewMetrics(product: any): any {
   };
 }
 
-// Convierte recursivamente BigInt a Number
+// Convierte recursivamente BigInt / Decimal a Number
 function bigIntToNumber(obj: any): any {
   if (typeof obj === "bigint") return Number(obj);
   if (obj instanceof Date) return obj;
+  if (obj instanceof Prisma.Decimal) return obj.toNumber();
   if (Array.isArray(obj)) return obj.map(bigIntToNumber);
   if (obj && typeof obj === "object") {
     const newObj: any = {};

@@ -2,6 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.catalogCacheTtlSec = catalogCacheTtlSec;
 exports.searchIndexCacheTtlSec = searchIndexCacheTtlSec;
+exports.productDetailCacheTtlSec = productDetailCacheTtlSec;
+exports.reviewsCacheTtlSec = reviewsCacheTtlSec;
 exports.buildCacheKey = buildCacheKey;
 exports.cacheGetJson = cacheGetJson;
 exports.cacheSetJson = cacheSetJson;
@@ -17,6 +19,14 @@ function catalogCacheTtlSec() {
 function searchIndexCacheTtlSec() {
     const parsed = Number(process.env.SEARCH_INDEX_CACHE_TTL_SEC || 1800);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : 1800;
+}
+function productDetailCacheTtlSec() {
+    const parsed = Number(process.env.PRODUCT_DETAIL_CACHE_TTL_SEC || 45);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 45;
+}
+function reviewsCacheTtlSec() {
+    const parsed = Number(process.env.REVIEWS_CACHE_TTL_SEC || 120);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 120;
 }
 function buildCacheKey(parts) {
     const raw = parts.map((part) => String(part ?? "")).join("|");

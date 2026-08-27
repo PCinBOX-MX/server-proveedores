@@ -17,9 +17,12 @@ exports.CATALOG_VISIBLE_PROVIDER_IDS = [
 exports.CACHE_KEYS = {
     searchIndex: "catalog:search-index:v1",
     allProductsPrefix: "catalog:all:",
+    categoryProductsPrefix: "catalog:category:",
     categories: "catalog:categories:all",
     marcas: "catalog:marcas:all",
     productPrefix: "catalog:product:",
+    productReviewsPrefix: "catalog:reviews:",
+    softwareLicensesPrefix: "catalog:software:",
 };
 let memSearchIndex = [];
 let memSearchIndexAt = 0;
@@ -93,7 +96,10 @@ async function invalidateCatalogCache(options) {
         (0, cache_util_1.cacheDel)(exports.CACHE_KEYS.categories),
         (0, cache_util_1.cacheDel)(exports.CACHE_KEYS.marcas),
         (0, cache_util_1.cacheDelByPrefix)(exports.CACHE_KEYS.allProductsPrefix),
+        (0, cache_util_1.cacheDelByPrefix)(exports.CACHE_KEYS.categoryProductsPrefix),
         (0, cache_util_1.cacheDelByPrefix)(exports.CACHE_KEYS.productPrefix),
+        (0, cache_util_1.cacheDelByPrefix)(exports.CACHE_KEYS.productReviewsPrefix),
+        (0, cache_util_1.cacheDelByPrefix)(exports.CACHE_KEYS.softwareLicensesPrefix),
         options?.productId != null
             ? (0, cache_util_1.cacheDel)(`${exports.CACHE_KEYS.productPrefix}${options.productId}`)
             : Promise.resolve(),

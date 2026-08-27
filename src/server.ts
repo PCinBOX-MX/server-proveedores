@@ -24,6 +24,7 @@ import {
 import {
   applySecurityBaseline,
   blockMaliciousProbePaths,
+  catalogApiPathRateLimiter,
   globalRateLimiter,
   securityHeadersMiddleware,
   strictApiPathRateLimiter,
@@ -65,6 +66,7 @@ const allowedOrigins = [
 app.use(securityHeadersMiddleware);
 app.use(blockMaliciousProbePaths);
 app.use(globalRateLimiter.middleware);
+app.use(catalogApiPathRateLimiter);
 app.use(strictApiPathRateLimiter);
 
 app.use(

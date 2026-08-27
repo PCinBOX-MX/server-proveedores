@@ -2,9 +2,12 @@ export declare const CATALOG_VISIBLE_PROVIDER_IDS: readonly [1, 2, 3];
 export declare const CACHE_KEYS: {
     readonly searchIndex: "catalog:search-index:v1";
     readonly allProductsPrefix: "catalog:all:";
+    readonly categoryProductsPrefix: "catalog:category:";
     readonly categories: "catalog:categories:all";
     readonly marcas: "catalog:marcas:all";
     readonly productPrefix: "catalog:product:";
+    readonly productReviewsPrefix: "catalog:reviews:";
+    readonly softwareLicensesPrefix: "catalog:software:";
 };
 export type SearchIndexRow = {
     idProduct: number;
