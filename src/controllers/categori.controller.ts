@@ -1,5 +1,10 @@
 import { Request, Response } from "express";
 import { prisma } from "../db/prismaClient";
+import {
+  CACHE_KEYS,
+  getCachedJson,
+  invalidateCatalogCache,
+} from "../services/catalog-cache.service";
 
 export const newCategori = async (req: Request, res: Response) => {
   try {
@@ -25,6 +30,8 @@ export const newCategori = async (req: Request, res: Response) => {
         name,
       },
     });
+
+    void invalidateCatalogCache();
 
     const allCategori = await prisma.categories.findMany();
 
@@ -53,18 +60,21 @@ export const newCategori = async (req: Request, res: Response) => {
 
 export const getAllCategori = async (req: Request, res: Response) => {
   try {
-    const recordCategori = await prisma.categories.findMany();
-
-    return res.status(200).json({
-      ok: true,
-      message: "OK!",
-      data: {
-        data: recordCategori.map((categori) => ({
-          ...categori,
-          idCategorie: Number(categori.idCategorie),
-        })),
-      },
+    const payload = await getCachedJson(CACHE_KEYS.categories, async () => {
+      const recordCategori = await prisma.categories.findMany();
+      return {
+        ok: true as const,
+        message: "OK!",
+        data: {
+          data: recordCategori.map((categori) => ({
+            ...categori,
+            idCategorie: Number(categori.idCategorie),
+          })),
+        },
+      };
     });
+
+    return res.status(200).json(payload);
   } catch (error: any) {
     return res.status(500).json({
       ok: false,

@@ -21,6 +21,7 @@ const products_route_2 = __importDefault(require("./routes/techsmart/products.ro
 const orders_route_1 = __importDefault(require("./routes/techsmart/orders.route"));
 const branches_route_1 = __importDefault(require("./routes/branches.route"));
 const socket_handler_1 = require("./socket/socket.handler");
+const redis_client_1 = require("./infra/redis/redis.client");
 const operational_console_util_1 = require("./utils/operational-console.util");
 const security_middleware_1 = require("./middleware/security.middleware");
 (0, operational_console_util_1.installOperationalConsoleHooks)("server-proveedores");
@@ -55,6 +56,7 @@ const allowedOrigins = [
 app.use(security_middleware_1.securityHeadersMiddleware);
 app.use(security_middleware_1.blockMaliciousProbePaths);
 app.use(security_middleware_1.globalRateLimiter.middleware);
+app.use(security_middleware_1.catalogApiPathRateLimiter);
 app.use(security_middleware_1.strictApiPathRateLimiter);
 app.use((0, cors_1.default)({
     origin: allowedOrigins,
@@ -73,6 +75,10 @@ const io = new socket_io_1.Server(server, {
 });
 app.set("socketio", io);
 (0, socket_handler_1.setupSocket)(io);
+app.get("/api/v1/health/redis", async (_req, res) => {
+    const ok = await (0, redis_client_1.redisPing)();
+    res.status(ok ? 200 : 503).json({ ok, redis: ok ? "up" : "down" });
+});
 app.use("/api/v1", [
     products_route_1.default,
     categori_route_1.default,
@@ -86,11 +92,19 @@ app.use("/api/v1", [
     branches_route_1.default,
 ]);
 const startServer = async () => {
+    const redisOk = await (0, redis_client_1.redisPing)();
+    console.log(`[server-proveedores] Redis: ${redisOk ? "conectado" : "no disponible (fallback memoria)"}`);
     server.listen(process.env.PORT, () => {
         console.log(`Server de proveedor running in the port ${process.env.PORT}`);
         console.log(`[server-proveedores] Base de datos: ${(0, loadEnv_1.getDatabaseHostLabel)()}`);
     });
 };
+process.on("SIGTERM", () => {
+    void (0, redis_client_1.closeRedisClient)();
+});
+process.on("SIGINT", () => {
+    void (0, redis_client_1.closeRedisClient)();
+});
 void startServer().catch((error) => {
     console.error("No fue posible iniciar server-proveedores", error);
     process.exit(1);

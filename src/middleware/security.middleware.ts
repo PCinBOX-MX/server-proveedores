@@ -31,6 +31,12 @@ export const strictRateLimiter = new HttpRateLimiter(
   "strict",
 );
 
+export const catalogRateLimiter = new HttpRateLimiter(
+  Number(process.env.RATE_LIMIT_CATALOG_MAX || 120),
+  Number(process.env.RATE_LIMIT_CATALOG_WINDOW_MS || 60_000),
+  "catalog",
+);
+
 export function applySecurityBaseline(app: Express): void {
   app.set("trust proxy", process.env.TRUST_PROXY === "false" ? false : 1);
   app.disable("x-powered-by");
@@ -91,4 +97,16 @@ export const strictApiPathRateLimiter = createPathPrefixRateLimiter(
     "/api/v1/getexistenciaproductstechsmart",
   ],
   strictRateLimiter,
+);
+
+export const catalogApiPathRateLimiter = createPathPrefixRateLimiter(
+  [
+    "/api/v1/getproduct",
+    "/api/v1/getproductreviews",
+    "/api/v1/getallproduct",
+    "/api/v1/getproductbycategoryidandidproduct",
+    "/api/v1/getsoftwarelicenses",
+    "/api/v1/searchproductinput",
+  ],
+  catalogRateLimiter,
 );

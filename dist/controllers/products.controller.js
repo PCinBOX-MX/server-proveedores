@@ -52,27 +52,29 @@ const software_category_service_1 = require("../services/software-category.servi
 const pagination_util_1 = require("../utils/pagination.util");
 const product_images_util_1 = require("../utils/product-images.util");
 const catalog_product_query_1 = require("../utils/catalog-product-query");
-/** Proveedores visibles en catálogo del client (PCInBOX, TechSmart, Dicotech). */
-const CATALOG_VISIBLE_PROVIDER_IDS = [
-    core_1.PCINBOX_PROVIDER_ID,
-    techsmart_constants_1.TECHSMART_PROVIDER_ID,
-    branches_constants_1.DICOTECH_PROVIDER_ID,
-];
+const catalog_cache_service_1 = require("../services/catalog-cache.service");
+const cache_util_1 = require("../infra/redis/cache.util");
 const getAllProduct = async (req, res) => {
     try {
         const { isPc, tipo } = req.query;
+        const isPcFiltered = isPc === "1" ||
+            isPc === "true" ||
+            (typeof tipo === "string" && tipo.trim() !== "");
+        const cacheKey = `${catalog_cache_service_1.CACHE_KEYS.allProductsPrefix}${isPcFiltered ? "pc" : "all"}:${String(tipo ?? "").trim()}`;
+        const cached = await (0, cache_util_1.cacheGetJson)(cacheKey);
+        if (cached) {
+            return res.status(200).json(cached);
+        }
         const whereCondition = {
             active: 1,
-            providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+            providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
         };
-        if (isPc === "1" ||
-            isPc === "true" ||
-            (typeof tipo === "string" && tipo.trim() !== "")) {
+        if (isPcFiltered) {
             whereCondition.isPC = 1;
         }
         const products = await (0, catalog_product_query_1.findCatalogProductsForClient)(whereCondition);
         const profitByExtId = await (0, catalog_product_query_1.loadProfitMarginByExtId)(products.map((item) => item.idProductExt));
-        return res.status(200).json({
+        const payload = {
             ok: true,
             data: bigIntToNumber(products.map((item) => addReviewMetrics({
                 ...item,
@@ -103,7 +105,9 @@ const getAllProduct = async (req, res) => {
                     productId: Number(review.productId),
                 })),
             }))),
-        });
+        };
+        void (0, cache_util_1.cacheSetJson)(cacheKey, payload);
+        return res.status(200).json(payload);
     }
     catch (error) {
         console.log(error);
@@ -302,6 +306,9 @@ const newProductPcinbox = async (req, res) => {
                 }, isPc == null || isPc == "0" || isPc == "false"
                     ? "newProductComponent"
                     : "newProduct");
+                void (0, catalog_cache_service_1.invalidateCatalogCache)({
+                    productId: Number(updateProduct.idProduct),
+                });
                 return res.status(200).json({
                     ok: true,
                     message: "Producto reactivado correctamente",
@@ -367,6 +374,9 @@ const newProductPcinbox = async (req, res) => {
                 }, isPc == null || isPc == "0" || isPc == "false"
                     ? "newProductComponent"
                     : "newProduct");
+                void (0, catalog_cache_service_1.invalidateCatalogCache)({
+                    productId: Number(insertProduct.idProduct),
+                });
                 return res.status(200).json({
                     ok: true,
                     message: "OK!",
@@ -574,6 +584,9 @@ const newProductPcinbox = async (req, res) => {
                     //       reviews: true,
                     //     },
                     //   });
+                    void (0, catalog_cache_service_1.invalidateCatalogCache)({
+                        productId: Number(insertProduct.idProduct),
+                    });
                     return res.status(200).json({
                         ok: true,
                         message: "OK!",
@@ -620,6 +633,13 @@ const getProductReviews = async (req, res) => {
             });
         }
         const search = req.query.search ? String(req.query.search) : "";
+        const reviewsCacheKey = `${catalog_cache_service_1.CACHE_KEYS.productReviewsPrefix}${idProduct}:${page}:${limit}:${sort}`;
+        if (!search) {
+            const cachedReviews = await (0, cache_util_1.cacheGetJson)(reviewsCacheKey);
+            if (cachedReviews) {
+                return res.status(200).json(cachedReviews);
+            }
+        }
         let orderBy = {
             date: "desc",
         };
@@ -656,7 +676,7 @@ const getProductReviews = async (req, res) => {
             userId: review.userId ? Number(review.userId) : null,
         }));
         const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
-        return res.status(200).json({
+        const responsePayload = {
             ok: true,
             message: "Reseñas del producto",
             data: {
@@ -668,7 +688,11 @@ const getProductReviews = async (req, res) => {
                     totalPages,
                 },
             },
-        });
+        };
+        if (!search) {
+            void (0, cache_util_1.cacheSetJson)(reviewsCacheKey, responsePayload, (0, cache_util_1.reviewsCacheTtlSec)());
+        }
+        return res.status(200).json(responsePayload);
     }
     catch (error) {
         return res.status(500).json({
@@ -687,6 +711,11 @@ const getProduct = async (req, res) => {
                 ok: false,
                 message: "Parametro idProduct no encontrado",
             });
+        }
+        const productCacheKey = `${catalog_cache_service_1.CACHE_KEYS.productPrefix}${idProduct}`;
+        const cachedProduct = await (0, cache_util_1.cacheGetJson)(productCacheKey);
+        if (cachedProduct) {
+            return res.status(200).json(cachedProduct);
         }
         const findProduct = await prismaClient_1.prisma.products.findFirst({
             where: {
@@ -803,13 +832,15 @@ const getProduct = async (req, res) => {
                 productData.stock = branchTotal;
             }
         }
-        return res.status(200).json({
+        const responsePayload = {
             ok: true,
             message: "Data de producto",
             data: {
                 data: productData,
             },
-        });
+        };
+        void (0, cache_util_1.cacheSetJson)(productCacheKey, responsePayload, (0, cache_util_1.productDetailCacheTtlSec)());
+        return res.status(200).json(responsePayload);
     }
     catch (error) {
         return res.status(500).json({
@@ -847,6 +878,18 @@ const getSoftwareLicenses = async (req, res) => {
             type,
             filters,
         });
+        const softwareCacheKey = `${catalog_cache_service_1.CACHE_KEYS.softwareLicensesPrefix}${(0, cache_util_1.buildCacheKey)([
+            type,
+            page,
+            pageSize,
+            filters.search,
+            filters.marcaId,
+            filters.order,
+        ])}`;
+        const cachedSoftware = await (0, cache_util_1.cacheGetJson)(softwareCacheKey);
+        if (cachedSoftware) {
+            return res.status(200).json(cachedSoftware);
+        }
         const [records, totalRows] = await prismaClient_1.prisma.$transaction([
             prismaClient_1.prisma.products.findMany({
                 where,
@@ -869,11 +912,13 @@ const getSoftwareLicenses = async (req, res) => {
             nameMarca: item.marca?.name,
             isFavorite: false,
         })));
-        return res.status(200).json({
+        const responsePayload = {
             ok: true,
             data,
             pagination: (0, pagination_util_1.buildPaginationMeta)(page, pageSize, totalRows),
-        });
+        };
+        void (0, cache_util_1.cacheSetJson)(softwareCacheKey, responsePayload, (0, cache_util_1.catalogCacheTtlSec)());
+        return res.status(200).json(responsePayload);
     }
     catch (error) {
         if (error instanceof software_category_service_1.SoftwareCategoryMissingError) {
@@ -1035,6 +1080,9 @@ const editProductPcinbox = async (req, res) => {
                 price: updateProduct.price,
                 stock: updateProduct.stock,
             }, "updateCart");
+            void (0, catalog_cache_service_1.invalidateCatalogCache)({
+                productId: Number(updateProduct.idProduct),
+            });
             return res.status(200).json({
                 ok: true,
                 message: "Producto actualizado correctamente",
@@ -1093,6 +1141,7 @@ const removeProductPcinbox = async (req, res) => {
                 idProduct: Number(idProduct),
             },
         });
+        void (0, catalog_cache_service_1.invalidateCatalogCache)({ productId: Number(idProduct) });
         return res.status(200).json({
             ok: true,
             message: "Producto dado de baja correctamente",
@@ -1152,6 +1201,7 @@ const reactivateProductPcinbox = async (req, res) => {
                 },
             });
         }
+        void (0, catalog_cache_service_1.invalidateCatalogCache)({ productId: Number(idProduct) });
         return res.status(200).json({
             ok: true,
             message: "Producto dado de alta correctamente",
@@ -1254,7 +1304,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     idProduct: parsedIdProduct,
                     active: 1,
                     stock: { gt: 0 },
-                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+                    providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1277,7 +1327,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                     categoryId: product.categoryId,
                     active: 1,
                     stock: { gt: 0 },
-                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+                    providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1297,7 +1347,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             const searchTerm = parsedName.trim();
             const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
             // Búsqueda difusa en memoria
-            const allProducts = await getCachedSearchProducts();
+            const allProducts = await (0, catalog_cache_service_1.getSearchIndexProducts)();
             const rankedIds = allProducts
                 .map((product) => ({
                 idProduct: product.idProduct,
@@ -1312,7 +1362,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                         idProduct: { in: rankedIds },
                         active: 1,
                         stock: { gt: 0 },
-                        providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+                        providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
                         OR: [{ isPC: 0 }, { isPC: null }]
                     },
                     include: {
@@ -1336,27 +1386,34 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
             }
         }
         else if (parsedCategoryId) {
-            // Buscar por categoría
-            products = await prismaClient_1.prisma.products.findMany({
-                where: {
-                    categoryId: parsedCategoryId,
-                    active: 1,
-                    stock: { gt: 0 },
-                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-                    OR: [{ isPC: 0 }, { isPC: null }]
-                },
-                include: {
-                    reviews: true,
-                    marca: true,
-                    favorites: true,
-                    categories: true,
-                    product_stock: {
-                        include: {
-                            branches: true,
+            const categoryCacheKey = `${catalog_cache_service_1.CACHE_KEYS.categoryProductsPrefix}${parsedCategoryId}`;
+            const cachedCategoryProducts = await (0, cache_util_1.cacheGetJson)(categoryCacheKey);
+            if (cachedCategoryProducts) {
+                products = cachedCategoryProducts;
+            }
+            else {
+                products = await prismaClient_1.prisma.products.findMany({
+                    where: {
+                        categoryId: parsedCategoryId,
+                        active: 1,
+                        stock: { gt: 0 },
+                        providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
+                        OR: [{ isPC: 0 }, { isPC: null }],
+                    },
+                    include: {
+                        reviews: true,
+                        marca: true,
+                        favorites: true,
+                        categories: true,
+                        product_stock: {
+                            include: {
+                                branches: true,
+                            },
                         },
                     },
-                },
-            });
+                });
+                void (0, cache_util_1.cacheSetJson)(categoryCacheKey, bigIntToNumber(products), (0, cache_util_1.catalogCacheTtlSec)());
+            }
         }
         else if (parsedMarcaName) {
             // Buscar por marca (contains)
@@ -1368,7 +1425,7 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
                         }
                     },
                     active: 1,
-                    providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+                    providerId: { in: [...catalog_cache_service_1.CATALOG_VISIBLE_PROVIDER_IDS] },
                     OR: [{ isPC: 0 }, { isPC: null }]
                 },
                 include: {
@@ -1415,34 +1472,6 @@ const getProductByCategoryIdAndIdProduct = async (req, res) => {
     }
 };
 exports.getProductByCategoryIdAndIdProduct = getProductByCategoryIdAndIdProduct;
-// CACHE PARA BÚSQUEDA DIFUSA EN MEMORIA
-let cachedSearchProducts = [];
-let lastCacheTime = 0;
-const getCachedSearchProducts = async () => {
-    const now = Date.now();
-    // Recargar caché si está vacío o pasaron más de 30 minutos
-    if (cachedSearchProducts.length === 0 || now - lastCacheTime > 1000 * 60 * 30) {
-        const products = await prismaClient_1.prisma.products.findMany({
-            where: {
-                active: 1,
-                stock: { gt: 0 },
-                providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-                OR: [{ isPC: 0 }, { isPC: null }]
-            },
-            include: { marca: true, categories: true }
-        });
-        cachedSearchProducts = bigIntToNumber(products).map((product) => ({
-            ...product,
-            idProduct: Number(product.idProduct),
-            categoryId: product.categoryId ? Number(product.categoryId) : null,
-            nameMarca: product.marca?.name ?? null,
-            nameCategory: product.categories?.name ?? null,
-            searchString: `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku ?? ""} ${product.upc ?? ""} ${product.idProductExt ?? ""}`.toLowerCase()
-        }));
-        lastCacheTime = now;
-    }
-    return cachedSearchProducts;
-};
 const normalizarText = (textProp) => {
     return String(textProp ?? "")
         .toLowerCase()
@@ -1541,7 +1570,7 @@ const searchProductInput = async (req, res) => {
         }
         const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
         // Obtener catálogo en caché
-        const allProducts = await getCachedSearchProducts();
+        const allProducts = await (0, catalog_cache_service_1.getSearchIndexProducts)();
         // Rankear todos los productos en memoria
         const ranked = allProducts
             .map((product) => ({

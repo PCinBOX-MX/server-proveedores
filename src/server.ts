@@ -16,6 +16,7 @@ import routesTechSmartProducts from "./routes/techsmart/products.route";
 import routesTechSmartOrders from "./routes/techsmart/orders.route";
 import routesBranches from "./routes/branches.route";
 import { setupSocket } from "./socket/socket.handler";
+import { redisPing, closeRedisClient } from "./infra/redis/redis.client";
 import {
   installOperationalConsoleHooks,
   installProcessOperationalAlertHandlers,
@@ -23,6 +24,7 @@ import {
 import {
   applySecurityBaseline,
   blockMaliciousProbePaths,
+  catalogApiPathRateLimiter,
   globalRateLimiter,
   securityHeadersMiddleware,
   strictApiPathRateLimiter,
@@ -64,6 +66,7 @@ const allowedOrigins = [
 app.use(securityHeadersMiddleware);
 app.use(blockMaliciousProbePaths);
 app.use(globalRateLimiter.middleware);
+app.use(catalogApiPathRateLimiter);
 app.use(strictApiPathRateLimiter);
 
 app.use(
@@ -88,6 +91,11 @@ app.set("socketio", io);
 
 setupSocket(io);
 
+app.get("/api/v1/health/redis", async (_req, res) => {
+  const ok = await redisPing();
+  res.status(ok ? 200 : 503).json({ ok, redis: ok ? "up" : "down" });
+});
+
 app.use("/api/v1", [
   routesProducts,
   routesCategori,
@@ -102,11 +110,23 @@ app.use("/api/v1", [
 ]);
 
 const startServer = async () => {
+  const redisOk = await redisPing();
+  console.log(
+    `[server-proveedores] Redis: ${redisOk ? "conectado" : "no disponible (fallback memoria)"}`,
+  );
+
   server.listen(process.env.PORT, () => {
     console.log(`Server de proveedor running in the port ${process.env.PORT}`);
     console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
   });
 };
+
+process.on("SIGTERM", () => {
+  void closeRedisClient();
+});
+process.on("SIGINT", () => {
+  void closeRedisClient();
+});
 
 void startServer().catch((error) => {
   console.error("No fue posible iniciar server-proveedores", error);
