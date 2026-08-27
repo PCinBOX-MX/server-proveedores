@@ -57,16 +57,36 @@ npx prisma migrate deploy
 ## Cachés
 | Clave | TTL | Invalidación |
 |-------|-----|--------------|
-| `catalog:search-index:v1` | 30 min | CRUD producto, sync catálogo |
-| `catalog:category:{id}` | 60 s | CRUD producto, sync |
-| `catalog:product:{id}` | 45 s | CRUD producto |
-| `catalog:reviews:{id}:...` | 120 s | CRUD producto |
-| `catalog:software:...` | 60 s | CRUD producto |
+| `catalog:search-index:v1` | 30 min | CRUD producto, sync catálogo, pub/sub stock/reviews |
+| `catalog:category:{id}` | 60 s | CRUD producto, sync, pub/sub |
+| `catalog:product:{id}` | 45 s | CRUD producto, pub/sub |
+| `catalog:reviews:{id}:...` | 120 s | CRUD producto, review-create (pub/sub) |
+| `catalog:software:...` | 60 s | CRUD producto, sync |
 | `catalog:all:*` | 60 s | CRUD producto, sync |
 | `catalog:categories:all` | 60 s | CRUD categoría |
 | `catalog:marcas:all` | 60 s | CRUD marca |
 | `ftp:catalog:*` | 10 min | `invalidateFtpCatalogCache` |
 | `fx:usd-mxn` | 1 h | — |
+
+## Invalidación cross-service (INSERT/UPDATE/DELETE en otros backends)
+Redis **no** escucha MySQL solo. Tras cambios fuera de proveedores:
+
+1. **Pub/Sub** canal `pcinbox:catalog:invalidate:{qa|prod}`  
+   - `server-pasarela-de-pagos` publica al bajar stock post-pago  
+   - `pcinbox-server` publica al crear review  
+   - `server-proveedores` se suscribe y llama `invalidateCatalogCache`
+
+2. **HTTP interno** (backup/ops):  
+   `POST /api/v1/internal/invalidate-catalog-cache`  
+   Header: `x-internal-cache-key: $INTERNAL_CACHE_INVALIDATE_KEY`
+
+Env recomendado (mismo valor en los 3 servicios del entorno):
+```
+REDIS_ENV=qa   # o prod
+# opcional override:
+# REDIS_CATALOG_INVALIDATE_CHANNEL=pcinbox:catalog:invalidate:qa
+INTERNAL_CACHE_INVALIDATE_KEY=...secreto...
+```
 
 ## Rate limit catálogo
 Rutas públicas de lectura: 120 req/min por IP (además del global 200/min). Configurable con `RATE_LIMIT_CATALOG_MAX`.

@@ -15,8 +15,14 @@ import routesBanners from "./routes/banners.route";
 import routesTechSmartProducts from "./routes/techsmart/products.route";
 import routesTechSmartOrders from "./routes/techsmart/orders.route";
 import routesBranches from "./routes/branches.route";
+import routesInternalCache from "./routes/internal-cache.route";
 import { setupSocket } from "./socket/socket.handler";
 import { redisPing, closeRedisClient } from "./infra/redis/redis.client";
+import {
+  startCatalogInvalidationSubscriber,
+  stopCatalogInvalidationSubscriber,
+} from "./infra/redis/catalog-invalidate.pubsub";
+import { invalidateCatalogCache } from "./services/catalog-cache.service";
 import {
   installOperationalConsoleHooks,
   installProcessOperationalAlertHandlers,
@@ -107,6 +113,7 @@ app.use("/api/v1", [
   routesTechSmartProducts,
   routesTechSmartOrders,
   routesBranches,
+  routesInternalCache,
 ]);
 
 const startServer = async () => {
@@ -115,6 +122,17 @@ const startServer = async () => {
     `[server-proveedores] Redis: ${redisOk ? "conectado" : "no disponible (fallback memoria)"}`,
   );
 
+  await startCatalogInvalidationSubscriber(async (payload) => {
+    await invalidateCatalogCache(
+      payload.productId && payload.productId > 0
+        ? { productId: payload.productId }
+        : undefined,
+    );
+    console.log(
+      `[redis][catalog-invalidate] Caché limpio (source=${payload.source ?? "n/a"} reason=${payload.reason ?? "n/a"} productId=${payload.productId ?? "all"})`,
+    );
+  });
+
   server.listen(process.env.PORT, () => {
     console.log(`Server de proveedor running in the port ${process.env.PORT}`);
     console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
@@ -122,9 +140,11 @@ const startServer = async () => {
 };
 
 process.on("SIGTERM", () => {
+  void stopCatalogInvalidationSubscriber();
   void closeRedisClient();
 });
 process.on("SIGINT", () => {
+  void stopCatalogInvalidationSubscriber();
   void closeRedisClient();
 });
 
