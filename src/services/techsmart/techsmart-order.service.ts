@@ -23,6 +23,7 @@ import {
 } from "./techsmart.service";
 import { validateTechSmartStockForOrderSales } from "./stock-validation.service";
 import { repairTechSmartProductCodesIfNeeded } from "./techsmart-product-code.service";
+import { notifyDeliveryStatusEmailFireAndForget, notifyDeliveryStatusForShipments } from "../../utils/delivery-status-email.util";
 import {
   mapBranchNameToCveSucursal,
   resolveTechSmartCveSucursalFromStoreId,
@@ -363,6 +364,12 @@ async function linkGuidesAndInvoice(params: {
     data: { status: "enviado" },
   });
 
+  await notifyDeliveryStatusForShipments({
+    orderId: params.idOrder,
+    status: "enviado",
+    shipmentIds: params.trackingAssignments.map((item) => item.idShipment),
+  });
+
   const { factura } = await consultarFacturaPedido(
     params.folioPedido,
     params.sessionId,
@@ -558,6 +565,11 @@ export async function generarPedidoFromOrder(
       await prisma.shipments.updateMany({
         where: { orderId: BigInt(idOrder) },
         data: { status: "procesando" },
+      });
+
+      notifyDeliveryStatusEmailFireAndForget({
+        orderId: idOrder,
+        status: "procesando",
       });
     }
 
@@ -779,12 +791,23 @@ export async function relacionarGuiaFromOrder(params: {
     wsError: null,
   });
 
+  const enviadoShipments = await prisma.shipments.findMany({
+    where: { orderId: BigInt(params.idOrder) },
+    select: { idShipment: true },
+  });
+
   await prisma.shipments.updateMany({
     where: { orderId: BigInt(params.idOrder) },
     data: {
       trackingNumber: guiaPedido,
       status: "enviado",
     },
+  });
+
+  await notifyDeliveryStatusForShipments({
+    orderId: params.idOrder,
+    status: "enviado",
+    shipmentIds: enviadoShipments.map((item) => item.idShipment),
   });
 
   const result = {
