@@ -521,6 +521,7 @@ export const getAllSales = async (req: Request, res: Response) => {
         insuranceTotal,
         statusPay: o.sales[0]?.status || null,
         statusShip: o.shipments[0]?.status || null,
+        cancelReason: o.cancelReason ?? null,
         billing: o.requiredFactura ? o.users.billing : [],
         requiredFactura: o.requiredFactura,
         createdAt: o.createdAt,

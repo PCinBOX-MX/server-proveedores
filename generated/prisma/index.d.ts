@@ -18158,6 +18158,7 @@ export namespace Prisma {
     updatedAt: Date | null
     requiredFactura: number | null
     active: number | null
+    cancelReason: string | null
   }
 
   export type OrderMaxAggregateOutputType = {
@@ -18178,6 +18179,7 @@ export namespace Prisma {
     updatedAt: Date | null
     requiredFactura: number | null
     active: number | null
+    cancelReason: string | null
   }
 
   export type OrderCountAggregateOutputType = {
@@ -18198,6 +18200,7 @@ export namespace Prisma {
     updatedAt: number
     requiredFactura: number
     active: number
+    cancelReason: number
     _all: number
   }
 
@@ -18240,6 +18243,7 @@ export namespace Prisma {
     updatedAt?: true
     requiredFactura?: true
     active?: true
+    cancelReason?: true
   }
 
   export type OrderMaxAggregateInputType = {
@@ -18260,6 +18264,7 @@ export namespace Prisma {
     updatedAt?: true
     requiredFactura?: true
     active?: true
+    cancelReason?: true
   }
 
   export type OrderCountAggregateInputType = {
@@ -18280,6 +18285,7 @@ export namespace Prisma {
     updatedAt?: true
     requiredFactura?: true
     active?: true
+    cancelReason?: true
     _all?: true
   }
 
@@ -18387,6 +18393,7 @@ export namespace Prisma {
     updatedAt: Date | null
     requiredFactura: number | null
     active: number | null
+    cancelReason: string | null
     _count: OrderCountAggregateOutputType | null
     _avg: OrderAvgAggregateOutputType | null
     _sum: OrderSumAggregateOutputType | null
@@ -18426,6 +18433,7 @@ export namespace Prisma {
     updatedAt?: boolean
     requiredFactura?: boolean
     active?: boolean
+    cancelReason?: boolean
     users?: boolean | usersDefaultArgs<ExtArgs>
     purchases?: boolean | order$purchasesArgs<ExtArgs>
     refunds?: boolean | order$refundsArgs<ExtArgs>
@@ -18455,9 +18463,10 @@ export namespace Prisma {
     updatedAt?: boolean
     requiredFactura?: boolean
     active?: boolean
+    cancelReason?: boolean
   }
 
-  export type orderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idOrder" | "userId" | "totalAmount" | "idPreferenceMP" | "idPayMP" | "stripePaymentIntentId" | "status" | "paidAtOxxo" | "shipping_method" | "pay_method" | "oxxo_reference" | "gatewayPaymentId" | "payment_plan" | "createdAt" | "updatedAt" | "requiredFactura" | "active", ExtArgs["result"]["order"]>
+  export type orderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idOrder" | "userId" | "totalAmount" | "idPreferenceMP" | "idPayMP" | "stripePaymentIntentId" | "status" | "paidAtOxxo" | "shipping_method" | "pay_method" | "oxxo_reference" | "gatewayPaymentId" | "payment_plan" | "createdAt" | "updatedAt" | "requiredFactura" | "active" | "cancelReason", ExtArgs["result"]["order"]>
   export type orderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     users?: boolean | usersDefaultArgs<ExtArgs>
     purchases?: boolean | order$purchasesArgs<ExtArgs>
@@ -18496,6 +18505,7 @@ export namespace Prisma {
       updatedAt: Date | null
       requiredFactura: number | null
       active: number | null
+      cancelReason: string | null
     }, ExtArgs["result"]["order"]>
     composites: {}
   }
@@ -18888,6 +18898,7 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"order", 'DateTime'>
     readonly requiredFactura: FieldRef<"order", 'Int'>
     readonly active: FieldRef<"order", 'Int'>
+    readonly cancelReason: FieldRef<"order", 'String'>
   }
     
 
@@ -37374,7 +37385,8 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     requiredFactura: 'requiredFactura',
-    active: 'active'
+    active: 'active',
+    cancelReason: 'cancelReason'
   };
 
   export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -37810,7 +37822,8 @@ export namespace Prisma {
     idPayMP: 'idPayMP',
     stripePaymentIntentId: 'stripePaymentIntentId',
     oxxo_reference: 'oxxo_reference',
-    gatewayPaymentId: 'gatewayPaymentId'
+    gatewayPaymentId: 'gatewayPaymentId',
+    cancelReason: 'cancelReason'
   };
 
   export type orderOrderByRelevanceFieldEnum = (typeof orderOrderByRelevanceFieldEnum)[keyof typeof orderOrderByRelevanceFieldEnum]
@@ -39269,6 +39282,7 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableFilter<"order"> | number | null
     active?: IntNullableFilter<"order"> | number | null
+    cancelReason?: StringNullableFilter<"order"> | string | null
     users?: XOR<UsersScalarRelationFilter, usersWhereInput>
     purchases?: PurchasesListRelationFilter
     refunds?: RefundsListRelationFilter
@@ -39295,6 +39309,7 @@ export namespace Prisma {
     updatedAt?: SortOrderInput | SortOrder
     requiredFactura?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
     users?: usersOrderByWithRelationInput
     purchases?: purchasesOrderByRelationAggregateInput
     refunds?: refundsOrderByRelationAggregateInput
@@ -39325,6 +39340,7 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableFilter<"order"> | number | null
     active?: IntNullableFilter<"order"> | number | null
+    cancelReason?: StringNullableFilter<"order"> | string | null
     users?: XOR<UsersScalarRelationFilter, usersWhereInput>
     purchases?: PurchasesListRelationFilter
     refunds?: RefundsListRelationFilter
@@ -39351,6 +39367,7 @@ export namespace Prisma {
     updatedAt?: SortOrderInput | SortOrder
     requiredFactura?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
+    cancelReason?: SortOrderInput | SortOrder
     _count?: orderCountOrderByAggregateInput
     _avg?: orderAvgOrderByAggregateInput
     _max?: orderMaxOrderByAggregateInput
@@ -39379,6 +39396,7 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableWithAggregatesFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableWithAggregatesFilter<"order"> | number | null
     active?: IntNullableWithAggregatesFilter<"order"> | number | null
+    cancelReason?: StringNullableWithAggregatesFilter<"order"> | string | null
   }
 
   export type payment_webhook_eventsWhereInput = {
@@ -42030,6 +42048,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     users: usersCreateNestedOneWithoutOrderInput
     purchases?: purchasesCreateNestedManyWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
@@ -42056,6 +42075,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesUncheckedCreateNestedManyWithoutOrderInput
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
@@ -42080,6 +42100,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     purchases?: purchasesUpdateManyWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
@@ -42106,6 +42127,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUncheckedUpdateManyWithoutOrderNestedInput
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
@@ -42131,6 +42153,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
   }
 
   export type orderUpdateManyMutationInput = {
@@ -42150,6 +42173,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type orderUncheckedUpdateManyInput = {
@@ -42170,6 +42194,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type payment_webhook_eventsCreateInput = {
@@ -45152,6 +45177,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     requiredFactura?: SortOrder
     active?: SortOrder
+    cancelReason?: SortOrder
   }
 
   export type orderAvgOrderByAggregateInput = {
@@ -45182,6 +45208,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     requiredFactura?: SortOrder
     active?: SortOrder
+    cancelReason?: SortOrder
   }
 
   export type orderMinOrderByAggregateInput = {
@@ -45202,6 +45229,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     requiredFactura?: SortOrder
     active?: SortOrder
+    cancelReason?: SortOrder
   }
 
   export type orderSumOrderByAggregateInput = {
@@ -50604,6 +50632,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesCreateNestedManyWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
     sales?: salesCreateNestedManyWithoutOrderInput
@@ -50628,6 +50657,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesUncheckedCreateNestedManyWithoutOrderInput
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
@@ -50974,6 +51004,7 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"order"> | Date | string | null
     requiredFactura?: IntNullableFilter<"order"> | number | null
     active?: IntNullableFilter<"order"> | number | null
+    cancelReason?: StringNullableFilter<"order"> | string | null
   }
 
   export type reservasUpsertWithWhereUniqueWithoutUsersInput = {
@@ -52795,6 +52826,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     users: usersCreateNestedOneWithoutOrderInput
     purchases?: purchasesCreateNestedManyWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
@@ -52820,6 +52852,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesUncheckedCreateNestedManyWithoutOrderInput
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
@@ -52907,6 +52940,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     purchases?: purchasesUpdateManyWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
@@ -52932,6 +52966,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUncheckedUpdateManyWithoutOrderNestedInput
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
@@ -53206,6 +53241,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     users: usersCreateNestedOneWithoutOrderInput
     purchases?: purchasesCreateNestedManyWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
@@ -53231,6 +53267,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesUncheckedCreateNestedManyWithoutOrderInput
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
@@ -53327,6 +53364,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     purchases?: purchasesUpdateManyWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
@@ -53352,6 +53390,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUncheckedUpdateManyWithoutOrderNestedInput
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
@@ -53422,6 +53461,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     users: usersCreateNestedOneWithoutOrderInput
     purchases?: purchasesCreateNestedManyWithoutOrderInput
     sales?: salesCreateNestedManyWithoutOrderInput
@@ -53447,6 +53487,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
     shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
@@ -53486,6 +53527,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     purchases?: purchasesUpdateManyWithoutOrderNestedInput
     sales?: salesUpdateManyWithoutOrderNestedInput
@@ -53511,6 +53553,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
@@ -53658,6 +53701,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     users: usersCreateNestedOneWithoutOrderInput
     purchases?: purchasesCreateNestedManyWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
@@ -53683,6 +53727,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     purchases?: purchasesUncheckedCreateNestedManyWithoutOrderInput
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
@@ -53923,6 +53968,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     purchases?: purchasesUpdateManyWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
@@ -53948,6 +53994,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUncheckedUpdateManyWithoutOrderNestedInput
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
@@ -54712,6 +54759,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     users: usersCreateNestedOneWithoutOrderInput
     refunds?: refundsCreateNestedManyWithoutOrderInput
     sales?: salesCreateNestedManyWithoutOrderInput
@@ -54737,6 +54785,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
     refunds?: refundsUncheckedCreateNestedManyWithoutOrderInput
     sales?: salesUncheckedCreateNestedManyWithoutOrderInput
     shipments?: shipmentsUncheckedCreateNestedManyWithoutOrderInput
@@ -54776,6 +54825,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     users?: usersUpdateOneRequiredWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
     sales?: salesUpdateManyWithoutOrderNestedInput
@@ -54801,6 +54851,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
     shipments?: shipmentsUncheckedUpdateManyWithoutOrderNestedInput
@@ -55589,6 +55640,7 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     requiredFactura?: number | null
     active?: number | null
+    cancelReason?: string | null
   }
 
   export type reservasCreateManyUsersInput = {
@@ -55850,6 +55902,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUpdateManyWithoutOrderNestedInput
     refunds?: refundsUpdateManyWithoutOrderNestedInput
     sales?: salesUpdateManyWithoutOrderNestedInput
@@ -55874,6 +55927,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     purchases?: purchasesUncheckedUpdateManyWithoutOrderNestedInput
     refunds?: refundsUncheckedUpdateManyWithoutOrderNestedInput
     sales?: salesUncheckedUpdateManyWithoutOrderNestedInput
@@ -55898,6 +55952,7 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requiredFactura?: NullableIntFieldUpdateOperationsInput | number | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
+    cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type reservasUpdateWithoutUsersInput = {
