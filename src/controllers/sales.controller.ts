@@ -519,9 +519,17 @@ export const getAllSales = async (req: Request, res: Response) => {
         totalAmount: o.totalAmount,
         shippingTotal,
         insuranceTotal,
-        statusPay: o.sales[0]?.status || null,
-        statusShip: o.shipments[0]?.status || null,
+        statusPay:
+          String(o.status || "").toLowerCase() === "cancelled" ||
+          String(o.status || "").toLowerCase() === "refunded"
+            ? String(o.status)
+            : o.sales[0]?.status || null,
+        statusShip:
+          String(o.status || "").toLowerCase() === "cancelled"
+            ? "cancelado"
+            : o.shipments[0]?.status || null,
         cancelReason: o.cancelReason ?? null,
+        orderStatus: o.status ?? null,
         billing: o.requiredFactura ? o.users.billing : [],
         requiredFactura: o.requiredFactura,
         createdAt: o.createdAt,
