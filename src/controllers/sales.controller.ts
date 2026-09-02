@@ -450,6 +450,7 @@ export const getAllSales = async (req: Request, res: Response) => {
           description: s.products.description,
           quantity: s.quantity,
           lineTotal: toMoneyNumber(s.total),
+          total: toMoneyNumber(s.total),
           upc: s.products.upc,
           sku: s.products.sku,
           providerId: Number(s.products.providerId),
