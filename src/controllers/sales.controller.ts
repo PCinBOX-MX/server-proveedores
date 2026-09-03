@@ -427,13 +427,11 @@ export const getAllSales = async (req: Request, res: Response) => {
       o.sales.forEach((s) => {
         if (!s.products) return;
 
-        // Preferir el shipment ligado a la sale; no forzar "sucursal".
-        const shipment =
-          (s.shipmentId
-            ? shipmentById.get(Number(s.shipmentId))
-            : null) ||
-          o.shipments[0] ||
-          null;
+        // Solo el shipment ligado por FK. Nunca inventar shipments[0]
+        // (rompe órdenes multi-proveedor / multi-sucursal).
+        const shipment = s.shipmentId
+          ? shipmentById.get(Number(s.shipmentId)) ?? null
+          : null;
 
         const nameBranche = branches.find(
           (br) => Number(br.idBranche) === Number(shipment?.storeId),
