@@ -1558,9 +1558,11 @@ export const getProductByCategoryIdAndIdProduct = async (
         where: { 
           idProduct: parsedIdProduct, 
           active: 1,
-          stock: { gt: 0 },
           providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-          OR: [{ isPC: 0 }, { isPC: null }]
+          OR: [
+            { stock: { gt: 0 } },
+            { product_stock: { some: { stock: { gt: 0 } } } },
+          ],
         },
         include: {
           favorites: true,
@@ -1579,26 +1581,28 @@ export const getProductByCategoryIdAndIdProduct = async (
       }
 
       // Traer todos los productos de la misma categoría
-      products = await prisma.products.findMany({
-        where: { 
-          categoryId: product.categoryId, 
-          active: 1,
-          stock: { gt: 0 },
-          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-          OR: [{ isPC: 0 }, { isPC: null }]
-        },
-        include: {
-          reviews: true,
-          marca: true,
-          categories: true,
-          favorites: true,
-          product_stock: {
-            include: {
-              branches: true,
+        products = await prisma.products.findMany({
+          where: { 
+            categoryId: product.categoryId, 
+            active: 1,
+            providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+          OR: [
+            { stock: { gt: 0 } },
+            { product_stock: { some: { stock: { gt: 0 } } } },
+          ],
+          },
+          include: {
+            reviews: true,
+            marca: true,
+            categories: true,
+            favorites: true,
+            product_stock: {
+              include: {
+                branches: true,
+              },
             },
           },
-        },
-      });
+        });
     } else if (parsedName) {
       const searchTerm = parsedName.trim();
       const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1620,9 +1624,11 @@ export const getProductByCategoryIdAndIdProduct = async (
           where: {
             idProduct: { in: rankedIds },
             active: 1,
-            stock: { gt: 0 },
             providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-            OR: [{ isPC: 0 }, { isPC: null }]
+          OR: [
+            { stock: { gt: 0 } },
+            { product_stock: { some: { stock: { gt: 0 } } } },
+          ],
           },
           include: {
             reviews: true,
@@ -1654,9 +1660,11 @@ export const getProductByCategoryIdAndIdProduct = async (
           where: {
             categoryId: parsedCategoryId,
             active: 1,
-            stock: { gt: 0 },
             providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-            OR: [{ isPC: 0 }, { isPC: null }],
+          OR: [
+            { stock: { gt: 0 } },
+            { product_stock: { some: { stock: { gt: 0 } } } },
+          ],
           },
           include: {
             reviews: true,
@@ -1687,7 +1695,10 @@ export const getProductByCategoryIdAndIdProduct = async (
           },
           active: 1,
           providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-          OR: [{ isPC: 0 }, { isPC: null }]
+          OR: [
+            { stock: { gt: 0 } },
+            { product_stock: { some: { stock: { gt: 0 } } } },
+          ],
         },
         include: {
           reviews: true,
@@ -1760,13 +1771,19 @@ const scoreSearchProduct = (
   const sku = normalizarText(product.sku ?? "");
   const upc = normalizarText(product.upc ?? "");
   const description = normalizarText(product.description ?? "");
-  const marcaName = normalizarText(product.marca?.name ?? "");
+  const marcaName = normalizarText(product.marca?.name ?? product.nameMarca ?? "");
+  const categoryName = normalizarText(
+    product.categories?.name ?? product.nameCategory ?? "",
+  );
   const idExt = normalizarText(product.idProductExt ?? "");
 
   if (sku === q || upc === q) score += 200;
   if (name === q) score += 150;
+  if (categoryName === q) score += 140;
   if (name.startsWith(q)) score += 80;
+  if (categoryName.startsWith(q)) score += 70;
   if (sku.includes(q) || upc.includes(q)) score += 70;
+  if (categoryName.includes(q)) score += 55;
   if (marcaName.includes(q)) score += 40;
   if (description.includes(q)) score += 15;
 
@@ -1780,6 +1797,10 @@ const scoreSearchProduct = (
     // Si contiene la palabra exacta o parcial, sumar puntos acumulativos
     if (name.includes(token)) {
       score += 30;
+      tokenMatched = true;
+    }
+    if (categoryName.includes(token)) {
+      score += 28;
       tokenMatched = true;
     }
     if (marcaName.includes(token)) {
@@ -1804,6 +1825,10 @@ const scoreSearchProduct = (
       // Búsqueda difusa (Fuzzy)
       const similarityName = stringSimilarity.compareTwoStrings(token, name);
       const similarityMarca = stringSimilarity.compareTwoStrings(token, marcaName);
+      const similarityCategory = stringSimilarity.compareTwoStrings(
+        token,
+        categoryName,
+      );
 
       // Si la similitud del token contra el nombre completo es baja, 
       // dividimos el nombre en palabras para comparar token contra cada palabra
@@ -1826,6 +1851,9 @@ const scoreSearchProduct = (
 
       if (similarityMarca > 0.6) {
         score += 25 * similarityMarca;
+      }
+      if (similarityCategory > 0.6) {
+        score += 28 * similarityCategory;
       }
     }
   });
@@ -1854,10 +1882,19 @@ export const searchProductInput = async (req: Request, res: Response) => {
         ...product,
         _score: scoreSearchProduct(product, q, tokens),
       }))
-      .filter((product: any) => product._score > 0)
+      .filter(
+        (product: any) =>
+          product._score > 0 &&
+          Number(product.active ?? 1) === 1 &&
+          Number(product.stock) > 0,
+      )
       .sort((a: any, b: any) => b._score - a._score)
       .slice(0, 20)
-      .map(({ _score, searchString, ...rest }: any) => rest);
+      .map(({ _score, searchString, product_stock, ...rest }: any) => ({
+        ...rest,
+        imageUrl: rest.imageUrl ?? rest.image_url ?? [],
+        active: Number(rest.active ?? 1),
+      }));
 
     return res.json({ data: ranked });
   } catch (error: any) {
@@ -1879,8 +1916,12 @@ export const getProductGoogleSearchConsole = async (
 
     // Buscar por idProduct si es numérico
     if (!isNaN(Number(identifier))) {
-      const result = await prisma.products.findUnique({
-        where: { idProduct: Number(identifier) },
+      const result = await prisma.products.findFirst({
+        where: {
+          idProduct: Number(identifier),
+          active: 1,
+          providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
+        },
         include: {
           reviews: true,
           product_stock: {
