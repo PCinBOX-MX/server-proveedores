@@ -55,14 +55,12 @@ function resolveProductShipStatus(params: {
     return "entregado";
   }
 
-  // Preferir shipments.status (fuente de verdad del envío)
-  const shipmentStatus = String(params.shipmentStatus ?? "").trim();
-  if (shipmentStatus) {
-    return shipmentStatus;
+  const lineStatus = String(params.saleShipStatus ?? "").trim();
+  if (lineStatus) {
+    return lineStatus;
   }
 
-  const lineStatus = String(params.saleShipStatus ?? "").trim();
-  return lineStatus || null;
+  return params.shipmentStatus || null;
 }
 
 function uniquePhones(
@@ -350,7 +348,6 @@ export const getAllSales = async (req: Request, res: Response) => {
               status: true,
               licenseDeliveredAt: true,
               shipStatus: true,
-              statusChangedAt: true,
               purchaseId: true,
               products: {
                 select: {
@@ -375,7 +372,6 @@ export const getAllSales = async (req: Request, res: Response) => {
               idShipment: true,
               orderId: true,
               status: true,
-              statusChangedAt: true,
               storeId: true,
               requireInsurance: true,
               shipping_method: true,
@@ -463,8 +459,6 @@ export const getAllSales = async (req: Request, res: Response) => {
             saleShipStatus: s.shipStatus,
             shipmentStatus: shipment?.status || null,
           }),
-          statusChangedAt:
-            shipment?.statusChangedAt ?? s.statusChangedAt ?? null,
           licenseDeliveredAt: s.licenseDeliveredAt,
           idShipment: shipment ? Number(shipment.idShipment) : null,
           image_url: s.products.image_url,
