@@ -18,7 +18,7 @@ export const CATALOG_VISIBLE_PROVIDER_IDS = [
 ] as const;
 
 export const CACHE_KEYS = {
-  searchIndex: "catalog:search-index:v1",
+  searchIndex: "catalog:search-index:v3",
   allProductsPrefix: "catalog:all:",
   categoryProductsPrefix: "catalog:category:",
   categories: "catalog:categories:all",
@@ -40,8 +40,10 @@ export type SearchIndexRow = {
   categoryId: number | null;
   marcaId: number | null;
   providerId: number;
+  active: number;
   nameMarca: string | null;
   nameCategory: string | null;
+  imageUrl?: unknown;
   searchString: string;
   marca?: { name?: string | null } | null;
   categories?: { name?: string | null } | null;
@@ -119,24 +121,49 @@ async function loadSearchIndexFromDb(): Promise<SearchIndexRow[]> {
   const products = await prisma.products.findMany({
     where: {
       active: 1,
-      stock: { gt: 0 },
       providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-      OR: [{ isPC: 0 }, { isPC: null }],
+      // Incluye PCs armadas PCinBOX (isPC=1): mismo trato que providers 2/3.
+      // Stock en products (provider 1) o product_stock (2/3).
+      OR: [
+        { stock: { gt: 0 } },
+        { product_stock: { some: { stock: { gt: 0 } } } },
+      ],
     },
-    include: { marca: true, categories: true },
+    include: {
+      marca: true,
+      categories: true,
+      product_stock: { select: { stock: true } },
+    },
   });
 
-  return (bigIntToNumber(products) as any[]).map((product) => ({
-    ...product,
-    idProduct: Number(product.idProduct),
-    price: toMoneyNumber(product.price),
-    categoryId: product.categoryId ? Number(product.categoryId) : null,
-    providerId: Number(product.providerId),
-    nameMarca: product.marca?.name ?? null,
-    nameCategory: product.categories?.name ?? null,
-    searchString:
-      `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku ?? ""} ${product.upc ?? ""} ${product.idProductExt ?? ""}`.toLowerCase(),
-  }));
+  return (bigIntToNumber(products) as any[])
+    .map((product) => {
+      const branchStock = (product.product_stock ?? []).reduce(
+        (sum: number, row: { stock?: number | null }) =>
+          sum + Number(row.stock ?? 0),
+        0,
+      );
+      const productStock = Number(product.stock ?? 0);
+      // Provider 1 solo usa products.stock; 2/3 pueden traer suma de sucursales.
+      const effectiveStock = branchStock > 0 ? branchStock : productStock;
+
+      return {
+        ...product,
+        idProduct: Number(product.idProduct),
+        price: toMoneyNumber(product.price),
+        stock: effectiveStock,
+        active: Number(product.active ?? 1),
+        categoryId: product.categoryId ? Number(product.categoryId) : null,
+        providerId: Number(product.providerId),
+        nameMarca: product.marca?.name ?? null,
+        nameCategory: product.categories?.name ?? null,
+        imageUrl: product.image_url ?? [],
+        product_stock: undefined,
+        searchString:
+          `${product.name} ${product.marca?.name ?? ""} ${product.categories?.name ?? ""} ${product.sku ?? ""} ${product.upc ?? ""} ${product.idProductExt ?? ""} ${product.description ?? ""}`.toLowerCase(),
+      };
+    })
+    .filter((product) => Number(product.stock) > 0 && Number(product.active) === 1);
 }
 
 function isMemSearchIndexFresh(): boolean {
@@ -175,15 +202,19 @@ export async function getSearchIndexProducts(): Promise<SearchIndexRow[]> {
 }
 
 function normalizeSearchIndexRows(rows: SearchIndexRow[]): SearchIndexRow[] {
-  return rows.map((row) => ({
-    ...row,
-    idProduct: Number(row.idProduct),
-    price: toMoneyNumber(row.price),
-    stock: Number(row.stock) || 0,
-    categoryId: row.categoryId != null ? Number(row.categoryId) : null,
-    marcaId: row.marcaId != null ? Number(row.marcaId) : null,
-    providerId: Number(row.providerId),
-  }));
+  return rows
+    .map((row) => ({
+      ...row,
+      idProduct: Number(row.idProduct),
+      price: toMoneyNumber(row.price),
+      stock: Number(row.stock) || 0,
+      active: Number((row as SearchIndexRow).active ?? 1),
+      categoryId: row.categoryId != null ? Number(row.categoryId) : null,
+      marcaId: row.marcaId != null ? Number(row.marcaId) : null,
+      providerId: Number(row.providerId),
+      imageUrl: (row as SearchIndexRow).imageUrl ?? (row as any).image_url ?? [],
+    }))
+    .filter((row) => Number(row.active) === 1 && Number(row.stock) > 0);
 }
 
 export async function getCachedJson<T>(
