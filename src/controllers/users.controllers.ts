@@ -5,6 +5,7 @@ import {
   buildPaginationMeta,
   parsePaginationQuery,
 } from "../utils/pagination.util";
+import CustomRequestI from "../interfaces/customrequest.interface";
 
 export const getListUsers = async (req: Request, res: Response) => {
   try {
@@ -52,6 +53,88 @@ export const getListUsers = async (req: Request, res: Response) => {
         totalRows,
         pagination,
       },
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * Soft-delete: users.active 1 → 0 (no borra la fila).
+ * Bloquea auto-desactivación y cuentas con rol admin.
+ */
+export const deactivateUser = async (req: CustomRequestI, res: Response) => {
+  try {
+    const rawId = req.params.idUser;
+    const idUser = Number(rawId);
+    if (!Number.isFinite(idUser) || idUser <= 0) {
+      return res.status(400).json({
+        ok: false,
+        message: "Identificador de usuario inválido.",
+      });
+    }
+
+    const actorId = req.idUser != null ? Number(req.idUser) : null;
+    if (actorId != null && actorId === idUser) {
+      return res.status(400).json({
+        ok: false,
+        message: "No puedes desactivar tu propia cuenta desde este panel.",
+      });
+    }
+
+    const user = await prisma.users.findUnique({
+      where: { idUser: BigInt(idUser) },
+      select: {
+        idUser: true,
+        name: true,
+        lastname: true,
+        email: true,
+        active: true,
+        role: true,
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({
+        ok: false,
+        message: "Usuario no encontrado.",
+      });
+    }
+
+    if (user.role === "admin") {
+      return res.status(403).json({
+        ok: false,
+        message: "No se puede desactivar una cuenta de administrador.",
+      });
+    }
+
+    if (user.active === 0) {
+      return res.status(409).json({
+        ok: false,
+        message: "Esta cuenta ya está desactivada.",
+      });
+    }
+
+    const updated = await prisma.users.update({
+      where: { idUser: BigInt(idUser) },
+      data: { active: 0 },
+      select: {
+        idUser: true,
+        name: true,
+        lastname: true,
+        email: true,
+        active: true,
+      },
+    });
+
+    return res.status(200).json({
+      ok: true,
+      message: "Cuenta desactivada correctamente.",
+      user: bigIntToNumber(updated),
     });
   } catch (error: any) {
     return res.status(500).json({

@@ -345,13 +345,17 @@ export const getAllSales = async (req: Request, res: Response) => {
               createdAt: true,
               idSale: true,
               quantity: true,
+              total: true,
               status: true,
               licenseDeliveredAt: true,
               shipStatus: true,
+              statusChangedAt: true,
               purchaseId: true,
+              invoiceNumber: true,
               products: {
                 select: {
                   idProduct: true,
+                  idProductExt: true,
                   name: true,
                   description: true,
                   upc: true,
@@ -446,10 +450,14 @@ export const getAllSales = async (req: Request, res: Response) => {
           productName: s.products.name,
           description: s.products.description,
           quantity: s.quantity,
+          lineTotal: toMoneyNumber(s.total),
+          total: toMoneyNumber(s.total),
           upc: s.products.upc,
           sku: s.products.sku,
+          idProductExt: s.products.idProductExt ?? null,
           providerId: Number(s.products.providerId),
           purchaseId: s.purchaseId ?? null,
+          invoiceNumber: s.invoiceNumber ?? null,
           licenseType,
           shipping_method: shippingMethod,
           statusShip: resolveProductShipStatus({
@@ -459,6 +467,7 @@ export const getAllSales = async (req: Request, res: Response) => {
             saleShipStatus: s.shipStatus,
             shipmentStatus: shipment?.status || null,
           }),
+          statusChangedAt: s.statusChangedAt ?? null,
           licenseDeliveredAt: s.licenseDeliveredAt,
           idShipment: shipment ? Number(shipment.idShipment) : null,
           image_url: s.products.image_url,
@@ -514,8 +523,17 @@ export const getAllSales = async (req: Request, res: Response) => {
         totalAmount: o.totalAmount,
         shippingTotal,
         insuranceTotal,
-        statusPay: o.sales[0]?.status || null,
-        statusShip: o.shipments[0]?.status || null,
+        statusPay:
+          String(o.status || "").toLowerCase() === "cancelled" ||
+          String(o.status || "").toLowerCase() === "refunded"
+            ? String(o.status)
+            : o.sales[0]?.status || null,
+        statusShip:
+          String(o.status || "").toLowerCase() === "cancelled"
+            ? "cancelado"
+            : o.shipments[0]?.status || null,
+        cancelReason: o.cancelReason ?? null,
+        orderStatus: o.status ?? null,
         billing: o.requiredFactura ? o.users.billing : [],
         requiredFactura: o.requiredFactura,
         createdAt: o.createdAt,

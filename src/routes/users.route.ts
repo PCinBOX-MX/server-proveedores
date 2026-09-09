@@ -1,8 +1,10 @@
 import { Router } from "express";
-import { getListUsers } from "../controllers/users.controllers";
+import { deactivateUser, getListUsers } from "../controllers/users.controllers";
+import { MiddleAuthRoute } from "../middleware/index.middleware";
 
 const router = Router();
 
-router.get("/listUsers", getListUsers);
+router.get("/listUsers", MiddleAuthRoute, getListUsers);
+router.post("/deactivateUser/:idUser", MiddleAuthRoute, deactivateUser);
 
 export default router;

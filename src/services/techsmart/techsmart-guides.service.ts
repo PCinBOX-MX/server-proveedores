@@ -11,6 +11,7 @@ import {
   vincularGuiaPedido,
 } from "./techsmart.service";
 import { isTechSmartGabineteProduct } from "./techsmart-gabinete.util";
+import { notifyDeliveryStatusEmailFireAndForget, notifyDeliveryStatusForShipments } from "../../utils/delivery-status-email.util";
 
 type ProductLike = {
   name: string;
@@ -317,7 +318,7 @@ async function syncSaleShipmentAfterGuides(idSale: bigint) {
   const [sale, guides] = await Promise.all([
     prisma.sales.findUnique({
       where: { idSale },
-      select: { shipmentId: true },
+      select: { shipmentId: true, orderId: true },
     }),
     prisma.techsmart_guides.findMany({
       where: { idSale },
@@ -347,6 +348,12 @@ async function syncSaleShipmentAfterGuides(idSale: bigint) {
       trackingNumber: lastLinkedGuide.guiaPedido,
       status: "enviado",
     },
+  });
+
+  notifyDeliveryStatusEmailFireAndForget({
+    orderId: Number(sale.orderId),
+    status: "enviado",
+    idShipment: Number(sale.shipmentId),
   });
 }
 

@@ -288,7 +288,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   requiredFactura: 'requiredFactura',
-  active: 'active'
+  active: 'active',
+  cancelReason: 'cancelReason'
 };
 
 exports.Prisma.Payment_webhook_eventsScalarFieldEnum = {
@@ -346,6 +347,7 @@ exports.Prisma.ShipmentsScalarFieldEnum = {
   lastLocation: 'lastLocation',
   lastUpdated: 'lastUpdated',
   status: 'status',
+  statusChangedAt: 'statusChangedAt',
   storeId: 'storeId',
   shipping_method: 'shipping_method',
   createdAt: 'createdAt',
@@ -394,6 +396,7 @@ exports.Prisma.SalesScalarFieldEnum = {
   total: 'total',
   status: 'status',
   shipStatus: 'shipStatus',
+  statusChangedAt: 'statusChangedAt',
   licenseDeliveredAt: 'licenseDeliveredAt',
   createdAt: 'createdAt'
 };
@@ -628,7 +631,8 @@ exports.Prisma.orderOrderByRelevanceFieldEnum = {
   idPayMP: 'idPayMP',
   stripePaymentIntentId: 'stripePaymentIntentId',
   oxxo_reference: 'oxxo_reference',
-  gatewayPaymentId: 'gatewayPaymentId'
+  gatewayPaymentId: 'gatewayPaymentId',
+  cancelReason: 'cancelReason'
 };
 
 exports.Prisma.payment_webhook_eventsOrderByRelevanceFieldEnum = {
