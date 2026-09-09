@@ -347,6 +347,7 @@ exports.Prisma.ShipmentsScalarFieldEnum = {
   lastLocation: 'lastLocation',
   lastUpdated: 'lastUpdated',
   status: 'status',
+  statusChangedAt: 'statusChangedAt',
   storeId: 'storeId',
   shipping_method: 'shipping_method',
   createdAt: 'createdAt',
@@ -395,6 +396,7 @@ exports.Prisma.SalesScalarFieldEnum = {
   total: 'total',
   status: 'status',
   shipStatus: 'shipStatus',
+  statusChangedAt: 'statusChangedAt',
   licenseDeliveredAt: 'licenseDeliveredAt',
   createdAt: 'createdAt'
 };
