@@ -349,10 +349,13 @@ export const getAllSales = async (req: Request, res: Response) => {
               status: true,
               licenseDeliveredAt: true,
               shipStatus: true,
+              statusChangedAt: true,
               purchaseId: true,
+              invoiceNumber: true,
               products: {
                 select: {
                   idProduct: true,
+                  idProductExt: true,
                   name: true,
                   description: true,
                   upc: true,
@@ -453,8 +456,10 @@ export const getAllSales = async (req: Request, res: Response) => {
           total: toMoneyNumber(s.total),
           upc: s.products.upc,
           sku: s.products.sku,
+          idProductExt: s.products.idProductExt ?? null,
           providerId: Number(s.products.providerId),
           purchaseId: s.purchaseId ?? null,
+          invoiceNumber: s.invoiceNumber ?? null,
           licenseType,
           shipping_method: shippingMethod,
           statusShip: resolveProductShipStatus({
@@ -464,6 +469,7 @@ export const getAllSales = async (req: Request, res: Response) => {
             saleShipStatus: s.shipStatus,
             shipmentStatus: shipment?.status || null,
           }),
+          statusChangedAt: s.statusChangedAt ?? null,
           licenseDeliveredAt: s.licenseDeliveredAt,
           idShipment: shipment ? Number(shipment.idShipment) : null,
           image_url: s.products.image_url,
