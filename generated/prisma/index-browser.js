@@ -146,6 +146,8 @@ exports.Prisma.ProductsScalarFieldEnum = {
   providerId: 'providerId',
   isPC: 'isPC',
   licenseType: 'licenseType',
+  warrantyMonths: 'warrantyMonths',
+  warrantyMode: 'warrantyMode',
   createdAt: 'createdAt',
   active: 'active'
 };
@@ -559,7 +561,8 @@ exports.Prisma.productsOrderByRelevanceFieldEnum = {
   description: 'description',
   sku: 'sku',
   upc: 'upc',
-  licenseType: 'licenseType'
+  licenseType: 'licenseType',
+  warrantyMode: 'warrantyMode'
 };
 
 exports.Prisma.providersOrderByRelevanceFieldEnum = {
