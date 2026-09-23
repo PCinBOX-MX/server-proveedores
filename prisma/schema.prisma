@@ -37,6 +37,9 @@ model products {
   providerId      BigInt
   isPC            Int?            @db.TinyInt
   licenseType     String?         @db.VarChar(20)
+  warrantyMonths  Int?
+  /// months | none | service_center
+  warrantyMode    String?         @db.VarChar(32)
   createdAt       DateTime?       @default(now()) @db.DateTime(0)
   active          Int?            @default(1) @db.TinyInt
   cartItems       cartItems[]

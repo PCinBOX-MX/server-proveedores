@@ -5208,6 +5208,7 @@ export namespace Prisma {
     marcaId: number | null
     providerId: number | null
     isPC: number | null
+    warrantyMonths: number | null
     active: number | null
   }
 
@@ -5224,6 +5225,7 @@ export namespace Prisma {
     marcaId: bigint | null
     providerId: bigint | null
     isPC: number | null
+    warrantyMonths: number | null
     active: number | null
   }
 
@@ -5246,6 +5248,8 @@ export namespace Prisma {
     providerId: bigint | null
     isPC: number | null
     licenseType: string | null
+    warrantyMonths: number | null
+    warrantyMode: string | null
     createdAt: Date | null
     active: number | null
   }
@@ -5269,6 +5273,8 @@ export namespace Prisma {
     providerId: bigint | null
     isPC: number | null
     licenseType: string | null
+    warrantyMonths: number | null
+    warrantyMode: string | null
     createdAt: Date | null
     active: number | null
   }
@@ -5294,6 +5300,8 @@ export namespace Prisma {
     providerId: number
     isPC: number
     licenseType: number
+    warrantyMonths: number
+    warrantyMode: number
     createdAt: number
     active: number
     _all: number
@@ -5313,6 +5321,7 @@ export namespace Prisma {
     marcaId?: true
     providerId?: true
     isPC?: true
+    warrantyMonths?: true
     active?: true
   }
 
@@ -5329,6 +5338,7 @@ export namespace Prisma {
     marcaId?: true
     providerId?: true
     isPC?: true
+    warrantyMonths?: true
     active?: true
   }
 
@@ -5351,6 +5361,8 @@ export namespace Prisma {
     providerId?: true
     isPC?: true
     licenseType?: true
+    warrantyMonths?: true
+    warrantyMode?: true
     createdAt?: true
     active?: true
   }
@@ -5374,6 +5386,8 @@ export namespace Prisma {
     providerId?: true
     isPC?: true
     licenseType?: true
+    warrantyMonths?: true
+    warrantyMode?: true
     createdAt?: true
     active?: true
   }
@@ -5399,6 +5413,8 @@ export namespace Prisma {
     providerId?: true
     isPC?: true
     licenseType?: true
+    warrantyMonths?: true
+    warrantyMode?: true
     createdAt?: true
     active?: true
     _all?: true
@@ -5511,6 +5527,8 @@ export namespace Prisma {
     providerId: bigint
     isPC: number | null
     licenseType: string | null
+    warrantyMonths: number | null
+    warrantyMode: string | null
     createdAt: Date | null
     active: number | null
     _count: ProductsCountAggregateOutputType | null
@@ -5555,6 +5573,8 @@ export namespace Prisma {
     providerId?: boolean
     isPC?: boolean
     licenseType?: boolean
+    warrantyMonths?: boolean
+    warrantyMode?: boolean
     createdAt?: boolean
     active?: boolean
     cartItems?: boolean | products$cartItemsArgs<ExtArgs>
@@ -5591,11 +5611,13 @@ export namespace Prisma {
     providerId?: boolean
     isPC?: boolean
     licenseType?: boolean
+    warrantyMonths?: boolean
+    warrantyMode?: boolean
     createdAt?: boolean
     active?: boolean
   }
 
-  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "upc" | "width" | "height" | "largo" | "peso" | "rating" | "image_url" | "categoryId" | "marcaId" | "providerId" | "isPC" | "licenseType" | "createdAt" | "active", ExtArgs["result"]["products"]>
+  export type productsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idProduct" | "idProductExt" | "name" | "description" | "caracteristicas" | "price" | "stock" | "sku" | "upc" | "width" | "height" | "largo" | "peso" | "rating" | "image_url" | "categoryId" | "marcaId" | "providerId" | "isPC" | "licenseType" | "warrantyMonths" | "warrantyMode" | "createdAt" | "active", ExtArgs["result"]["products"]>
   export type productsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cartItems?: boolean | products$cartItemsArgs<ExtArgs>
     favorites?: boolean | products$favoritesArgs<ExtArgs>
@@ -5641,6 +5663,11 @@ export namespace Prisma {
       providerId: bigint
       isPC: number | null
       licenseType: string | null
+      warrantyMonths: number | null
+      /**
+       * months | none | service_center
+       */
+      warrantyMode: string | null
       createdAt: Date | null
       active: number | null
     }, ExtArgs["result"]["products"]>
@@ -6040,6 +6067,8 @@ export namespace Prisma {
     readonly providerId: FieldRef<"products", 'BigInt'>
     readonly isPC: FieldRef<"products", 'Int'>
     readonly licenseType: FieldRef<"products", 'String'>
+    readonly warrantyMonths: FieldRef<"products", 'Int'>
+    readonly warrantyMode: FieldRef<"products", 'String'>
     readonly createdAt: FieldRef<"products", 'DateTime'>
     readonly active: FieldRef<"products", 'Int'>
   }
@@ -22851,7 +22880,11 @@ export namespace Prisma {
     insuranceCost?: boolean
   }
 
+<<<<<<< HEAD
   export type shipmentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idShipment" | "orderId" | "groupKey" | "addressId" | "trackingNumber" | "lastStatus" | "lastLocation" | "lastUpdated" | "status" | "statusChangedAt" | "storeId" | "shipping_method" | "createdAt" | "requireInsurance" | "shippingCost" | "insuranceCost", ExtArgs["result"]["shipments"]>
+=======
+  export type shipmentsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idShipment" | "orderId" | "groupKey" | "addressId" | "trackingNumber" | "lastStatus" | "lastLocation" | "lastUpdated" | "status" | "storeId" | "shipping_method" | "createdAt" | "requireInsurance" | "shippingCost" | "insuranceCost", ExtArgs["result"]["shipments"]>
+>>>>>>> pos
   export type shipmentsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sales?: boolean | shipments$salesArgs<ExtArgs>
     order?: boolean | shipments$orderArgs<ExtArgs>
@@ -26699,7 +26732,10 @@ export namespace Prisma {
     total: Decimal | null
     status: $Enums.sales_status | null
     shipStatus: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt: Date | null
+=======
+>>>>>>> pos
     licenseDeliveredAt: Date | null
     createdAt: Date | null
   }
@@ -26717,7 +26753,10 @@ export namespace Prisma {
     total: Decimal | null
     status: $Enums.sales_status | null
     shipStatus: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt: Date | null
+=======
+>>>>>>> pos
     licenseDeliveredAt: Date | null
     createdAt: Date | null
   }
@@ -26735,7 +26774,10 @@ export namespace Prisma {
     total: number
     status: number
     shipStatus: number
+<<<<<<< HEAD
     statusChangedAt: number
+=======
+>>>>>>> pos
     licenseDeliveredAt: number
     createdAt: number
     _all: number
@@ -26775,7 +26817,10 @@ export namespace Prisma {
     total?: true
     status?: true
     shipStatus?: true
+<<<<<<< HEAD
     statusChangedAt?: true
+=======
+>>>>>>> pos
     licenseDeliveredAt?: true
     createdAt?: true
   }
@@ -26793,7 +26838,10 @@ export namespace Prisma {
     total?: true
     status?: true
     shipStatus?: true
+<<<<<<< HEAD
     statusChangedAt?: true
+=======
+>>>>>>> pos
     licenseDeliveredAt?: true
     createdAt?: true
   }
@@ -26811,7 +26859,10 @@ export namespace Prisma {
     total?: true
     status?: true
     shipStatus?: true
+<<<<<<< HEAD
     statusChangedAt?: true
+=======
+>>>>>>> pos
     licenseDeliveredAt?: true
     createdAt?: true
     _all?: true
@@ -26916,7 +26967,10 @@ export namespace Prisma {
     total: Decimal | null
     status: $Enums.sales_status | null
     shipStatus: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt: Date | null
+=======
+>>>>>>> pos
     licenseDeliveredAt: Date | null
     createdAt: Date | null
     _count: SalesCountAggregateOutputType | null
@@ -26953,7 +27007,10 @@ export namespace Prisma {
     total?: boolean
     status?: boolean
     shipStatus?: boolean
+<<<<<<< HEAD
     statusChangedAt?: boolean
+=======
+>>>>>>> pos
     licenseDeliveredAt?: boolean
     createdAt?: boolean
     order?: boolean | orderDefaultArgs<ExtArgs>
@@ -26979,12 +27036,19 @@ export namespace Prisma {
     total?: boolean
     status?: boolean
     shipStatus?: boolean
+<<<<<<< HEAD
     statusChangedAt?: boolean
+=======
+>>>>>>> pos
     licenseDeliveredAt?: boolean
     createdAt?: boolean
   }
 
+<<<<<<< HEAD
   export type salesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idSale" | "orderId" | "shipmentId" | "productId" | "userId" | "purchaseId" | "invoiceNumber" | "techsmartReference" | "quantity" | "total" | "status" | "shipStatus" | "statusChangedAt" | "licenseDeliveredAt" | "createdAt", ExtArgs["result"]["sales"]>
+=======
+  export type salesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idSale" | "orderId" | "shipmentId" | "productId" | "userId" | "purchaseId" | "invoiceNumber" | "techsmartReference" | "quantity" | "total" | "status" | "shipStatus" | "licenseDeliveredAt" | "createdAt", ExtArgs["result"]["sales"]>
+>>>>>>> pos
   export type salesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | orderDefaultArgs<ExtArgs>
     products?: boolean | productsDefaultArgs<ExtArgs>
@@ -27016,7 +27080,10 @@ export namespace Prisma {
       total: Prisma.Decimal | null
       status: $Enums.sales_status | null
       shipStatus: $Enums.shipments_status | null
+<<<<<<< HEAD
       statusChangedAt: Date | null
+=======
+>>>>>>> pos
       licenseDeliveredAt: Date | null
       createdAt: Date | null
     }, ExtArgs["result"]["sales"]>
@@ -27405,7 +27472,10 @@ export namespace Prisma {
     readonly total: FieldRef<"sales", 'Decimal'>
     readonly status: FieldRef<"sales", 'sales_status'>
     readonly shipStatus: FieldRef<"sales", 'shipments_status'>
+<<<<<<< HEAD
     readonly statusChangedAt: FieldRef<"sales", 'DateTime'>
+=======
+>>>>>>> pos
     readonly licenseDeliveredAt: FieldRef<"sales", 'DateTime'>
     readonly createdAt: FieldRef<"sales", 'DateTime'>
   }
@@ -37229,6 +37299,8 @@ export namespace Prisma {
     providerId: 'providerId',
     isPC: 'isPC',
     licenseType: 'licenseType',
+    warrantyMonths: 'warrantyMonths',
+    warrantyMode: 'warrantyMode',
     createdAt: 'createdAt',
     active: 'active'
   };
@@ -37539,7 +37611,10 @@ export namespace Prisma {
     total: 'total',
     status: 'status',
     shipStatus: 'shipStatus',
+<<<<<<< HEAD
     statusChangedAt: 'statusChangedAt',
+=======
+>>>>>>> pos
     licenseDeliveredAt: 'licenseDeliveredAt',
     createdAt: 'createdAt'
   };
@@ -37753,7 +37828,8 @@ export namespace Prisma {
     description: 'description',
     sku: 'sku',
     upc: 'upc',
-    licenseType: 'licenseType'
+    licenseType: 'licenseType',
+    warrantyMode: 'warrantyMode'
   };
 
   export type productsOrderByRelevanceFieldEnum = (typeof productsOrderByRelevanceFieldEnum)[keyof typeof productsOrderByRelevanceFieldEnum]
@@ -38295,6 +38371,8 @@ export namespace Prisma {
     providerId?: BigIntFilter<"products"> | bigint | number
     isPC?: IntNullableFilter<"products"> | number | null
     licenseType?: StringNullableFilter<"products"> | string | null
+    warrantyMonths?: IntNullableFilter<"products"> | number | null
+    warrantyMode?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     cartItems?: CartItemsListRelationFilter
@@ -38328,6 +38406,8 @@ export namespace Prisma {
     providerId?: SortOrder
     isPC?: SortOrderInput | SortOrder
     licenseType?: SortOrderInput | SortOrder
+    warrantyMonths?: SortOrderInput | SortOrder
+    warrantyMode?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     cartItems?: cartItemsOrderByRelationAggregateInput
@@ -38365,6 +38445,8 @@ export namespace Prisma {
     providerId?: BigIntFilter<"products"> | bigint | number
     isPC?: IntNullableFilter<"products"> | number | null
     licenseType?: StringNullableFilter<"products"> | string | null
+    warrantyMonths?: IntNullableFilter<"products"> | number | null
+    warrantyMode?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
     cartItems?: CartItemsListRelationFilter
@@ -38398,6 +38480,8 @@ export namespace Prisma {
     providerId?: SortOrder
     isPC?: SortOrderInput | SortOrder
     licenseType?: SortOrderInput | SortOrder
+    warrantyMonths?: SortOrderInput | SortOrder
+    warrantyMode?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     active?: SortOrderInput | SortOrder
     _count?: productsCountOrderByAggregateInput
@@ -38431,6 +38515,8 @@ export namespace Prisma {
     providerId?: BigIntWithAggregatesFilter<"products"> | bigint | number
     isPC?: IntNullableWithAggregatesFilter<"products"> | number | null
     licenseType?: StringNullableWithAggregatesFilter<"products"> | string | null
+    warrantyMonths?: IntNullableWithAggregatesFilter<"products"> | number | null
+    warrantyMode?: StringNullableWithAggregatesFilter<"products"> | string | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"products"> | Date | string | null
     active?: IntNullableWithAggregatesFilter<"products"> | number | null
   }
@@ -40031,7 +40117,10 @@ export namespace Prisma {
     total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
     shipStatus?: Enumshipments_statusNullableFilter<"sales"> | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: DateTimeNullableFilter<"sales"> | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: DateTimeNullableFilter<"sales"> | Date | string | null
     createdAt?: DateTimeNullableFilter<"sales"> | Date | string | null
     order?: XOR<OrderScalarRelationFilter, orderWhereInput>
@@ -40054,7 +40143,10 @@ export namespace Prisma {
     total?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     shipStatus?: SortOrderInput | SortOrder
+<<<<<<< HEAD
     statusChangedAt?: SortOrderInput | SortOrder
+=======
+>>>>>>> pos
     licenseDeliveredAt?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     order?: orderOrderByWithRelationInput
@@ -40081,7 +40173,10 @@ export namespace Prisma {
     total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
     shipStatus?: Enumshipments_statusNullableFilter<"sales"> | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: DateTimeNullableFilter<"sales"> | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: DateTimeNullableFilter<"sales"> | Date | string | null
     createdAt?: DateTimeNullableFilter<"sales"> | Date | string | null
     order?: XOR<OrderScalarRelationFilter, orderWhereInput>
@@ -40104,7 +40199,10 @@ export namespace Prisma {
     total?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     shipStatus?: SortOrderInput | SortOrder
+<<<<<<< HEAD
     statusChangedAt?: SortOrderInput | SortOrder
+=======
+>>>>>>> pos
     licenseDeliveredAt?: SortOrderInput | SortOrder
     createdAt?: SortOrderInput | SortOrder
     _count?: salesCountOrderByAggregateInput
@@ -40130,7 +40228,10 @@ export namespace Prisma {
     total?: DecimalNullableWithAggregatesFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableWithAggregatesFilter<"sales"> | $Enums.sales_status | null
     shipStatus?: Enumshipments_statusNullableWithAggregatesFilter<"sales"> | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: DateTimeNullableWithAggregatesFilter<"sales"> | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: DateTimeNullableWithAggregatesFilter<"sales"> | Date | string | null
     createdAt?: DateTimeNullableWithAggregatesFilter<"sales"> | Date | string | null
   }
@@ -40987,6 +41088,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -41020,6 +41123,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -41047,6 +41152,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -41080,6 +41187,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -41110,6 +41219,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -41132,6 +41243,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -41157,6 +41270,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -42887,7 +43002,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     order: orderCreateNestedOneWithoutSalesInput
@@ -42910,7 +43028,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedCreateNestedManyWithoutSalesInput
@@ -42925,7 +43046,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: orderUpdateOneRequiredWithoutSalesNestedInput
@@ -42948,7 +43072,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedUpdateManyWithoutSalesNestedInput
@@ -42967,7 +43094,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
   }
@@ -42981,7 +43111,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -42999,7 +43132,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -44177,6 +44313,8 @@ export namespace Prisma {
     providerId?: SortOrder
     isPC?: SortOrder
     licenseType?: SortOrder
+    warrantyMonths?: SortOrder
+    warrantyMode?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -44194,6 +44332,7 @@ export namespace Prisma {
     marcaId?: SortOrder
     providerId?: SortOrder
     isPC?: SortOrder
+    warrantyMonths?: SortOrder
     active?: SortOrder
   }
 
@@ -44216,6 +44355,8 @@ export namespace Prisma {
     providerId?: SortOrder
     isPC?: SortOrder
     licenseType?: SortOrder
+    warrantyMonths?: SortOrder
+    warrantyMode?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -44239,6 +44380,8 @@ export namespace Prisma {
     providerId?: SortOrder
     isPC?: SortOrder
     licenseType?: SortOrder
+    warrantyMonths?: SortOrder
+    warrantyMode?: SortOrder
     createdAt?: SortOrder
     active?: SortOrder
   }
@@ -44256,6 +44399,7 @@ export namespace Prisma {
     marcaId?: SortOrder
     providerId?: SortOrder
     isPC?: SortOrder
+    warrantyMonths?: SortOrder
     active?: SortOrder
   }
 
@@ -45955,7 +46099,10 @@ export namespace Prisma {
     total?: SortOrder
     status?: SortOrder
     shipStatus?: SortOrder
+<<<<<<< HEAD
     statusChangedAt?: SortOrder
+=======
+>>>>>>> pos
     licenseDeliveredAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -45983,7 +46130,10 @@ export namespace Prisma {
     total?: SortOrder
     status?: SortOrder
     shipStatus?: SortOrder
+<<<<<<< HEAD
     statusChangedAt?: SortOrder
+=======
+>>>>>>> pos
     licenseDeliveredAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -46001,7 +46151,10 @@ export namespace Prisma {
     total?: SortOrder
     status?: SortOrder
     shipStatus?: SortOrder
+<<<<<<< HEAD
     statusChangedAt?: SortOrder
+=======
+>>>>>>> pos
     licenseDeliveredAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -49595,6 +49748,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -49626,6 +49781,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -49712,6 +49869,8 @@ export namespace Prisma {
     providerId?: BigIntFilter<"products"> | bigint | number
     isPC?: IntNullableFilter<"products"> | number | null
     licenseType?: StringNullableFilter<"products"> | string | null
+    warrantyMonths?: IntNullableFilter<"products"> | number | null
+    warrantyMode?: StringNullableFilter<"products"> | string | null
     createdAt?: DateTimeNullableFilter<"products"> | Date | string | null
     active?: IntNullableFilter<"products"> | number | null
   }
@@ -49892,7 +50051,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     order: orderCreateNestedOneWithoutSalesInput
@@ -49913,7 +50075,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedCreateNestedManyWithoutSalesInput
@@ -50155,7 +50320,10 @@ export namespace Prisma {
     total?: DecimalNullableFilter<"sales"> | Decimal | DecimalJsLike | number | string | null
     status?: Enumsales_statusNullableFilter<"sales"> | $Enums.sales_status | null
     shipStatus?: Enumshipments_statusNullableFilter<"sales"> | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: DateTimeNullableFilter<"sales"> | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: DateTimeNullableFilter<"sales"> | Date | string | null
     createdAt?: DateTimeNullableFilter<"sales"> | Date | string | null
   }
@@ -50250,6 +50418,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -50281,6 +50451,8 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -50815,7 +50987,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     order: orderCreateNestedOneWithoutSalesInput
@@ -50836,7 +51011,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedCreateNestedManyWithoutSalesInput
@@ -51290,6 +51468,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesCreateNestedManyWithoutProductsInput
@@ -51322,6 +51502,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     favorites?: favoritesUncheckedCreateNestedManyWithoutProductsInput
@@ -51389,6 +51571,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUpdateManyWithoutProductsNestedInput
@@ -51421,6 +51605,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     favorites?: favoritesUncheckedUpdateManyWithoutProductsNestedInput
@@ -51991,6 +52177,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -52023,6 +52211,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -52065,6 +52255,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -52097,6 +52289,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -52172,6 +52366,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -52204,6 +52400,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -52301,6 +52499,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -52333,6 +52533,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -52560,7 +52762,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     products: productsCreateNestedOneWithoutSalesInput
@@ -52581,7 +52786,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedCreateNestedManyWithoutSalesInput
@@ -53126,7 +53334,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     order: orderCreateNestedOneWithoutSalesInput
@@ -53148,7 +53359,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
   }
@@ -53223,7 +53437,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: orderUpdateOneRequiredWithoutSalesNestedInput
@@ -53245,7 +53462,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -53259,7 +53479,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     order: orderCreateNestedOneWithoutSalesInput
@@ -53280,7 +53503,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedCreateNestedManyWithoutSalesInput
@@ -53674,6 +53900,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -53705,6 +53933,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -53829,6 +54059,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -53861,6 +54093,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -54104,6 +54338,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -54136,6 +54372,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -54615,6 +54853,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsCreateNestedManyWithoutProductsInput
@@ -54647,6 +54887,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
     cartItems?: cartItemsUncheckedCreateNestedManyWithoutProductsInput
@@ -54714,6 +54956,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -54746,6 +54990,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -55065,6 +55311,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -55108,6 +55356,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -55139,6 +55389,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -55168,6 +55420,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -55215,7 +55469,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
   }
@@ -55322,7 +55579,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: orderUpdateOneRequiredWithoutSalesNestedInput
@@ -55343,7 +55603,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedUpdateManyWithoutSalesNestedInput
@@ -55361,7 +55624,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -55406,6 +55672,8 @@ export namespace Prisma {
     marcaId?: bigint | number | null
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -55511,6 +55779,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -55542,6 +55812,8 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -55571,6 +55843,8 @@ export namespace Prisma {
     marcaId?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -55762,7 +56036,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
   }
@@ -56126,7 +56403,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: orderUpdateOneRequiredWithoutSalesNestedInput
@@ -56147,7 +56427,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedUpdateManyWithoutSalesNestedInput
@@ -56165,7 +56448,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -56307,7 +56593,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
   }
@@ -56395,7 +56684,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: productsUpdateOneRequiredWithoutSalesNestedInput
@@ -56416,7 +56708,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedUpdateManyWithoutSalesNestedInput
@@ -56434,7 +56729,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -56583,7 +56881,10 @@ export namespace Prisma {
     total?: Decimal | DecimalJsLike | number | string | null
     status?: $Enums.sales_status | null
     shipStatus?: $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: Date | string | null
     createdAt?: Date | string | null
   }
@@ -56597,7 +56898,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: orderUpdateOneRequiredWithoutSalesNestedInput
@@ -56618,7 +56922,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     techsmart_guides?: techsmart_guidesUncheckedUpdateManyWithoutSalesNestedInput
@@ -56636,7 +56943,10 @@ export namespace Prisma {
     total?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: NullableEnumsales_statusFieldUpdateOperationsInput | $Enums.sales_status | null
     shipStatus?: NullableEnumshipments_statusFieldUpdateOperationsInput | $Enums.shipments_status | null
+<<<<<<< HEAD
     statusChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+=======
+>>>>>>> pos
     licenseDeliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -56668,6 +56978,8 @@ export namespace Prisma {
     providerId: bigint | number
     isPC?: number | null
     licenseType?: string | null
+    warrantyMonths?: number | null
+    warrantyMode?: string | null
     createdAt?: Date | string | null
     active?: number | null
   }
@@ -56711,6 +57023,8 @@ export namespace Prisma {
     image_url?: NullableJsonNullValueInput | InputJsonValue
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUpdateManyWithoutProductsNestedInput
@@ -56742,6 +57056,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
     cartItems?: cartItemsUncheckedUpdateManyWithoutProductsNestedInput
@@ -56771,6 +57087,8 @@ export namespace Prisma {
     providerId?: BigIntFieldUpdateOperationsInput | bigint | number
     isPC?: NullableIntFieldUpdateOperationsInput | number | null
     licenseType?: NullableStringFieldUpdateOperationsInput | string | null
+    warrantyMonths?: NullableIntFieldUpdateOperationsInput | number | null
+    warrantyMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     active?: NullableIntFieldUpdateOperationsInput | number | null
   }

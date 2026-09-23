@@ -8,6 +8,7 @@ import { enrichProductWithTechSmartWs } from "../services/techsmart/techsmart.se
 import { TECHSMART_PROVIDER_ID } from "../constants/techsmart.constants";
 import { DICOTECH_PROVIDER_ID } from "../constants/branches.constants";
 import { PCINBOX_PROVIDER_ID } from "@pcinbox/core";
+import { resolveCatalogWarrantyFromBody } from "../services/catalogWarranty.service";
 import {
   mapProductStockForResponse,
   reconcileProductBranchStock,
@@ -158,6 +159,9 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       isDolares,
       originPriceMxn: originPriceMxnFlag,
       licenseType,
+      warrantyMode,
+      warrantyMonths,
+      warrantyUnit,
     } = req.body;
 
     const r = (n: number) => Math.round(n * 100) / 100;
@@ -166,6 +170,29 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({
         ok: false,
         message: "Faltan campos por enviar en el body",
+      });
+    }
+
+    const isPcFlag = isPc == "1" || isPc == "true";
+    const resolvedWarranty = resolveCatalogWarrantyFromBody({
+      providerId: Number(providerId),
+      isPC: isPcFlag,
+      warrantyMode,
+      warrantyMonths,
+      warrantyUnit,
+    });
+    const needsWarrantyPick =
+      Number(providerId) === DICOTECH_PROVIDER_ID ||
+      (Number(providerId) === PCINBOX_PROVIDER_ID && !isPcFlag);
+    if (
+      needsWarrantyPick &&
+      resolvedWarranty.warrantyMode == null &&
+      resolvedWarranty.warrantyMonths == null
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message:
+          "Elige la garantía (meses, años, no aplica o centro de servicio)",
       });
     }
 
@@ -353,6 +380,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             caracteristicas: parsedCaracteristicas,
             licenseType: normalizedLicenseType,
             isPC: isPc == "1" || isPc == "true" ? 1 : 0,
+            warrantyMonths: resolvedWarranty.warrantyMonths,
+            warrantyMode: resolvedWarranty.warrantyMode,
             ...(categoryIdVar != null
               ? { categoryId: Number(categoryIdVar) }
               : {}),
@@ -418,6 +447,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           caracteristicas: caracteristicas,
           isPC: 1,
           peso: peso ? Number(peso) : null,
+          warrantyMonths: resolvedWarranty.warrantyMonths,
+          warrantyMode: resolvedWarranty.warrantyMode,
         },
       });
 
@@ -594,6 +625,8 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             height: Number(height),
             largo: Number(length),
             peso: peso == "null" || peso == null ? null : Number(peso),
+            warrantyMonths: resolvedWarranty.warrantyMonths,
+            warrantyMode: resolvedWarranty.warrantyMode,
           },
         });
 
@@ -1179,6 +1212,9 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       marcaId,
       profitMargin,
       licenseType,
+      warrantyMode,
+      warrantyMonths,
+      warrantyUnit,
     } = req.body;
 
     const recordProduct = await prisma.products.findFirst({
@@ -1190,6 +1226,37 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       return res.status(400).json({
         ok: false,
         message: "Producto no encontrado " + name,
+      });
+    }
+
+    const resolvedProviderId = Number(providerId ?? recordProduct.providerId);
+    const resolvedIsPc =
+      isPc == "1" || isPc == "true"
+        ? true
+        : isPc == "0" || isPc == "false"
+          ? false
+          : Number(recordProduct.isPC) === 1;
+    const resolvedWarranty = resolveCatalogWarrantyFromBody({
+      providerId: resolvedProviderId,
+      isPC: resolvedIsPc,
+      warrantyMode,
+      warrantyMonths,
+      warrantyUnit,
+    });
+    const needsWarrantyPick =
+      resolvedProviderId === DICOTECH_PROVIDER_ID ||
+      (resolvedProviderId === PCINBOX_PROVIDER_ID && !resolvedIsPc);
+    if (
+      needsWarrantyPick &&
+      warrantyMode !== undefined &&
+      resolvedWarranty.warrantyMode == null &&
+      resolvedWarranty.warrantyMonths == null &&
+      String(warrantyMode || "").trim() === ""
+    ) {
+      return res.status(400).json({
+        ok: false,
+        message:
+          "Elige la garantía (meses, años, no aplica o centro de servicio)",
       });
     }
 
@@ -1250,6 +1317,16 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       providerId: Number(providerId),
       licenseType: normalizedLicenseType,
     };
+
+    if (
+      warrantyMode !== undefined ||
+      warrantyMonths !== undefined ||
+      resolvedProviderId === TECHSMART_PROVIDER_ID ||
+      (resolvedProviderId === PCINBOX_PROVIDER_ID && resolvedIsPc)
+    ) {
+      updateData.warrantyMonths = resolvedWarranty.warrantyMonths;
+      updateData.warrantyMode = resolvedWarranty.warrantyMode;
+    }
 
     if (finalImageUrls !== undefined) {
       updateData.image_url = finalImageUrls;
