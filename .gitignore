@@ -4,4 +4,6 @@ node_modules
 .env.local
 .env.prod
 
+# Prisma client (output = ../generated/prisma en schema)
+/generated
 /src/generated/prisma
