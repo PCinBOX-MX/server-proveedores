@@ -409,6 +409,39 @@ export const getAllSales = async (req: Request, res: Response) => {
       sales.map((order) => order.idOrder),
     );
 
+    // Precio sin IVA (products_providers.price) para líneas Dicotech del modal admin.
+    const dicotechClaves = Array.from(
+      new Set(
+        sales.flatMap((order) =>
+          order.sales
+            .filter(
+              (sale) =>
+                Number(sale.products?.providerId) === DICOTECH_PROVIDER_ID &&
+                String(sale.products?.idProductExt ?? "").trim() !== "",
+            )
+            .map((sale) => String(sale.products!.idProductExt).trim()),
+        ),
+      ),
+    );
+
+    const dicotechProviderPriceByClave = new Map<string, number>();
+    if (dicotechClaves.length > 0) {
+      const providerRows = await prisma.products_providers.findMany({
+        where: {
+          providerId: DICOTECH_PROVIDER_ID,
+          idProductExt: { in: dicotechClaves },
+        },
+        select: { idProductExt: true, price: true },
+      });
+      for (const row of providerRows) {
+        if (row.price == null) continue;
+        const amount = toMoneyNumber(row.price);
+        if (amount > 0) {
+          dicotechProviderPriceByClave.set(String(row.idProductExt).trim(), amount);
+        }
+      }
+    }
+
     const pagination = buildPaginationMeta(page, pageSize, totalSales);
 
     // Transformación para evitar duplicados y construir arrays JSON
@@ -445,6 +478,15 @@ export const getAllSales = async (req: Request, res: Response) => {
         const originBranche = nameBranche?.name || null;
         const deliveryBranche = isPickup ? "PCinBOX-León" : originBranche;
 
+        const clave = s.products.idProductExt
+          ? String(s.products.idProductExt).trim()
+          : "";
+        const providerId = Number(s.products.providerId);
+        const providerPrice =
+          providerId === DICOTECH_PROVIDER_ID && clave
+            ? dicotechProviderPriceByClave.get(clave) ?? null
+            : null;
+
         products.push({
           idSale: Number(s.idSale),
           productName: s.products.name,
@@ -452,10 +494,11 @@ export const getAllSales = async (req: Request, res: Response) => {
           quantity: s.quantity,
           lineTotal: toMoneyNumber(s.total),
           total: toMoneyNumber(s.total),
+          providerPrice,
           upc: s.products.upc,
           sku: s.products.sku,
           idProductExt: s.products.idProductExt ?? null,
-          providerId: Number(s.products.providerId),
+          providerId,
           purchaseId: s.purchaseId ?? null,
           invoiceNumber: s.invoiceNumber ?? null,
           licenseType,
