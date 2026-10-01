@@ -35,6 +35,8 @@ const PRODUCT_LOOKUP_SELECT = {
   createdAt: true,
   active: true,
   upc: true,
+  warrantyMode: true,
+  warrantyMonths: true,
 } as const;
 
 type LeanProduct = {
@@ -52,6 +54,8 @@ type LeanProduct = {
   createdAt: Date | null;
   active: number | null;
   upc: string | null;
+  warrantyMode: string | null;
+  warrantyMonths: number | null;
 };
 
 type CatalogIndexItem =
@@ -259,6 +263,9 @@ function mapDbOnlyProduct(product: LeanProduct, providerId: number) {
     isManual: false,
     profitMargin: null,
     branches: [],
+    warrantyMode: product.warrantyMode ?? null,
+    warrantyMonths:
+      product.warrantyMonths != null ? Number(product.warrantyMonths) : null,
   };
 }
 
@@ -330,6 +337,11 @@ function mapTechSmartItem(
         id_store: index,
       }),
     ),
+    warrantyMode: findProduct?.warrantyMode ?? null,
+    warrantyMonths:
+      findProduct?.warrantyMonths != null
+        ? Number(findProduct.warrantyMonths)
+        : null,
   };
 }
 
@@ -380,6 +392,11 @@ function mapDicotechItem(
         id_store: (data as any).$?.id_store,
       }),
     ),
+    warrantyMode: findProduct?.warrantyMode ?? null,
+    warrantyMonths:
+      findProduct?.warrantyMonths != null
+        ? Number(findProduct.warrantyMonths)
+        : null,
   };
 }
 
