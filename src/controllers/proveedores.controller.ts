@@ -7,7 +7,6 @@ import {
 } from "../interfaces/providers/products.interface";
 import { getUsdToMxnRate } from "../services/exchange-rate.service";
 import {
-  calculateRetailPrice,
   isUsdMoneda,
   resolveOriginPriceMxn,
 } from "../services/techsmart/techsmart-pricing.util";
@@ -292,8 +291,9 @@ function mapTechSmartItem(
     moneda: item?.moneda,
     usdToMxn,
   });
+  // Precio de venta publicado: solo products.price. El FTP queda en originPriceMxn.
   const catalogPrice = findProduct?.idProduct
-    ? calculateRetailPrice(originPriceMxn, margin)
+    ? Number(findProduct.price)
     : originPriceMxn;
 
   return {
