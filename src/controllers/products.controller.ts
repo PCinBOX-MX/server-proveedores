@@ -40,9 +40,14 @@ import {
 import {
   CACHE_KEYS,
   CATALOG_VISIBLE_PROVIDER_IDS,
-  getSearchIndexProducts,
+  getCatalogSearchIndex,
   invalidateCatalogCache,
 } from "../services/catalog-cache.service";
+import {
+  SEARCH_RESULTS_LIMIT,
+  SEARCH_SUGGEST_LIMIT,
+  searchInvertedIndex,
+} from "../services/inverted-index.service";
 import {
   cacheGetJson,
   cacheSetJson,
@@ -1681,20 +1686,12 @@ export const getProductByCategoryIdAndIdProduct = async (
           },
         });
     } else if (parsedName) {
-      const searchTerm = parsedName.trim();
-      const tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
-
-      // Búsqueda difusa en memoria
-      const allProducts = await getSearchIndexProducts();
-
-      const rankedIds = allProducts
-        .map((product: any) => ({
-          idProduct: product.idProduct,
-          _score: scoreSearchProduct(product, parsedName, tokens),
-        }))
-        .filter((product: any) => product._score > 0)
-        .sort((a: any, b: any) => b._score - a._score)
-        .map((p: any) => p.idProduct);
+      const index = await getCatalogSearchIndex();
+      const rankedIds = searchInvertedIndex(
+        index,
+        String(parsedName),
+        SEARCH_RESULTS_LIMIT,
+      ).map((product) => Number(product.idProduct));
 
       if (rankedIds.length > 0) {
         products = await prisma.products.findMany({
@@ -1837,107 +1834,6 @@ const normalizarText = (textProp: any): string => {
     .replace(/\s+/g, " ");
 };
 
-const scoreSearchProduct = (
-  product: any,
-  query: string,
-  tokens: string[],
-) => {
-  let score = 0;
-  const q = normalizarText(query);
-  const name = normalizarText(product.name ?? "");
-  const sku = normalizarText(product.sku ?? "");
-  const upc = normalizarText(product.upc ?? "");
-  const description = normalizarText(product.description ?? "");
-  const marcaName = normalizarText(product.marca?.name ?? product.nameMarca ?? "");
-  const categoryName = normalizarText(
-    product.categories?.name ?? product.nameCategory ?? "",
-  );
-  const idExt = normalizarText(product.idProductExt ?? "");
-
-  if (sku === q || upc === q) score += 200;
-  if (name === q) score += 150;
-  if (categoryName === q) score += 140;
-  if (name.startsWith(q)) score += 80;
-  if (categoryName.startsWith(q)) score += 70;
-  if (sku.includes(q) || upc.includes(q)) score += 70;
-  if (categoryName.includes(q)) score += 55;
-  if (marcaName.includes(q)) score += 40;
-  if (description.includes(q)) score += 15;
-
-  // Calcular la similitud del token con las partes del producto
-  tokens.forEach((rawToken) => {
-    const token = normalizarText(rawToken);
-    if (token.length < 1) return; // Permitir buscar letras solas o números cortos si es necesario
-
-    let tokenMatched = false;
-
-    // Si contiene la palabra exacta o parcial, sumar puntos acumulativos
-    if (name.includes(token)) {
-      score += 30;
-      tokenMatched = true;
-    }
-    if (categoryName.includes(token)) {
-      score += 28;
-      tokenMatched = true;
-    }
-    if (marcaName.includes(token)) {
-      score += 20;
-      tokenMatched = true;
-    }
-    if (sku.includes(token) || upc.includes(token)) {
-      score += 35; // Aumentamos peso para SKU/UPC parcial
-      tokenMatched = true;
-    }
-    if (idExt.includes(token)) {
-      score += 10;
-      tokenMatched = true;
-    }
-    if (description.includes(token)) {
-      score += 8;
-      tokenMatched = true;
-    }
-
-    // Si no hubo coincidencia exacta del token, o como apoyo, usamos fuzzy (difusa)
-    if (!tokenMatched) {
-      // Búsqueda difusa (Fuzzy)
-      const similarityName = stringSimilarity.compareTwoStrings(token, name);
-      const similarityMarca = stringSimilarity.compareTwoStrings(token, marcaName);
-      const similarityCategory = stringSimilarity.compareTwoStrings(
-        token,
-        categoryName,
-      );
-
-      // Si la similitud del token contra el nombre completo es baja, 
-      // dividimos el nombre en palabras para comparar token contra cada palabra
-      if (similarityName < 0.3) {
-        const nameWords = name.split(/\s+/);
-        let maxWordSimilarity = 0;
-        nameWords.forEach((word: any) => {
-          if (word.length >= 3) {
-            const sim = stringSimilarity.compareTwoStrings(token, word);
-            if (sim > maxWordSimilarity) maxWordSimilarity = sim;
-          }
-        });
-
-        if (maxWordSimilarity > 0.6) {
-          score += 25 * maxWordSimilarity; // Sumar puntos proporcionales
-        }
-      } else {
-        score += 30 * similarityName;
-      }
-
-      if (similarityMarca > 0.6) {
-        score += 25 * similarityMarca;
-      }
-      if (similarityCategory > 0.6) {
-        score += 28 * similarityCategory;
-      }
-    }
-  });
-
-  return score;
-};
-
 export const searchProductInput = async (req: Request, res: Response) => {
   try {
     const q = String(req.query.q ?? "").trim();
@@ -1948,30 +1844,19 @@ export const searchProductInput = async (req: Request, res: Response) => {
         .json({ ok: false, message: "Mínimo 2 caracteres" });
     }
 
-    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
-
-    // Obtener catálogo en caché
-    const allProducts = await getSearchIndexProducts();
-
-    // Rankear todos los productos en memoria
-    const ranked = allProducts
-      .map((product: any) => ({
-        ...product,
-        _score: scoreSearchProduct(product, q, tokens),
-      }))
-      .filter(
-        (product: any) =>
-          product._score > 0 &&
-          Number(product.active ?? 1) === 1 &&
-          Number(product.stock) > 0,
-      )
-      .sort((a: any, b: any) => b._score - a._score)
-      .slice(0, 20)
-      .map(({ _score, searchString, product_stock, ...rest }: any) => ({
-        ...rest,
-        imageUrl: rest.imageUrl ?? rest.image_url ?? [],
-        active: Number(rest.active ?? 1),
-      }));
+    const index = await getCatalogSearchIndex();
+    const ranked = searchInvertedIndex(index, q, SEARCH_SUGGEST_LIMIT).map(
+      (product) => {
+        const { product_stock: _stock, ...rest } = product as typeof product & {
+          product_stock?: unknown;
+        };
+        return {
+          ...rest,
+          imageUrl: rest.imageUrl ?? (rest as { image_url?: unknown }).image_url ?? [],
+          active: Number(rest.active ?? 1),
+        };
+      },
+    );
 
     return res.json({ data: ranked });
   } catch (error: any) {
