@@ -407,6 +407,7 @@ export function searchInvertedIndex<T extends IndexableProduct>(
   index: InvertedIndex<T>,
   rawQuery: string,
   limit: number,
+  include?: (product: T) => boolean,
 ): T[] {
   const safeLimit = Math.max(1, Math.min(limit, SEARCH_RESULTS_LIMIT));
   const query = normalizeSearchTerm(rawQuery).slice(0, 120);
@@ -440,6 +441,8 @@ export function searchInvertedIndex<T extends IndexableProduct>(
   const compactQuery = compactCode(query);
   const top: Rank[] = [];
   for (const productIndex of candidates) {
+    const product = index.products[productIndex];
+    if (!product || (include && !include(product))) continue;
     consider(
       top,
       safeLimit,

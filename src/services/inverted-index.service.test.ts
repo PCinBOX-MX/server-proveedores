@@ -72,6 +72,23 @@ test("gpu encuentra la tarjeta gráfica por el sinónimo", () => {
   assert.equal(hits.includes(3), false);
 });
 
+test("el filtro se queda solo con la categoría pedida", () => {
+  const index = buildInvertedIndex(
+    catalog.map((item) => ({
+      ...item,
+      categoryId: item.idProduct === 4 ? 9 : 3,
+    })),
+  );
+  const hits = searchInvertedIndex(
+    index,
+    "tarjeta",
+    10,
+    (item) => (item as { categoryId?: number }).categoryId === 3,
+  ).map((item) => item.idProduct);
+  assert.equal(hits.includes(4), false);
+  assert.ok(hits.includes(1));
+});
+
 test("un catálogo grande no cambia el primer resultado", () => {
   const many: IndexableProduct[] = [];
   for (let id = 10; id < 1510; id += 1) {

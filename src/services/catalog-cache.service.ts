@@ -8,6 +8,7 @@ import {
   cacheDelByPrefix,
   cacheGetJson,
   cacheSetJson,
+  catalogCacheTtlSec,
   searchIndexCacheTtlSec,
 } from "../infra/redis/cache.util";
 import {
@@ -30,6 +31,7 @@ export const CACHE_KEYS = {
   productPrefix: "catalog:product:",
   productReviewsPrefix: "catalog:reviews:",
   softwareLicensesPrefix: "catalog:software:",
+  branchesPrefix: "catalog:branches:",
 } as const;
 
 export type SearchIndexRow = {
@@ -254,6 +256,49 @@ function normalizeSearchIndexRows(rows: SearchIndexRow[]): SearchIndexRow[] {
     .filter((row) => Number(row.active) === 1 && Number(row.stock) > 0);
 }
 
+const sharedResponses = new Map<string, { at: number; value: unknown }>();
+const sharedInflight = new Map<string, Promise<unknown>>();
+
+/**
+ * Una respuesta para todos los que piden lo mismo a la vez.
+ * La primera la arma; las demás esperan esa, sin repetir la base ni Redis.
+ */
+export async function getSharedCatalogJson<T>(
+  key: string,
+  loader: () => Promise<T>,
+  ttlSec?: number,
+): Promise<T> {
+  const ttlMs = (ttlSec ?? catalogCacheTtlSec()) * 1000;
+  if (sharedResponses.size > 80) {
+    const now = Date.now();
+    for (const [entryKey, entry] of sharedResponses) {
+      if (now - entry.at >= ttlMs) sharedResponses.delete(entryKey);
+    }
+  }
+  const fresh = sharedResponses.get(key);
+  if (fresh && Date.now() - fresh.at < ttlMs) return fresh.value as T;
+
+  const pending = sharedInflight.get(key);
+  if (pending) return pending as Promise<T>;
+
+  const run = (async () => {
+    const cached = await cacheGetJson<T>(key);
+    if (cached != null) {
+      sharedResponses.set(key, { at: Date.now(), value: cached });
+      return cached;
+    }
+    const value = await loader();
+    sharedResponses.set(key, { at: Date.now(), value });
+    void cacheSetJson(key, value, ttlSec);
+    return value;
+  })().finally(() => {
+    sharedInflight.delete(key);
+  });
+
+  sharedInflight.set(key, run);
+  return run;
+}
+
 export async function getCachedJson<T>(
   key: string,
   loader: () => Promise<T>,
@@ -274,6 +319,8 @@ export async function invalidateCatalogCache(options?: {
   memSearchIndex = [];
   memSearchIndexAt = 0;
   memInverted = null;
+  sharedResponses.clear();
+  sharedInflight.clear();
 
   await Promise.all([
     cacheDel(CACHE_KEYS.searchIndex),
@@ -284,6 +331,7 @@ export async function invalidateCatalogCache(options?: {
     cacheDelByPrefix(CACHE_KEYS.productPrefix),
     cacheDelByPrefix(CACHE_KEYS.productReviewsPrefix),
     cacheDelByPrefix(CACHE_KEYS.softwareLicensesPrefix),
+    cacheDelByPrefix(CACHE_KEYS.branchesPrefix),
     options?.productId != null
       ? cacheDel(`${CACHE_KEYS.productPrefix}${options.productId}`)
       : Promise.resolve(),

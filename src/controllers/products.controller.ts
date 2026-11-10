@@ -41,6 +41,7 @@ import {
   CACHE_KEYS,
   CATALOG_VISIBLE_PROVIDER_IDS,
   getCatalogSearchIndex,
+  getSharedCatalogJson,
   invalidateCatalogCache,
 } from "../services/catalog-cache.service";
 import {
@@ -49,28 +50,18 @@ import {
   searchInvertedIndex,
 } from "../services/inverted-index.service";
 import {
-  cacheGetJson,
-  cacheSetJson,
   buildCacheKey,
-  catalogCacheTtlSec,
   productDetailCacheTtlSec,
   reviewsCacheTtlSec,
 } from "../infra/redis/cache.util";
 
 export const getAllProduct = async (req: Request, res: Response) => {
   try {
-    const { isPc, tipo } = req.query;
+    const { isPc, tipo, page } = req.query;
     const isPcFiltered =
       isPc === "1" ||
       isPc === "true" ||
       (typeof tipo === "string" && tipo.trim() !== "");
-    const cacheKey = `${CACHE_KEYS.allProductsPrefix}${isPcFiltered ? "pc" : "all"}:${String(tipo ?? "").trim()}`;
-
-    const cached = await cacheGetJson<{ ok: true; data: unknown }>(cacheKey);
-    if (cached) {
-      return res.status(200).json(cached);
-    }
-
     const whereCondition: any = {
       active: 1,
       providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
@@ -80,52 +71,103 @@ export const getAllProduct = async (req: Request, res: Response) => {
       whereCondition.isPC = 1;
     }
 
-    const products = await findCatalogProductsForClient(whereCondition);
+    if (page != null && String(page).trim() !== "") {
+      const { page: pageNumber, pageSize, skip, take } = parsePaginationQuery(
+        req.query as { page?: unknown; limit?: unknown },
+      );
+      const pageKey = `${CACHE_KEYS.allProductsPrefix}page:${isPcFiltered ? "pc" : "all"}:${pageNumber}:${pageSize}`;
+      const pagePayload = await getSharedCatalogJson(pageKey, async () => {
+        const [totalRows, products] = await prisma.$transaction([
+          prisma.products.count({ where: whereCondition }),
+          prisma.products.findMany({
+            where: whereCondition,
+            include: {
+              reviews: { select: { rating: true } },
+              product_stock: { include: { branches: true } },
+            },
+            orderBy: { idProduct: "desc" },
+            skip,
+            take,
+          }),
+        ]);
+        const profitByExtId = await loadProfitMarginByExtId(
+          products.map((item) => item.idProductExt),
+        );
+        const pagination = buildPaginationMeta(pageNumber, pageSize, totalRows);
+        return {
+          ok: true as const,
+          data: bigIntToNumber(
+            products.map((item) =>
+              addReviewMetrics({
+                ...item,
+                imageUrl: item.image_url,
+                providerId: Number(item.providerId),
+                idProduct: Number(item.idProduct),
+                marcaId: item.marcaId ? Number(item.marcaId) : null,
+                categoryId: item.categoryId ? Number(item.categoryId) : null,
+                profitMargin:
+                  profitByExtId.get(String(item.idProductExt ?? "").trim()) ?? 0,
+                product_stock: item.product_stock.map((productStock) => ({
+                  ...productStock,
+                  idProductStock: Number(productStock.idProductStock),
+                  branchId: Number(productStock.branchId),
+                  productId: Number(productStock.productId),
+                  stock: Number(productStock.stock),
+                })),
+              }),
+            ),
+          ),
+          page: pagination.page,
+          limit: pagination.pageSize,
+          totalPages: pagination.totalPages,
+        };
+      });
+      return res.status(200).json(pagePayload);
+    }
 
-    const profitByExtId = await loadProfitMarginByExtId(
-      products.map((item) => item.idProductExt),
-    );
+    const cacheKey = `${CACHE_KEYS.allProductsPrefix}${isPcFiltered ? "pc" : "all"}:${String(tipo ?? "").trim()}`;
+    const payload = await getSharedCatalogJson(cacheKey, async () => {
+      const products = await findCatalogProductsForClient(whereCondition);
+      const profitByExtId = await loadProfitMarginByExtId(
+        products.map((item) => item.idProductExt),
+      );
 
-    const payload = {
-      ok: true as const,
-      data: bigIntToNumber(
-        products.map(
-          (item: any) =>
-            addReviewMetrics({
-              ...item,
-              product_stock: (item.product_stock ?? []).map((productStock: any) => ({
-                ...productStock,
-                idProductStock: Number(productStock.idProductStock),
-                branchId: Number(productStock?.branchId),
-                productId: Number(productStock?.productId),
-                stock: Number(productStock?.stock),
-                branches: {
-                  ...productStock.branches,
-                  city: productStock?.branches?.city,
-                  idBranche: Number(productStock?.branches?.idBranche),
-                  name: productStock?.branches?.name,
-                  providerId: Number(productStock?.branches?.providerId),
-                },
-              })),
-              imageUrl: item.image_url,
-              providerId: Number(item.providerId),
-              idProduct: Number(item.idProduct.toString()),
-              marcaId: item?.marcaId ? Number(item.marcaId) : null,
-              categoryId: item?.categoryId ? Number(item.categoryId) : null,
-              profitMargin: profitByExtId.get(String(item.idProductExt ?? "").trim()) ?? 0,
-
-              reviews: (item.reviews ?? []).map((review: any) => ({
-                ...review,
-                idReview: Number(review.idReview),
-                userId: Number(review.userId),
-                productId: Number(review.productId),
-              })),
-            }) as any,
+      return {
+        ok: true as const,
+        data: bigIntToNumber(
+          products.map(
+            (item: any) =>
+              addReviewMetrics({
+                ...item,
+                product_stock: (item.product_stock ?? []).map((productStock: any) => ({
+                  ...productStock,
+                  idProductStock: Number(productStock.idProductStock),
+                  branchId: Number(productStock?.branchId),
+                  productId: Number(productStock?.productId),
+                  stock: Number(productStock?.stock),
+                  branches: {
+                    ...productStock.branches,
+                    city: productStock?.branches?.city,
+                    idBranche: Number(productStock?.branches?.idBranche),
+                    name: productStock?.branches?.name,
+                    providerId: Number(productStock?.branches?.providerId),
+                  },
+                })),
+                imageUrl: item.image_url,
+                providerId: Number(item.providerId),
+                idProduct: Number(item.idProduct.toString()),
+                marcaId: item?.marcaId ? Number(item.marcaId) : null,
+                categoryId: item?.categoryId ? Number(item.categoryId) : null,
+                profitMargin: profitByExtId.get(String(item.idProductExt ?? "").trim()) ?? 0,
+                reviews: (item.reviews ?? []).map((review: any) => ({
+                  rating: Number(review.rating) || 0,
+                })),
+              }) as any,
+          ),
         ),
-      ),
-    };
+      };
+    });
 
-    void cacheSetJson(cacheKey, payload);
     return res.status(200).json(payload);
   } catch (error: any) {
     console.log(error);
@@ -796,16 +838,6 @@ export const getProductReviews = async (req: Request, res: Response) => {
 
     const search = req.query.search ? String(req.query.search) : "";
     const reviewsCacheKey = `${CACHE_KEYS.productReviewsPrefix}${idProduct}:${page}:${limit}:${sort}`;
-    if (!search) {
-      const cachedReviews = await cacheGetJson<{
-        ok: true;
-        message: string;
-        data: unknown;
-      }>(reviewsCacheKey);
-      if (cachedReviews) {
-        return res.status(200).json(cachedReviews);
-      }
-    }
 
     let orderBy: { date?: "asc" | "desc"; rating?: "asc" | "desc" } = {
       date: "desc",
@@ -823,46 +855,52 @@ export const getProductReviews = async (req: Request, res: Response) => {
       ];
     }
 
-    const [reviews, total] = await Promise.all([
-      prisma.reviews.findMany({
-        where,
-        orderBy,
-        skip: (page - 1) * limit,
-        take: limit,
-      }),
-      prisma.reviews.count({ where }),
-    ]);
+    const loadReviews = async () => {
+      const [reviews, total] = await Promise.all([
+        prisma.reviews.findMany({
+          where,
+          orderBy,
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        prisma.reviews.count({ where }),
+      ]);
 
-    const mappedReviews = reviews.map((review) => ({
-      idReview: Number(review.idReview),
-      productId: Number(review.productId),
-      rating: review.rating,
-      title: review.title,
-      description: review.description,
-      date: review.date ? new Date(review.date).toISOString() : null,
-      reviewerName: review.reviewerName,
-      userId: review.userId ? Number(review.userId) : null,
-    }));
+      const mappedReviews = reviews.map((review) => ({
+        idReview: Number(review.idReview),
+        productId: Number(review.productId),
+        rating: review.rating,
+        title: review.title,
+        description: review.description,
+        date: review.date ? new Date(review.date).toISOString() : null,
+        reviewerName: review.reviewerName,
+        userId: review.userId ? Number(review.userId) : null,
+      }));
 
-    const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
+      const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
 
-    const responsePayload = {
-      ok: true as const,
-      message: "Reseñas del producto",
-      data: {
-        reviews: bigIntToNumber(mappedReviews),
-        pagination: {
-          page,
-          limit,
-          total,
-          totalPages,
+      return {
+        ok: true as const,
+        message: "Reseñas del producto",
+        data: {
+          reviews: bigIntToNumber(mappedReviews),
+          pagination: {
+            page,
+            limit,
+            total,
+            totalPages,
+          },
         },
-      },
+      };
     };
 
-    if (!search) {
-      void cacheSetJson(reviewsCacheKey, responsePayload, reviewsCacheTtlSec());
-    }
+    const responsePayload = search
+      ? await loadReviews()
+      : await getSharedCatalogJson(
+          reviewsCacheKey,
+          loadReviews,
+          reviewsCacheTtlSec(),
+        );
 
     return res.status(200).json(responsePayload);
   } catch (error: any) {
@@ -886,15 +924,9 @@ export const getProduct = async (req: Request, res: Response) => {
     }
 
     const productCacheKey = `${CACHE_KEYS.productPrefix}${idProduct}`;
-    const cachedProduct = await cacheGetJson<{
-      ok: true;
-      message: string;
-      data: { data: unknown };
-    }>(productCacheKey);
-    if (cachedProduct) {
-      return res.status(200).json(cachedProduct);
-    }
-
+    const responsePayload = await getSharedCatalogJson(
+      productCacheKey,
+      async () => {
     const findProduct = await prisma.products.findFirst({
       where: {
         idProduct: Number(idProduct),
@@ -1043,15 +1075,16 @@ export const getProduct = async (req: Request, res: Response) => {
       }
     }
 
-    const responsePayload = {
+    return {
       ok: true as const,
       message: "Data de producto",
       data: {
         data: productData,
       },
     };
-
-    void cacheSetJson(productCacheKey, responsePayload, productDetailCacheTtlSec());
+      },
+      productDetailCacheTtlSec(),
+    );
 
     return res.status(200).json(responsePayload);
   } catch (error: any) {
@@ -1088,8 +1121,43 @@ export const getSoftwareLicenses = async (req: Request, res: Response) => {
       categoryId: softwareCategory.idCategorie,
       providerId: BigInt(PCINBOX_PROVIDER_ID),
       type,
-      filters,
+      filters: {
+        ...(filters.marcaId ? { marcaId: filters.marcaId } : {}),
+      },
     });
+    if (filters.search) {
+      const index = await getCatalogSearchIndex();
+      const categoryId = Number(softwareCategory.idCategorie);
+      const providerId = Number(PCINBOX_PROVIDER_ID);
+      const licenseIds = searchInvertedIndex(
+        index,
+        filters.search,
+        SEARCH_RESULTS_LIMIT,
+        (product) => {
+          if (Number(product.categoryId) !== categoryId) return false;
+          if (Number(product.providerId) !== providerId) return false;
+          const license = String(
+            (product as { licenseType?: string | null }).licenseType ?? "",
+          ).toLowerCase();
+          if (license !== type) return false;
+          if (filters.marcaId && Number(product.marcaId) !== filters.marcaId) {
+            return false;
+          }
+          return Number((product as { isPC?: number | null }).isPC) !== 1;
+        },
+      ).map((product) => BigInt(product.idProduct));
+      if (licenseIds.length === 0) {
+        return res.status(200).json({
+          ok: true,
+          data: [],
+          pagination: buildPaginationMeta(page, pageSize, 0),
+        });
+      }
+      where.AND = [
+        ...(Array.isArray(where.AND) ? where.AND : []),
+        { idProduct: { in: licenseIds } },
+      ];
+    }
 
     const softwareCacheKey = `${CACHE_KEYS.softwareLicensesPrefix}${buildCacheKey([
       type,
@@ -1099,48 +1167,43 @@ export const getSoftwareLicenses = async (req: Request, res: Response) => {
       filters.marcaId,
       filters.order,
     ])}`;
-    const cachedSoftware = await cacheGetJson<{
-      ok: true;
-      data: unknown;
-      pagination: unknown;
-    }>(softwareCacheKey);
-    if (cachedSoftware) {
-      return res.status(200).json(cachedSoftware);
-    }
-
-    const [records, totalRows] = await prisma.$transaction([
-      prisma.products.findMany({
-        where,
-        include: {
-          reviews: true,
-          marca: true,
-          categories: true,
-          product_stock: { include: { branches: true } },
-        },
-        orderBy: buildSoftwareLicenseOrder(filters.order),
-        skip,
-        take,
-      }),
-      prisma.products.count({ where }),
-    ]);
-
-    const data = records.map((item) =>
-      addReviewMetrics(
-        bigIntToNumber({
-          ...item,
-          imageUrl: item.image_url,
-          nameCategoria: item.categories?.name,
-          nameMarca: item.marca?.name,
-          isFavorite: false,
+    const responsePayload = await getSharedCatalogJson(softwareCacheKey, async () => {
+      const [records, totalRows] = await prisma.$transaction([
+        prisma.products.findMany({
+          where,
+          include: {
+            reviews: { select: { rating: true } },
+            marca: true,
+            categories: true,
+            product_stock: { include: { branches: true } },
+          },
+          orderBy: buildSoftwareLicenseOrder(filters.order),
+          skip,
+          take,
         }),
-      ),
-    );
-    const responsePayload = {
-      ok: true as const,
-      data,
-      pagination: buildPaginationMeta(page, pageSize, totalRows),
-    };
-    void cacheSetJson(softwareCacheKey, responsePayload, catalogCacheTtlSec());
+        prisma.products.count({ where }),
+      ]);
+
+      const data = records.map((item) =>
+        addReviewMetrics(
+          bigIntToNumber({
+            ...item,
+            imageUrl: item.image_url,
+            nameCategoria: item.categories?.name,
+            nameMarca: item.marca?.name,
+            isFavorite: false,
+            reviews: (item.reviews ?? []).map((review) => ({
+              rating: Number(review.rating) || 0,
+            })),
+          }),
+        ),
+      );
+      return {
+        ok: true as const,
+        data,
+        pagination: buildPaginationMeta(page, pageSize, totalRows),
+      };
+    });
     return res.status(200).json(responsePayload);
   } catch (error: any) {
     if (error instanceof SoftwareCategoryMissingError) {
@@ -1574,22 +1637,12 @@ export const getProductByCategoryIdAndIdProduct = async (
       });
     }
 
+    let favoriteIds = new Set<number>();
+
     // Función para mapear productos de forma consistente
     const formatProducts = (products: any[]) =>
       products.map((item) => {
-        let isFavorite = false;
-
-        const idUser = Number(decoded?.idUser);
-
-        if (idUser && item?.favorites?.length > 0) {
-          isFavorite = item.favorites
-            .filter((fav: any) => fav.active === 1)
-            .some(
-              (fav: any) =>
-                Number(fav.userId) === idUser &&
-                Number(fav.productId) === Number(item.idProduct),
-            );
-        }
+        const isFavorite = favoriteIds.has(Number(item.idProduct));
 
         return addReviewMetrics({
           ...item,
@@ -1608,11 +1661,7 @@ export const getProductByCategoryIdAndIdProduct = async (
           nameCategoria: item.categories?.name,
           nameMarca: item.marca?.name,
           reviews: item.reviews?.map((r: any) => ({
-            ...r,
-            idReview: Number(r.idReview), // convertir BigInt
-            idProduct: Number(r.idProduct),
-            rating: r.rating, // si es BigInt
-            date: r.date || null,
+            rating: Number(r.rating) || 0,
           })),
           isFavorite,
           product_stock: item.product_stock.map((productStock: any) => ({
@@ -1647,7 +1696,6 @@ export const getProductByCategoryIdAndIdProduct = async (
           ],
         },
         include: {
-          favorites: true,
           product_stock: {
             include: {
               branches: true,
@@ -1674,10 +1722,9 @@ export const getProductByCategoryIdAndIdProduct = async (
           ],
           },
           include: {
-            reviews: true,
+            reviews: { select: { rating: true } },
             marca: true,
             categories: true,
-            favorites: true,
             product_stock: {
               include: {
                 branches: true,
@@ -1705,9 +1752,8 @@ export const getProductByCategoryIdAndIdProduct = async (
           ],
           },
           include: {
-            reviews: true,
+            reviews: { select: { rating: true } },
             marca: true,
-            favorites: true,
             categories: true,
             product_stock: {
               include: {
@@ -1725,25 +1771,20 @@ export const getProductByCategoryIdAndIdProduct = async (
       }
     } else if (parsedCategoryId) {
       const categoryCacheKey = `${CACHE_KEYS.categoryProductsPrefix}${parsedCategoryId}`;
-      const cachedCategoryProducts = await cacheGetJson<any[]>(categoryCacheKey);
-
-      if (cachedCategoryProducts) {
-        products = cachedCategoryProducts;
-      } else {
-        products = await prisma.products.findMany({
+      products = await getSharedCatalogJson(categoryCacheKey, async () => {
+        const rows = await prisma.products.findMany({
           where: {
             categoryId: parsedCategoryId,
             active: 1,
             providerId: { in: [...CATALOG_VISIBLE_PROVIDER_IDS] },
-          OR: [
-            { stock: { gt: 0 } },
-            { product_stock: { some: { stock: { gt: 0 } } } },
-          ],
+            OR: [
+              { stock: { gt: 0 } },
+              { product_stock: { some: { stock: { gt: 0 } } } },
+            ],
           },
           include: {
-            reviews: true,
+            reviews: { select: { rating: true } },
             marca: true,
-            favorites: true,
             categories: true,
             product_stock: {
               include: {
@@ -1752,12 +1793,8 @@ export const getProductByCategoryIdAndIdProduct = async (
             },
           },
         });
-        void cacheSetJson(
-          categoryCacheKey,
-          bigIntToNumber(products),
-          catalogCacheTtlSec(),
-        );
-      }
+        return bigIntToNumber(rows) as any[];
+      });
     } else if (parsedMarcaName) {
       // Buscar por marca (contains)
       products = await prisma.products.findMany({
@@ -1775,9 +1812,8 @@ export const getProductByCategoryIdAndIdProduct = async (
           ],
         },
         include: {
-          reviews: true,
+          reviews: { select: { rating: true } },
           marca: true,
-          favorites: true,
           categories: true,
           product_stock: {
             include: {
@@ -1786,6 +1822,24 @@ export const getProductByCategoryIdAndIdProduct = async (
           },
         },
       });
+    }
+
+    const viewerId = Number(decoded?.idUser);
+    if (Number.isInteger(viewerId) && viewerId > 0 && products.length > 0) {
+      const productIds = products
+        .map((item: { idProduct?: unknown }) => Number(item.idProduct))
+        .filter((id: number) => Number.isInteger(id) && id > 0);
+      if (productIds.length > 0) {
+        const favs = await prisma.favorites.findMany({
+          where: {
+            userId: viewerId,
+            active: 1,
+            productId: { in: productIds },
+          },
+          select: { productId: true },
+        });
+        favoriteIds = new Set(favs.map((row) => Number(row.productId)));
+      }
     }
 
     const sortedProducts = bigIntToNumber(formatProducts(products)).sort(
