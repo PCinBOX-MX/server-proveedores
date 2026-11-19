@@ -19,6 +19,10 @@ import routesInternalCache from "./routes/internal-cache.route";
 import { setupSocket } from "./socket/socket.handler";
 import { redisPing, closeRedisClient } from "./infra/redis/redis.client";
 import {
+  attachSocketRedisAdapter,
+  closeSocketRedisAdapter,
+} from "./infra/redis/socket-io.adapter";
+import {
   startCatalogInvalidationSubscriber,
   stopCatalogInvalidationSubscriber,
 } from "./infra/redis/catalog-invalidate.pubsub";
@@ -122,6 +126,8 @@ const startServer = async () => {
     `[server-proveedores] Redis: ${redisOk ? "conectado" : "no disponible (fallback memoria)"}`,
   );
 
+  await attachSocketRedisAdapter(io, "proveedores");
+
   await startCatalogInvalidationSubscriber(async (payload) => {
     await invalidateCatalogCache(
       payload.productId && payload.productId > 0
@@ -141,10 +147,12 @@ const startServer = async () => {
 
 process.on("SIGTERM", () => {
   void stopCatalogInvalidationSubscriber();
+  void closeSocketRedisAdapter();
   void closeRedisClient();
 });
 process.on("SIGINT", () => {
   void stopCatalogInvalidationSubscriber();
+  void closeSocketRedisAdapter();
   void closeRedisClient();
 });
 
