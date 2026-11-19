@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { prisma } from "../db/prismaClient";
 import {
   CACHE_KEYS,
-  getCachedJson,
+  getSharedCatalogJson,
   invalidateCatalogCache,
 } from "../services/catalog-cache.service";
 
@@ -62,7 +62,7 @@ export const newMarca = async (req: Request, res: Response) => {
 
 export const getAllMarca = async (req: Request, res: Response) => {
   try {
-    const payload = await getCachedJson(CACHE_KEYS.marcas, async () => {
+    const payload = await getSharedCatalogJson(CACHE_KEYS.marcas, async () => {
       const recordMarca = await prisma.marca.findMany();
       return {
         ok: true as const,

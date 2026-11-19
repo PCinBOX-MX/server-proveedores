@@ -11,13 +11,13 @@ export function isPrismaNapiStringError(error: unknown): boolean {
 }
 
 type CatalogProductInclude = {
-  reviews: true;
+  reviews: { select: { rating: true } };
   providers: true;
   product_stock: { include: { branches: true } };
 };
 
 const catalogProductInclude: CatalogProductInclude = {
-  reviews: true,
+  reviews: { select: { rating: true } },
   providers: true,
   product_stock: {
     include: {
@@ -98,7 +98,7 @@ async function findCatalogProductsSlim(where: Prisma.productsWhereInput) {
       licenseType: true,
       createdAt: true,
       active: true,
-      reviews: true,
+      reviews: { select: { rating: true } },
       providers: true,
       product_stock: {
         include: {
