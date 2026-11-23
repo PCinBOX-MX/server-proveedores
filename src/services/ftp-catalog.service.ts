@@ -7,14 +7,16 @@ import {
 
 /** Tope para evitar OOM al bajar catálogos XML (antes crecía sin límite). */
 const MAX_FTP_BYTES = 200 * 1024 * 1024; // 200 MB
-const FTP_CONN_TIMEOUT_MS = Number(process.env.FTP_CONN_TIMEOUT_MS || 30_000);
-const FTP_PASV_TIMEOUT_MS = Number(process.env.FTP_PASV_TIMEOUT_MS || 60_000);
-const FTP_DOWNLOAD_RETRIES = Number(process.env.FTP_DOWNLOAD_RETRIES || 3);
-const FTP_RETRY_DELAY_MS = Number(process.env.FTP_RETRY_DELAY_MS || 2_000);
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+/**
+ * Timeouts agresivos: esta descarga corre dentro de un request HTTP.
+ * Nginx/proxy suele cortar a ~60s (504); debemos responder mucho antes.
+ */
+const FTP_CONN_TIMEOUT_MS = Number(process.env.FTP_CONN_TIMEOUT_MS || 8_000);
+const FTP_PASV_TIMEOUT_MS = Number(process.env.FTP_PASV_TIMEOUT_MS || 10_000);
+const FTP_TOTAL_TIMEOUT_MS = Number(process.env.FTP_TOTAL_TIMEOUT_MS || 12_000);
+/** Un solo intento por request HTTP; reintentar aquí provoca 504. */
+const FTP_DOWNLOAD_RETRIES = Number(process.env.FTP_DOWNLOAD_RETRIES || 1);
 
 function downloadFtpFileOnce(config: {
   host: string;
@@ -36,8 +38,10 @@ function downloadFtpFileOnce(config: {
   return new Promise((resolve, reject) => {
     const client = new FTP();
     let settled = false;
+    let hardTimer: ReturnType<typeof setTimeout> | undefined;
 
     const closeFtp = () => {
+      if (hardTimer) clearTimeout(hardTimer);
       try {
         client.destroy();
       } catch {
@@ -62,6 +66,14 @@ function downloadFtpFileOnce(config: {
       closeFtp();
       resolve(content);
     };
+
+    hardTimer = setTimeout(() => {
+      fail(
+        new Error(
+          `FTP timeout total (${FTP_TOTAL_TIMEOUT_MS}ms) ${config.host}/${config.remotePath}`,
+        ),
+      );
+    }, FTP_TOTAL_TIMEOUT_MS);
 
     client.on("error", fail);
 
@@ -134,9 +146,6 @@ async function downloadFtpFile(config: {
       console.warn(
         `[ftp] ${config.host}/${config.remotePath} intento ${attempt}/${FTP_DOWNLOAD_RETRIES} falló: ${msg}`,
       );
-      if (attempt < FTP_DOWNLOAD_RETRIES) {
-        await sleep(FTP_RETRY_DELAY_MS * attempt);
-      }
     }
   }
 

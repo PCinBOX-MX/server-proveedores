@@ -14,6 +14,8 @@ import {
 
 const TTL_MS = 10 * 60 * 1000;
 const REDIS_TTL_SEC = 600;
+/** No esperar más que esto al FTP dentro de un request HTTP (evita 504). */
+const LOADER_WAIT_MS = Number(process.env.FTP_CACHE_LOADER_WAIT_MS || 15_000);
 
 const REDIS_KEYS = {
   techsmart: "ftp:catalog:techsmart",
@@ -35,6 +37,24 @@ const dicotechCache: CacheEntry<ProductsDicoTechI> = {
   items: [],
 };
 
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`${label} excedió ${ms}ms`));
+    }, ms);
+
+    promise
+      .then((value) => {
+        clearTimeout(timer);
+        resolve(value);
+      })
+      .catch((error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
+  });
+}
+
 async function getOrLoad<T>(
   cache: CacheEntry<T>,
   redisKey: string,
@@ -50,21 +70,38 @@ async function getOrLoad<T>(
   const fresh = Date.now() - cache.at < TTL_MS && cache.items.length > 0;
   if (fresh) return cache.items;
 
-  if (cache.inflight) return cache.inflight;
+  if (!cache.inflight) {
+    cache.inflight = (async () => {
+      try {
+        const items = await loader();
+        cache.items = items;
+        cache.at = Date.now();
+        void cacheSetJson(redisKey, items, REDIS_TTL_SEC);
+        return items;
+      } finally {
+        delete cache.inflight;
+      }
+    })();
+  }
 
-  cache.inflight = (async () => {
-    try {
-      const items = await loader();
-      cache.items = items;
-      cache.at = Date.now();
-      void cacheSetJson(redisKey, items, REDIS_TTL_SEC);
-      return items;
-    } finally {
-      delete cache.inflight;
+  try {
+    return await withTimeout(cache.inflight, LOADER_WAIT_MS, redisKey);
+  } catch (error) {
+    if (cache.items.length > 0) {
+      console.warn(
+        `[ftp-cache] ${redisKey}: FTP lento/falló; se usa caché en memoria (${cache.items.length} items)`,
+        error,
+      );
+      return cache.items;
     }
-  })();
 
-  return cache.inflight;
+    // Sin caché: devolver vacío para que el admin liste solo BD (evita 504/500).
+    console.warn(
+      `[ftp-cache] ${redisKey}: FTP no disponible y sin caché; se continúa con catálogo vacío`,
+      error,
+    );
+    return [];
+  }
 }
 
 export function getTechSmartFtpCatalogCached(): Promise<ProductsTechSmartI[]> {
