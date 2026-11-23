@@ -7,8 +7,16 @@ import {
 
 /** Tope para evitar OOM al bajar catálogos XML (antes crecía sin límite). */
 const MAX_FTP_BYTES = 200 * 1024 * 1024; // 200 MB
+const FTP_CONN_TIMEOUT_MS = Number(process.env.FTP_CONN_TIMEOUT_MS || 30_000);
+const FTP_PASV_TIMEOUT_MS = Number(process.env.FTP_PASV_TIMEOUT_MS || 60_000);
+const FTP_DOWNLOAD_RETRIES = Number(process.env.FTP_DOWNLOAD_RETRIES || 3);
+const FTP_RETRY_DELAY_MS = Number(process.env.FTP_RETRY_DELAY_MS || 2_000);
 
-function downloadFtpFile(config: {
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function downloadFtpFileOnce(config: {
   host: string;
   user: string;
   password: string;
@@ -18,36 +26,64 @@ function downloadFtpFile(config: {
 }): Promise<string> {
   const maxBytes = config.maxBytes ?? MAX_FTP_BYTES;
 
+  if (!config.host?.trim()) {
+    return Promise.reject(new Error("FTP host vacío"));
+  }
+  if (!config.user?.trim()) {
+    return Promise.reject(new Error(`FTP user vacío para host ${config.host}`));
+  }
+
   return new Promise((resolve, reject) => {
     const client = new FTP();
+    let settled = false;
+
+    const closeFtp = () => {
+      try {
+        client.destroy();
+      } catch {
+        try {
+          client.end();
+        } catch {
+          /* ignore */
+        }
+      }
+    };
+
+    const fail = (error: unknown) => {
+      if (settled) return;
+      settled = true;
+      closeFtp();
+      reject(error);
+    };
+
+    const ok = (content: string) => {
+      if (settled) return;
+      settled = true;
+      closeFtp();
+      resolve(content);
+    };
+
+    client.on("error", fail);
 
     client.on("ready", () => {
       client.get(config.remotePath, (err, stream) => {
         if (err) {
-          client.end();
-          return reject(err);
+          fail(err);
+          return;
         }
 
         const chunks: Buffer[] = [];
         let total = 0;
-        let rejected = false;
-
-        const fail = (error: Error) => {
-          if (rejected) return;
-          rejected = true;
-          try {
-            (stream as NodeJS.ReadableStream & { destroy?: () => void }).destroy?.();
-          } catch {
-            /* ignore */
-          }
-          client.end();
-          reject(error);
-        };
 
         stream.on("data", (chunk: Buffer | string) => {
           const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
           total += buf.length;
           if (total > maxBytes) {
+            try {
+              (stream as NodeJS.ReadableStream & { destroy?: () => void }).destroy?.();
+            } catch {
+              /* ignore */
+            }
             fail(
               new Error(
                 `Archivo FTP ${config.remotePath} supera el límite de ${maxBytes} bytes`,
@@ -59,18 +95,12 @@ function downloadFtpFile(config: {
         });
 
         stream.on("end", () => {
-          if (rejected) return;
-          client.end();
-          resolve(Buffer.concat(chunks).toString("utf8"));
+          ok(Buffer.concat(chunks).toString("utf8"));
         });
 
-        stream.on("error", (streamErr) => {
-          fail(streamErr);
-        });
+        stream.on("error", fail);
       });
     });
-
-    client.on("error", reject);
 
     client.connect({
       host: config.host,
@@ -78,10 +108,39 @@ function downloadFtpFile(config: {
       password: config.password,
       secure: config.secure ?? false,
       secureOptions: { rejectUnauthorized: false },
-      pasvTimeout: 10000,
-      keepalive: 10000,
+      connTimeout: FTP_CONN_TIMEOUT_MS,
+      pasvTimeout: FTP_PASV_TIMEOUT_MS,
+      keepalive: 10_000,
     });
   });
+}
+
+async function downloadFtpFile(config: {
+  host: string;
+  user: string;
+  password: string;
+  secure?: boolean;
+  remotePath: string;
+  maxBytes?: number;
+}): Promise<string> {
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= FTP_DOWNLOAD_RETRIES; attempt++) {
+    try {
+      return await downloadFtpFileOnce(config);
+    } catch (error) {
+      lastError = error;
+      const msg = error instanceof Error ? error.message : String(error);
+      console.warn(
+        `[ftp] ${config.host}/${config.remotePath} intento ${attempt}/${FTP_DOWNLOAD_RETRIES} falló: ${msg}`,
+      );
+      if (attempt < FTP_DOWNLOAD_RETRIES) {
+        await sleep(FTP_RETRY_DELAY_MS * attempt);
+      }
+    }
+  }
+
+  throw lastError;
 }
 
 export async function fetchTechSmartFtpCatalog(): Promise<ProductsTechSmartI[]> {
