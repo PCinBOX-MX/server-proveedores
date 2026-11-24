@@ -86,7 +86,7 @@ async function getOrLoad<T>(
   if (redisCached?.length) {
     cache.items = redisCached;
     cache.at = Date.now();
-    cache.failedAt = undefined;
+    delete cache.failedAt;
     return redisCached;
   }
 
@@ -97,7 +97,7 @@ async function getOrLoad<T>(
         const items = await loader();
         cache.items = items;
         cache.at = Date.now();
-        cache.failedAt = undefined;
+        delete cache.failedAt;
         void cacheSetJson(redisKey, items, REDIS_TTL_SEC);
         return items;
       } finally {
@@ -146,13 +146,13 @@ export function invalidateFtpCatalogCache(providerId?: number): void {
   if (providerId == null || providerId === 2) {
     techSmartCache.at = 0;
     techSmartCache.items = [];
-    techSmartCache.failedAt = undefined;
+    delete techSmartCache.failedAt;
     void cacheDel(REDIS_KEYS.techsmart);
   }
   if (providerId == null || providerId === 3) {
     dicotechCache.at = 0;
     dicotechCache.items = [];
-    dicotechCache.failedAt = undefined;
+    delete dicotechCache.failedAt;
     void cacheDel(REDIS_KEYS.dicotech);
   }
 }
