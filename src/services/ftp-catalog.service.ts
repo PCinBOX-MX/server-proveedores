@@ -4,6 +4,7 @@ import {
   ProductsDicoTechI,
   ProductsTechSmartI,
 } from "../interfaces/providers/products.interface";
+import { resolveFtpPassword } from "./ftpCredentials";
 
 /** Tope para evitar OOM al bajar catálogos XML (antes crecía sin límite). */
 const MAX_FTP_BYTES = 200 * 1024 * 1024; // 200 MB
@@ -176,7 +177,7 @@ export async function fetchDicotechFtpCatalog(): Promise<ProductsDicoTechI[]> {
   const contenido = await downloadFtpFile({
     host: process.env.SERVER_FTP_DICOTECH || "ftp.zegucom.com.mx",
     user: process.env.USER_FTP_DICOTECH || "",
-    password: process.env.PASSWORD_FTP_DICOTECH || "",
+    password: resolveFtpPassword(process.env.PASSWORD_FTP_DICOTECH),
     remotePath: "productos.xml",
   });
 
