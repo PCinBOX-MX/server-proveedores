@@ -12,10 +12,14 @@ import {
   fetchTechSmartFtpCatalog,
 } from "./ftp-catalog.service";
 
-const TTL_MS = 10 * 60 * 1000;
-const REDIS_TTL_SEC = 600;
+/**
+ * Misma política que el cron: no re-descargar el XML en cada consulta manual.
+ * Caché 1 h (DicoTech actualiza productos.xml en el :55).
+ */
+const TTL_MS = Number(process.env.FTP_CATALOG_TTL_MS || 60 * 60 * 1000);
+const REDIS_TTL_SEC = Number(process.env.FTP_CATALOG_REDIS_TTL_SEC || 3600);
 /** No esperar más que esto al FTP dentro de un request HTTP (evita 504). */
-const LOADER_WAIT_MS = Number(process.env.FTP_CACHE_LOADER_WAIT_MS || 15_000);
+const LOADER_WAIT_MS = Number(process.env.FTP_CACHE_LOADER_WAIT_MS || 12_000);
 
 const REDIS_KEYS = {
   techsmart: "ftp:catalog:techsmart",
@@ -25,6 +29,8 @@ const REDIS_KEYS = {
 type CacheEntry<T> = {
   at: number;
   items: T[];
+  /** Último fallo FTP: evita martillar el servidor en cada click del admin. */
+  failedAt?: number;
   inflight?: Promise<T[]>;
 };
 
@@ -55,27 +61,43 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
   });
 }
 
+function withinTtl(ts: number | undefined): boolean {
+  return typeof ts === "number" && ts > 0 && Date.now() - ts < TTL_MS;
+}
+
 async function getOrLoad<T>(
   cache: CacheEntry<T>,
   redisKey: string,
   loader: () => Promise<T[]>,
 ): Promise<T[]> {
+  // 1) Memoria fresca: no tocar FTP.
+  if (withinTtl(cache.at) && cache.items.length > 0) {
+    return cache.items;
+  }
+
+  // 2) Fallo reciente: no reintentar FTP (mismo criterio horario).
+  if (withinTtl(cache.failedAt)) {
+    if (cache.items.length > 0) return cache.items;
+    return [];
+  }
+
+  // 3) Redis.
   const redisCached = await cacheGetJson<T[]>(redisKey);
   if (redisCached?.length) {
     cache.items = redisCached;
     cache.at = Date.now();
+    cache.failedAt = undefined;
     return redisCached;
   }
 
-  const fresh = Date.now() - cache.at < TTL_MS && cache.items.length > 0;
-  if (fresh) return cache.items;
-
+  // 4) Un solo intento FTP (dedupe inflight).
   if (!cache.inflight) {
     cache.inflight = (async () => {
       try {
         const items = await loader();
         cache.items = items;
         cache.at = Date.now();
+        cache.failedAt = undefined;
         void cacheSetJson(redisKey, items, REDIS_TTL_SEC);
         return items;
       } finally {
@@ -87,17 +109,17 @@ async function getOrLoad<T>(
   try {
     return await withTimeout(cache.inflight, LOADER_WAIT_MS, redisKey);
   } catch (error) {
+    cache.failedAt = Date.now();
     if (cache.items.length > 0) {
       console.warn(
-        `[ftp-cache] ${redisKey}: FTP lento/falló; se usa caché en memoria (${cache.items.length} items)`,
+        `[ftp-cache] ${redisKey}: FTP falló; se usa caché stale (${cache.items.length} items)`,
         error,
       );
       return cache.items;
     }
 
-    // Sin caché: devolver vacío para que el admin liste solo BD (evita 504/500).
     console.warn(
-      `[ftp-cache] ${redisKey}: FTP no disponible y sin caché; se continúa con catálogo vacío`,
+      `[ftp-cache] ${redisKey}: FTP no disponible; catálogo vacío (solo BD)`,
       error,
     );
     return [];
@@ -124,11 +146,13 @@ export function invalidateFtpCatalogCache(providerId?: number): void {
   if (providerId == null || providerId === 2) {
     techSmartCache.at = 0;
     techSmartCache.items = [];
+    techSmartCache.failedAt = undefined;
     void cacheDel(REDIS_KEYS.techsmart);
   }
   if (providerId == null || providerId === 3) {
     dicotechCache.at = 0;
     dicotechCache.items = [];
+    dicotechCache.failedAt = undefined;
     void cacheDel(REDIS_KEYS.dicotech);
   }
 }
