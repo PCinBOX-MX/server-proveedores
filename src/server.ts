@@ -27,6 +27,7 @@ import {
   stopCatalogInvalidationSubscriber,
 } from "./infra/redis/catalog-invalidate.pubsub";
 import { invalidateCatalogCache } from "./services/catalog-cache.service";
+import { startFtpCatalogWarmScheduler } from "./services/ftp-catalog-cache.service";
 import {
   installOperationalConsoleHooks,
   installProcessOperationalAlertHandlers,
@@ -142,6 +143,7 @@ const startServer = async () => {
   server.listen(process.env.PORT, () => {
     console.log(`Server de proveedor running in the port ${process.env.PORT}`);
     console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
+    startFtpCatalogWarmScheduler();
   });
 };
 
