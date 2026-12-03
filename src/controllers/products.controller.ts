@@ -179,8 +179,7 @@ export const getAllProduct = async (req: Request, res: Response) => {
 };
 
 /** "Conoce más" es opcional y solo aplica a Dicotech; vacío => null. */
-const resolveConoceMas = (providerId: unknown, raw: unknown): string | null => {
-  if (Number(providerId) !== DICOTECH_PROVIDER_ID) return null;
+const resolveConoceMas = (_providerId: unknown, raw: unknown): string | null => {
   const text = typeof raw === "string" ? raw.trim() : "";
   return text === "" ? null : text;
 };
@@ -1392,7 +1391,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       sku,
       stock: Number(stock),
       caracteristicas: parsedCaracteristicas,
-      ...(conoceMas !== undefined || resolvedProviderId !== DICOTECH_PROVIDER_ID
+      ...(conoceMas !== undefined
         ? { conoceMas: resolveConoceMas(resolvedProviderId, conoceMas) }
         : {}),
       upc,
