@@ -152,6 +152,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       : item.descripcion,
                     description: "",
                     caracteristicas: findProduct?.caracteristicas || [],
+                    conoceMas: findProduct?.conoceMas ?? null,
                     price: catalogPrice,
                     originPriceMxn,
                     precioOriginal: Number(item?.precio),
@@ -265,6 +266,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
           name: getProductMap.name,
           description: "",
           caracteristicas: getProductMap.caracteristicas,
+          conoceMas: getProductMap.conoceMas ?? null,
           price: getProductMap.price,
           stock: getProductMap.stock,
           sku: getProductMap.sku,
@@ -335,6 +337,7 @@ export const getProductsByProveedor = async (req: Request, res: Response) => {
                       : product.Descripcion,
                     description: "",
                     caracteristicas: findProduct?.caracteristicas || [],
+                    conoceMas: findProduct?.conoceMas ?? null,
                     price: findProduct?.price
                       ? findProduct?.price
                       : product?.Precio,

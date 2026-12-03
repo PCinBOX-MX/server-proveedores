@@ -183,6 +183,12 @@ export const getAllProduct = async (req: Request, res: Response) => {
   // }
 };
 
+/** "Conoce más" es opcional y aplica a cualquier proveedor; vacío => null. */
+const resolveConoceMas = (_providerId: unknown, raw: unknown): string | null => {
+  const text = typeof raw === "string" ? raw.trim() : "";
+  return text === "" ? null : text;
+};
+
 export const newProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
@@ -199,6 +205,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       nameCategory,
       isPc,
       caracteristicas,
+      conoceMas,
       clave,
       categoryId,
       marcaId,
@@ -259,6 +266,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
           providerId: Number(providerId),
           idProductExt: idProductExt || clave,
           caracteristicas: caracteristicas,
+          conoceMas: resolveConoceMas(providerId, conoceMas),
           isPC: 1,
           peso: peso ? Number(peso) : null,
         },
@@ -431,6 +439,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
                 ? clave
                 : idProductExt || clave,
             caracteristicas: caracteristicas,
+            conoceMas: resolveConoceMas(providerId, conoceMas),
             isPC: 0,
             upc: upc,
             width: Number(width),
@@ -816,6 +825,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       sku,
       isPc,
       caracteristicas,
+      conoceMas,
       upc,
       providerId,
       image_url,
@@ -866,6 +876,9 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
         sku,
         stock: Number(stock),
         caracteristicas: caracteristicas,
+        ...(conoceMas !== undefined
+          ? { conoceMas: resolveConoceMas(providerId, conoceMas) }
+          : {}),
         upc,
         providerId: Number(providerId),
         // image_url: uploadedUrls,
