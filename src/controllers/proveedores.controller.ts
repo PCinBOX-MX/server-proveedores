@@ -24,6 +24,7 @@ const PRODUCT_LOOKUP_SELECT = {
   idProductExt: true,
   name: true,
   caracteristicas: true,
+  conoceMas: true,
   price: true,
   stock: true,
   sku: true,
@@ -43,6 +44,7 @@ type LeanProduct = {
   idProductExt: string | null;
   name: string;
   caracteristicas: unknown;
+  conoceMas?: string | null;
   price: unknown;
   stock: number;
   sku: string | null;
@@ -246,6 +248,7 @@ function mapDbOnlyProduct(product: LeanProduct, providerId: number) {
     name: product.name,
     description: "",
     caracteristicas: product.caracteristicas || [],
+    conoceMas: product.conoceMas ?? null,
     price: product.price,
     stock: product.stock,
     sku: product.sku || "",
@@ -360,6 +363,7 @@ function mapDicotechItem(
     name: findProduct?.name ? findProduct.name : product.Descripcion,
     description: "",
     caracteristicas: findProduct?.caracteristicas || [],
+    conoceMas: findProduct?.conoceMas ?? null,
     price: findProduct?.price ? findProduct.price : product?.Precio,
     stock: findProduct?.stock
       ? findProduct.stock
