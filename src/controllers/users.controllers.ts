@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import bcrypt from "bcrypt";
 import { prisma } from "../db/prismaClient";
 import { Prisma } from "../../generated/prisma";
 import {
@@ -135,6 +136,109 @@ export const deactivateUser = async (req: CustomRequestI, res: Response) => {
       ok: true,
       message: "Cuenta desactivada correctamente.",
       user: bigIntToNumber(updated),
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
+const EMAIL_REGEX = /^[^s@]+@[^s@]+.[^s@]{2,}$/;
+
+/** Contraseña fuerte: 12+ caracteres, mayúscula, minúscula, número y símbolo, sin espacios. */
+export function getPasswordStrengthError(password: string): string | null {
+  if (password.length < 12) return "La contraseña debe tener al menos 12 caracteres.";
+  if (password.length > 72) return "La contraseña no puede exceder 72 caracteres.";
+  if (/s/.test(password)) return "La contraseña no puede contener espacios.";
+  if (!/[a-z]/.test(password)) return "La contraseña debe incluir al menos una minúscula.";
+  if (!/[A-Z]/.test(password)) return "La contraseña debe incluir al menos una mayúscula.";
+  if (!/d/.test(password)) return "La contraseña debe incluir al menos un número.";
+  if (!/[^A-Za-z0-9]/.test(password)) return "La contraseña debe incluir al menos un símbolo.";
+  return null;
+}
+
+/**
+ * Crea un usuario con rol "cashier" desde el panel admin.
+ * Solo un usuario con rol admin puede ejecutarlo. El rol NUNCA se toma del body.
+ */
+export const createCashierUser = async (req: CustomRequestI, res: Response) => {
+  try {
+    const actorId = req.idUser != null ? BigInt(req.idUser as any) : null;
+    const actor = actorId
+      ? await prisma.users.findUnique({
+          where: { idUser: actorId },
+          select: { role: true, active: true },
+        })
+      : null;
+    if (!actor || actor.role !== "admin" || actor.active === 0) {
+      return res.status(403).json({
+        ok: false,
+        message: "No tienes permisos para crear usuarios.",
+      });
+    }
+
+    const body = req.body || {};
+    const name = String(body.name ?? "").trim();
+    const lastname = String(body.lastname ?? "").trim();
+    const email = String(body.email ?? "").trim().toLowerCase();
+    const password = String(body.password ?? "");
+    const confirmPassword = String(body.confirmPassword ?? "");
+
+    if (!name || !lastname || !email || !password) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido, correo y contraseña son obligatorios.",
+      });
+    }
+    if (name.length > 100 || lastname.length > 100 || email.length > 100) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido o correo exceden la longitud permitida.",
+      });
+    }
+    if (!EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
+    }
+    if (password !== confirmPassword) {
+      return res.status(400).json({ ok: false, message: "Las contraseñas no coinciden." });
+    }
+    const strengthError = getPasswordStrengthError(password);
+    if (strengthError) {
+      return res.status(400).json({ ok: false, message: strengthError });
+    }
+
+    const existing = await prisma.users.findFirst({
+      where: { email },
+      select: { idUser: true },
+    });
+    if (existing) {
+      return res.status(409).json({
+        ok: false,
+        message: "Ya existe un usuario con ese correo.",
+      });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+    const created = await prisma.users.create({
+      data: { name, lastname, email, password: hashed, role: "cashier", active: 1 },
+      select: {
+        idUser: true,
+        name: true,
+        lastname: true,
+        email: true,
+        role: true,
+        active: true,
+        createdAT: true,
+      },
+    });
+
+    return res.status(201).json({
+      ok: true,
+      message: "Usuario creado correctamente.",
+      user: bigIntToNumber({ ...created, createdAT: created.createdAT?.toISOString() }),
     });
   } catch (error: any) {
     return res.status(500).json({
