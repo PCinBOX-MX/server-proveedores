@@ -275,3 +275,69 @@ function bigIntToNumber(obj: any): any {
   }
   return obj;
 }
+
+/**
+ * Restablece la contraseña de un CAJERO. Solo admin. El objetivo debe tener rol
+ * "cashier" y estar activo: no sirve para admin/support/clientes.
+ */
+export const resetCashierPassword = async (req: CustomRequestI, res: Response) => {
+  try {
+    const actorId = Number(req.idUser);
+    const actor = Number.isSafeInteger(actorId) && actorId > 0
+      ? await prisma.users.findUnique({
+          where: { idUser: actorId },
+          select: { role: true, active: true },
+        })
+      : null;
+    if (!actor || actor.role !== "admin" || actor.active === 0) {
+      return res.status(403).json({
+        ok: false,
+        message: "Solo un administrador puede restablecer contraseñas.",
+      });
+    }
+
+    const targetId = Number(req.params.idUser);
+    if (!Number.isSafeInteger(targetId) || targetId <= 0) {
+      return res.status(400).json({ ok: false, message: "Usuario inválido." });
+    }
+    const password = String(req.body?.password ?? "");
+    const confirmPassword = String(req.body?.confirmPassword ?? "");
+    if (!password) {
+      return res.status(400).json({ ok: false, message: "Indica la nueva contraseña." });
+    }
+    if (password !== confirmPassword) {
+      return res.status(400).json({ ok: false, message: "Las contraseñas no coinciden." });
+    }
+    const strengthError = getPasswordStrengthError(password);
+    if (strengthError) {
+      return res.status(400).json({ ok: false, message: strengthError });
+    }
+
+    const target = await prisma.users.findUnique({
+      where: { idUser: targetId },
+      select: { idUser: true, role: true, active: true },
+    });
+    if (!target || target.role !== "cashier") {
+      return res.status(404).json({
+        ok: false,
+        message: "Solo se puede restablecer la contraseña de cuentas de cajero.",
+      });
+    }
+    if (target.active === 0) {
+      return res.status(400).json({ ok: false, message: "La cuenta del cajero está inactiva." });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+    await prisma.users.update({
+      where: { idUser: targetId },
+      data: { password: hashed },
+    });
+    return res.json({ ok: true, message: "Contraseña restablecida." });
+  } catch (error) {
+    console.error("[resetCashierPassword]", error);
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible restablecer la contraseña.",
+    });
+  }
+};

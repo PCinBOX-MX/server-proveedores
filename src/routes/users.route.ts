@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createCashierUser, deactivateUser, getListUsers } from "../controllers/users.controllers";
+import { createCashierUser, deactivateUser, getListUsers, resetCashierPassword } from "../controllers/users.controllers";
 import { MiddleAuthRoute } from "../middleware/index.middleware";
 import { MiddleStaffRoute } from "../middleware/staff.middleware";
 
@@ -13,6 +13,7 @@ router.post(
   deactivateUser,
 );
 
+router.post("/resetCashierPassword/:idUser", MiddleAuthRoute, resetCashierPassword);
 router.post("/createUser", MiddleAuthRoute, createCashierUser);
 // Alias anterior (rol por defecto: cashier).
 router.post("/createCashier", MiddleAuthRoute, createCashierUser);
