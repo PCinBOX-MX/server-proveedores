@@ -146,23 +146,29 @@ export const deactivateUser = async (req: CustomRequestI, res: Response) => {
   }
 };
 
-const EMAIL_REGEX = /^[^s@]+@[^s@]+.[^s@]{2,}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Contraseña fuerte: 12+ caracteres, mayúscula, minúscula, número y símbolo, sin espacios. */
+/**
+ * Validación mínima de contraseña. La fortaleza NO bloquea el registro: el panel
+ * avisa al admin si es débil y él decide. Aquí solo se exigen límites técnicos
+ * (bcrypt ignora lo que pase de 72 bytes).
+ */
 export function getPasswordStrengthError(password: string): string | null {
-  if (password.length < 12) return "La contraseña debe tener al menos 12 caracteres.";
-  if (password.length > 72) return "La contraseña no puede exceder 72 caracteres.";
-  if (/s/.test(password)) return "La contraseña no puede contener espacios.";
-  if (!/[a-z]/.test(password)) return "La contraseña debe incluir al menos una minúscula.";
-  if (!/[A-Z]/.test(password)) return "La contraseña debe incluir al menos una mayúscula.";
-  if (!/d/.test(password)) return "La contraseña debe incluir al menos un número.";
-  if (!/[^A-Za-z0-9]/.test(password)) return "La contraseña debe incluir al menos un símbolo.";
+  if (Buffer.byteLength(password, "utf8") > 72) {
+    return "La contraseña es demasiado larga (máximo 72 caracteres).";
+  }
   return null;
 }
 
+/** Roles que el panel admin puede asignar al crear usuarios (lista cerrada). */
+const CREATABLE_ROLES = ["customer", "cashier"] as const;
+type CreatableRole = (typeof CREATABLE_ROLES)[number];
+
 /**
- * Crea un usuario con rol "cashier" desde el panel admin.
- * Solo un usuario con rol admin puede ejecutarlo. El rol NUNCA se toma del body.
+ * Crea un usuario desde el panel admin con rol "customer" o "cashier".
+ * Solo un usuario con rol admin puede ejecutarlo. El rol se valida contra una
+ * lista cerrada: nunca se acepta admin/support/provider desde el body.
+ * Sin rol en el body (ruta legacy /createCashier) se asume "cashier".
  */
 export const createCashierUser = async (req: CustomRequestI, res: Response) => {
   try {
@@ -186,6 +192,14 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
     const email = String(body.email ?? "").trim().toLowerCase();
     const password = String(body.password ?? "");
     const confirmPassword = String(body.confirmPassword ?? "");
+    const rawRole = body.role == null || body.role === "" ? "cashier" : String(body.role);
+    if (!(CREATABLE_ROLES as readonly string[]).includes(rawRole)) {
+      return res.status(400).json({
+        ok: false,
+        message: "Tipo de usuario inválido. Elige Cliente o Cajero.",
+      });
+    }
+    const role = rawRole as CreatableRole;
 
     if (!name || !lastname || !email || !password) {
       return res.status(400).json({
@@ -223,7 +237,7 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
 
     const hashed = await bcrypt.hash(password, 10);
     const created = await prisma.users.create({
-      data: { name, lastname, email, password: hashed, role: "cashier", active: 1 },
+      data: { name, lastname, email, password: hashed, role, active: 1 },
       select: {
         idUser: true,
         name: true,

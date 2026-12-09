@@ -19,6 +19,7 @@ import {
 import multer from "multer";
 import { MiddleAuthRoute } from "../middleware/index.middleware";
 
+import { MiddleStaffRoute } from "../middleware/staff.middleware";
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
@@ -38,23 +39,23 @@ router.get("/getSoftwareLicenseFilters", getSoftwareLicenseFilters);
 //Privadas
 router.post(
   "/newProductPcinbox",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   upload.array("files", 5),
   newProductPcinbox,
 );
 router.post(
   "/editProductPcinbox",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   upload.array("files", 5),
   editProductPcinbox,
 );
-router.post("/removeProductPcinbox", MiddleAuthRoute, removeProductPcinbox);
+router.post("/removeProductPcinbox", MiddleAuthRoute, MiddleStaffRoute, removeProductPcinbox);
 router.post(
   "/reactivateProductPcinbox",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   reactivateProductPcinbox,
 );
-// router.post("/generateCompraDico", MiddleAuthRoute, generateCompraDico);
+// router.post("/generateCompraDico", MiddleAuthRoute, MiddleStaffRoute, generateCompraDico);
 
 //Publicas
 router.post(

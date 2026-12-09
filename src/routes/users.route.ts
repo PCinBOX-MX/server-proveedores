@@ -13,6 +13,8 @@ router.post(
   deactivateUser,
 );
 
+router.post("/createUser", MiddleAuthRoute, createCashierUser);
+// Alias anterior (rol por defecto: cashier).
 router.post("/createCashier", MiddleAuthRoute, createCashierUser);
 
 export default router;

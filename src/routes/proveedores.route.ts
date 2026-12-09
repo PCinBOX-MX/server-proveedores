@@ -8,12 +8,13 @@ import {
 
 import { MiddleAuthRoute } from "../middleware/index.middleware";
 
+import { MiddleStaffRoute } from "../middleware/staff.middleware";
 const router = Router();
 
 //Privadas
-router.get("/getAllProveedores", MiddleAuthRoute, getAllProveedores);
-router.post("/getProductsByProveedor", MiddleAuthRoute, getProductsByProveedor);
-router.post("/lookupProductsByUpc", MiddleAuthRoute, lookupProductsByUpc);
-router.post("/registerProveedor", MiddleAuthRoute, registerProveedor);
+router.get("/getAllProveedores", MiddleAuthRoute, MiddleStaffRoute, getAllProveedores);
+router.post("/getProductsByProveedor", MiddleAuthRoute, MiddleStaffRoute, getProductsByProveedor);
+router.post("/lookupProductsByUpc", MiddleAuthRoute, MiddleStaffRoute, lookupProductsByUpc);
+router.post("/registerProveedor", MiddleAuthRoute, MiddleStaffRoute, registerProveedor);
 
 export default router;
