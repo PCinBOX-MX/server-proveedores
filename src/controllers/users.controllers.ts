@@ -22,6 +22,7 @@ export const getListUsers = async (req: Request, res: Response) => {
     if (searchStr) {
       where.OR = [
         { email: { contains: searchStr } },
+        { username: { contains: searchStr } },
         { name: { contains: searchStr } },
         { lastname: { contains: searchStr } },
       ];
@@ -152,6 +153,48 @@ export const deactivateUser = async (req: CustomRequestI, res: Response) => {
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Nombre de usuario de login: minúsculas, números, punto, guion y guion bajo. */
+const USERNAME_REGEX = /^[a-z0-9][a-z0-9._-]{2,39}$/;
+/** Correo interno para cajeros sin correo (la columna email es obligatoria). */
+const NO_EMAIL_DOMAIN = "sin-correo.local";
+const placeholderEmail = (username: string) => `${username}@${NO_EMAIL_DOMAIN}`;
+const ADMIN_CODE_MAX_ATTEMPTS = 5;
+
+/**
+ * Valida y consume el código que el admin recibió en su correo (lo emite pcinbox-server
+ * en POST /user/admin-code). Devuelve null si es válido o el mensaje de error.
+ */
+async function consumeAdminCode(adminId: bigint, rawCode: unknown): Promise<string | null> {
+  const code = String(rawCode ?? "").trim();
+  if (!/^\d{6}$/.test(code)) {
+    return "Ingresa el código de verificación de 6 dígitos.";
+  }
+  const now = new Date();
+  const rows = await prisma.$queryRaw<
+    { id: bigint; codeHash: string; attempts: number }[]
+  >`SELECT id, codeHash, attempts FROM admin_action_codes
+      WHERE idUser = ${adminId} AND purpose = 'create_user'
+        AND consumedAt IS NULL AND expiresAt > ${now}
+      ORDER BY id DESC LIMIT 1`;
+  const row = rows[0];
+  if (!row) {
+    return "El código venció o no existe. Solicita uno nuevo.";
+  }
+  if (Number(row.attempts) >= ADMIN_CODE_MAX_ATTEMPTS) {
+    return "Demasiados intentos con este código. Solicita uno nuevo.";
+  }
+  const ok = await bcrypt.compare(code, row.codeHash);
+  if (!ok) {
+    await prisma.$executeRaw`UPDATE admin_action_codes SET attempts = attempts + 1 WHERE id = ${row.id}`;
+    return "Código de verificación incorrecto.";
+  }
+  const consumed = await prisma.$executeRaw`UPDATE admin_action_codes SET consumedAt = ${now}
+      WHERE id = ${row.id} AND consumedAt IS NULL`;
+  if (Number(consumed) !== 1) {
+    return "Este código ya fue utilizado. Solicita uno nuevo.";
+  }
+  return null;
+}
 
 /**
  * Validación mínima de contraseña. La fortaleza NO bloquea el registro: el panel
@@ -194,7 +237,8 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
     const body = req.body || {};
     const name = String(body.name ?? "").trim();
     const lastname = String(body.lastname ?? "").trim();
-    const email = String(body.email ?? "").trim().toLowerCase();
+    let email = String(body.email ?? "").trim().toLowerCase();
+    const username = String(body.username ?? "").trim().toLowerCase();
     const password = String(body.password ?? "");
     const confirmPassword = String(body.confirmPassword ?? "");
     const rawRole = body.role == null || body.role === "" ? "cashier" : String(body.role);
@@ -206,11 +250,17 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
     }
     const role = rawRole as CreatableRole;
 
-    if (!name || !lastname || !email || !password) {
+    const isCashier = role === "cashier";
+    if (!name || !lastname || !password || (!isCashier && !email)) {
       return res.status(400).json({
         ok: false,
-        message: "Nombre, apellido, correo y contraseña son obligatorios.",
+        message: isCashier
+          ? "Nombre, apellido, usuario y contraseña son obligatorios."
+          : "Nombre, apellido, correo y contraseña son obligatorios.",
       });
+    }
+    if (isCashier && !username) {
+      return res.status(400).json({ ok: false, message: "El nombre de usuario es obligatorio." });
     }
     if (name.length > 100 || lastname.length > 100 || email.length > 100) {
       return res.status(400).json({
@@ -218,9 +268,20 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
         message: "Nombre, apellido o correo exceden la longitud permitida.",
       });
     }
-    if (!EMAIL_REGEX.test(email)) {
+    if (isCashier && !USERNAME_REGEX.test(username)) {
+      return res.status(400).json({
+        ok: false,
+        message:
+          "El usuario debe tener de 3 a 40 caracteres: letras minúsculas, números, punto, guion o guion bajo.",
+      });
+    }
+    if (email && !EMAIL_REGEX.test(email)) {
       return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
     }
+    if (email.endsWith(`@${NO_EMAIL_DOMAIN}`)) {
+      return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
+    }
+    if (isCashier && !email) email = placeholderEmail(username);
     if (password !== confirmPassword) {
       return res.status(400).json({ ok: false, message: "Las contraseñas no coinciden." });
     }
@@ -239,15 +300,42 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
         message: "Ya existe un usuario con ese correo.",
       });
     }
+    if (isCashier) {
+      const dupUser = await prisma.users.findFirst({
+        where: { username },
+        select: { idUser: true },
+      });
+      if (dupUser) {
+        return res.status(409).json({
+          ok: false,
+          message: "Ya existe un usuario con ese nombre de usuario.",
+        });
+      }
+    }
+
+    // Último paso antes de crear: así un error de captura no consume el código.
+    const codeError = await consumeAdminCode(actorId!, body.verificationCode);
+    if (codeError) {
+      return res.status(403).json({ ok: false, message: codeError, code: "ADMIN_CODE_INVALID" });
+    }
 
     const hashed = await bcrypt.hash(password, 10);
     const created = await prisma.users.create({
-      data: { name, lastname, email, password: hashed, role, active: 1 },
+      data: {
+        name,
+        lastname,
+        email,
+        username: isCashier ? username : null,
+        password: hashed,
+        role,
+        active: 1,
+      },
       select: {
         idUser: true,
         name: true,
         lastname: true,
         email: true,
+        username: true,
         role: true,
         active: true,
         createdAT: true,
@@ -383,13 +471,21 @@ export const updateCashierUser = async (req: CustomRequestI, res: Response) => {
     const body = req.body || {};
     const name = String(body.name ?? "").trim();
     const lastname = String(body.lastname ?? "").trim();
-    const email = String(body.email ?? "").trim().toLowerCase();
+    let email = String(body.email ?? "").trim().toLowerCase();
+    const usernameIn = String(body.username ?? "").trim().toLowerCase();
     const phone = String(body.phone ?? "").trim();
 
-    if (!name || !lastname || !email) {
+    if (!name || !lastname) {
       return res.status(400).json({
         ok: false,
-        message: "Nombre, apellido y correo son obligatorios.",
+        message: "Nombre y apellido son obligatorios.",
+      });
+    }
+    if (usernameIn && !USERNAME_REGEX.test(usernameIn)) {
+      return res.status(400).json({
+        ok: false,
+        message:
+          "El usuario debe tener de 3 a 40 caracteres: letras minúsculas, números, punto, guion o guion bajo.",
       });
     }
     if (name.length > 100 || lastname.length > 100 || email.length > 100) {
@@ -401,13 +497,13 @@ export const updateCashierUser = async (req: CustomRequestI, res: Response) => {
     if (phone.length > 45) {
       return res.status(400).json({ ok: false, message: "El teléfono es demasiado largo." });
     }
-    if (!EMAIL_REGEX.test(email)) {
+    if (email && (!EMAIL_REGEX.test(email) || email.endsWith(`@${NO_EMAIL_DOMAIN}`))) {
       return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
     }
 
     const target = await prisma.users.findUnique({
       where: { idUser: targetId },
-      select: { idUser: true, role: true, active: true },
+      select: { idUser: true, role: true, active: true, username: true },
     });
     if (!target || target.role !== "cashier") {
       return res.status(404).json({
@@ -419,6 +515,15 @@ export const updateCashierUser = async (req: CustomRequestI, res: Response) => {
       return res.status(400).json({ ok: false, message: "La cuenta del cajero está inactiva." });
     }
 
+    const finalUsername = usernameIn || target.username || "";
+    if (!email && !finalUsername) {
+      return res.status(400).json({
+        ok: false,
+        message: "Indica un correo o un nombre de usuario para que pueda iniciar sesión.",
+      });
+    }
+    if (!email) email = placeholderEmail(finalUsername);
+
     const duplicate = await prisma.users.findFirst({
       where: { email, NOT: { idUser: targetId } },
       select: { idUser: true },
@@ -429,15 +534,28 @@ export const updateCashierUser = async (req: CustomRequestI, res: Response) => {
         message: "Ya existe otro usuario con ese correo.",
       });
     }
+    if (finalUsername) {
+      const dupUser = await prisma.users.findFirst({
+        where: { username: finalUsername, NOT: { idUser: targetId } },
+        select: { idUser: true },
+      });
+      if (dupUser) {
+        return res.status(409).json({
+          ok: false,
+          message: "Ya existe otro usuario con ese nombre de usuario.",
+        });
+      }
+    }
 
     const updated = await prisma.users.update({
       where: { idUser: targetId },
-      data: { name, lastname, email, phone: phone || null },
+      data: { name, lastname, email, username: finalUsername || null, phone: phone || null },
       select: {
         idUser: true,
         name: true,
         lastname: true,
         email: true,
+        username: true,
         phone: true,
         role: true,
         active: true,
