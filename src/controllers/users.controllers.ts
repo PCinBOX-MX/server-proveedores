@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import bcrypt from "bcrypt";
 import { prisma } from "../db/prismaClient";
 import { Prisma } from "../../generated/prisma";
 import {
@@ -13,6 +14,11 @@ export const getListUsers = async (req: Request, res: Response) => {
     const searchStr = String(req.query.search ?? "").trim();
 
     const where: Prisma.usersWhereInput = {};
+    // Filtro por tipo de cuenta (lista cerrada; cualquier otro valor se ignora = todos).
+    const roleFilter = String(req.query.role ?? "").trim();
+    if (roleFilter === "cashier" || roleFilter === "customer") {
+      where.role = roleFilter;
+    }
     if (searchStr) {
       where.OR = [
         { email: { contains: searchStr } },
@@ -145,6 +151,123 @@ export const deactivateUser = async (req: CustomRequestI, res: Response) => {
   }
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/**
+ * Validación mínima de contraseña. La fortaleza NO bloquea el registro: el panel
+ * avisa al admin si es débil y él decide. Aquí solo se exigen límites técnicos
+ * (bcrypt ignora lo que pase de 72 bytes).
+ */
+export function getPasswordStrengthError(password: string): string | null {
+  if (Buffer.byteLength(password, "utf8") > 72) {
+    return "La contraseña es demasiado larga (máximo 72 caracteres).";
+  }
+  return null;
+}
+
+/** Roles que el panel admin puede asignar al crear usuarios (lista cerrada). */
+const CREATABLE_ROLES = ["customer", "cashier"] as const;
+type CreatableRole = (typeof CREATABLE_ROLES)[number];
+
+/**
+ * Crea un usuario desde el panel admin con rol "customer" o "cashier".
+ * Solo un usuario con rol admin puede ejecutarlo. El rol se valida contra una
+ * lista cerrada: nunca se acepta admin/support/provider desde el body.
+ * Sin rol en el body (ruta legacy /createCashier) se asume "cashier".
+ */
+export const createCashierUser = async (req: CustomRequestI, res: Response) => {
+  try {
+    const actorId = req.idUser != null ? BigInt(req.idUser as any) : null;
+    const actor = actorId
+      ? await prisma.users.findUnique({
+          where: { idUser: actorId },
+          select: { role: true, active: true },
+        })
+      : null;
+    if (!actor || actor.role !== "admin" || actor.active === 0) {
+      return res.status(403).json({
+        ok: false,
+        message: "No tienes permisos para crear usuarios.",
+      });
+    }
+
+    const body = req.body || {};
+    const name = String(body.name ?? "").trim();
+    const lastname = String(body.lastname ?? "").trim();
+    const email = String(body.email ?? "").trim().toLowerCase();
+    const password = String(body.password ?? "");
+    const confirmPassword = String(body.confirmPassword ?? "");
+    const rawRole = body.role == null || body.role === "" ? "cashier" : String(body.role);
+    if (!(CREATABLE_ROLES as readonly string[]).includes(rawRole)) {
+      return res.status(400).json({
+        ok: false,
+        message: "Tipo de usuario inválido. Elige Cliente o Cajero.",
+      });
+    }
+    const role = rawRole as CreatableRole;
+
+    if (!name || !lastname || !email || !password) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido, correo y contraseña son obligatorios.",
+      });
+    }
+    if (name.length > 100 || lastname.length > 100 || email.length > 100) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido o correo exceden la longitud permitida.",
+      });
+    }
+    if (!EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
+    }
+    if (password !== confirmPassword) {
+      return res.status(400).json({ ok: false, message: "Las contraseñas no coinciden." });
+    }
+    const strengthError = getPasswordStrengthError(password);
+    if (strengthError) {
+      return res.status(400).json({ ok: false, message: strengthError });
+    }
+
+    const existing = await prisma.users.findFirst({
+      where: { email },
+      select: { idUser: true },
+    });
+    if (existing) {
+      return res.status(409).json({
+        ok: false,
+        message: "Ya existe un usuario con ese correo.",
+      });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+    const created = await prisma.users.create({
+      data: { name, lastname, email, password: hashed, role, active: 1 },
+      select: {
+        idUser: true,
+        name: true,
+        lastname: true,
+        email: true,
+        role: true,
+        active: true,
+        createdAT: true,
+      },
+    });
+
+    return res.status(201).json({
+      ok: true,
+      message: "Usuario creado correctamente.",
+      user: bigIntToNumber({ ...created, createdAT: created.createdAT?.toISOString() }),
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      ok: false,
+      message: "Error interno del servidor",
+      error: error.message,
+    });
+  }
+};
+
 function bigIntToNumber(obj: any): any {
   if (typeof obj === "bigint") return Number(obj);
   if (Array.isArray(obj)) return obj.map(bigIntToNumber);
@@ -157,3 +280,179 @@ function bigIntToNumber(obj: any): any {
   }
   return obj;
 }
+
+/**
+ * Restablece la contraseña de un CAJERO. Solo admin. El objetivo debe tener rol
+ * "cashier" y estar activo: no sirve para admin/support/clientes.
+ */
+export const resetCashierPassword = async (req: CustomRequestI, res: Response) => {
+  try {
+    const actorId = Number(req.idUser);
+    const actor = Number.isSafeInteger(actorId) && actorId > 0
+      ? await prisma.users.findUnique({
+          where: { idUser: actorId },
+          select: { role: true, active: true },
+        })
+      : null;
+    if (!actor || actor.role !== "admin" || actor.active === 0) {
+      return res.status(403).json({
+        ok: false,
+        message: "Solo un administrador puede restablecer contraseñas.",
+      });
+    }
+
+    const targetId = Number(req.params.idUser);
+    if (!Number.isSafeInteger(targetId) || targetId <= 0) {
+      return res.status(400).json({ ok: false, message: "Usuario inválido." });
+    }
+    const password = String(req.body?.password ?? "");
+    const confirmPassword = String(req.body?.confirmPassword ?? "");
+    if (!password) {
+      return res.status(400).json({ ok: false, message: "Indica la nueva contraseña." });
+    }
+    if (password !== confirmPassword) {
+      return res.status(400).json({ ok: false, message: "Las contraseñas no coinciden." });
+    }
+    const strengthError = getPasswordStrengthError(password);
+    if (strengthError) {
+      return res.status(400).json({ ok: false, message: strengthError });
+    }
+
+    const target = await prisma.users.findUnique({
+      where: { idUser: targetId },
+      select: { idUser: true, role: true, active: true },
+    });
+    if (!target || target.role !== "cashier") {
+      return res.status(404).json({
+        ok: false,
+        message: "Solo se puede restablecer la contraseña de cuentas de cajero.",
+      });
+    }
+    if (target.active === 0) {
+      return res.status(400).json({ ok: false, message: "La cuenta del cajero está inactiva." });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+    await prisma.users.update({
+      where: { idUser: targetId },
+      data: { password: hashed },
+    });
+    // Seguridad: tras cambiar la contraseña, los navegadores "habituales" de esa cuenta
+    // dejan de serlo (tendrá que verificar con código otra vez). Tabla de pcinbox-server.
+    try {
+      await prisma.$executeRaw`DELETE FROM staff_trusted_devices WHERE idUser = ${targetId}`;
+    } catch (error) {
+      console.warn("[resetCashierPassword] no se pudieron revocar dispositivos:", error);
+    }
+    return res.json({ ok: true, message: "Contraseña restablecida." });
+  } catch (error) {
+    console.error("[resetCashierPassword]", error);
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible restablecer la contraseña.",
+    });
+  }
+};
+
+/**
+ * Edita los datos de un CAJERO (nombre, apellido, correo, teléfono). Solo admin.
+ * El objetivo debe tener rol "cashier": no sirve para admin/support/clientes.
+ * No cambia contraseña ni rol (eso tiene sus propios flujos).
+ */
+export const updateCashierUser = async (req: CustomRequestI, res: Response) => {
+  try {
+    const actorId = Number(req.idUser);
+    const actor = Number.isSafeInteger(actorId) && actorId > 0
+      ? await prisma.users.findUnique({
+          where: { idUser: actorId },
+          select: { role: true, active: true },
+        })
+      : null;
+    if (!actor || actor.role !== "admin" || actor.active === 0) {
+      return res.status(403).json({
+        ok: false,
+        message: "Solo un administrador puede editar cajeros.",
+      });
+    }
+
+    const targetId = Number(req.params.idUser);
+    if (!Number.isSafeInteger(targetId) || targetId <= 0) {
+      return res.status(400).json({ ok: false, message: "Usuario inválido." });
+    }
+
+    const body = req.body || {};
+    const name = String(body.name ?? "").trim();
+    const lastname = String(body.lastname ?? "").trim();
+    const email = String(body.email ?? "").trim().toLowerCase();
+    const phone = String(body.phone ?? "").trim();
+
+    if (!name || !lastname || !email) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido y correo son obligatorios.",
+      });
+    }
+    if (name.length > 100 || lastname.length > 100 || email.length > 100) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido o correo exceden la longitud permitida.",
+      });
+    }
+    if (phone.length > 45) {
+      return res.status(400).json({ ok: false, message: "El teléfono es demasiado largo." });
+    }
+    if (!EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
+    }
+
+    const target = await prisma.users.findUnique({
+      where: { idUser: targetId },
+      select: { idUser: true, role: true, active: true },
+    });
+    if (!target || target.role !== "cashier") {
+      return res.status(404).json({
+        ok: false,
+        message: "Solo se puede editar información de cuentas de cajero.",
+      });
+    }
+    if (target.active === 0) {
+      return res.status(400).json({ ok: false, message: "La cuenta del cajero está inactiva." });
+    }
+
+    const duplicate = await prisma.users.findFirst({
+      where: { email, NOT: { idUser: targetId } },
+      select: { idUser: true },
+    });
+    if (duplicate) {
+      return res.status(409).json({
+        ok: false,
+        message: "Ya existe otro usuario con ese correo.",
+      });
+    }
+
+    const updated = await prisma.users.update({
+      where: { idUser: targetId },
+      data: { name, lastname, email, phone: phone || null },
+      select: {
+        idUser: true,
+        name: true,
+        lastname: true,
+        email: true,
+        phone: true,
+        role: true,
+        active: true,
+      },
+    });
+    return res.json({
+      ok: true,
+      message: "Cajero actualizado.",
+      user: bigIntToNumber(updated),
+    });
+  } catch (error) {
+    console.error("[updateCashierUser]", error);
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible actualizar al cajero.",
+    });
+  }
+};

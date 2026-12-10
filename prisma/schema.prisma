@@ -567,6 +567,8 @@ enum users_role {
   customer
   provider
   admin
+  support
+  cashier
 }
 
 enum carts_status {
