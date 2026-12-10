@@ -64,12 +64,13 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
     "mysql2": "^3.14.4",
-    "puppeteer": "^24.23.0",
-    "puppeteer-extra": "^3.3.6",
-    "puppeteer-extra-plugin-stealth": "^2.11.2",
     "socket.io": "^4.8.1",
     "string-similarity": "^4.0.4",
     "xml2js": "^0.6.2",
     "xmlbuilder": "^11.0.1"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "deepmerge-ts": "^8.0.2"
   }
 }
