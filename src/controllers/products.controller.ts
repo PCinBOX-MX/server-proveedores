@@ -178,6 +178,12 @@ export const getAllProduct = async (req: Request, res: Response) => {
   }
 };
 
+/** "Conoce más" es opcional y solo aplica a Dicotech; vacío => null. */
+const resolveConoceMas = (_providerId: unknown, raw: unknown): string | null => {
+  const text = typeof raw === "string" ? raw.trim() : "";
+  return text === "" ? null : text;
+};
+
 export const newProductPcinbox = async (req: Request, res: Response) => {
   try {
     const {
@@ -194,6 +200,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
       nameCategory,
       isPc,
       caracteristicas,
+      conoceMas,
       clave,
       categoryId,
       marcaId,
@@ -425,6 +432,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
             upc,
             image_url: imageUrls,
             caracteristicas: parsedCaracteristicas,
+            conoceMas: resolveConoceMas(providerId, conoceMas),
             licenseType: normalizedLicenseType,
             isPC: isPc == "1" || isPc == "true" ? 1 : 0,
             warrantyMonths: resolvedWarranty.warrantyMonths,
@@ -665,6 +673,7 @@ export const newProductPcinbox = async (req: Request, res: Response) => {
                 ? clave
                 : idProductExt || clave,
             caracteristicas: caracteristicas,
+            conoceMas: resolveConoceMas(providerId, conoceMas),
             isPC: 0,
             licenseType: normalizedLicenseType,
             upc: upc,
@@ -1273,6 +1282,7 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       sku,
       isPc,
       caracteristicas,
+      conoceMas,
       upc,
       providerId,
       image_url,
@@ -1381,6 +1391,9 @@ export const editProductPcinbox = async (req: Request, res: Response) => {
       sku,
       stock: Number(stock),
       caracteristicas: parsedCaracteristicas,
+      ...(conoceMas !== undefined
+        ? { conoceMas: resolveConoceMas(resolvedProviderId, conoceMas) }
+        : {}),
       upc,
       providerId: Number(providerId),
       licenseType: normalizedLicenseType,

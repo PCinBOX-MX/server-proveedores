@@ -6,17 +6,18 @@ import {
   testTechSmartLogin,
 } from "../../controllers/techsmart/products.controller";
 
+import { MiddleStaffRoute } from "../../middleware/staff.middleware";
 const router = Router();
 
-router.get("/testTechSmartLogin", MiddleAuthRoute, testTechSmartLogin);
+router.get("/testTechSmartLogin", MiddleAuthRoute, MiddleStaffRoute, testTechSmartLogin);
 router.post(
   "/getExistenciaProductTechSmart",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   getExistenciaProductTechSmart,
 );
 router.post(
   "/getExistenciaProductsTechSmart",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   getExistenciaProductsTechSmart,
 );
 

@@ -9,6 +9,7 @@ import {
 } from "../controllers/banners.controller";
 import { MiddleAuthRoute } from "../middleware/index.middleware";
 
+import { MiddleStaffRoute } from "../middleware/staff.middleware";
 const router = Router();
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
@@ -17,28 +18,28 @@ router.get("/banners/versions", getBannersVersions);
 
 router.post(
   "/updateBanners",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   upload.array("files", 5),
   updateBanners,
 );
 
 router.post(
   "/updateCategoryBanner",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   upload.single("file"),
   updateCategoryBanner,
 );
 
 router.post(
   "/updatePcLevelBanner",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   upload.single("file"),
   updatePcLevelBanner,
 );
 
 router.post(
   "/updateArmaTuPcBanner",
-  MiddleAuthRoute,
+  MiddleAuthRoute, MiddleStaffRoute,
   upload.single("file"),
   updateArmaTuPcBanner,
 );

@@ -22,6 +22,8 @@ model products {
   name            String          @db.VarChar(150)
   description     String?         @db.Text
   caracteristicas Json?
+  /// Texto libre opcional "Conoce más" (solo Dicotech)
+  conoceMas       String?         @db.Text
   price           Decimal         @db.Decimal(10, 2)
   stock           Int
   sku             String?         @db.VarChar(255)
@@ -565,6 +567,8 @@ enum users_role {
   customer
   provider
   admin
+  support
+  cashier
 }
 
 enum carts_status {

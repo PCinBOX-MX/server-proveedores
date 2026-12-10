@@ -71,7 +71,8 @@ const allowedOrigins = [
   "https://admin-qa.pcinbox.com.mx",
   "https://client-qa.pcinbox.com.mx",
   "https://admon.pcinbox.com.mx",
-  "http://2.25.81.247:3004"
+  "http://2.25.81.247:3004",
+  "http://localhost:57822",
 ];
 
 app.use(securityHeadersMiddleware);
@@ -142,7 +143,9 @@ const startServer = async () => {
 
   server.listen(process.env.PORT, () => {
     console.log(`Server de proveedor running in the port ${process.env.PORT}`);
-    console.log(`[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`);
+    console.log(
+      `[server-proveedores] Base de datos: ${getDatabaseHostLabel()}`,
+    );
     startFtpCatalogWarmScheduler();
   });
 };
