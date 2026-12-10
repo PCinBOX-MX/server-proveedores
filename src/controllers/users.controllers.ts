@@ -337,6 +337,13 @@ export const resetCashierPassword = async (req: CustomRequestI, res: Response) =
       where: { idUser: targetId },
       data: { password: hashed },
     });
+    // Seguridad: tras cambiar la contraseña, los navegadores "habituales" de esa cuenta
+    // dejan de serlo (tendrá que verificar con código otra vez). Tabla de pcinbox-server.
+    try {
+      await prisma.$executeRaw`DELETE FROM staff_trusted_devices WHERE idUser = ${targetId}`;
+    } catch (error) {
+      console.warn("[resetCashierPassword] no se pudieron revocar dispositivos:", error);
+    }
     return res.json({ ok: true, message: "Contraseña restablecida." });
   } catch (error) {
     console.error("[resetCashierPassword]", error);
