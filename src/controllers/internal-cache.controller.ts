@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { safeEqual } from "../utils/safeEqual.util";
 import { invalidateCatalogCache } from "../services/catalog-cache.service";
 import { warmFtpCatalogCache } from "../services/ftp-catalog-cache.service";
 
@@ -6,7 +7,7 @@ function isAuthorized(req: Request): boolean {
   const expected = process.env.INTERNAL_CACHE_INVALIDATE_KEY?.trim();
   if (!expected) return false;
   const header = String(req.headers["x-internal-cache-key"] ?? "").trim();
-  return Boolean(header) && header === expected;
+  return Boolean(header) && safeEqual(header, expected);
 }
 
 /** POST /api/v1/internal/invalidate-catalog-cache */

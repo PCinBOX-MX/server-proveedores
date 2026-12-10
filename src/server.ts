@@ -1,5 +1,6 @@
 import "./config/loadEnv";
 import "./config/validateKeyJwt";
+import { filterAllowedOrigins } from "./utils/corsOrigins.util";
 import express from "express";
 import cors from "cors";
 import { getDatabaseHostLabel } from "./config/loadEnv";
@@ -50,7 +51,7 @@ const server = http.createServer(app);
 
 applySecurityBaseline(app);
 
-const allowedOrigins = [
+const allowedOrigins = filterAllowedOrigins([
   "http://localhost:3000",
   "http://127.0.0.1:3000",
   "https://pcinbox-client.netlify.app",
@@ -74,7 +75,7 @@ const allowedOrigins = [
   "https://admon.pcinbox.com.mx",
   "http://2.25.81.247:3004",
   "http://localhost:57822",
-];
+]);
 
 app.use(securityHeadersMiddleware);
 app.use(blockMaliciousProbePaths);
