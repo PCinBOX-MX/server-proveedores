@@ -346,3 +346,106 @@ export const resetCashierPassword = async (req: CustomRequestI, res: Response) =
     });
   }
 };
+
+/**
+ * Edita los datos de un CAJERO (nombre, apellido, correo, teléfono). Solo admin.
+ * El objetivo debe tener rol "cashier": no sirve para admin/support/clientes.
+ * No cambia contraseña ni rol (eso tiene sus propios flujos).
+ */
+export const updateCashierUser = async (req: CustomRequestI, res: Response) => {
+  try {
+    const actorId = Number(req.idUser);
+    const actor = Number.isSafeInteger(actorId) && actorId > 0
+      ? await prisma.users.findUnique({
+          where: { idUser: actorId },
+          select: { role: true, active: true },
+        })
+      : null;
+    if (!actor || actor.role !== "admin" || actor.active === 0) {
+      return res.status(403).json({
+        ok: false,
+        message: "Solo un administrador puede editar cajeros.",
+      });
+    }
+
+    const targetId = Number(req.params.idUser);
+    if (!Number.isSafeInteger(targetId) || targetId <= 0) {
+      return res.status(400).json({ ok: false, message: "Usuario inválido." });
+    }
+
+    const body = req.body || {};
+    const name = String(body.name ?? "").trim();
+    const lastname = String(body.lastname ?? "").trim();
+    const email = String(body.email ?? "").trim().toLowerCase();
+    const phone = String(body.phone ?? "").trim();
+
+    if (!name || !lastname || !email) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido y correo son obligatorios.",
+      });
+    }
+    if (name.length > 100 || lastname.length > 100 || email.length > 100) {
+      return res.status(400).json({
+        ok: false,
+        message: "Nombre, apellido o correo exceden la longitud permitida.",
+      });
+    }
+    if (phone.length > 45) {
+      return res.status(400).json({ ok: false, message: "El teléfono es demasiado largo." });
+    }
+    if (!EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ ok: false, message: "Correo electrónico inválido." });
+    }
+
+    const target = await prisma.users.findUnique({
+      where: { idUser: targetId },
+      select: { idUser: true, role: true, active: true },
+    });
+    if (!target || target.role !== "cashier") {
+      return res.status(404).json({
+        ok: false,
+        message: "Solo se puede editar información de cuentas de cajero.",
+      });
+    }
+    if (target.active === 0) {
+      return res.status(400).json({ ok: false, message: "La cuenta del cajero está inactiva." });
+    }
+
+    const duplicate = await prisma.users.findFirst({
+      where: { email, NOT: { idUser: targetId } },
+      select: { idUser: true },
+    });
+    if (duplicate) {
+      return res.status(409).json({
+        ok: false,
+        message: "Ya existe otro usuario con ese correo.",
+      });
+    }
+
+    const updated = await prisma.users.update({
+      where: { idUser: targetId },
+      data: { name, lastname, email, phone: phone || null },
+      select: {
+        idUser: true,
+        name: true,
+        lastname: true,
+        email: true,
+        phone: true,
+        role: true,
+        active: true,
+      },
+    });
+    return res.json({
+      ok: true,
+      message: "Cajero actualizado.",
+      user: bigIntToNumber(updated),
+    });
+  } catch (error) {
+    console.error("[updateCashierUser]", error);
+    return res.status(500).json({
+      ok: false,
+      message: "No fue posible actualizar al cajero.",
+    });
+  }
+};
