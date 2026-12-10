@@ -158,41 +158,39 @@ const USERNAME_REGEX = /^[a-z0-9][a-z0-9._-]{2,39}$/;
 /** Correo interno para cajeros sin correo (la columna email es obligatoria). */
 const NO_EMAIL_DOMAIN = "sin-correo.local";
 const placeholderEmail = (username: string) => `${username}@${NO_EMAIL_DOMAIN}`;
-const ADMIN_CODE_MAX_ATTEMPTS = 5;
+const ADMIN_PASS_MAX_FAILS = 5;
+const ADMIN_PASS_LOCK_MS = 15 * 60_000;
+/** Fallos de contraseña de admin al crear usuarios (en memoria del proceso). */
+const adminPassFails = new Map<string, { count: number; lockedUntil: number }>();
 
 /**
- * Valida y consume el código que el admin recibió en su correo (lo emite pcinbox-server
- * en POST /user/admin-code). Devuelve null si es válido o el mensaje de error.
+ * El admin confirma su propia contraseña para dar de alta usuarios.
+ * Devuelve null si es correcta o el mensaje de error. Tras 5 fallos se bloquea 15 min.
  */
-async function consumeAdminCode(adminId: bigint, rawCode: unknown): Promise<string | null> {
-  const code = String(rawCode ?? "").trim();
-  if (!/^\d{6}$/.test(code)) {
-    return "Ingresa el código de verificación de 6 dígitos.";
+async function verifyAdminPassword(adminId: bigint, rawPassword: unknown): Promise<string | null> {
+  const password = String(rawPassword ?? "");
+  if (!password) return "Ingresa tu contraseña de administrador.";
+  const key = adminId.toString();
+  const now = Date.now();
+  const st = adminPassFails.get(key);
+  if (st && st.lockedUntil > now) {
+    const mins = Math.ceil((st.lockedUntil - now) / 60_000);
+    return `Demasiados intentos fallidos. Intenta de nuevo en ${mins} minuto${mins === 1 ? "" : "s"}.`;
   }
-  const now = new Date();
-  const rows = await prisma.$queryRaw<
-    { id: bigint; codeHash: string; attempts: number }[]
-  >`SELECT id, codeHash, attempts FROM admin_action_codes
-      WHERE idUser = ${adminId} AND purpose = 'create_user'
-        AND consumedAt IS NULL AND expiresAt > ${now}
-      ORDER BY id DESC LIMIT 1`;
-  const row = rows[0];
-  if (!row) {
-    return "El código venció o no existe. Solicita uno nuevo.";
-  }
-  if (Number(row.attempts) >= ADMIN_CODE_MAX_ATTEMPTS) {
-    return "Demasiados intentos con este código. Solicita uno nuevo.";
-  }
-  const ok = await bcrypt.compare(code, row.codeHash);
+  const admin = await prisma.users.findUnique({
+    where: { idUser: adminId },
+    select: { password: true },
+  });
+  const ok = !!admin?.password && (await bcrypt.compare(password, admin.password));
   if (!ok) {
-    await prisma.$executeRaw`UPDATE admin_action_codes SET attempts = attempts + 1 WHERE id = ${row.id}`;
-    return "Código de verificación incorrecto.";
+    const count = (st && st.lockedUntil <= now && st.lockedUntil !== 0 ? 0 : st?.count ?? 0) + 1;
+    adminPassFails.set(key, {
+      count: count >= ADMIN_PASS_MAX_FAILS ? 0 : count,
+      lockedUntil: count >= ADMIN_PASS_MAX_FAILS ? now + ADMIN_PASS_LOCK_MS : 0,
+    });
+    return "Tu contraseña de administrador es incorrecta.";
   }
-  const consumed = await prisma.$executeRaw`UPDATE admin_action_codes SET consumedAt = ${now}
-      WHERE id = ${row.id} AND consumedAt IS NULL`;
-  if (Number(consumed) !== 1) {
-    return "Este código ya fue utilizado. Solicita uno nuevo.";
-  }
+  adminPassFails.delete(key);
   return null;
 }
 
@@ -313,10 +311,10 @@ export const createCashierUser = async (req: CustomRequestI, res: Response) => {
       }
     }
 
-    // Último paso antes de crear: así un error de captura no consume el código.
-    const codeError = await consumeAdminCode(actorId!, body.verificationCode);
-    if (codeError) {
-      return res.status(403).json({ ok: false, message: codeError, code: "ADMIN_CODE_INVALID" });
+    // Último paso antes de crear: confirma la contraseña del admin que registra.
+    const passError = await verifyAdminPassword(actorId!, body.adminPassword);
+    if (passError) {
+      return res.status(403).json({ ok: false, message: passError, code: "ADMIN_PASSWORD_INVALID" });
     }
 
     const hashed = await bcrypt.hash(password, 10);
