@@ -14,6 +14,11 @@ export const getListUsers = async (req: Request, res: Response) => {
     const searchStr = String(req.query.search ?? "").trim();
 
     const where: Prisma.usersWhereInput = {};
+    // Filtro por tipo de cuenta (lista cerrada; cualquier otro valor se ignora = todos).
+    const roleFilter = String(req.query.role ?? "").trim();
+    if (roleFilter === "cashier" || roleFilter === "customer") {
+      where.role = roleFilter;
+    }
     if (searchStr) {
       where.OR = [
         { email: { contains: searchStr } },
